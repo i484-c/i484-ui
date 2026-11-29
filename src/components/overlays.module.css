@@ -3,7 +3,7 @@
   inset: 0;
   z-index: 50;
   background-color: var(--i484-backdrop);
-  transition: opacity var(--i484-dur-panel) var(--i484-ease);
+  transition: opacity 160ms ease;
 }
 
 .backdrop[data-starting-style],
@@ -30,16 +30,23 @@
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-outer);
   box-shadow: var(--i484-overlay-shadow);
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) scale(1);
   transition:
-    opacity var(--i484-dur-fast) ease,
-    transform var(--i484-dur-panel) var(--i484-ease);
+    transform 170ms cubic-bezier(0.22, 1.2, 0.36, 1),
+    opacity 90ms ease;
 }
 
-.dialogPopup[data-starting-style],
+.dialogPopup[data-starting-style] {
+  opacity: 0;
+  transform: translate(-50%, calc(-50% + 6px)) scale(0.93);
+}
+
 .dialogPopup[data-ending-style] {
   opacity: 0;
-  transform: translate(-50%, calc(-50% + 10px));
+  transform: translate(-50%, calc(-50% + 4px)) scale(0.96);
+  transition:
+    transform 120ms var(--i484-ease),
+    opacity 100ms ease;
 }
 
 .drawerPopup {
