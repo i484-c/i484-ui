@@ -1,0 +1,188 @@
+.btn {
+  position: relative;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  border-style: solid;
+  border-width: var(--i484-border-width);
+  border-radius: var(--i484-radius-outer);
+  transition:
+    transform var(--i484-dur-fast) var(--i484-ease),
+    background-color var(--i484-dur-fast) ease,
+    border-color var(--i484-dur-fast) ease,
+    color var(--i484-dur-fast) ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--i484-accent);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(var(--i484-press-scale));
+}
+
+/* Sizes (Airy default: md = 40px) */
+.sm {
+  height: var(--i484-ctrl-h-sm);
+  padding: 0 12px;
+  font-size: var(--i484-text-xs);
+}
+
+.md {
+  height: var(--i484-ctrl-h-md);
+  padding: 0 16px;
+  font-size: var(--i484-text-md);
+}
+
+.lg {
+  height: var(--i484-ctrl-h-lg);
+  padding: 0 20px;
+  font-size: var(--i484-text-lg);
+}
+
+.iconOnly {
+  padding: 0;
+}
+
+.iconOnly.sm {
+  width: var(--i484-ctrl-h-sm);
+}
+
+.iconOnly.md {
+  width: var(--i484-ctrl-h-md);
+}
+
+.iconOnly.lg {
+  width: var(--i484-ctrl-h-lg);
+}
+
+/* Variants */
+.primary {
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  border-color: var(--i484-accent);
+}
+
+.primary:hover:not(:disabled) {
+  background-color: color-mix(in oklch, var(--i484-accent) 88%, #000000);
+  border-color: color-mix(in oklch, var(--i484-accent) 88%, #000000);
+}
+
+.secondary {
+  color: var(--i484-ink);
+  background-color: var(--i484-bg);
+  border-color: var(--i484-border);
+}
+
+.secondary:hover:not(:disabled) {
+  background-color: var(--i484-surface);
+  border-color: var(--i484-ink);
+}
+
+.ghost {
+  color: var(--i484-ink);
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.ghost:hover:not(:disabled) {
+  background-color: var(--i484-surface);
+}
+
+.danger {
+  color: var(--i484-status-ink);
+  background-color: var(--i484-danger);
+  border-color: var(--i484-danger);
+}
+
+.danger:hover:not(:disabled) {
+  background-color: color-mix(in oklch, var(--i484-danger) 88%, #000000);
+  border-color: color-mix(in oklch, var(--i484-danger) 88%, #000000);
+}
+
+/* Signature 1: Ink Curtain Wipe (clip-path printmaking inversion) */
+.inkWipe {
+  overflow: hidden;
+  color: var(--i484-ink);
+  background-color: var(--i484-bg);
+  border-color: var(--i484-ink);
+}
+
+.inkWipeBase {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.inkWipeOverlay {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  color: var(--i484-bg);
+  pointer-events: none;
+  background-color: var(--i484-ink);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--i484-dur-base) var(--i484-ease);
+}
+
+.inkWipe:hover:not(:disabled) .inkWipeOverlay,
+.inkWipe:focus-visible:not(:disabled) .inkWipeOverlay {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Signature 3: Morphing Status Button */
+.statusBtn {
+  overflow: hidden;
+}
+
+.statusDone {
+  color: var(--i484-status-ink);
+  background-color: var(--i484-success);
+  border-color: var(--i484-success);
+}
+
+.statusLabel {
+  display: inline-flex;
+  align-items: center;
+}
+
+.statusInner {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.spinner {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: i484-spin 0.65s linear infinite;
+}
+
+.checkSvg {
+  display: block;
+}
+
+@keyframes i484-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

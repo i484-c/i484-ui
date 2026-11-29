@@ -1,0 +1,162 @@
+import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
+import { Progress as BaseProgress } from "@base-ui/react/progress";
+import { Tabs as BaseTabs } from "@base-ui/react/tabs";
+import { ChevronDown } from "lucide-react";
+import { motion } from "motion/react";
+import type { ReactNode } from "react";
+import { useId, useState } from "react";
+import { I484_SPRING } from "../tokens/motion.ts";
+import { cn } from "../utils/cn.ts";
+import styles from "./navigation.module.css";
+
+/* --- Tabs (Base UI + Motion layoutId smooth slide) --- */
+export interface TabItem {
+  content: ReactNode;
+  label: ReactNode;
+  value: string;
+}
+
+export interface TabsProps {
+  className?: string;
+  defaultValue?: string;
+  items: TabItem[];
+  onValueChange?: (value: string) => void;
+  value?: string;
+}
+
+export function Tabs({
+  items,
+  value,
+  defaultValue,
+  onValueChange,
+  className,
+}: TabsProps) {
+  const layoutGroupId = useId();
+  const [internal, setInternal] = useState(
+    defaultValue ?? items[0]?.value ?? ""
+  );
+  const active = value ?? internal;
+
+  function handleChange(next: string) {
+    if (value === undefined) {
+      setInternal(next);
+    }
+    onValueChange?.(next);
+  }
+
+  return (
+    <BaseTabs.Root
+      className={cn(styles.tabsRoot, className)}
+      onValueChange={(next) => handleChange(String(next))}
+      value={active}
+    >
+      <BaseTabs.List className={styles.tabsList}>
+        {items.map((item) => {
+          const isActive = item.value === active;
+          return (
+            <BaseTabs.Tab
+              className={styles.tabBtn}
+              key={item.value}
+              value={item.value}
+            >
+              {isActive ? (
+                <motion.span
+                  aria-hidden="true"
+                  className={styles.tabActiveBg}
+                  layoutId={`i484-tab-bg-${layoutGroupId}`}
+                  transition={I484_SPRING}
+                />
+              ) : null}
+              <span className={styles.tabLabel}>{item.label}</span>
+            </BaseTabs.Tab>
+          );
+        })}
+      </BaseTabs.List>
+      {items.map((item) => (
+        <BaseTabs.Panel
+          className={styles.tabPanel}
+          key={item.value}
+          value={item.value}
+        >
+          {item.content}
+        </BaseTabs.Panel>
+      ))}
+    </BaseTabs.Root>
+  );
+}
+
+/* --- Accordion (Base UI) --- */
+export interface AccordionItemDef {
+  content: ReactNode;
+  title: ReactNode;
+  value: string;
+}
+
+export interface AccordionProps {
+  defaultValue?: string[];
+  items: AccordionItemDef[];
+  multiple?: boolean;
+}
+
+export function Accordion({
+  items,
+  defaultValue,
+  multiple = true,
+}: AccordionProps) {
+  return (
+    <BaseAccordion.Root
+      className={styles.accRoot}
+      defaultValue={defaultValue}
+      multiple={multiple}
+    >
+      {items.map((item) => (
+        <BaseAccordion.Item
+          className={styles.accItem}
+          key={item.value}
+          value={item.value}
+        >
+          <BaseAccordion.Header className={styles.accHeader}>
+            <BaseAccordion.Trigger className={styles.accTrigger}>
+              <span>{item.title}</span>
+              <ChevronDown
+                aria-hidden="true"
+                className={styles.accChevron}
+                size={15}
+                strokeWidth={2}
+              />
+            </BaseAccordion.Trigger>
+          </BaseAccordion.Header>
+          <BaseAccordion.Panel className={styles.accPanel}>
+            <div className={styles.accPanelInner}>{item.content}</div>
+          </BaseAccordion.Panel>
+        </BaseAccordion.Item>
+      ))}
+    </BaseAccordion.Root>
+  );
+}
+
+/* --- Progress (Base UI) --- */
+export interface ProgressProps {
+  label?: string;
+  max?: number;
+  value: number;
+}
+
+export function Progress({ value, max = 100, label }: ProgressProps) {
+  const pct = Math.max(0, Math.min(100, Math.round((value / max) * 100)));
+  return (
+    <BaseProgress.Root className={styles.progressRoot} max={max} value={value}>
+      {label ? (
+        <div className={styles.progressHeader}>
+          <BaseProgress.Label className={styles.progressLabel}>
+            {label}
+          </BaseProgress.Label>
+          <span className={styles.progressValue}>{pct}%</span>
+        </div>
+      ) : null}
+      <BaseProgress.Track className={styles.progressTrack}>
+        <BaseProgress.Indicator className={styles.progressIndicator} />
+      </BaseProgress.Track>
+    </BaseProgress.Root>
+  );
+}

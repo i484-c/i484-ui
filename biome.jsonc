@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": ["ultracite/biome/core", "ultracite/biome/react"],
+  "css": {
+    "parser": {
+      "cssModules": true
+    }
+  },
+  "linter": {
+    "rules": {
+      "a11y": {
+        "noLabelWithoutControl": {
+          "level": "error",
+          "options": {
+            "inputComponents": [
+              "BaseCheckbox.Root",
+              "BaseSwitch.Root",
+              "BaseRadio.Root"
+            ],
+            "labelComponents": ["BaseField.Label"]
+          }
+        }
+      },
+      "performance": {
+        "noJsxPropsBind": "off"
+      }
+    }
+  }
+}

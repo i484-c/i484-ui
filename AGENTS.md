@@ -1,0 +1,24 @@
+# AGENTS.md — i484-ui
+
+## Purpose
+Personal UI component library and framework-agnostic design tokens (`@ishibashi/i484-ui`) implementing the `i484デザイン` system:
+- Matte surface aesthetic (no gloss, gradients, or heavy shadows)
+- 4 base themes (`kinari`, `pure-white`, `high-contrast` 2px, `dark-sumi`) × 12 matte pigments × OKLCH `color-mix()` neutral tinting
+- Airy spacing (`40px` standard control height, `20px` card padding), micro-radius (`4px` outer / `2px` inner), subtle matte overlay shadows
+- `ゆったりスムース` motion (`cubic-bezier(0.19, 1, 0.22, 1)`, `190ms / 320ms / 400ms`, zero bounce, `scale(0.975)` button press)
+
+## Architecture
+- **Layer 1 (`src/tokens/tokens.css` -> `i484-ui/tokens.css`)**: Pure CSS custom properties usable in any stack (React, Astro, plain HTML, etc.).
+- **Layer 2 (`src/components/*` -> `i484-ui` + `i484-ui/styles.css`)**: React 19 + TypeScript + CSS Modules wrapping `@base-ui/react` primitives and `motion` (`visualDuration: 0.36, bounce: 0`).
+- **Playground (`playground/`)**: Interactive catalog app (`pnpm dev`, port `4320`) to inspect all components across 4 themes × 12 accents × 3 tint strengths.
+
+## Verification Commands
+- Lint: `pnpm lint` (`ultracite check src/ playground/`)
+- Typecheck: `pnpm typecheck` (`tsc --noEmit`)
+- Library build: `pnpm build` (outputs `dist/index.js`, `dist/index.d.ts`, `dist/i484-ui.css`, `dist/tokens.css`)
+- Playground dev server: `pnpm dev` (`http://localhost:4320`)
+
+## Operational Boundaries
+- `DESIGN.md` is gitignored; keep personal design reference notes there.
+- Keep `tokens.css` 100% framework-agnostic (zero React/JS dependency).
+- Never use `transition: all`, `ease-in`, or `bounce > 0` in UI motion. Always respect `prefers-reduced-motion: reduce`.

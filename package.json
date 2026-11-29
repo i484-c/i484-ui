@@ -1,0 +1,52 @@
+{
+  "name": "@ishibashi/i484-ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "化粧を落とした素体の美しさ。マットな質感、キレのある線、ゆったりスムースな動きでつくる個人用UIコンポーネントライブラリ。",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/i484-ui.css",
+    "./tokens.css": "./dist/tokens.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite --port 4320",
+    "build": "pnpm run build:lib && pnpm run copy:tokens",
+    "build:lib": "vite build --config vite.lib.config.ts",
+    "copy:tokens": "node -e \"const fs=require('node:fs'); fs.mkdirSync('dist',{recursive:true}); fs.copyFileSync('src/tokens/tokens.css','dist/tokens.css');\"",
+    "typecheck": "tsc --noEmit",
+    "lint": "ultracite check src/ playground/",
+    "format": "ultracite fix src/ playground/"
+  },
+  "peerDependencies": {
+    "@base-ui/react": "^1.0.0",
+    "motion": "^12.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@biomejs/biome": "^2.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "lucide-react": "^0.511.0",
+    "motion": "^12.12.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "typescript": "^5.8.3",
+    "ultracite": "^8.3.1",
+    "vite": "^6.3.5",
+    "vite-plugin-dts": "^4.5.4"
+  }
+}

@@ -1,0 +1,277 @@
+/* ============================================================================
+ * i484-ui / tokens.css (Framework-Agnostic Design Tokens)
+ * Usage (any stack):
+ *   <html data-i484-theme="high-contrast" data-i484-accent="ai" data-i484-tint="subtle">
+ * ============================================================================ */
+
+:root,
+[data-i484-theme] {
+  /* --- Typography (customizable by host app) --- */
+  --i484-font-sans:
+    "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI",
+    "BIZ UDPGothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --i484-font-mono: SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --i484-text-xs: 0.75rem;
+  --i484-text-sm: 0.8125rem;
+  --i484-text-md: 0.875rem;
+  --i484-text-lg: 1rem;
+  --i484-text-xl: 1.25rem;
+  --i484-text-2xl: 1.5rem;
+
+  /* --- Spacing (4px base) --- */
+  --i484-space-1: 4px;
+  --i484-space-2: 8px;
+  --i484-space-3: 12px;
+  --i484-space-4: 16px;
+  --i484-space-5: 20px;
+  --i484-space-6: 24px;
+  --i484-space-8: 32px;
+
+  /* --- Density: Airy (ゆったり) --- */
+  --i484-ctrl-h-sm: 32px;
+  --i484-ctrl-h-md: 40px;
+  --i484-ctrl-h-lg: 46px;
+  --i484-card-pad: 20px;
+
+  /* --- Shape: Micro-radius (微角丸) --- */
+  --i484-radius-none: 0px;
+  --i484-radius-inner: 2px;
+  --i484-radius-outer: 4px;
+
+  /* --- Motion: ゆったりスムース (Expo-out, zero bounce) --- */
+  --i484-ease: cubic-bezier(0.19, 1, 0.22, 1);
+  --i484-dur-fast: 190ms;
+  --i484-dur-base: 320ms;
+  --i484-dur-panel: 400ms;
+  --i484-press-scale: 0.975;
+
+  /* --- Semantic status colors (from Practical 12 matte palette) --- */
+  --i484-success: #2f684e;
+  --i484-warning: #c5892b;
+  --i484-danger: #c84b3c;
+  --i484-status-ink: #ffffff;
+
+  /* --- Default Base Theme: kinari (生成り・紙) --- */
+  --i484-base-bg: #f7f6f2;
+  --i484-base-surface: #efede7;
+  --i484-base-border: #d4d2cc;
+  --i484-base-muted: #5a5955;
+  --i484-base-ink: #161616;
+  --i484-border-width: 1px;
+  --i484-overlay-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --i484-backdrop: rgba(16, 16, 15, 0.36);
+
+  /* --- Default Accent: shu (朱) --- */
+  --i484-accent: #c84b3c;
+  --i484-accent-ink: #ffffff;
+
+  /* --- Default Tint Weights (Light Subtle) --- */
+  --i484-tint-bg: 3%;
+  --i484-tint-surface: 6.5%;
+  --i484-tint-border: 14%;
+  --i484-tint-muted: 18%;
+  --i484-tint-ink: 16%;
+
+  /* --- Computed Surface & Ink Tokens via OKLCH color-mix --- */
+  --i484-bg: color-mix(
+    in oklch,
+    var(--i484-base-bg),
+    var(--i484-accent) var(--i484-tint-bg)
+  );
+  --i484-surface: color-mix(
+    in oklch,
+    var(--i484-base-surface),
+    var(--i484-accent) var(--i484-tint-surface)
+  );
+  --i484-border: color-mix(
+    in oklch,
+    var(--i484-base-border),
+    var(--i484-accent) var(--i484-tint-border)
+  );
+  --i484-muted: color-mix(
+    in oklch,
+    var(--i484-base-muted),
+    var(--i484-accent) var(--i484-tint-muted)
+  );
+  --i484-ink: color-mix(
+    in oklch,
+    var(--i484-base-ink),
+    var(--i484-accent) var(--i484-tint-ink)
+  );
+}
+
+/* ============================================================================
+ * Base Themes (4 presets)
+ * ============================================================================ */
+
+[data-i484-theme="kinari"] {
+  --i484-base-bg: #f7f6f2;
+  --i484-base-surface: #efede7;
+  --i484-base-border: #d4d2cc;
+  --i484-base-muted: #5a5955;
+  --i484-base-ink: #161616;
+  --i484-border-width: 1px;
+  --i484-overlay-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  color-scheme: light;
+}
+
+[data-i484-theme="pure-white"] {
+  --i484-base-bg: #ffffff;
+  --i484-base-surface: #f4f4f2;
+  --i484-base-border: #d8d8d4;
+  --i484-base-muted: #5e5e5c;
+  --i484-base-ink: #111111;
+  --i484-border-width: 1px;
+  --i484-overlay-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  color-scheme: light;
+}
+
+[data-i484-theme="high-contrast"] {
+  --i484-base-bg: #ffffff;
+  --i484-base-surface: #f5f5f5;
+  --i484-base-border: #121212;
+  --i484-base-muted: #595959;
+  --i484-base-ink: #121212;
+  --i484-border-width: 2px;
+  --i484-overlay-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  color-scheme: light;
+}
+
+[data-i484-theme="dark-sumi"] {
+  --i484-base-bg: #141413;
+  --i484-base-surface: #1e1e1c;
+  --i484-base-border: #343430;
+  --i484-base-muted: #9e9d96;
+  --i484-base-ink: #f2f1ec;
+  --i484-border-width: 1px;
+  --i484-overlay-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --i484-backdrop: rgba(0, 0, 0, 0.56);
+  --i484-tint-bg: 4.5%;
+  --i484-tint-surface: 8%;
+  --i484-tint-border: 20%;
+  --i484-tint-muted: 14%;
+  --i484-tint-ink: 5%;
+  color-scheme: dark;
+}
+
+/* ============================================================================
+ * Practical 12 Matte Accents
+ * ============================================================================ */
+
+[data-i484-accent="shu"] {
+  --i484-accent: #c84b3c;
+  --i484-accent-ink: #ffffff;
+}
+[data-i484-accent="enji"] {
+  --i484-accent: #9e3b4a;
+  --i484-accent-ink: #ffffff;
+}
+[data-i484-accent="terracotta"] {
+  --i484-accent: #b96444;
+  --i484-accent-ink: #ffffff;
+}
+[data-i484-accent="oudo"] {
+  --i484-accent: #c5892b;
+  --i484-accent-ink: #ffffff;
+}
+[data-i484-accent="citron"] {
+  --i484-accent: #d6dc28;
+  --i484-accent-ink: #161616;
+}
+[data-i484-accent="wakakusa"] {
+  --i484-accent: #6f8f4a;
+  --i484-accent-ink: #ffffff;
+}
+[data-i484-accent="fukamidori"] {
+  --i484-accent: #2f684e;
+  --i484-accent-ink: #ffffff;
+}
+[data-i484-accent="seiji"] {
+  --i484-accent: #3a7a7c;
+  --i484-accent-ink: #ffffff;
+}
+[data-i484-accent="asagi"] {
+  --i484-accent: #3b6e8c;
+  --i484-accent-ink: #ffffff;
+}
+[data-i484-accent="ai"] {
+  --i484-accent: #2b4c7e;
+  --i484-accent-ink: #ffffff;
+}
+[data-i484-accent="fujizumi"] {
+  --i484-accent: #5c5478;
+  --i484-accent-ink: #ffffff;
+}
+[data-i484-accent="haicha"] {
+  --i484-accent: #6e655b;
+  --i484-accent-ink: #ffffff;
+}
+
+/* High-lightness light-mode suppression (e.g. citron) */
+[data-i484-accent="citron"]:not([data-i484-theme="dark-sumi"]),
+[data-i484-high-lightness="true"]:not([data-i484-theme="dark-sumi"]) {
+  --i484-tint-border: 10%;
+  --i484-tint-muted: 8%;
+  --i484-tint-ink: 5%;
+}
+
+/* ============================================================================
+ * Tint Strength Modifiers (none / subtle / strong)
+ * ============================================================================ */
+
+[data-i484-tint="none"] {
+  --i484-tint-bg: 0%;
+  --i484-tint-surface: 0%;
+  --i484-tint-border: 0%;
+  --i484-tint-muted: 0%;
+  --i484-tint-ink: 0%;
+}
+
+[data-i484-tint="strong"] {
+  --i484-tint-bg: 5.4%;
+  --i484-tint-surface: 11.7%;
+  --i484-tint-border: 25.2%;
+  --i484-tint-muted: 32.4%;
+  --i484-tint-ink: 28.8%;
+}
+
+[data-i484-theme="dark-sumi"][data-i484-tint="strong"] {
+  --i484-tint-bg: 8.1%;
+  --i484-tint-surface: 14.4%;
+  --i484-tint-border: 36%;
+  --i484-tint-muted: 25.2%;
+  --i484-tint-ink: 9%;
+}
+
+[data-i484-accent="citron"][data-i484-tint="strong"]:not(
+  [data-i484-theme="dark-sumi"]
+),
+[data-i484-high-lightness="true"][data-i484-tint="strong"]:not(
+  [data-i484-theme="dark-sumi"]
+) {
+  --i484-tint-border: 18%;
+  --i484-tint-muted: 14.4%;
+  --i484-tint-ink: 9%;
+}
+
+/* ============================================================================
+ * Base Root Surface Helper & Reduced Motion
+ * ============================================================================ */
+
+.i484-root {
+  font-family: var(--i484-font-sans);
+  -webkit-font-smoothing: antialiased;
+  color: var(--i484-ink);
+  background-color: var(--i484-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-i484-theme] {
+    --i484-dur-fast: 0ms;
+    --i484-dur-base: 0ms;
+    --i484-dur-panel: 0ms;
+    --i484-press-scale: 1;
+  }
+}
