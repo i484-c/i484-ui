@@ -4,12 +4,12 @@
 Personal UI component library and framework-agnostic design tokens (`@ishibashi/i484-ui`) implementing the `i484デザイン` system:
 - Matte surface aesthetic (no gloss, gradients, or heavy shadows)
 - 4 base themes (`kinari`, `pure-white`, `high-contrast` 2px, `dark-sumi`) × 12 matte pigments × OKLCH `color-mix()` neutral tinting
-- Airy spacing (`40px` standard control height, `20px` card padding), micro-radius (`4px` outer / `2px` inner), subtle matte overlay shadows
-- `ゆったりスムース` motion (`cubic-bezier(0.19, 1, 0.22, 1)`, `190ms / 320ms / 400ms`, zero bounce, `scale(0.975)` button press)
+- Airy spacing (`40px` standard control height, `20px` card padding), micro-radius (`4px` outer / `2px` inner), subtle matte overlay shadows, `@remixicon/react` sharp-ended icons
+- 2-track motion: Rigid Rail (`cubic-bezier(0.2, 0.9, 0.3, 1)`, `140ms / 220ms / 260ms`, `translateY(1px)` press, zero bounce) for movement/toggles + Crisp Pop (`150ms / 170ms`, `--i484-ease-pop`) for overlays + `0ms` keyboard-initiated actions (`CommandPalette`)
 
 ## Architecture
 - **Layer 1 (`src/tokens/tokens.css` -> `i484-ui/tokens.css`)**: Pure CSS custom properties usable in any stack (React, Astro, plain HTML, etc.).
-- **Layer 2 (`src/components/*` -> `i484-ui` + `i484-ui/styles.css`)**: React 19 + TypeScript + CSS Modules wrapping `@base-ui/react` primitives and `motion` (`visualDuration: 0.36, bounce: 0`).
+- **Layer 2 (`src/components/*` -> `i484-ui` + `i484-ui/styles.css`)**: React 19 + TypeScript + CSS Modules wrapping `@base-ui/react`, `motion` (`visualDuration: 0.24, bounce: 0`), and `@remixicon/react`.
 - **Playground (`playground/`)**: Interactive catalog app (`pnpm dev`, port `4320`) to inspect all components across 4 themes × 12 accents × 3 tint strengths.
 
 ## Verification Commands

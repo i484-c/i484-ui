@@ -39,11 +39,17 @@
   --i484-radius-inner: 2px;
   --i484-radius-outer: 4px;
 
-  /* --- Motion: 剛体・直線・ピタッと着地 (Crisp Mechanical, zero bounce) --- */
+  /* --- Motion: 2-track system (Rigid Rail + Crisp Pop) --- */
   --i484-ease: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --i484-ease-pop: cubic-bezier(0.22, 1.24, 0.36, 1);
+  --i484-ease-pop-modal: cubic-bezier(0.22, 1.2, 0.36, 1);
   --i484-dur-fast: 140ms;
   --i484-dur-base: 220ms;
   --i484-dur-panel: 260ms;
+  --i484-dur-pop: 150ms;
+  --i484-dur-pop-modal: 170ms;
+  --i484-dur-exit: 110ms;
+  --i484-dur-fade: 80ms;
   --i484-press-y: 1px;
 
   /* --- Semantic status colors (from Practical 12 matte palette) --- */
@@ -272,6 +278,10 @@
     --i484-dur-fast: 0ms;
     --i484-dur-base: 0ms;
     --i484-dur-panel: 0ms;
+    --i484-dur-pop: 0ms;
+    --i484-dur-pop-modal: 0ms;
+    --i484-dur-exit: 0ms;
+    --i484-dur-fade: 0ms;
     --i484-press-y: 0px;
   }
 }

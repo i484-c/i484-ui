@@ -3,7 +3,7 @@
   inset: 0;
   z-index: 50;
   background-color: var(--i484-backdrop);
-  transition: opacity 160ms ease;
+  transition: opacity var(--i484-dur-pop) ease;
 }
 
 .backdrop[data-starting-style],
@@ -32,8 +32,8 @@
   box-shadow: var(--i484-overlay-shadow);
   transform: translate(-50%, -50%) scale(1);
   transition:
-    transform 170ms cubic-bezier(0.22, 1.2, 0.36, 1),
-    opacity 90ms ease;
+    transform var(--i484-dur-pop-modal) var(--i484-ease-pop-modal),
+    opacity var(--i484-dur-fade) ease;
 }
 
 .dialogPopup[data-starting-style] {
@@ -45,8 +45,8 @@
   opacity: 0;
   transform: translate(-50%, calc(-50% + 4px)) scale(0.96);
   transition:
-    transform 120ms var(--i484-ease),
-    opacity 100ms ease;
+    transform var(--i484-dur-exit) var(--i484-ease),
+    opacity var(--i484-dur-fade) ease;
 }
 
 .drawerPopup {
@@ -128,8 +128,8 @@
   transform: translateY(0) scale(1);
   transform-origin: var(--transform-origin);
   transition:
-    transform 150ms cubic-bezier(0.22, 1.24, 0.36, 1),
-    opacity 80ms ease;
+    transform var(--i484-dur-pop) var(--i484-ease-pop),
+    opacity var(--i484-dur-fade) ease;
 }
 
 .popoverPopup[data-starting-style] {
@@ -141,8 +141,8 @@
   opacity: 0;
   transform: translateY(-3px) scale(0.95);
   transition:
-    transform 110ms var(--i484-ease),
-    opacity 90ms ease;
+    transform var(--i484-dur-exit) var(--i484-ease),
+    opacity var(--i484-dur-fade) ease;
 }
 
 .popoverTitle {
@@ -164,8 +164,8 @@
   transform: translateY(0) scale(1);
   transform-origin: var(--transform-origin);
   transition:
-    transform 150ms cubic-bezier(0.22, 1.24, 0.36, 1),
-    opacity 80ms ease;
+    transform var(--i484-dur-pop) var(--i484-ease-pop),
+    opacity var(--i484-dur-fade) ease;
 }
 
 .menuPopup[data-starting-style] {
@@ -177,8 +177,8 @@
   opacity: 0;
   transform: translateY(-3px) scale(0.95);
   transition:
-    transform 110ms var(--i484-ease),
-    opacity 90ms ease;
+    transform var(--i484-dur-exit) var(--i484-ease),
+    opacity var(--i484-dur-fade) ease;
 }
 
 .menuItem {
