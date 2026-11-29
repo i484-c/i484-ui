@@ -4,13 +4,13 @@
  *   <html data-i484-theme="high-contrast" data-i484-accent="ai" data-i484-tint="subtle">
  * ============================================================================ */
 
-:root,
-[data-i484-theme] {
-  /* --- Typography (customizable by host app) --- */
+:root {
+  /* --- Typography (IBM Plex Sans JP + IBM Plex Mono; customizable on :root) --- */
   --i484-font-sans:
-    "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI",
-    "BIZ UDPGothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --i484-font-mono: SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    "IBM Plex Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+    "Yu Gothic UI", sans-serif;
+  --i484-font-mono:
+    "IBM Plex Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --i484-text-xs: 0.75rem;
   --i484-text-sm: 0.8125rem;
@@ -57,7 +57,10 @@
   --i484-warning: #c5892b;
   --i484-danger: #c84b3c;
   --i484-status-ink: #ffffff;
+}
 
+:root,
+[data-i484-theme] {
   /* --- Default Base Theme: kinari (生成り・紙) --- */
   --i484-base-bg: #f7f6f2;
   --i484-base-surface: #efede7;
