@@ -8,7 +8,9 @@ import type {
 } from "../src/index.ts";
 import {
   Accordion,
+  Alert,
   AlertDialog,
+  Avatar,
   Badge,
   Breadcrumb,
   Button,
@@ -17,6 +19,9 @@ import {
   CardFooter,
   CardHeader,
   Checkbox,
+  Combobox,
+  CommandPalette,
+  CopyButton,
   Dialog,
   Drawer,
   EmptyState,
@@ -26,7 +31,9 @@ import {
   I484Provider,
   IconButton,
   Input,
+  Kbd,
   Menu,
+  Pagination,
   Popover,
   Progress,
   RadioGroup,
@@ -59,6 +66,9 @@ export function PlaygroundApp() {
   const [status, setStatus] = useState<StatusButtonState>("idle");
   const [sliderVal, setSliderVal] = useState(64);
   const [selectVal, setSelectVal] = useState("high-contrast");
+  const [comboVal, setComboVal] = useState<string | null>("ai");
+  const [page, setPage] = useState(2);
+  const [cmdOpen, setCmdOpen] = useState(false);
   const [radioVal, setRadioVal] = useState("expo");
   const [toast, setToast] = useState<string | null>(null);
 
@@ -541,7 +551,135 @@ export function PlaygroundApp() {
             </div>
           </div>
         </section>
+        {/* Section 5: Practical Utilities */}
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>
+            05. 実用コンポーネント（Alert / Combobox / ⌘K / Copy / Pagination /
+            Avatar）
+          </h2>
+          <div className={styles.twoCol}>
+            <Card>
+              <CardHeader>
+                <strong>Alert（インライン通知枠）</strong>
+                <Badge>左4pxマット線</Badge>
+              </CardHeader>
+              <CardBody>
+                <Alert
+                  description="色・枠線・余白トークンは i484-ui/tokens.css 単体で非React案件でも利用できます。"
+                  title="トークン単体利用が可能"
+                  tone="accent"
+                />
+                <Alert
+                  description="実用12色の深緑・黄土・朱でトーンを統一しています。"
+                  title="ビルドが正常に完了しました"
+                  tone="success"
+                />
+                <Alert
+                  action={
+                    <Button
+                      onClick={() => notify("再チェックを実行")}
+                      size="sm"
+                    >
+                      確認
+                    </Button>
+                  }
+                  description="シトロン等の高明度差し色時は自動でコントラスト抑制が働きます。"
+                  title="高明度アクセントの注意"
+                  tone="warning"
+                />
+                <Alert
+                  description="この操作は取り消せません。"
+                  title="設定の競合を検出"
+                  tone="danger"
+                />
+              </CardBody>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <strong>Combobox / ⌘K パレット / 小物類</strong>
+                <Button
+                  onClick={() => setCmdOpen(true)}
+                  size="sm"
+                  variant="secondary"
+                >
+                  コマンド <Kbd>⌘K</Kbd>
+                </Button>
+              </CardHeader>
+              <CardBody>
+                <Field label="検索付きセレクト（Base UI Combobox）">
+                  <Combobox
+                    onValueChange={(next) => {
+                      setComboVal(next);
+                      if (next) {
+                        setAccent(next as I484AccentId);
+                      }
+                    }}
+                    options={I484_PALETTE.map((swatch) => ({
+                      value: swatch.id,
+                      label: `${swatch.name}（${swatch.hex}）`,
+                    }))}
+                    placeholder="色名やHEXで絞り込み..."
+                    value={comboVal}
+                  />
+                </Field>
+                <Separator />
+                <div className={styles.flexRow}>
+                  <CopyButton
+                    label="#2B4C7E をコピー"
+                    onCopied={(val) => notify(`${val} をコピーしました`)}
+                    value={activeAccentDef?.hex ?? "#2B4C7E"}
+                  />
+                  <Avatar alt="i484" fallback="i4" size="sm" />
+                  <Avatar alt="Koudai" fallback="KD" size="md" />
+                  <Avatar alt="Design" fallback="DS" size="lg" />
+                  <Kbd>⌘</Kbd>
+                  <Kbd>K</Kbd>
+                  <Kbd>ESC</Kbd>
+                </div>
+                <Separator />
+                <div className={styles.flexRow}>
+                  <Pagination
+                    onPageChange={(next) => {
+                      setPage(next);
+                      notify(`ページ ${next} へ移動`);
+                    }}
+                    page={page}
+                    totalPages={5}
+                  />
+                </div>
+              </CardBody>
+            </Card>
+          </div>
+        </section>
       </main>
+
+      <CommandPalette
+        items={[
+          ...I484_THEMES.map((t) => ({
+            id: `theme-${t.id}`,
+            group: "土台",
+            label: `${t.name}（${t.borderWidth}）に切替`,
+            keywords: t.id,
+            onSelect: () => {
+              setTheme(t.id);
+              notify(`土台を「${t.name}」に変更しました`);
+            },
+          })),
+          ...I484_PALETTE.slice(0, 6).map((swatch) => ({
+            id: `accent-${swatch.id}`,
+            group: "差し色",
+            label: `${swatch.name}（${swatch.hex}）を適用`,
+            keywords: `${swatch.id} ${swatch.hex}`,
+            onSelect: () => {
+              setAccent(swatch.id);
+              notify(`差し色を「${swatch.name}」に変更しました`);
+            },
+          })),
+        ]}
+        onOpenChange={setCmdOpen}
+        open={cmdOpen}
+      />
 
       <ToastBanner message={toast} />
     </I484Provider>

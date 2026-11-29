@@ -86,6 +86,24 @@ export {
   Table,
 } from "./components/surface.tsx";
 export {
+  Alert,
+  type AlertProps,
+  type AlertTone,
+  Avatar,
+  type AvatarProps,
+  Combobox,
+  type ComboboxOption,
+  type ComboboxProps,
+  type CommandItem,
+  CommandPalette,
+  type CommandPaletteProps,
+  CopyButton,
+  type CopyButtonProps,
+  Kbd,
+  Pagination,
+  type PaginationProps,
+} from "./components/utilities.tsx";
+export {
   I484_DURATION,
   I484_EASE,
   I484_SPRING,
