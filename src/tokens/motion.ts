@@ -1,18 +1,18 @@
 /**
- * i484デザイン Motion Presets ("ゆったりスムース" — Expo-out, zero bounce)
+ * i484デザイン Motion Presets ("剛体・直線・ピタッと着地" — zero bounce, crisp stop)
  */
-export const I484_EASE = [0.19, 1, 0.22, 1] as const;
+export const I484_EASE = [0.2, 0.9, 0.3, 1] as const;
 
 export const I484_DURATION = {
-  fast: 0.19,
-  base: 0.32,
-  panel: 0.4,
+  fast: 0.14,
+  base: 0.22,
+  panel: 0.26,
 } as const;
 
-/** Interruptible zero-bounce spring for layoutId tabs, floating highlights, and drawers */
+/** Interruptible zero-bounce spring that locks cleanly onto rail stops */
 export const I484_SPRING = {
   type: "spring",
-  visualDuration: 0.36,
+  visualDuration: 0.24,
   bounce: 0,
 } as const;
 

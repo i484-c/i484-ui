@@ -39,12 +39,12 @@
   --i484-radius-inner: 2px;
   --i484-radius-outer: 4px;
 
-  /* --- Motion: ゆったりスムース (Expo-out, zero bounce) --- */
-  --i484-ease: cubic-bezier(0.19, 1, 0.22, 1);
-  --i484-dur-fast: 190ms;
-  --i484-dur-base: 320ms;
-  --i484-dur-panel: 400ms;
-  --i484-press-scale: 0.975;
+  /* --- Motion: 剛体・直線・ピタッと着地 (Crisp Mechanical, zero bounce) --- */
+  --i484-ease: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --i484-dur-fast: 140ms;
+  --i484-dur-base: 220ms;
+  --i484-dur-panel: 260ms;
+  --i484-press-y: 1px;
 
   /* --- Semantic status colors (from Practical 12 matte palette) --- */
   --i484-success: #2f684e;
@@ -272,6 +272,6 @@
     --i484-dur-fast: 0ms;
     --i484-dur-base: 0ms;
     --i484-dur-panel: 0ms;
-    --i484-press-scale: 1;
+    --i484-press-y: 0px;
   }
 }

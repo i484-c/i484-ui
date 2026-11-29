@@ -30,7 +30,7 @@
 }
 
 .btn:active:not(:disabled) {
-  transform: scale(var(--i484-press-scale));
+  transform: translateY(var(--i484-press-y));
 }
 
 /* Sizes (Airy default: md = 40px) */
@@ -145,18 +145,34 @@
   clip-path: inset(0 0 0 0);
 }
 
-/* Signature 3: Morphing Status Button */
+/* Rigid-frame Status Button (no organic width morphing; crisp curtain + linear flip) */
 .statusBtn {
+  min-width: 148px;
   overflow: hidden;
 }
 
-.statusDone {
-  color: var(--i484-status-ink);
+.statusDoneCurtain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
   background-color: var(--i484-success);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--i484-dur-base) var(--i484-ease);
+}
+
+.statusDoneActive {
+  color: var(--i484-status-ink);
   border-color: var(--i484-success);
 }
 
+.statusDoneActive .statusDoneCurtain {
+  clip-path: inset(0 0 0 0);
+}
+
 .statusLabel {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
 }

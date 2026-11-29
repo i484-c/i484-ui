@@ -30,16 +30,16 @@
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-outer);
   box-shadow: var(--i484-overlay-shadow);
-  transform: translate(-50%, -50%) scale(1);
+  transform: translate(-50%, -50%);
   transition:
-    opacity var(--i484-dur-panel) var(--i484-ease),
+    opacity var(--i484-dur-fast) ease,
     transform var(--i484-dur-panel) var(--i484-ease);
 }
 
 .dialogPopup[data-starting-style],
 .dialogPopup[data-ending-style] {
   opacity: 0;
-  transform: translate(-50%, calc(-50% + 10px)) scale(0.97);
+  transform: translate(-50%, calc(-50% + 10px));
 }
 
 .drawerPopup {
@@ -61,14 +61,11 @@
   border-left-width: var(--i484-border-width);
   box-shadow: var(--i484-overlay-shadow);
   transform: translateX(0);
-  transition:
-    transform var(--i484-dur-panel) var(--i484-ease),
-    opacity var(--i484-dur-panel) var(--i484-ease);
+  transition: transform var(--i484-dur-panel) var(--i484-ease);
 }
 
 .drawerPopup[data-starting-style],
 .drawerPopup[data-ending-style] {
-  opacity: 0.4;
   transform: translateX(100%);
 }
 
@@ -121,16 +118,16 @@
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-outer);
   box-shadow: var(--i484-overlay-shadow);
-  transform-origin: var(--transform-origin);
+  clip-path: inset(0 0 0 0);
   transition:
-    opacity var(--i484-dur-base) var(--i484-ease),
-    transform var(--i484-dur-base) var(--i484-ease);
+    clip-path var(--i484-dur-base) var(--i484-ease),
+    opacity var(--i484-dur-fast) ease;
 }
 
 .popoverPopup[data-starting-style],
 .popoverPopup[data-ending-style] {
-  opacity: 0;
-  transform: translateY(-4px) scale(0.96);
+  opacity: 0.2;
+  clip-path: inset(0 0 100% 0);
 }
 
 .popoverTitle {
@@ -149,16 +146,16 @@
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-outer);
   box-shadow: var(--i484-overlay-shadow);
-  transform-origin: var(--transform-origin);
+  clip-path: inset(0 0 0 0);
   transition:
-    opacity var(--i484-dur-base) var(--i484-ease),
-    transform var(--i484-dur-base) var(--i484-ease);
+    clip-path var(--i484-dur-base) var(--i484-ease),
+    opacity var(--i484-dur-fast) ease;
 }
 
 .menuPopup[data-starting-style],
 .menuPopup[data-ending-style] {
-  opacity: 0;
-  transform: translateY(-4px) scale(0.96);
+  opacity: 0.2;
+  clip-path: inset(0 0 100% 0);
 }
 
 .menuItem {
@@ -208,16 +205,15 @@
   color: var(--i484-bg);
   background-color: var(--i484-ink);
   border-radius: var(--i484-radius-inner);
-  transform-origin: var(--transform-origin);
   transition:
-    opacity var(--i484-dur-fast) var(--i484-ease),
+    opacity var(--i484-dur-fast) ease,
     transform var(--i484-dur-fast) var(--i484-ease);
 }
 
 .tooltipPopup[data-starting-style],
 .tooltipPopup[data-ending-style] {
   opacity: 0;
-  transform: scale(0.95);
+  transform: translateY(3px);
 }
 
 .toast {

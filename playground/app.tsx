@@ -107,7 +107,7 @@ export function PlaygroundApp() {
             <div className={styles.badges}>
               <Badge tone="accent">v0.1.0</Badge>
               <Badge>ゆったり 40px</Badge>
-              <Badge>Expo-out ゆったりスムース</Badge>
+              <Badge>剛体ピタッと着地</Badge>
             </div>
           </div>
 
@@ -193,7 +193,7 @@ export function PlaygroundApp() {
                 <Button variant="ink-wipe">インク幕引き（ホバー）</Button>
                 <StatusButton
                   doneLabel="保存完了"
-                  idleLabel="伸縮モーフ保存"
+                  idleLabel="剛体ステータス保存"
                   loadingLabel="保存中..."
                   onClick={handleStatusDemo}
                   status={status}
@@ -289,7 +289,7 @@ export function PlaygroundApp() {
                   <Checkbox label="高明度差し色時の自動コントラスト抑制" />
                   <Switch
                     defaultChecked
-                    label="粘り気のある精密スイッチ（長押しでつまみが伸縮）"
+                    label="レールスライドスイッチ（変形せず端にピタッと着地）"
                   />
                 </div>
                 <Separator />

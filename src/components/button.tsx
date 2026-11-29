@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
-import { I484_SPRING, I484_TRANSITION_FAST } from "../tokens/motion.ts";
+import { I484_TRANSITION_FAST } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
 import styles from "./button.module.css";
 
@@ -93,8 +93,9 @@ export interface StatusButtonProps
 }
 
 /**
- * Signature i484 Morphing Status Button:
- * Smoothly adapts its width while sliding status labels vertically (zero bounce).
+ * Rigid-frame Status Button:
+ * Frame width stays strictly fixed (never squishes/morphs); only the interior
+ * flips linearly like a mechanical split-flap counter with a crisp curtain fill on done.
  */
 export function StatusButton({
   status,
@@ -143,32 +144,32 @@ export function StatusButton({
   }
 
   return (
-    <motion.button
+    <button
       className={cn(
         styles.btn,
         styles.statusBtn,
-        status === "done" ? styles.statusDone : styles[variant],
+        styles[variant],
         styles[size],
+        status === "done" && styles.statusDoneActive,
         className
       )}
       disabled={disabled || status === "loading"}
-      layout
-      transition={I484_SPRING}
       type={type}
-      {...(props as Record<string, unknown>)}
+      {...props}
     >
-      <AnimatePresence initial={false} mode="popLayout">
+      <span aria-hidden="true" className={styles.statusDoneCurtain} />
+      <AnimatePresence initial={false} mode="wait">
         <motion.span
           animate={{ opacity: 1, y: 0 }}
           className={styles.statusLabel}
-          exit={{ opacity: 0, y: -8 }}
-          initial={{ opacity: 0, y: 8 }}
+          exit={{ opacity: 0, y: -10 }}
+          initial={{ opacity: 0, y: 10 }}
           key={status}
           transition={I484_TRANSITION_FAST}
         >
           {activeContent}
         </motion.span>
       </AnimatePresence>
-    </motion.button>
+    </button>
   );
 }

@@ -108,12 +108,7 @@
   border-radius: var(--i484-radius-inner);
   transition:
     background-color var(--i484-dur-fast) ease,
-    border-color var(--i484-dur-fast) ease,
-    transform var(--i484-dur-fast) var(--i484-ease);
-}
-
-.checkboxRoot:active {
-  transform: scale(0.92);
+    border-color var(--i484-dur-fast) ease;
 }
 
 .checkboxRoot:focus-visible {
@@ -139,14 +134,14 @@
 .checkDrawPath {
   stroke-dasharray: 16;
   stroke-dashoffset: 16;
-  transition: stroke-dashoffset var(--i484-dur-base) var(--i484-ease);
+  transition: stroke-dashoffset var(--i484-dur-fast) var(--i484-ease);
 }
 
 .checkboxRoot[data-checked] .checkDrawPath {
   stroke-dashoffset: 0;
 }
 
-/* Switch + Precision Thumb Stretch */
+/* Switch: Rigid square block sliding cleanly on a rail */
 .switchRoot {
   position: relative;
   display: inline-flex;
@@ -182,21 +177,12 @@
   border-radius: var(--i484-radius-inner);
   transition:
     transform var(--i484-dur-base) var(--i484-ease),
-    width var(--i484-dur-fast) var(--i484-ease),
     background-color var(--i484-dur-fast) ease;
-}
-
-.switchRoot:active .switchThumb {
-  width: 21px;
 }
 
 .switchRoot[data-checked] .switchThumb {
   background-color: var(--i484-accent-ink);
   transform: translateX(20px);
-}
-
-.switchRoot[data-checked]:active .switchThumb {
-  transform: translateX(15px);
 }
 
 /* RadioGroup */
@@ -278,11 +264,7 @@
   border-style: solid;
   border-width: 2px;
   border-radius: var(--i484-radius-inner);
-  transition: transform var(--i484-dur-fast) var(--i484-ease);
-}
-
-.sliderThumb:active {
-  transform: scale(1.12);
+  transition: border-color var(--i484-dur-fast) ease;
 }
 
 .sliderThumb:focus-visible {
@@ -382,16 +364,16 @@
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-outer);
   box-shadow: var(--i484-overlay-shadow);
-  transform-origin: var(--transform-origin);
+  clip-path: inset(0 0 0 0);
   transition:
-    opacity var(--i484-dur-base) var(--i484-ease),
-    transform var(--i484-dur-base) var(--i484-ease);
+    clip-path var(--i484-dur-base) var(--i484-ease),
+    opacity var(--i484-dur-fast) ease;
 }
 
 .selectPopup[data-starting-style],
 .selectPopup[data-ending-style] {
-  opacity: 0;
-  transform: translateY(-4px) scale(0.97);
+  opacity: 0.2;
+  clip-path: inset(0 0 100% 0);
 }
 
 .selectItem {
