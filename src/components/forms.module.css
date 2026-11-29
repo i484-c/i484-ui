@@ -364,16 +364,17 @@
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-outer);
   box-shadow: var(--i484-overlay-shadow);
-  clip-path: inset(0 0 0 0);
+  clip-path: inset(-4px -28px -32px -28px);
+  transform: translateY(0);
   transition:
     clip-path var(--i484-dur-base) var(--i484-ease),
-    opacity var(--i484-dur-fast) ease;
+    transform var(--i484-dur-base) var(--i484-ease);
 }
 
 .selectPopup[data-starting-style],
 .selectPopup[data-ending-style] {
-  opacity: 0.2;
   clip-path: inset(0 0 100% 0);
+  transform: translateY(-6px);
 }
 
 .selectItem {
