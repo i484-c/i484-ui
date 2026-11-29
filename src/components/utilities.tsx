@@ -1,13 +1,16 @@
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import {
-  Check,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  Copy,
-  Search,
-} from "lucide-react";
+  RiAlertLine,
+  RiArrowDownSLine,
+  RiArrowLeftSLine,
+  RiArrowRightSLine,
+  RiCheckLine,
+  RiCloseLine,
+  RiFileCopyLine,
+  RiInformationLine,
+  RiSearchLine,
+} from "@remixicon/react";
 import type { HTMLAttributes, KeyboardEvent, ReactNode } from "react";
 import { useEffect, useMemo, useState } from "react";
 import { cn } from "../utils/cn.ts";
@@ -26,6 +29,19 @@ export interface AlertProps
   tone?: AlertTone;
 }
 
+function renderAlertIcon(tone: AlertTone) {
+  switch (tone) {
+    case "success":
+      return <RiCheckLine aria-hidden="true" size={14} />;
+    case "warning":
+      return <RiAlertLine aria-hidden="true" size={14} />;
+    case "danger":
+      return <RiCloseLine aria-hidden="true" size={14} />;
+    default:
+      return <RiInformationLine aria-hidden="true" size={14} />;
+  }
+}
+
 export function Alert({
   tone = "neutral",
   title,
@@ -36,10 +52,16 @@ export function Alert({
 }: AlertProps) {
   return (
     <div
-      className={cn(styles.alert, styles[`alert_${tone}`], className)}
+      className={cn(styles.alert, className)}
       role={tone === "danger" ? "alert" : "status"}
       {...props}
     >
+      <span
+        aria-hidden="true"
+        className={cn(styles.alertStamp, styles[`alertStamp_${tone}`])}
+      >
+        {renderAlertIcon(tone)}
+      </span>
       <div className={styles.alertBody}>
         <strong className={styles.alertTitle}>{title}</strong>
         {description ? (
@@ -149,7 +171,7 @@ export function CopyButton({
           />
         </svg>
       ) : (
-        <Copy aria-hidden="true" size={13} strokeWidth={2} />
+        <RiFileCopyLine aria-hidden="true" size={14} />
       )}
       <span>{buttonText}</span>
     </Button>
@@ -186,7 +208,7 @@ export function Pagination({
         onClick={() => onPageChange(Math.max(1, page - 1))}
         type="button"
       >
-        <ChevronLeft aria-hidden="true" size={15} strokeWidth={2} />
+        <RiArrowLeftSLine aria-hidden="true" size={16} />
       </button>
       {pages.map((num) => (
         <button
@@ -206,7 +228,7 @@ export function Pagination({
         onClick={() => onPageChange(Math.min(totalPages, page + 1))}
         type="button"
       >
-        <ChevronRight aria-hidden="true" size={15} strokeWidth={2} />
+        <RiArrowRightSLine aria-hidden="true" size={16} />
       </button>
     </nav>
   );
@@ -251,7 +273,7 @@ export function Combobox({
           aria-label="候補を開く"
           className={styles.comboTrigger}
         >
-          <ChevronDown aria-hidden="true" size={15} strokeWidth={2} />
+          <RiArrowDownSLine aria-hidden="true" size={16} />
         </BaseCombobox.Trigger>
       </div>
       <BaseCombobox.Portal>
@@ -269,7 +291,7 @@ export function Combobox({
                 >
                   <span>{item.label}</span>
                   <BaseCombobox.ItemIndicator className={styles.comboCheck}>
-                    <Check aria-hidden="true" size={14} strokeWidth={2.2} />
+                    <RiCheckLine aria-hidden="true" size={15} />
                   </BaseCombobox.ItemIndicator>
                 </BaseCombobox.Item>
               )}
@@ -375,11 +397,10 @@ export function CommandPalette({
           className={styles.cmdPopup}
         >
           <div className={styles.cmdSearchRow}>
-            <Search
+            <RiSearchLine
               aria-hidden="true"
               className={styles.cmdSearchIcon}
               size={16}
-              strokeWidth={2}
             />
             <input
               autoFocus

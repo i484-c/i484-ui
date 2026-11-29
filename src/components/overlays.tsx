@@ -3,7 +3,7 @@ import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { Menu as BaseMenu } from "@base-ui/react/menu";
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
-import { X } from "lucide-react";
+import { RiCloseLine } from "@remixicon/react";
 import { motion } from "motion/react";
 import type { ReactElement, ReactNode } from "react";
 import { useId, useState } from "react";
@@ -45,7 +45,7 @@ export function Dialog({
             <BaseDialog.Close
               render={
                 <IconButton aria-label="閉じる" size="sm" variant="ghost">
-                  <X aria-hidden="true" size={16} strokeWidth={2} />
+                  <RiCloseLine aria-hidden="true" size={16} />
                 </IconButton>
               }
             />
@@ -142,7 +142,7 @@ export function Drawer({
             <BaseDialog.Close
               render={
                 <IconButton aria-label="閉じる" size="sm" variant="ghost">
-                  <X aria-hidden="true" size={16} strokeWidth={2} />
+                  <RiCloseLine aria-hidden="true" size={16} />
                 </IconButton>
               }
             />

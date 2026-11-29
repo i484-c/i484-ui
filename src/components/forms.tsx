@@ -7,7 +7,7 @@ import { Slider as BaseSlider } from "@base-ui/react/slider";
 import { Switch as BaseSwitch } from "@base-ui/react/switch";
 import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
-import { Check, ChevronDown } from "lucide-react";
+import { RiArrowDownSLine, RiCheckLine } from "@remixicon/react";
 import type {
   InputHTMLAttributes,
   ReactNode,
@@ -352,7 +352,7 @@ export function Select({
           {activeOption?.label ?? placeholder}
         </BaseSelect.Value>
         <BaseSelect.Icon className={styles.selectIcon}>
-          <ChevronDown aria-hidden="true" size={15} strokeWidth={2} />
+          <RiArrowDownSLine aria-hidden="true" size={16} />
         </BaseSelect.Icon>
       </BaseSelect.Trigger>
       <BaseSelect.Portal>
@@ -366,7 +366,7 @@ export function Select({
               >
                 <BaseSelect.ItemText>{opt.label}</BaseSelect.ItemText>
                 <BaseSelect.ItemIndicator className={styles.selectCheck}>
-                  <Check aria-hidden="true" size={14} strokeWidth={2.2} />
+                  <RiCheckLine aria-hidden="true" size={15} />
                 </BaseSelect.ItemIndicator>
               </BaseSelect.Item>
             ))}

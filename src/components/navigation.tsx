@@ -1,7 +1,7 @@
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import { Progress as BaseProgress } from "@base-ui/react/progress";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
-import { ChevronDown } from "lucide-react";
+import { RiArrowDownSLine } from "@remixicon/react";
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import { useId, useState } from "react";
@@ -118,11 +118,10 @@ export function Accordion({
           <BaseAccordion.Header className={styles.accHeader}>
             <BaseAccordion.Trigger className={styles.accTrigger}>
               <span>{item.title}</span>
-              <ChevronDown
+              <RiArrowDownSLine
                 aria-hidden="true"
                 className={styles.accChevron}
-                size={15}
-                strokeWidth={2}
+                size={16}
               />
             </BaseAccordion.Trigger>
           </BaseAccordion.Header>

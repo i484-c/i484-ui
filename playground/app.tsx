@@ -1,4 +1,9 @@
-import { MoreHorizontal, Plus, Search, SlidersHorizontal } from "lucide-react";
+import {
+  RiAddLine,
+  RiEqualizerLine,
+  RiMoreLine,
+  RiSearchLine,
+} from "@remixicon/react";
 import { useState } from "react";
 import type {
   I484AccentId,
@@ -214,7 +219,7 @@ export function PlaygroundApp() {
                     onClick={() => notify("新規作成をクリック")}
                     variant="secondary"
                   >
-                    <Plus aria-hidden="true" size={16} strokeWidth={2} />
+                    <RiAddLine aria-hidden="true" size={16} />
                   </IconButton>
                 </Tooltip>
               </div>
@@ -405,7 +410,7 @@ export function PlaygroundApp() {
                     ]}
                     trigger={
                       <Button variant="secondary">
-                        <MoreHorizontal aria-hidden="true" size={16} />
+                        <RiMoreLine aria-hidden="true" size={16} />
                         滑るメニュー
                       </Button>
                     }
@@ -415,7 +420,7 @@ export function PlaygroundApp() {
                     title="フィルタ設定"
                     trigger={
                       <Button variant="secondary">
-                        <SlidersHorizontal aria-hidden="true" size={15} />
+                        <RiEqualizerLine aria-hidden="true" size={16} />
                         ポップオーバー
                       </Button>
                     }
@@ -539,7 +544,7 @@ export function PlaygroundApp() {
                         onClick={() => notify("検索をリセット")}
                         size="sm"
                       >
-                        <Search aria-hidden="true" size={14} />
+                        <RiSearchLine aria-hidden="true" size={15} />
                         条件をリセット
                       </Button>
                     }
@@ -561,7 +566,7 @@ export function PlaygroundApp() {
             <Card>
               <CardHeader>
                 <strong>Alert（インライン通知枠）</strong>
-                <Badge>左4pxマット線</Badge>
+                <Badge>Remix Icon 24px反転印</Badge>
               </CardHeader>
               <CardBody>
                 <Alert
