@@ -286,7 +286,10 @@ export function Popover({ trigger, title, children }: PopoverProps) {
     <BasePopover.Root>
       <BasePopover.Trigger render={trigger} />
       <BasePopover.Portal>
-        <BasePopover.Positioner sideOffset={8}>
+        <BasePopover.Positioner
+          className={styles.overlayPositioner}
+          sideOffset={8}
+        >
           <BasePopover.Popup className={styles.popoverPopup}>
             {title ? (
               <div className={styles.popoverBand}>
@@ -324,7 +327,11 @@ export function Menu({ trigger, items }: MenuProps) {
     <BaseMenu.Root onOpenChange={(open) => !open && setHoveredIdx(null)}>
       <BaseMenu.Trigger render={trigger} />
       <BaseMenu.Portal>
-        <BaseMenu.Positioner align="start" sideOffset={6}>
+        <BaseMenu.Positioner
+          align="start"
+          className={styles.overlayPositioner}
+          sideOffset={6}
+        >
           <BaseMenu.Popup
             className={styles.menuPopup}
             onMouseLeave={() => setHoveredIdx(null)}
@@ -373,7 +380,10 @@ export function Tooltip({ content, shortcut, children }: TooltipProps) {
       <BaseTooltip.Root>
         <BaseTooltip.Trigger render={children} />
         <BaseTooltip.Portal>
-          <BaseTooltip.Positioner sideOffset={8}>
+          <BaseTooltip.Positioner
+            className={styles.tooltipPositioner}
+            sideOffset={8}
+          >
             <BaseTooltip.Popup className={styles.tooltipPopup}>
               <span>{content}</span>
               {shortcut ? (

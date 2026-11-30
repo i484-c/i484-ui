@@ -2,7 +2,7 @@
 .alert {
   position: relative;
   display: grid;
-  grid-template-columns: 36px 1fr;
+  grid-template-columns: 36px 1fr auto;
   overflow: hidden;
   background-color: var(--i484-surface);
   background-clip: padding-box;
@@ -77,7 +77,10 @@
 }
 
 .alertAction {
+  display: flex;
   flex-shrink: 0;
+  align-items: center;
+  padding: 12px 14px 12px 0;
 }
 
 /* --- Kbd --- */
@@ -91,12 +94,13 @@
   font-family: var(--i484-font-mono);
   font-size: 11px;
   font-weight: 600;
+  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  color: var(--i484-ink);
+  color: var(--i484-stock-ink);
   white-space: nowrap;
-  background-color: var(--i484-bg);
-  border-color: var(--i484-border);
+  background-color: var(--i484-foot-bg);
+  border-color: var(--i484-stock-line);
   border-style: solid;
   border-width: var(--i484-border-width);
   border-bottom-width: calc(var(--i484-border-width) + 1px);
@@ -203,14 +207,31 @@
   }
 }
 
-/* --- Pagination --- */
+/* --- Pagination (P3 Flush Segmented Rail matching Tabs & ToggleGroup) --- */
 .pagination {
+  position: relative;
   display: inline-flex;
-  gap: 4px;
-  align-items: center;
+  gap: 0;
+  align-items: stretch;
+  overflow: hidden;
+  background-color: var(--i484-foot-bg);
+  background-clip: padding-box;
+  border: 0;
+  border-radius: var(--i484-radius-outer);
+}
+
+.pagination::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  content: "";
+  border: 1px solid var(--i484-stock-line);
+  border-radius: inherit;
 }
 
 .pageBtn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -220,24 +241,26 @@
   font-family: var(--i484-font-mono);
   font-size: var(--i484-text-xs);
   font-weight: 600;
+  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
-  color: var(--i484-ink);
+  color: var(--i484-stock-ink);
   cursor: pointer;
-  background-color: var(--i484-bg);
-  border-color: var(--i484-border);
-  border-style: solid;
-  border-width: var(--i484-border-width);
-  border-radius: var(--i484-radius-outer);
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
   transition:
     background-color var(--i484-dur-fast) ease,
-    border-color var(--i484-dur-fast) ease,
-    color var(--i484-dur-fast) ease,
-    transform var(--i484-dur-fast) var(--i484-ease);
+    color var(--i484-dur-fast) ease;
+}
+
+.pageBtn + .pageBtn {
+  border-left: 1px solid var(--i484-stock-line-sub);
 }
 
 .pageBtn:focus-visible {
+  z-index: 2;
   outline: 2px solid var(--i484-accent);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 .pageBtn:disabled {
@@ -245,20 +268,16 @@
   opacity: 0.4;
 }
 
-.pageBtn:hover:not(:disabled) {
-  color: var(--i484-accent-deep);
-  background-color: var(--i484-accent-tint);
-  border-color: var(--i484-accent-mid);
-}
-
-.pageBtn:active:not(:disabled) {
-  transform: translateY(var(--i484-press-y));
+@media (hover: hover) and (pointer: fine) {
+  .pageBtn:hover:not(:disabled):not(.pageBtnActive) {
+    color: var(--i484-stock-ink);
+    background-color: var(--i484-foot-act-bg);
+  }
 }
 
 .pageBtnActive {
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
-  border-color: var(--i484-accent);
 }
 
 /* --- Combobox --- */
@@ -277,8 +296,8 @@
   font-size: var(--i484-text-md);
   color: var(--i484-ink);
   outline: none;
-  background-color: var(--i484-bg);
-  border-color: var(--i484-border);
+  background-color: var(--i484-surface);
+  border-color: var(--i484-stock-line);
   border-style: solid;
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-outer);
@@ -306,8 +325,11 @@
   border: 0;
 }
 
-.comboPopup {
+.comboPositioner {
   z-index: 60;
+}
+
+.comboPopup {
   min-width: var(--anchor-width);
   max-height: 240px;
   padding: 6px;
@@ -347,6 +369,7 @@
 
 .comboItem {
   display: flex;
+  flex-shrink: 0;
   gap: 10px;
   align-items: center;
   justify-content: space-between;
@@ -360,8 +383,8 @@
 }
 
 .comboItem[data-highlighted] {
-  color: var(--i484-accent-deep);
-  background-color: var(--i484-accent-soft);
+  color: var(--i484-stock-ink);
+  background-color: var(--i484-stock-hover);
 }
 
 .comboCheck {
@@ -373,6 +396,10 @@
   padding: 12px 10px;
   font-size: var(--i484-text-xs);
   color: var(--i484-muted);
+}
+
+.comboEmpty:empty {
+  display: none;
 }
 
 /* --- CommandPalette (0ms keyboard-instant, zero animation delay) --- */
@@ -392,8 +419,8 @@
   flex-direction: column;
   width: min(540px, calc(100vw - 32px));
   overflow: hidden;
-  color: var(--i484-ink);
-  background-color: var(--i484-surface);
+  color: var(--i484-stock-ink);
+  background-color: var(--i484-foot-bg);
   border-color: var(--i484-stock-line-strong);
   border-style: solid;
   border-width: var(--i484-border-width);
@@ -410,7 +437,7 @@
   align-items: center;
   height: 48px;
   padding: 0 14px;
-  border-bottom-color: var(--i484-border);
+  border-bottom-color: var(--i484-stock-line-sub);
   border-bottom-style: solid;
   border-bottom-width: var(--i484-border-width);
 }
@@ -472,13 +499,13 @@
 }
 
 .cmdItemActive {
-  color: var(--i484-accent-deep);
-  background-color: var(--i484-accent-soft);
+  color: var(--i484-stock-ink);
+  background-color: var(--i484-stock-hover);
 }
 
 .cmdItemActive .cmdGroup {
-  color: var(--i484-accent-deep);
-  opacity: 0.78;
+  color: var(--i484-stock-muted);
+  opacity: 1;
 }
 
 .cmdItemMain {

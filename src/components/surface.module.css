@@ -155,12 +155,10 @@
   justify-content: space-between;
   min-width: 0;
   padding: 0 14px;
-  font-family: var(--i484-font-mono);
-  font-size: 11.5px;
+  font-family: var(--i484-font-sans);
+  font-size: 12px;
   font-weight: 600;
-  font-feature-settings: "zero" 1;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: var(--i484-tracking-wide);
+  letter-spacing: 0.01em;
 }
 
 .cardBandLabel {
@@ -171,8 +169,13 @@
 
 .cardBandSub {
   flex-shrink: 0;
+  font-family: var(--i484-font-mono);
+  font-size: 11.5px;
   font-weight: 400;
-  opacity: 0.84;
+  font-feature-settings: "zero" 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--i484-tracking-wide);
+  opacity: 0.86;
 }
 
 /* --- P3 2:1 Wide Split Slot (1px auxiliary vertical hairline) --- */
@@ -406,9 +409,9 @@
 }
 
 .badge_neutral {
-  color: var(--i484-muted);
-  background-color: var(--i484-bg);
-  border-color: transparent;
+  color: var(--i484-stock-muted);
+  background-color: var(--i484-foot-bg);
+  border-color: var(--i484-stock-line-sub);
 }
 
 .badge_soft {
@@ -507,7 +510,9 @@
   display: flex;
   align-items: center;
   padding: 0 14px;
-  letter-spacing: var(--i484-tracking-wide);
+  font-family: var(--i484-font-sans);
+  font-size: 12px;
+  letter-spacing: 0.01em;
 }
 
 .emptyBody {

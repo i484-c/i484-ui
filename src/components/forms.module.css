@@ -104,8 +104,8 @@
   padding: 0;
   color: var(--i484-accent-ink);
   cursor: pointer;
-  background-color: var(--i484-bg);
-  border-color: var(--i484-border);
+  background-color: var(--i484-surface);
+  border-color: var(--i484-stock-line);
   border-style: solid;
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-inner);
@@ -153,8 +153,8 @@
   height: 24px;
   padding: 2px;
   cursor: pointer;
-  background-color: var(--i484-bg);
-  border-color: var(--i484-border);
+  background-color: var(--i484-foot-bg);
+  border-color: var(--i484-stock-line);
   border-style: solid;
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-outer);
@@ -209,8 +209,8 @@
   height: 20px;
   padding: 0;
   cursor: pointer;
-  background-color: var(--i484-bg);
-  border-color: var(--i484-border);
+  background-color: var(--i484-surface);
+  border-color: var(--i484-stock-line);
   border-style: solid;
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-inner);
@@ -260,8 +260,9 @@
 .sliderTrack {
   position: relative;
   width: 100%;
-  height: 4px;
-  background-color: var(--i484-accent-soft);
+  height: 6px;
+  background-color: var(--i484-foot-bg);
+  border: 1px solid var(--i484-stock-line);
   border-radius: var(--i484-radius-inner);
 }
 
@@ -293,41 +294,66 @@
   outline-offset: 2px;
 }
 
-/* ToggleGroup */
+/* ToggleGroup (P3 Flush Segmented Rail matching Tabs) */
 .toggleGroup {
+  position: relative;
   display: inline-flex;
-  gap: 4px;
-  padding: 3px;
-  background-color: var(--i484-bg);
-  border-color: var(--i484-border);
-  border-style: solid;
-  border-width: var(--i484-border-width);
+  flex-wrap: wrap;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--i484-foot-bg);
+  background-clip: padding-box;
+  border: 0;
   border-radius: var(--i484-radius-outer);
 }
 
+.toggleGroup::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  content: "";
+  border: 1px solid var(--i484-stock-line);
+  border-radius: inherit;
+}
+
 .toggleItem {
+  position: relative;
   display: inline-flex;
   gap: 6px;
   align-items: center;
   justify-content: center;
   height: var(--i484-ctrl-h-sm);
-  padding: 0 12px;
+  padding: 0 14px;
   font-family: inherit;
   font-size: var(--i484-text-xs);
   font-weight: 600;
-  color: var(--i484-muted);
+  color: var(--i484-stock-muted);
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-radius: var(--i484-radius-inner);
+  border-radius: 0;
   transition:
     background-color var(--i484-dur-fast) ease,
     color var(--i484-dur-fast) ease;
 }
 
-.toggleItem:hover {
-  color: var(--i484-accent-deep);
-  background-color: var(--i484-accent-tint);
+.toggleItem + .toggleItem {
+  border-left: 1px solid var(--i484-stock-line-sub);
+}
+
+.toggleItem:focus-visible {
+  z-index: 2;
+  outline: 2px solid var(--i484-accent);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toggleItem:hover:not([data-pressed]) {
+    color: var(--i484-stock-ink);
+    background-color: var(--i484-foot-act-bg);
+  }
 }
 
 .toggleItem[data-pressed] {
@@ -348,8 +374,8 @@
   font-size: var(--i484-text-md);
   color: var(--i484-ink);
   cursor: pointer;
-  background-color: var(--i484-bg);
-  border-color: var(--i484-border);
+  background-color: var(--i484-surface);
+  border-color: var(--i484-stock-line);
   border-style: solid;
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-outer);
@@ -357,7 +383,7 @@
 }
 
 .selectTrigger:hover {
-  border-color: var(--i484-accent-mid);
+  border-color: var(--i484-stock-line-strong);
 }
 
 .selectTrigger:focus-visible {
@@ -376,8 +402,11 @@
   color: var(--i484-muted);
 }
 
-.selectPopup {
+.selectPositioner {
   z-index: 60;
+}
+
+.selectPopup {
   min-width: var(--anchor-width);
   padding: 6px;
   overflow: hidden;
@@ -425,8 +454,8 @@
 }
 
 .selectItem[data-highlighted] {
-  color: var(--i484-accent-deep);
-  background-color: var(--i484-accent-soft);
+  color: var(--i484-stock-ink);
+  background-color: var(--i484-stock-hover);
 }
 
 .selectCheck {

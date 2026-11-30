@@ -1,6 +1,5 @@
 export type I484ThemeId = "light" | "paper" | "dark";
-export type I484TintStrength = "none" | "subtle" | "strong";
-export type I484RadiusPreset = "4px" | "2px";
+export type I484TintStrength = "minimal" | "standard" | "deep";
 
 export type I484AccentId =
   | "shu"

@@ -1,0 +1,402 @@
+/* --- SectionHeader (Fixed-position P3 section heading bar) --- */
+.secHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.secLead {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.secMark {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  background-color: var(--i484-accent);
+  border-radius: var(--i484-radius-inner);
+  transform: translateY(-1px);
+}
+
+.secText {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.secTitle {
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+  margin: 0;
+  font-size: var(--i484-text-md);
+  font-weight: 700;
+  color: var(--i484-ink);
+  letter-spacing: var(--i484-tracking-tight);
+}
+
+.secCode {
+  font-family: var(--i484-font-mono);
+  font-feature-settings: "zero" 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.secDesc {
+  margin: 0;
+  font-size: var(--i484-text-xs);
+  color: var(--i484-muted);
+}
+
+.secAction {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 8px;
+  align-items: center;
+}
+
+/* --- SpecList (P3 Product-Package Key-Value Spec Sheet) --- */
+.specList {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--i484-surface);
+  background-clip: padding-box;
+  border: 0;
+  border-radius: var(--i484-radius-outer);
+}
+
+.specList::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  content: "";
+  border: 1px solid var(--i484-stock-line);
+  border-radius: inherit;
+}
+
+.specRow {
+  display: grid;
+  grid-template-columns: var(--_spec-label-w, 148px) 1fr;
+}
+
+.specRow + .specRow {
+  border-top: 1px solid var(--i484-stock-line-sub);
+}
+
+.specLabel {
+  display: flex;
+  align-items: center;
+  padding: 9px 14px;
+  font-family: var(--i484-font-sans);
+  font-size: var(--i484-text-xs);
+  font-weight: 600;
+  color: var(--i484-stock-muted);
+  background-color: var(--i484-foot-bg);
+  border-right: 1px solid var(--i484-stock-line-sub);
+}
+
+.specValue {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 9px 14px;
+  margin: 0;
+  font-size: var(--i484-text-sm);
+  color: var(--i484-stock-ink);
+  overflow-wrap: anywhere;
+}
+
+.specValueMono {
+  font-family: var(--i484-font-mono);
+  font-size: var(--i484-text-xs);
+  font-feature-settings: "zero" 1;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 520px) {
+  .specRow {
+    grid-template-columns: 1fr;
+  }
+
+  .specLabel {
+    padding: 7px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--i484-stock-line-sub);
+  }
+
+  .specValue {
+    padding: 8px 12px;
+  }
+}
+
+/* --- ToastProvider Viewport & Stacked P3 Mini-Band Items --- */
+.toastViewport {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 85;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+  max-width: min(400px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.toastItem {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 36px 1fr 32px;
+  width: 100%;
+  overflow: hidden;
+  font-size: var(--i484-text-sm);
+  font-weight: 600;
+  color: var(--i484-stock-ink);
+  pointer-events: auto;
+  background-color: var(--i484-stock-bg);
+  background-clip: padding-box;
+  border: 0;
+  border-radius: var(--i484-radius-outer);
+  box-shadow: var(--i484-overlay-shadow);
+}
+
+.toastItem::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  content: "";
+  border: 1px solid var(--i484-stock-line-strong);
+  border-radius: inherit;
+}
+
+.toastCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  font-family: var(--i484-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.toastCell_accent {
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+}
+
+.toastCell_success {
+  color: var(--i484-status-ink);
+  background-color: var(--i484-success);
+}
+
+.toastCell_warning {
+  color: var(--i484-status-ink);
+  background-color: var(--i484-warning);
+}
+
+.toastCell_danger {
+  color: var(--i484-status-ink);
+  background-color: var(--i484-danger);
+}
+
+.toastBody {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 8px 12px;
+  line-height: 1.45;
+}
+
+.toastCloseBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  padding: 0;
+  color: var(--i484-stock-muted);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--i484-stock-line-sub);
+  transition:
+    background-color var(--i484-dur-fast) ease,
+    color var(--i484-dur-fast) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toastCloseBtn:hover {
+    color: var(--i484-stock-ink);
+    background-color: var(--i484-foot-act-bg);
+  }
+}
+
+/* --- AccentPicker & ThemeControls --- */
+.themeControls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.themeBarRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  align-items: center;
+}
+
+.themeGroup {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.themeGroupLabel {
+  font-size: var(--i484-text-xs);
+  font-weight: 600;
+  color: var(--i484-stock-muted);
+}
+
+.railGroup {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  background-color: var(--i484-foot-bg);
+  background-clip: padding-box;
+  border: 0;
+  border-radius: var(--i484-radius-outer);
+}
+
+.railGroup::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  content: "";
+  border: 1px solid var(--i484-stock-line);
+  border-radius: inherit;
+}
+
+.railBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--i484-ctrl-h-sm);
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: var(--i484-text-xs);
+  font-weight: 600;
+  color: var(--i484-stock-muted);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  transition:
+    background-color var(--i484-dur-fast) ease,
+    color var(--i484-dur-fast) ease;
+}
+
+.railBtn + .railBtn {
+  border-left: 1px solid var(--i484-stock-line-sub);
+}
+
+.railBtn:focus-visible {
+  z-index: 2;
+  outline: 2px solid var(--i484-accent);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .railBtn:hover:not(.railBtnActive) {
+    color: var(--i484-stock-ink);
+    background-color: var(--i484-foot-act-bg);
+  }
+}
+
+.railBtnActive {
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+}
+
+.accentGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.accentGridCompact {
+  gap: 4px;
+}
+
+.accentBtn {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  height: 28px;
+  padding: 0 9px;
+  font-family: inherit;
+  font-size: var(--i484-text-xs);
+  font-weight: 600;
+  color: var(--i484-stock-ink);
+  cursor: pointer;
+  background-color: var(--i484-surface);
+  border: 1px solid var(--i484-stock-line-sub);
+  border-radius: var(--i484-radius-outer);
+  transition:
+    background-color var(--i484-dur-fast) ease,
+    border-color var(--i484-dur-fast) ease;
+}
+
+.accentBtnCompact {
+  height: 26px;
+  padding: 0 7px;
+}
+
+.accentBtn:focus-visible {
+  outline: 2px solid var(--i484-accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .accentBtn:hover:not(.accentBtnActive) {
+    background-color: var(--i484-foot-act-bg);
+    border-color: var(--i484-stock-line);
+  }
+}
+
+.accentBtnActive {
+  background-color: var(--i484-stock-bg);
+  border-color: var(--i484-accent);
+}
+
+.accentSwatch {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: var(--i484-radius-inner);
+}
+
+.accentName {
+  white-space: nowrap;
+}
+
+.accentHex {
+  font-family: var(--i484-font-mono);
+  font-size: 10.5px;
+  font-weight: 400;
+  font-feature-settings: "zero" 1;
+  color: var(--i484-stock-muted);
+}

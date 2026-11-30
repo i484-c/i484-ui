@@ -356,7 +356,11 @@ export function Select({
         </BaseSelect.Icon>
       </BaseSelect.Trigger>
       <BaseSelect.Portal>
-        <BaseSelect.Positioner alignItemWithTrigger={false} sideOffset={6}>
+        <BaseSelect.Positioner
+          alignItemWithTrigger={false}
+          className={styles.selectPositioner}
+          sideOffset={6}
+        >
           <BaseSelect.Popup className={styles.selectPopup}>
             {options.map((opt) => (
               <BaseSelect.Item

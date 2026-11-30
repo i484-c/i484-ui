@@ -7,7 +7,6 @@ import {
 import { useState } from "react";
 import type {
   I484AccentId,
-  I484RadiusPreset,
   I484ThemeId,
   I484TintStrength,
   StatusButtonState,
@@ -35,6 +34,8 @@ import {
   Drawer,
   EmptyState,
   Field,
+  FileDropzone,
+  FilterChip,
   I484_PALETTE,
   I484_THEMES,
   I484Provider,
@@ -42,30 +43,37 @@ import {
   Input,
   Kbd,
   Menu,
+  NumberInput,
   Pagination,
   Popover,
   Progress,
   RadioGroup,
   ScrollArea,
+  SearchInput,
+  SectionHeader,
   Select,
   Separator,
   Skeleton,
   Slider,
+  SpecList,
   StatusButton,
   Switch,
   Table,
   Tabs,
   Textarea,
+  ThemeControls,
   ToastBanner,
+  ToastProvider,
   ToggleGroup,
   Tooltip,
+  useToast,
 } from "../src/index.ts";
 import styles from "./app.module.css";
 
 const TINT_OPTIONS: Array<{ id: I484TintStrength; label: string }> = [
-  { id: "none", label: "なし" },
-  { id: "subtle", label: "ほんのり" },
-  { id: "strong", label: "しっかり" },
+  { id: "minimal", label: "ミニマル" },
+  { id: "standard", label: "スタンダード" },
+  { id: "deep", label: "ディープ" },
 ];
 
 const DECK_ITEMS: Array<{
@@ -140,13 +148,33 @@ const DECK_ITEMS: Array<{
   },
 ];
 
+const INITIAL_CHIPS: Array<{
+  accent: I484AccentId;
+  count: number;
+  id: string;
+  label: string;
+}> = [
+  { id: "ui", label: "UI設計", accent: "ai", count: 18 },
+  { id: "type", label: "タイポ", accent: "fukamidori", count: 9 },
+  { id: "motion", label: "モーション", accent: "shu", count: 12 },
+  { id: "book", label: "建築書", accent: "oudo", count: 6 },
+];
+
 export function PlaygroundApp() {
+  return (
+    <ToastProvider>
+      <PlaygroundContent />
+    </ToastProvider>
+  );
+}
+
+function PlaygroundContent() {
+  const { toast: pushToast } = useToast();
   const [theme, setTheme] = useState<I484ThemeId>("light");
   const [accent, setAccent] = useState<I484AccentId>("ai");
   const [selectedCard, setSelectedCard] = useState<string>("03");
   const [deckDrawerOpen, setDeckDrawerOpen] = useState(false);
-  const [tint, setTint] = useState<I484TintStrength>("subtle");
-  const [radius, setRadius] = useState<I484RadiusPreset>("2px");
+  const [tint, setTint] = useState<I484TintStrength>("standard");
   const [status, setStatus] = useState<StatusButtonState>("idle");
   const [sliderVal, setSliderVal] = useState(64);
   const [selectVal, setSelectVal] = useState("light");
@@ -155,6 +183,14 @@ export function PlaygroundApp() {
   const [cmdOpen, setCmdOpen] = useState(false);
   const [radioVal, setRadioVal] = useState("expo");
   const [toast, setToast] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [chips, setChips] = useState(INITIAL_CHIPS);
+  const [selectedChips, setSelectedChips] = useState<string[]>([
+    "ui",
+    "motion",
+  ]);
+  const [gridGap, setGridGap] = useState<number | null>(16);
+  const [droppedFiles, setDroppedFiles] = useState<File[]>([]);
 
   function notify(msg: string) {
     setToast(msg);
@@ -199,7 +235,6 @@ export function PlaygroundApp() {
     <I484Provider
       accent={accent}
       className={styles.page}
-      radius={radius}
       theme={theme}
       tint={tint}
     >
@@ -210,13 +245,13 @@ export function PlaygroundApp() {
               <h1 className={styles.brandTitle}>i484-ui</h1>
               <p className={styles.brandSub}>
                 同じ構造に、色で違う顔を — {activeThemeDef?.name} ×{" "}
-                {activeAccentDef?.name}（{activeAccentDef?.hex}）× 角丸 {radius}
+                {activeAccentDef?.name}（{activeAccentDef?.hex}）× 角丸 2px
               </p>
             </div>
             <div className={styles.badges}>
               <Badge tone="accent">v0.1.0</Badge>
               <Badge dot tone="soft">
-                P3 パッケージ仕様 ({radius})
+                P3 パッケージ仕様 (2px)
               </Badge>
               <Badge dot tone="soft">
                 15% 色紙 × 5% 下端
@@ -236,22 +271,6 @@ export function PlaygroundApp() {
                     variant={theme === t.id ? "primary" : "secondary"}
                   >
                     {t.name}
-                  </Button>
-                ))}
-              </div>
-            </div>
-
-            <div className={styles.controlCluster}>
-              <span className={styles.clusterLabel}>角丸</span>
-              <div className={styles.pillRow}>
-                {(["2px", "4px"] as const).map((r) => (
-                  <Button
-                    key={r}
-                    onClick={() => setRadius(r)}
-                    size="sm"
-                    variant={radius === r ? "primary" : "secondary"}
-                  >
-                    {r}
                   </Button>
                 ))}
               </div>
@@ -379,7 +398,7 @@ export function PlaygroundApp() {
             01. ボタン &amp; シグネチャーモーション
           </h2>
           <Card variant="package">
-            <CardBand index="01" label="ACTIONS / MOTION" meta="40px AIRY" />
+            <CardBand index="01" label="ボタン・モーション" />
             <CardBody>
               <div className={styles.flexRow}>
                 <Button variant="primary">主ボタン</Button>
@@ -427,11 +446,7 @@ export function PlaygroundApp() {
           <h2 className={styles.sectionTitle}>02. フォーム &amp; 入力部品</h2>
           <div className={styles.twoCol}>
             <Card variant="package">
-              <CardBand
-                index="2A"
-                label="入力フィールド"
-                meta="Base UI Field / Select"
-              />
+              <CardBand index="2A" label="入力フィールド" />
               <CardBody>
                 <Field
                   description="2px 精巧エッジ・高さ 40px のゆったり骨格"
@@ -472,7 +487,6 @@ export function PlaygroundApp() {
               <CardBand
                 index="2B"
                 label="トグル・一筆書きチェック・スライダー"
-                meta="ACTIVE"
               />
               <CardBody>
                 <div className={styles.stack}>
@@ -513,11 +527,7 @@ export function PlaygroundApp() {
           </h2>
           <div className={styles.twoCol}>
             <Card variant="package">
-              <CardBand
-                index="3A"
-                label="Motion layoutId スライドタブ / アコーディオン"
-                meta="bounce: 0 / 0.36s"
-              />
+              <CardBand index="3A" label="スライドタブ・アコーディオン" />
               <CardBody>
                 <Tabs
                   items={[
@@ -565,8 +575,7 @@ export function PlaygroundApp() {
             <Card variant="package">
               <CardBand
                 index="3B"
-                label="オーバーレイ & 共有ハイライトメニュー"
-                meta="CRISP POP"
+                label="オーバーレイ・共有ハイライトメニュー"
               />
               <CardBody>
                 <div className={styles.flexRow}>
@@ -763,11 +772,7 @@ export function PlaygroundApp() {
           </h2>
           <div className={styles.twoCol}>
             <Card variant="package">
-              <CardBand
-                index="5A"
-                label="Alert（インライン通知枠）"
-                meta="P3 CELL"
-              />
+              <CardBand index="5A" label="Alert（インライン通知枠）" />
               <CardBody>
                 <Alert
                   description="色・枠線・余白トークンは i484-ui/tokens.css 単体で非React案件でも利用できます。"
@@ -801,11 +806,7 @@ export function PlaygroundApp() {
             </Card>
 
             <Card variant="package">
-              <CardBand
-                index="5B"
-                label="Combobox / ⌘K パレット / 小物類"
-                meta="0ms INSTANT"
-              />
+              <CardBand index="5B" label="Combobox / ⌘K パレット / 小物類" />
               <CardBody>
                 <div className={styles.flexRow}>
                   <Button
@@ -857,6 +858,230 @@ export function PlaygroundApp() {
                     totalPages={5}
                   />
                 </div>
+              </CardBody>
+            </Card>
+          </div>
+        </section>
+
+        {/* 06. Extended Practical & Structure Components */}
+        <section className={styles.section}>
+          <SectionHeader
+            action={
+              <Button
+                onClick={() =>
+                  pushToast({
+                    message: `現在の仕様: ${activeThemeDef?.name ?? theme} × ${activeAccentDef?.name ?? accent}`,
+                    tone: "accent",
+                  })
+                }
+                size="sm"
+                variant="secondary"
+              >
+                通知スタックを追加
+              </Button>
+            }
+            code="06"
+            description="FilterChip / SearchInput / FileDropzone / NumberInput / SectionHeader / SpecList / ToastProvider / ThemeControls"
+            title="実務・構成コンポーネント"
+          />
+          <div className={styles.twoCol}>
+            <Card variant="package">
+              <CardBand
+                index="6A"
+                label="検索・フィルターチップ・数値・ドロップ枠"
+              />
+              <CardBody>
+                <Field label="検索欄（/ キーでフォーカス・クリアセル付き）">
+                  <SearchInput
+                    enableShortcut
+                    onValueChange={setSearchQuery}
+                    placeholder="デザイン参照やタグを検索..."
+                    shortcut="/"
+                    value={searchQuery}
+                  />
+                </Field>
+
+                <Field label="フィルターチップ（選択トグル・和顔料ドット・×解除）">
+                  <div className={styles.flexRow}>
+                    {chips.map((chip) => {
+                      const active = selectedChips.includes(chip.id);
+                      return (
+                        <FilterChip
+                          accent={chip.accent}
+                          count={chip.count}
+                          dot
+                          key={chip.id}
+                          onClick={() =>
+                            setSelectedChips((prev) =>
+                              prev.includes(chip.id)
+                                ? prev.filter((id) => id !== chip.id)
+                                : [...prev, chip.id]
+                            )
+                          }
+                          onRemove={() =>
+                            setChips((prev) =>
+                              prev.filter((item) => item.id !== chip.id)
+                            )
+                          }
+                          selected={active}
+                        >
+                          {chip.label}
+                        </FilterChip>
+                      );
+                    })}
+                    {chips.length < INITIAL_CHIPS.length ? (
+                      <Button
+                        onClick={() => {
+                          setChips(INITIAL_CHIPS);
+                          setSelectedChips(["ui", "motion"]);
+                        }}
+                        size="sm"
+                        variant="ghost"
+                      >
+                        戻す
+                      </Button>
+                    ) : null}
+                  </div>
+                </Field>
+
+                <Field label="3セル連結数値ステッパー（Base UI NumberField）">
+                  <div className={styles.flexRow}>
+                    <NumberInput
+                      ariaLabel="グリッド余白"
+                      max={48}
+                      min={0}
+                      onValueChange={setGridGap}
+                      step={4}
+                      unit="px"
+                      value={gridGap}
+                    />
+                    <span className={styles.sectionNote}>
+                      現在値: {gridGap ?? 0}px
+                    </span>
+                  </div>
+                </Field>
+
+                <FileDropzone
+                  accept="image/*,video/*"
+                  files={droppedFiles}
+                  onFiles={(next) => {
+                    setDroppedFiles((prev) => [...prev, ...next]);
+                    pushToast({
+                      message: `${next.length} 件のファイルを追加しました`,
+                      tone: "success",
+                    });
+                  }}
+                  onRemoveFile={(idx) =>
+                    setDroppedFiles((prev) => prev.filter((_, i) => i !== idx))
+                  }
+                />
+              </CardBody>
+            </Card>
+
+            <Card variant="package">
+              <CardBand
+                index="6B"
+                label="仕様表・複数通知スタック・テーマ制御"
+              />
+              <CardBody>
+                <SpecList
+                  items={[
+                    {
+                      key: "theme",
+                      label: "土台",
+                      value: `${activeThemeDef?.name ?? theme} (${theme})`,
+                    },
+                    {
+                      key: "accent",
+                      label: "和顔料",
+                      value: `${activeAccentDef?.name ?? accent} / ${activeAccentDef?.hex ?? ""}`,
+                      mono: true,
+                    },
+                    {
+                      key: "radius",
+                      label: "角丸",
+                      value: "2px / 1px",
+                      mono: true,
+                    },
+                    {
+                      key: "gap",
+                      label: "グリッド余白",
+                      value: `${gridGap ?? 0}px`,
+                      mono: true,
+                    },
+                  ]}
+                />
+
+                <Separator />
+
+                <Field label="ToastProvider スタック通知（右下に最大4件スタック）">
+                  <div className={styles.flexRow}>
+                    <Button
+                      onClick={() =>
+                        pushToast({
+                          message: "設計トークンを同期しました",
+                          tone: "accent",
+                        })
+                      }
+                      size="sm"
+                      variant="secondary"
+                    >
+                      通常通知
+                    </Button>
+                    <Button
+                      onClick={() =>
+                        pushToast({
+                          message: "ビルドと検証が完了しました",
+                          tone: "success",
+                        })
+                      }
+                      size="sm"
+                      variant="secondary"
+                    >
+                      成功通知
+                    </Button>
+                    <Button
+                      onClick={() =>
+                        pushToast({
+                          message: "未保存の項目が 2 件あります",
+                          tone: "warning",
+                        })
+                      }
+                      size="sm"
+                      variant="secondary"
+                    >
+                      警告通知
+                    </Button>
+                    <Button
+                      onClick={() =>
+                        pushToast({
+                          message: "接続に失敗しました",
+                          tone: "danger",
+                        })
+                      }
+                      size="sm"
+                      variant="danger"
+                    >
+                      危険通知
+                    </Button>
+                  </div>
+                </Field>
+
+                <Separator />
+
+                <Field label="ThemeControls（3土台×和顔料12色スイッチャー部品）">
+                  <ThemeControls
+                    accent={accent}
+                    onAccentChange={(next) => {
+                      setAccent(next);
+                      setComboVal(next);
+                    }}
+                    onThemeChange={setTheme}
+                    onTintChange={setTint}
+                    theme={theme}
+                    tint={tint}
+                  />
+                </Field>
               </CardBody>
             </Card>
           </div>

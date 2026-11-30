@@ -2,7 +2,6 @@ import type { CSSProperties, ReactNode } from "react";
 import { useEffect } from "react";
 import type {
   I484AccentId,
-  I484RadiusPreset,
   I484ThemeId,
   I484TintStrength,
 } from "../tokens/palette.ts";
@@ -14,22 +13,19 @@ export interface I484ProviderProps {
   accent?: I484AccentId | `#${string}`;
   children: ReactNode;
   className?: string;
-  /** Corner radius preset: "2px" (sharp package default) | "4px" (soft package) */
-  radius?: I484RadiusPreset;
   style?: CSSProperties;
-  /** Mirror theme/accent/tint/radius onto <html> so portaled Dialog/Popover/Select inherit tokens (default: true) */
+  /** Mirror theme/accent/tint onto <html> so portaled Dialog/Popover/Select inherit tokens (default: true) */
   syncDocument?: boolean;
   /** Base theme preset: light | paper | dark */
   theme?: I484ThemeId;
-  /** OKLCH neutral tinting strength: none | subtle | strong */
+  /** OKLCH tint density: minimal | standard | deep */
   tint?: I484TintStrength;
 }
 
 export function I484Provider({
   theme = "light",
   accent = "ai",
-  tint = "subtle",
-  radius = "2px",
+  tint = "standard",
   syncDocument = true,
   className,
   style,
@@ -55,7 +51,6 @@ export function I484Provider({
     const root = document.documentElement;
     root.dataset.i484Theme = theme;
     root.dataset.i484Tint = tint;
-    root.dataset.i484Radius = radius;
     if (isPreset) {
       root.dataset.i484Accent = accent;
       delete root.dataset.i484HighLightness;
@@ -73,23 +68,13 @@ export function I484Provider({
         root.style.setProperty("--i484-accent-ink", customInk);
       }
     }
-  }, [
-    syncDocument,
-    theme,
-    accent,
-    tint,
-    radius,
-    isPreset,
-    highLightness,
-    customInk,
-  ]);
+  }, [syncDocument, theme, accent, tint, isPreset, highLightness, customInk]);
 
   return (
     <div
       className={cn("i484-root", className)}
       data-i484-accent={isPreset ? accent : undefined}
       data-i484-high-lightness={highLightness ? "true" : undefined}
-      data-i484-radius={radius}
       data-i484-theme={theme}
       data-i484-tint={tint}
       style={customStyle}

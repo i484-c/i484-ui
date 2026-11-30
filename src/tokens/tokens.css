@@ -1,7 +1,7 @@
 /* ============================================================================
  * i484-ui / tokens.css (Framework-Agnostic Design Tokens — P3 Package Spec)
  * Usage (any stack):
- *   <html data-i484-theme="light" data-i484-accent="ai" data-i484-tint="subtle">
+ *   <html data-i484-theme="light" data-i484-accent="ai" data-i484-tint="standard">
  * ============================================================================ */
 
 :root {
@@ -84,12 +84,12 @@
   --i484-accent: #255091;
   --i484-accent-ink: #ffffff;
 
-  /* --- Default Tint Weights (Light Subtle) --- */
-  --i484-tint-bg: 3%;
-  --i484-tint-surface: 1.5%;
+  /* --- Default Tint Weights (Standard) --- */
+  --i484-tint-bg: 2.5%;
+  --i484-tint-surface: 0%;
   --i484-tint-border: 14%;
-  --i484-tint-muted: 18%;
-  --i484-tint-ink: 16%;
+  --i484-tint-muted: 16%;
+  --i484-tint-ink: 14%;
 
   /* --- Computed Surface & Ink Tokens via OKLCH color-mix --- */
   --i484-bg: color-mix(
@@ -147,7 +147,8 @@
 /* Compute P3 stock, 2-tier diagram lines & 5-step accent scale from pure base tokens so local [data-i484-accent] never cross-contaminates hues */
 :root,
 [data-i484-theme],
-[data-i484-accent] {
+[data-i484-accent],
+[data-i484-tint] {
   --i484-stock-bg: color-mix(
     in oklch,
     var(--i484-base-surface),
@@ -406,53 +407,106 @@
 }
 
 /* ============================================================================
- * Tint Strength Modifiers (none / subtle / strong)
+ * Tint Density Presets (minimal / standard / deep)
+ * - minimal:  band & 1px diagram lines only; clean achromatic card body & bg
+ * - standard: P3 baseline (15% stock / 5% footer / 28% diagram line)
+ * - deep:     richer 23% stock & 42% diagram line while keeping pure surface mat
  * ============================================================================ */
 
-[data-i484-tint="none"] {
+[data-i484-tint="minimal"] {
   --i484-tint-bg: 0%;
   --i484-tint-surface: 0%;
   --i484-tint-border: 0%;
   --i484-tint-muted: 0%;
   --i484-tint-ink: 0%;
+  --i484-stock-pct: 0%;
+  --i484-stock-hover-pct: 5%;
+  --i484-foot-pct: 2%;
+  --i484-foot-act-pct: 6%;
+  --i484-stock-line-pct: 18%;
+  --i484-stock-line-sub-pct: 10%;
+  --i484-stock-ink-mix: 8%;
 }
 
-[data-i484-tint="strong"] {
-  --i484-tint-bg: 5.4%;
-  --i484-tint-surface: 11.7%;
-  --i484-tint-border: 25.2%;
-  --i484-tint-muted: 32.4%;
-  --i484-tint-ink: 28.8%;
+[data-i484-tint="deep"] {
+  --i484-tint-bg: 5%;
+  --i484-tint-surface: 0%;
+  --i484-tint-border: 24%;
+  --i484-tint-muted: 24%;
+  --i484-tint-ink: 20%;
+  --i484-stock-pct: 23%;
+  --i484-stock-hover-pct: 30%;
+  --i484-foot-pct: 9%;
+  --i484-foot-act-pct: 14%;
+  --i484-stock-line-pct: 42%;
+  --i484-stock-line-sub-pct: 22%;
+  --i484-stock-ink-mix: 40%;
 }
 
-[data-i484-theme="dark"][data-i484-tint="strong"] {
-  --i484-tint-bg: 8.1%;
-  --i484-tint-surface: 14.4%;
-  --i484-tint-border: 36%;
-  --i484-tint-muted: 25.2%;
-  --i484-tint-ink: 9%;
+[data-i484-tint="minimal"] [data-i484-accent] {
+  --i484-stock-pct: 0%;
+  --i484-stock-hover-pct: 5%;
+  --i484-foot-pct: 2%;
+  --i484-foot-act-pct: 6%;
+  --i484-stock-line-pct: 18%;
+  --i484-stock-line-sub-pct: 10%;
+  --i484-stock-ink-mix: 8%;
 }
 
-[data-i484-accent="kihada"][data-i484-tint="strong"]:not(
+[data-i484-tint="deep"] [data-i484-accent] {
+  --i484-stock-pct: 23%;
+  --i484-stock-hover-pct: 30%;
+  --i484-foot-pct: 9%;
+  --i484-foot-act-pct: 14%;
+  --i484-stock-line-pct: 42%;
+  --i484-stock-line-sub-pct: 22%;
+  --i484-stock-ink-mix: 40%;
+}
+
+[data-i484-theme="paper"][data-i484-tint="deep"] {
+  --i484-tint-bg: 2.5%;
+  --i484-tint-surface: 0%;
+}
+
+[data-i484-theme="dark"][data-i484-tint="minimal"],
+[data-i484-theme="dark"][data-i484-tint="minimal"] [data-i484-accent] {
+  --i484-tint-bg: 0%;
+  --i484-tint-surface: 0%;
+  --i484-stock-pct: 0%;
+  --i484-stock-hover-pct: 7%;
+  --i484-foot-pct: 4%;
+  --i484-foot-act-pct: 9%;
+  --i484-stock-line-pct: 24%;
+  --i484-stock-line-sub-pct: 14%;
+  --i484-stock-ink-mix: 6%;
+}
+
+[data-i484-theme="dark"][data-i484-tint="deep"],
+[data-i484-theme="dark"][data-i484-tint="deep"] [data-i484-accent] {
+  --i484-tint-bg: 6.5%;
+  --i484-tint-surface: 0%;
+  --i484-tint-border: 32%;
+  --i484-tint-muted: 22%;
+  --i484-tint-ink: 8%;
+  --i484-stock-pct: 30%;
+  --i484-stock-hover-pct: 38%;
+  --i484-foot-pct: 15%;
+  --i484-foot-act-pct: 20%;
+  --i484-stock-line-pct: 48%;
+  --i484-stock-line-sub-pct: 28%;
+  --i484-stock-ink-mix: 24%;
+}
+
+[data-i484-accent="kihada"][data-i484-tint="deep"]:not(
   [data-i484-theme="dark"]
 ),
-[data-i484-high-lightness="true"][data-i484-tint="strong"]:not(
+[data-i484-high-lightness="true"][data-i484-tint="deep"]:not(
   [data-i484-theme="dark"]
 ) {
   --i484-tint-border: 18%;
-  --i484-tint-muted: 14.4%;
-  --i484-tint-ink: 9%;
-}
-
-/* --- Radius Presets (4px default / 2px sharp) --- */
-[data-i484-radius="4px"] {
-  --i484-radius-inner: 2px;
-  --i484-radius-outer: 4px;
-}
-
-[data-i484-radius="2px"] {
-  --i484-radius-inner: 1px;
-  --i484-radius-outer: 2px;
+  --i484-tint-muted: 12%;
+  --i484-tint-ink: 8%;
+  --i484-stock-ink-mix: 18%;
 }
 
 /* ============================================================================

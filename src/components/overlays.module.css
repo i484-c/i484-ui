@@ -241,9 +241,16 @@
   border-top: 1px solid var(--i484-stock-line);
 }
 
+.overlayPositioner {
+  z-index: 60;
+}
+
+.tooltipPositioner {
+  z-index: 70;
+}
+
 .popoverPopup {
   position: relative;
-  z-index: 60;
   min-width: 240px;
   max-width: 340px;
   padding: 0;
@@ -307,7 +314,6 @@
 }
 
 .menuPopup {
-  z-index: 60;
   min-width: 220px;
   padding: 6px;
   overflow: hidden;
@@ -380,7 +386,6 @@
 }
 
 .tooltipPopup {
-  z-index: 70;
   display: inline-flex;
   gap: 8px;
   align-items: center;

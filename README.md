@@ -16,7 +16,7 @@
   - 色寄せ：`none` / `subtle` / `strong`（`color-mix(in oklch, ...)`）
 - **骨格・書体・アイコン**
   - 密度：ゆったり（標準高さ `40px` / 小 `32px` / 大 `46px`、カード余白 `20px`）
-  - 角丸：微角丸（外側 `2px` / 内側 `1px` が標準、`radius="4px"` 切替可）
+  - 角丸：微角丸（外側 `2px` / 内側 `1px`）
   - 書体：`IBM Plex Sans JP` ＋ `IBM Plex Mono`（`:root` の `--i484-font-sans` / `--i484-font-mono` で上書き可能）
   - アイコン：`@remixicon/react`（直角のキレ＋Line/Fill）
 - **2系統モーション（`prefers-reduced-motion` 対応）**
@@ -42,7 +42,7 @@ import { Button, Card, CardBody, I484Provider } from "@ishibashi/i484-ui";
 
 export function App() {
   return (
-    <I484Provider theme="light" accent="ai" tint="subtle">
+    <I484Provider theme="light" accent="ai" tint="standard">
       <Card>
         <CardBody>
           <Button variant="primary">保存する</Button>
@@ -57,7 +57,7 @@ export function App() {
 ### 2. 非 React プロジェクトでの利用（`tokens.css` 単体）
 
 ```html
-<html data-i484-theme="light" data-i484-accent="ai" data-i484-tint="subtle">
+<html data-i484-theme="light" data-i484-accent="ai" data-i484-tint="standard">
   <head>
     <link rel="stylesheet" href="node_modules/@ishibashi/i484-ui/dist/tokens.css" />
   </head>

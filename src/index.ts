@@ -34,6 +34,16 @@ export {
   type ToggleGroupProps,
 } from "./components/forms.tsx";
 export {
+  FileDropzone,
+  type FileDropzoneProps,
+  FilterChip,
+  type FilterChipProps,
+  NumberInput,
+  type NumberInputProps,
+  SearchInput,
+  type SearchInputProps,
+} from "./components/inputs-extra.tsx";
+export {
   Accordion,
   type AccordionItemDef,
   type AccordionProps,
@@ -64,6 +74,22 @@ export {
   I484Provider,
   type I484ProviderProps,
 } from "./components/provider.tsx";
+export {
+  AccentPicker,
+  type AccentPickerProps,
+  SectionHeader,
+  type SectionHeaderProps,
+  SpecList,
+  type SpecListItem,
+  type SpecListProps,
+  ThemeControls,
+  type ThemeControlsProps,
+  type ToastInput,
+  ToastProvider,
+  type ToastProviderProps,
+  type ToastTone,
+  useToast,
+} from "./components/structure.tsx";
 export {
   Badge,
   type BadgeProps,
@@ -127,7 +153,6 @@ export {
   I484_THEMES,
   type I484AccentDef,
   type I484AccentId,
-  type I484RadiusPreset,
   type I484ThemeDef,
   type I484ThemeId,
   type I484TintStrength,

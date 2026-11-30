@@ -289,7 +289,10 @@ export function Combobox({
         </BaseCombobox.Trigger>
       </div>
       <BaseCombobox.Portal>
-        <BaseCombobox.Positioner sideOffset={6}>
+        <BaseCombobox.Positioner
+          className={styles.comboPositioner}
+          sideOffset={6}
+        >
           <BaseCombobox.Popup className={styles.comboPopup}>
             <BaseCombobox.Empty className={styles.comboEmpty}>
               {emptyText}

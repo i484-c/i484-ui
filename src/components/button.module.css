@@ -81,15 +81,17 @@
 }
 
 .secondary {
-  color: var(--i484-ink);
+  color: var(--i484-stock-ink);
   background-color: var(--i484-surface);
-  border-color: var(--i484-border);
+  border-color: var(--i484-stock-line);
 }
 
-.secondary:hover:not(:disabled) {
-  color: var(--i484-accent-deep);
-  background-color: var(--i484-accent-tint);
-  border-color: var(--i484-accent-mid);
+@media (hover: hover) and (pointer: fine) {
+  .secondary:hover:not(:disabled) {
+    color: var(--i484-stock-ink);
+    background-color: var(--i484-foot-act-bg);
+    border-color: var(--i484-stock-line-strong);
+  }
 }
 
 .ghost {
