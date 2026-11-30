@@ -25,7 +25,6 @@ import {
   CardBody,
   CardDeck,
   CardFooter,
-  CardHeader,
   CardSkeleton,
   CardSpecFooter,
   Checkbox,
@@ -145,8 +144,9 @@ export function PlaygroundApp() {
   const [theme, setTheme] = useState<I484ThemeId>("light");
   const [accent, setAccent] = useState<I484AccentId>("ai");
   const [selectedCard, setSelectedCard] = useState<string>("03");
+  const [deckDrawerOpen, setDeckDrawerOpen] = useState(false);
   const [tint, setTint] = useState<I484TintStrength>("subtle");
-  const [radius, setRadius] = useState<I484RadiusPreset>("4px");
+  const [radius, setRadius] = useState<I484RadiusPreset>("2px");
   const [status, setStatus] = useState<StatusButtonState>("idle");
   const [sliderVal, setSliderVal] = useState(64);
   const [selectVal, setSelectVal] = useState("light");
@@ -179,6 +179,21 @@ export function PlaygroundApp() {
     I484_PALETTE.find((item) => item.id === accent) ?? I484_PALETTE[0];
   const activeThemeDef =
     I484_THEMES.find((item) => item.id === theme) ?? I484_THEMES[0];
+  const selectedDeckIdx = Math.max(
+    0,
+    DECK_ITEMS.findIndex((item) => item.index === selectedCard)
+  );
+  const activeDeckItem = DECK_ITEMS[selectedDeckIdx] ?? DECK_ITEMS[0];
+
+  function stepDeck(delta: number) {
+    const nextIdx =
+      (selectedDeckIdx + delta + DECK_ITEMS.length) % DECK_ITEMS.length;
+    const nextItem = DECK_ITEMS[nextIdx];
+    if (nextItem) {
+      setSelectedCard(nextItem.index);
+      setAccent(nextItem.accent);
+    }
+  }
 
   return (
     <I484Provider
@@ -229,7 +244,7 @@ export function PlaygroundApp() {
             <div className={styles.controlCluster}>
               <span className={styles.clusterLabel}>角丸</span>
               <div className={styles.pillRow}>
-                {(["4px", "2px"] as const).map((r) => (
+                {(["2px", "4px"] as const).map((r) => (
                   <Button
                     key={r}
                     onClick={() => setRadius(r)}
@@ -295,13 +310,22 @@ export function PlaygroundApp() {
         {/* Section 00: P3 Package CardDeck (Diagonal Rule + Ink-Wipe Action Cell) */}
         <section className={styles.section}>
           <div className={styles.sectionHead}>
-            <h2 className={styles.sectionTitle}>
-              00. P3 パッケージ・カードデッキ（天帯分割 × 15%色紙 ×
-              対角線ルール）
-            </h2>
-            <span className={styles.sectionNote}>
-              ホバーで右下インク幕引き・クリックで左上連番セル選択反転＆全体色同期
-            </span>
+            <div>
+              <h2 className={styles.sectionTitle}>
+                00. P3 パッケージ・カードデッキ（天帯分割 × 15%色紙 ×
+                対角線ルール）
+              </h2>
+              <span className={styles.sectionNote}>
+                ホバーで右下インク幕引き・クリックで左上セル反転幕引き＆全体色同期
+              </span>
+            </div>
+            <Button
+              onClick={() => setDeckDrawerOpen(true)}
+              size="sm"
+              variant="secondary"
+            >
+              詳細ドロワーでめくる (←/→)
+            </Button>
           </div>
           <CardDeck minCardWidth={300}>
             {DECK_ITEMS.map((item) => {
@@ -331,7 +355,7 @@ export function PlaygroundApp() {
                   variant="package"
                 >
                   <CardBand
-                    index={isSelected ? "✓" : item.index}
+                    index={item.index}
                     label={`${item.genre} / ${item.code}`}
                     meta={item.date}
                   />
@@ -370,7 +394,7 @@ export function PlaygroundApp() {
                   onClick={handleStatusDemo}
                   status={status}
                 />
-                <Tooltip content="新規作成">
+                <Tooltip content="新規作成" shortcut="N">
                   <IconButton
                     aria-label="新規作成"
                     onClick={() => notify("新規作成をクリック")}
@@ -402,13 +426,12 @@ export function PlaygroundApp() {
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>02. フォーム &amp; 入力部品</h2>
           <div className={styles.twoCol}>
-            <Card>
-              <CardHeader>
-                <strong>入力フィールド</strong>
-                <Badge dot tone="soft">
-                  Base UI Field / Select
-                </Badge>
-              </CardHeader>
+            <Card variant="package">
+              <CardBand
+                index="2A"
+                label="入力フィールド"
+                meta="Base UI Field / Select"
+              />
               <CardBody>
                 <Field
                   description="2px 精巧エッジ・高さ 40px のゆったり骨格"
@@ -445,11 +468,12 @@ export function PlaygroundApp() {
               </CardFooter>
             </Card>
 
-            <Card>
-              <CardHeader>
-                <strong>トグル・一筆書きチェック・スライダー</strong>
-                <Badge tone="success">稼働中</Badge>
-              </CardHeader>
+            <Card variant="package">
+              <CardBand
+                index="2B"
+                label="トグル・一筆書きチェック・スライダー"
+                meta="ACTIVE"
+              />
               <CardBody>
                 <div className={styles.stack}>
                   <Checkbox
@@ -485,14 +509,15 @@ export function PlaygroundApp() {
         {/* Section 3: Navigation & Overlays */}
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>
-            03. タブスライド・開閉・オーバーレイ（極薄影）
+            03. タブスライド・開閉・オーバーレイ（P3 統一骨格）
           </h2>
           <div className={styles.twoCol}>
-            <Card>
-              <CardHeader>
-                <strong>Motion layoutId スライドタブ</strong>
-                <Badge>bounce: 0 / 0.36s</Badge>
-              </CardHeader>
+            <Card variant="package">
+              <CardBand
+                index="3A"
+                label="Motion layoutId スライドタブ / アコーディオン"
+                meta="bounce: 0 / 0.36s"
+              />
               <CardBody>
                 <Tabs
                   items={[
@@ -506,7 +531,7 @@ export function PlaygroundApp() {
                       value: "tokens",
                       label: "トークン",
                       content:
-                        "非React案件でも i484-ui/tokens.css を読み込むだけで4土台×12色×OKLCH色寄せがそのまま動きます。",
+                        "非React案件でも i484-ui/tokens.css を読み込むだけで3土台×和顔料12色×OKLCH色寄せがそのまま動きます。",
                     },
                     {
                       value: "motion",
@@ -528,7 +553,7 @@ export function PlaygroundApp() {
                     },
                     {
                       value: "a2",
-                      title: "シトロン選択時のコントラスト対策は？",
+                      title: "黄蘗（きはだ）選択時のコントラスト対策は？",
                       content:
                         "高明度の差し色時は自動でボタン文字を墨（#161616）にし、ライト土台での線・補・墨の色寄せ比率を抑制します。",
                     },
@@ -537,11 +562,12 @@ export function PlaygroundApp() {
               </CardBody>
             </Card>
 
-            <Card>
-              <CardHeader>
-                <strong>オーバーレイ &amp; 共有ハイライトメニュー</strong>
-                <Badge>極薄影</Badge>
-              </CardHeader>
+            <Card variant="package">
+              <CardBand
+                index="3B"
+                label="オーバーレイ & 共有ハイライトメニュー"
+                meta="CRISP POP"
+              />
               <CardBody>
                 <div className={styles.flexRow}>
                   <Menu
@@ -684,8 +710,8 @@ export function PlaygroundApp() {
                 </tr>
                 <tr>
                   <td>--i484-radius-outer</td>
-                  <td>4px</td>
-                  <td>11/29 23:40</td>
+                  <td>2px</td>
+                  <td>11/30 17:00</td>
                   <td>
                     <Badge tone="success">確定</Badge>
                   </td>
@@ -736,11 +762,12 @@ export function PlaygroundApp() {
             Avatar）
           </h2>
           <div className={styles.twoCol}>
-            <Card>
-              <CardHeader>
-                <strong>Alert（インライン通知枠）</strong>
-                <Badge>Remix Icon 24px反転印</Badge>
-              </CardHeader>
+            <Card variant="package">
+              <CardBand
+                index="5A"
+                label="Alert（インライン通知枠）"
+                meta="P3 CELL"
+              />
               <CardBody>
                 <Alert
                   description="色・枠線・余白トークンは i484-ui/tokens.css 単体で非React案件でも利用できます。"
@@ -773,18 +800,22 @@ export function PlaygroundApp() {
               </CardBody>
             </Card>
 
-            <Card>
-              <CardHeader>
-                <strong>Combobox / ⌘K パレット / 小物類</strong>
-                <Button
-                  onClick={() => setCmdOpen(true)}
-                  size="sm"
-                  variant="secondary"
-                >
-                  コマンド <Kbd>⌘K</Kbd>
-                </Button>
-              </CardHeader>
+            <Card variant="package">
+              <CardBand
+                index="5B"
+                label="Combobox / ⌘K パレット / 小物類"
+                meta="0ms INSTANT"
+              />
               <CardBody>
+                <div className={styles.flexRow}>
+                  <Button
+                    onClick={() => setCmdOpen(true)}
+                    size="sm"
+                    variant="secondary"
+                  >
+                    コマンド <Kbd>⌘K</Kbd>
+                  </Button>
+                </div>
                 <Field label="検索付きセレクト（Base UI Combobox）">
                   <Combobox
                     onValueChange={(next) => {
@@ -804,9 +835,9 @@ export function PlaygroundApp() {
                 <Separator />
                 <div className={styles.flexRow}>
                   <CopyButton
-                    label="#2B4C7E をコピー"
+                    label={`${activeAccentDef?.hex ?? "#255091"} をコピー`}
                     onCopied={(val) => notify(`${val} をコピーしました`)}
-                    value={activeAccentDef?.hex ?? "#2B4C7E"}
+                    value={activeAccentDef?.hex ?? "#255091"}
                   />
                   <Avatar alt="i484" fallback="i4" size="sm" />
                   <Avatar alt="Koudai" fallback="KD" size="md" />
@@ -858,6 +889,50 @@ export function PlaygroundApp() {
         onOpenChange={setCmdOpen}
         open={cmdOpen}
       />
+
+      <Drawer
+        accent={activeDeckItem?.accent}
+        bandCode={activeDeckItem?.index ?? "01"}
+        deckPosition={`${String(selectedDeckIdx + 1).padStart(2, "0")} / ${String(
+          DECK_ITEMS.length
+        ).padStart(2, "0")}`}
+        footer={
+          <>
+            <Button onClick={() => stepDeck(-1)} size="sm" variant="secondary">
+              ← 前のカード
+            </Button>
+            <Button onClick={() => stepDeck(1)} size="sm" variant="primary">
+              次のカード →
+            </Button>
+          </>
+        }
+        onNext={() => stepDeck(1)}
+        onOpenChange={setDeckDrawerOpen}
+        onPrev={() => stepDeck(-1)}
+        open={deckDrawerOpen}
+        title={
+          activeDeckItem
+            ? `${activeDeckItem.genre} — ${activeDeckItem.title}`
+            : "カード詳細"
+        }
+      >
+        {activeDeckItem ? (
+          <div className={styles.stack}>
+            <div className={styles.flexRow}>
+              <Badge tone="accent">{activeDeckItem.code}</Badge>
+              <Badge tone="soft">{activeDeckItem.date}</Badge>
+              <Badge tone="neutral">ITEMS: {activeDeckItem.meta}</Badge>
+            </div>
+            <p className={styles.deckDesc}>{activeDeckItem.desc}</p>
+            <Separator />
+            <p className={styles.sectionNote}>
+              枠を固定したまま ← / →
+              キー（または天帯ボタン）でデッキをめくると、
+              天帯の和顔料と背面ベールがカードのジャンル色へ即座に切り替わります。
+            </p>
+          </div>
+        ) : null}
+      </Drawer>
 
       <ToastBanner message={toast} />
     </I484Provider>

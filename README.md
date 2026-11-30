@@ -16,7 +16,7 @@
   - 色寄せ：`none` / `subtle` / `strong`（`color-mix(in oklch, ...)`）
 - **骨格・書体・アイコン**
   - 密度：ゆったり（標準高さ `40px` / 小 `32px` / 大 `46px`、カード余白 `20px`）
-  - 角丸：微角丸（外側 `4px` / 内側 `2px`）
+  - 角丸：微角丸（外側 `2px` / 内側 `1px` が標準、`radius="4px"` 切替可）
   - 書体：`IBM Plex Sans JP` ＋ `IBM Plex Mono`（`:root` の `--i484-font-sans` / `--i484-font-mono` で上書き可能）
   - アイコン：`@remixicon/react`（直角のキレ＋Line/Fill）
 - **2系統モーション（`prefers-reduced-motion` 対応）**

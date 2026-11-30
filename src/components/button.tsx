@@ -158,18 +158,35 @@ export function StatusButton({
       {...props}
     >
       <span aria-hidden="true" className={styles.statusDoneCurtain} />
-      <AnimatePresence initial={false} mode="wait">
-        <motion.span
-          animate={{ opacity: 1, y: 0 }}
-          className={styles.statusLabel}
-          exit={{ opacity: 0, y: -10 }}
-          initial={{ opacity: 0, y: 10 }}
-          key={status}
-          transition={I484_TRANSITION_FAST}
-        >
-          {activeContent}
-        </motion.span>
-      </AnimatePresence>
+      <span className={styles.statusSlot}>
+        <span aria-hidden="true" className={styles.statusSizer}>
+          {idleLabel}
+        </span>
+        <span aria-hidden="true" className={styles.statusSizer}>
+          <span className={styles.statusInner}>
+            <span className={styles.spinner} />
+            {loadingLabel}
+          </span>
+        </span>
+        <span aria-hidden="true" className={styles.statusSizer}>
+          <span className={styles.statusInner}>
+            <span className={styles.checkSpacer} />
+            {doneLabel}
+          </span>
+        </span>
+        <AnimatePresence initial={false} mode="wait">
+          <motion.span
+            animate={{ opacity: 1, y: 0 }}
+            className={styles.statusLabel}
+            exit={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: 10 }}
+            key={status}
+            transition={I484_TRANSITION_FAST}
+          >
+            {activeContent}
+          </motion.span>
+        </AnimatePresence>
+      </span>
     </button>
   );
 }

@@ -119,6 +119,7 @@
   overflow: hidden;
   color: var(--i484-ink);
   background-color: var(--i484-surface);
+  background-clip: padding-box;
   border-color: var(--i484-border-strong);
   border-width: var(--i484-border-strong-width);
 }
@@ -131,7 +132,7 @@
 
 .inkWipeOverlay {
   position: absolute;
-  inset: 0;
+  inset: -1px;
   display: inline-flex;
   gap: 8px;
   align-items: center;
@@ -139,7 +140,7 @@
   color: var(--i484-bg);
   pointer-events: none;
   background-color: var(--i484-ink);
-  clip-path: inset(100% 0 0 0);
+  clip-path: inset(101% 0 0 0);
   transition: clip-path var(--i484-dur-base) var(--i484-ease);
 }
 
@@ -148,19 +149,38 @@
   clip-path: inset(0 0 0 0);
 }
 
-/* Rigid-frame Status Button (no organic width morphing; crisp curtain + linear flip) */
+/* Rigid-frame Status Button (width locked to max of all states; zero layout shift) */
 .statusBtn {
-  min-width: 148px;
   overflow: hidden;
+  background-clip: padding-box;
+}
+
+.statusSlot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+}
+
+.statusSizer {
+  visibility: hidden;
+  grid-area: 1 / 1;
+  pointer-events: none;
+}
+
+.checkSpacer {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
 }
 
 .statusDoneCurtain {
   position: absolute;
-  inset: 0;
+  inset: -1px;
   z-index: 0;
   pointer-events: none;
   background-color: var(--i484-success);
-  clip-path: inset(100% 0 0 0);
+  clip-path: inset(101% 0 0 0);
   transition: clip-path var(--i484-dur-base) var(--i484-ease);
 }
 
@@ -174,10 +194,10 @@
 }
 
 .statusLabel {
-  position: relative;
-  z-index: 1;
   display: inline-flex;
+  grid-area: 1 / 1;
   align-items: center;
+  justify-content: center;
 }
 
 .statusInner {

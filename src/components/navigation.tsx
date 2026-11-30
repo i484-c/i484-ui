@@ -85,8 +85,10 @@ export function Tabs({
   );
 }
 
-/* --- Accordion (Base UI) --- */
+/* --- Accordion (Base UI + P3 Indexed Spec-List) --- */
 export interface AccordionItemDef {
+  /** Optional custom index code (defaults to 01, 02, ...) */
+  code?: string;
   content: ReactNode;
   title: ReactNode;
   value: string;
@@ -109,7 +111,7 @@ export function Accordion({
       defaultValue={defaultValue}
       multiple={multiple}
     >
-      {items.map((item) => (
+      {items.map((item, idx) => (
         <BaseAccordion.Item
           className={styles.accItem}
           key={item.value}
@@ -117,12 +119,13 @@ export function Accordion({
         >
           <BaseAccordion.Header className={styles.accHeader}>
             <BaseAccordion.Trigger className={styles.accTrigger}>
-              <span>{item.title}</span>
-              <RiArrowDownSLine
-                aria-hidden="true"
-                className={styles.accChevron}
-                size={16}
-              />
+              <span aria-hidden="true" className={styles.accIndex}>
+                {item.code ?? String(idx + 1).padStart(2, "0")}
+              </span>
+              <span className={styles.accTitle}>{item.title}</span>
+              <span aria-hidden="true" className={styles.accChevronCell}>
+                <RiArrowDownSLine className={styles.accChevron} size={16} />
+              </span>
             </BaseAccordion.Trigger>
           </BaseAccordion.Header>
           <BaseAccordion.Panel className={styles.accPanel}>

@@ -11,17 +11,19 @@ import styles from "./surface.module.css";
 
 /* --- Card --- */
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
-  /** Local semantic genre color (recalculates P3 stock, diagram lines, and 5-step accent scale) */
+  /** Local semantic genre color (recalculates P3 stock, 2-tier diagram lines, and 5-step accent scale) */
   accent?: I484AccentId;
   /** Add a crisp 3px left geometric accent bar (for plain cards) */
   accentEdge?: boolean;
   elevated?: boolean;
   /** Quiet interactive hover state (border tightens + bottom-right action cell ink-wipes) */
   interactive?: boolean;
-  /** Selected state (diagonal rule: top-left index cell inverts to solid ink + strong border) */
+  /** Selected state (diagonal rule: top-left index cell ink-wipes to solid ink + strong border) */
   selected?: boolean;
+  /** Column span inside CardDeck (2 = 2:1 wide featured plate) */
+  span?: 1 | 2;
   tone?: "surface" | "bg" | "tinted";
-  /** "package" = P3 Two-Tone Tinted Stock (15% stock + 1px diagram lines + 5% footer); "plain" = neutral surface */
+  /** "package" = P3 Two-Tone Tinted Stock (15% stock + 2-tier 1px diagram lines + 5% footer); "plain" = neutral surface */
   variant?: "plain" | "package";
 }
 
@@ -32,6 +34,7 @@ export function Card({
   accentEdge = false,
   interactive = false,
   selected = false,
+  span = 1,
   className,
   ...props
 }: CardProps) {
@@ -45,6 +48,7 @@ export function Card({
         variant === "plain" && accentEdge && styles.cardAccentEdge,
         interactive && styles.cardInteractive,
         selected && styles.cardSelected,
+        span === 2 && styles.cardSpan2,
         className
       )}
       data-i484-accent={accent}
@@ -54,7 +58,7 @@ export function Card({
   );
 }
 
-/* --- CardBand (P3 Split Top Band: Left Index Cell | Right Genre & Meta) --- */
+/* --- CardBand (P3 Split Top Band: Left Index Cell with symmetric clip-path selected wipe | Right Genre & Meta) --- */
 export interface CardBandProps extends HTMLAttributes<HTMLDivElement> {
   /** Left square index/code cell (e.g. "01", "DB", icon) */
   index?: ReactNode;
@@ -62,12 +66,15 @@ export interface CardBandProps extends HTMLAttributes<HTMLDivElement> {
   label: ReactNode;
   /** Secondary right-aligned metadata (e.g. date, count) */
   meta?: ReactNode;
+  /** Content shown inside the inverted top-left cell when parent Card is selected (default: "✓") */
+  selectedIndex?: ReactNode;
   /** Compact 36px height (40px index cell) for media or sidebar cards */
   slim?: boolean;
 }
 
 export function CardBand({
   index,
+  selectedIndex = "✓",
   label,
   meta,
   slim = false,
@@ -85,7 +92,12 @@ export function CardBand({
       {...props}
     >
       {index === undefined ? null : (
-        <div className={styles.cardBandCell}>{index}</div>
+        <div className={styles.cardBandCell}>
+          <span className={styles.cardBandCellBase}>{index}</span>
+          <span aria-hidden="true" className={styles.cardBandCellWipe}>
+            {selectedIndex}
+          </span>
+        </div>
       )}
       <div className={styles.cardBandMeta}>
         <span className={styles.cardBandLabel}>{label}</span>
@@ -95,6 +107,14 @@ export function CardBand({
       </div>
     </div>
   );
+}
+
+/* --- CardSplit (2:1 wide card internal 2-column split separated by 1px auxiliary hairline) --- */
+export function CardSplit({
+  className,
+  ...props
+}: HTMLAttributes<HTMLDivElement>) {
+  return <div className={cn(styles.cardSplit, className)} {...props} />;
 }
 
 /* --- CardMedia (Information-first achromatic photo frame; zero hover zoom) --- */
@@ -418,7 +438,9 @@ export function Table({
 }: TableHTMLAttributes<HTMLTableElement>) {
   return (
     <div className={styles.tableWrap}>
-      <table className={cn(styles.table, className)} {...props} />
+      <div className={styles.tableScroller}>
+        <table className={cn(styles.table, className)} {...props} />
+      </div>
     </div>
   );
 }

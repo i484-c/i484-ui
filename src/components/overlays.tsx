@@ -3,11 +3,16 @@ import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { Menu as BaseMenu } from "@base-ui/react/menu";
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
-import { RiCloseLine } from "@remixicon/react";
+import {
+  RiArrowLeftSLine,
+  RiArrowRightSLine,
+  RiCloseLine,
+} from "@remixicon/react";
 import { motion } from "motion/react";
 import type { ReactElement, ReactNode } from "react";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { I484_SPRING } from "../tokens/motion.ts";
+import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 import { Button } from "./button.tsx";
 import styles from "./overlays.module.css";
@@ -137,13 +142,21 @@ export function AlertDialog({
   );
 }
 
-/* --- Drawer (Base UI Dialog styled as P3 right-edge slide panel) --- */
+/* --- Drawer (Base UI Dialog styled as P3 right-edge slide panel + fixed-frame ←/→ deck flipping) --- */
 export interface DrawerProps {
+  /** Local pigment accent synced to both Drawer band/stock and backdrop tint */
+  accent?: I484AccentId;
   /** Optional 2-char left index cell code in the 44px top band (default: "DR") */
   bandCode?: string;
   children: ReactNode;
+  /** Optional deck position counter shown in the top band (e.g. "03 / 06") */
+  deckPosition?: string;
   footer?: ReactNode;
+  /** Optional next-card handler (bound to ArrowRight when open) */
+  onNext?: () => void;
   onOpenChange?: (open: boolean) => void;
+  /** Optional prev-card handler (bound to ArrowLeft when open) */
+  onPrev?: () => void;
   open?: boolean;
   title: string;
   trigger?: ReactElement;
@@ -153,17 +166,56 @@ export function Drawer({
   trigger,
   open,
   onOpenChange,
+  accent,
   bandCode = "DR",
+  deckPosition,
+  onPrev,
+  onNext,
   title,
   children,
   footer,
 }: DrawerProps) {
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
+  const isOpen = open ?? uncontrolledOpen;
+
+  function handleOpenChange(next: boolean) {
+    setUncontrolledOpen(next);
+    onOpenChange?.(next);
+  }
+
+  useEffect(() => {
+    if (!(isOpen && (onPrev || onNext))) {
+      return;
+    }
+    function onKeyDown(e: KeyboardEvent) {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+        return;
+      }
+      if (e.key === "ArrowLeft" && onPrev) {
+        e.preventDefault();
+        onPrev();
+      } else if (e.key === "ArrowRight" && onNext) {
+        e.preventDefault();
+        onNext();
+      }
+    }
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => window.removeEventListener("keydown", onKeyDown, true);
+  }, [isOpen, onPrev, onNext]);
+
   return (
-    <BaseDialog.Root onOpenChange={onOpenChange} open={open}>
+    <BaseDialog.Root onOpenChange={handleOpenChange} open={open}>
       {trigger ? <BaseDialog.Trigger render={trigger} /> : null}
       <BaseDialog.Portal>
-        <BaseDialog.Backdrop className={styles.backdrop} />
-        <BaseDialog.Popup className={styles.drawerPopup}>
+        <BaseDialog.Backdrop
+          className={cn(styles.backdrop, styles.drawerBackdrop)}
+          data-i484-accent={accent}
+        />
+        <BaseDialog.Popup
+          className={styles.drawerPopup}
+          data-i484-accent={accent}
+        >
           <div className={styles.dialogBand}>
             <span aria-hidden="true" className={styles.dialogBandCell}>
               {bandCode}
@@ -172,17 +224,46 @@ export function Drawer({
               <BaseDialog.Title className={styles.dialogTitle}>
                 {title}
               </BaseDialog.Title>
-              <BaseDialog.Close
-                render={
-                  <button
-                    aria-label="閉じる"
-                    className={styles.dialogCloseBtn}
-                    type="button"
-                  >
-                    <RiCloseLine aria-hidden="true" size={16} />
-                  </button>
-                }
-              />
+              <div className={styles.drawerBandControls}>
+                {onPrev || onNext ? (
+                  <div className={styles.drawerDeckNav}>
+                    {deckPosition ? (
+                      <span className={styles.drawerDeckPos}>
+                        {deckPosition}
+                      </span>
+                    ) : null}
+                    <button
+                      aria-label="前のカード (←)"
+                      className={styles.dialogCloseBtn}
+                      disabled={!onPrev}
+                      onClick={onPrev}
+                      type="button"
+                    >
+                      <RiArrowLeftSLine aria-hidden="true" size={16} />
+                    </button>
+                    <button
+                      aria-label="次のカード (→)"
+                      className={styles.dialogCloseBtn}
+                      disabled={!onNext}
+                      onClick={onNext}
+                      type="button"
+                    >
+                      <RiArrowRightSLine aria-hidden="true" size={16} />
+                    </button>
+                  </div>
+                ) : null}
+                <BaseDialog.Close
+                  render={
+                    <button
+                      aria-label="閉じる"
+                      className={styles.dialogCloseBtn}
+                      type="button"
+                    >
+                      <RiCloseLine aria-hidden="true" size={16} />
+                    </button>
+                  }
+                />
+              </div>
             </div>
           </div>
           <div className={styles.drawerBody}>{children}</div>
@@ -279,21 +360,25 @@ export function Menu({ trigger, items }: MenuProps) {
   );
 }
 
-/* --- Tooltip (Base UI) --- */
+/* --- Tooltip (Base UI + P3 Crisp 1px Box & Optional Mono Shortcut) --- */
 export interface TooltipProps {
   children: ReactElement;
   content: ReactNode;
+  shortcut?: string;
 }
 
-export function Tooltip({ content, children }: TooltipProps) {
+export function Tooltip({ content, shortcut, children }: TooltipProps) {
   return (
-    <BaseTooltip.Provider delay={260}>
+    <BaseTooltip.Provider delay={240}>
       <BaseTooltip.Root>
         <BaseTooltip.Trigger render={children} />
         <BaseTooltip.Portal>
           <BaseTooltip.Positioner sideOffset={8}>
             <BaseTooltip.Popup className={styles.tooltipPopup}>
-              {content}
+              <span>{content}</span>
+              {shortcut ? (
+                <span className={styles.tooltipShortcut}>{shortcut}</span>
+              ) : null}
             </BaseTooltip.Popup>
           </BaseTooltip.Positioner>
         </BaseTooltip.Portal>
@@ -302,18 +387,27 @@ export function Tooltip({ content, children }: TooltipProps) {
   );
 }
 
-/* --- Toast (Lightweight fixed bottom notification) --- */
+/* --- Toast (P3 Mini Band Notification) --- */
 export interface ToastBannerProps {
+  accent?: I484AccentId;
+  code?: string;
   message: string | null;
 }
 
-export function ToastBanner({ message }: ToastBannerProps) {
+export function ToastBanner({ accent, code = "✓", message }: ToastBannerProps) {
   if (!message) {
     return null;
   }
   return (
-    <output aria-live="polite" className={styles.toast}>
-      {message}
+    <output
+      aria-live="polite"
+      className={styles.toast}
+      data-i484-accent={accent}
+    >
+      <span aria-hidden="true" className={styles.toastCell}>
+        {code}
+      </span>
+      <span className={styles.toastBody}>{message}</span>
     </output>
   );
 }

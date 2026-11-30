@@ -1,13 +1,25 @@
 /* --- Alert / Callout (P3 full-height 36px pigment cell + clean surface body + same-hue 1px line) --- */
 .alert {
+  position: relative;
   display: grid;
   grid-template-columns: 36px 1fr;
   overflow: hidden;
   background-color: var(--i484-surface);
+  background-clip: padding-box;
+  border: 0;
+  border-radius: var(--i484-radius-outer);
+}
+
+.alert::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  content: "";
   border-color: var(--i484-stock-line);
   border-style: solid;
   border-width: var(--i484-border-width);
-  border-radius: var(--i484-radius-outer);
+  border-radius: inherit;
 }
 
 .alertStamp {
@@ -136,9 +148,28 @@
   line-height: 1;
 }
 
-/* --- CopyButton --- */
+/* --- CopyButton (width locked to max of idle/copied labels; zero layout shift) --- */
 .copyBtn {
-  min-width: 104px;
+  overflow: hidden;
+}
+
+.copySlot {
+  display: grid;
+  place-items: center;
+}
+
+.copySizer,
+.copyActive {
+  display: inline-flex;
+  grid-area: 1 / 1;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.copySizer {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .copyBtnDone {
@@ -407,6 +438,14 @@
   max-height: 300px;
   padding: 6px;
   overflow-y: auto;
+}
+
+@supports (scrollbar-color: auto) and (scrollbar-width: thin) {
+  .comboPopup,
+  .cmdList {
+    scrollbar-color: var(--i484-scrollbar-thumb) var(--i484-scrollbar-track);
+    scrollbar-width: thin;
+  }
 }
 
 .cmdItem {

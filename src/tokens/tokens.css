@@ -41,10 +41,10 @@
   --i484-cell-w-slim: 40px;
   --i484-foot-h: 38px;
 
-  /* --- Shape: Crisp Package Radius (4px outer / 2px inner) --- */
+  /* --- Shape: Crisp Package Radius (2px outer / 1px inner default) --- */
   --i484-radius-none: 0px;
-  --i484-radius-inner: 2px;
-  --i484-radius-outer: 4px;
+  --i484-radius-inner: 1px;
+  --i484-radius-outer: 2px;
 
   /* --- Motion: 2-track system (Rigid Rail + Crisp Pop) --- */
   --i484-ease: cubic-bezier(0.2, 0.9, 0.3, 1);
@@ -123,11 +123,13 @@
     var(--i484-accent) var(--i484-tint-ink)
   );
 
-  /* --- P3 Stock & 5-Step Accent Scale Parameters (Light / Paper) --- */
+  /* --- P3 Stock & 2-Tier Diagram Line Parameters (Light / Paper) --- */
   --i484-stock-pct: 15%;
   --i484-stock-hover-pct: 22%;
   --i484-foot-pct: 5%;
-  --i484-stock-line-pct: 22%;
+  --i484-foot-act-pct: 9%;
+  --i484-stock-line-pct: 28%;
+  --i484-stock-line-sub-pct: 14%;
   --i484-stock-ink-mix: 32%;
   --i484-stock-ink-base: var(--i484-base-ink);
   --i484-stock-muted-base: var(--i484-base-muted);
@@ -142,7 +144,7 @@
   --i484-accent-deep-target: var(--i484-base-ink);
 }
 
-/* Compute P3 stock, diagram lines & 5-step accent scale from pure base tokens so local [data-i484-accent] never cross-contaminates hues */
+/* Compute P3 stock, 2-tier diagram lines & 5-step accent scale from pure base tokens so local [data-i484-accent] never cross-contaminates hues */
 :root,
 [data-i484-theme],
 [data-i484-accent] {
@@ -161,6 +163,11 @@
     var(--i484-base-surface),
     var(--i484-accent) var(--i484-foot-pct)
   );
+  --i484-foot-act-bg: color-mix(
+    in oklch,
+    var(--i484-base-surface),
+    var(--i484-accent) var(--i484-foot-act-pct)
+  );
   --i484-stock-ink: color-mix(
     in oklch,
     var(--i484-stock-ink-base),
@@ -174,6 +181,11 @@
   --i484-stock-line: color-mix(
     in oklch,
     var(--i484-accent) var(--i484-stock-line-pct),
+    var(--i484-base-border)
+  );
+  --i484-stock-line-sub: color-mix(
+    in oklch,
+    var(--i484-accent) var(--i484-stock-line-sub-pct),
     var(--i484-base-border)
   );
   --i484-stock-line-strong: color-mix(
@@ -208,6 +220,13 @@
     var(--i484-accent),
     var(--i484-accent-deep-target) var(--i484-accent-deep-mix)
   );
+  --i484-scrollbar-thumb: color-mix(
+    in oklch,
+    var(--i484-accent) 72%,
+    var(--i484-base-muted) 28%
+  );
+  --i484-scrollbar-thumb-hover: var(--i484-accent);
+  --i484-scrollbar-track: transparent;
 }
 
 /* ============================================================================
@@ -256,10 +275,12 @@
   --i484-tint-border: 20%;
   --i484-tint-muted: 14%;
   --i484-tint-ink: 5%;
-  --i484-stock-pct: 20%;
-  --i484-stock-hover-pct: 27%;
+  --i484-stock-pct: 21%;
+  --i484-stock-hover-pct: 28%;
   --i484-foot-pct: 10%;
-  --i484-stock-line-pct: 32%;
+  --i484-foot-act-pct: 14%;
+  --i484-stock-line-pct: 36%;
+  --i484-stock-line-sub-pct: 22%;
   --i484-stock-ink-mix: 18%;
   --i484-stock-ink-base: #ffffff;
   --i484-stock-muted-base: #d4d3ce;
@@ -276,10 +297,12 @@
 
 /* Ensure dark-theme local [data-i484-accent] scopes inherit dark P3 stock math */
 [data-i484-theme="dark"] [data-i484-accent] {
-  --i484-stock-pct: 20%;
-  --i484-stock-hover-pct: 27%;
+  --i484-stock-pct: 21%;
+  --i484-stock-hover-pct: 28%;
   --i484-foot-pct: 10%;
-  --i484-stock-line-pct: 32%;
+  --i484-foot-act-pct: 14%;
+  --i484-stock-line-pct: 36%;
+  --i484-stock-line-sub-pct: 22%;
   --i484-stock-ink-mix: 18%;
   --i484-stock-ink-base: #ffffff;
   --i484-stock-muted-base: #d4d3ce;
@@ -357,6 +380,29 @@
   --i484-accent-tint-pct: 12%;
   --i484-accent-soft-pct: 24%;
   --i484-accent-deep-mix: 64%;
+  --i484-scrollbar-thumb: color-mix(
+    in oklch,
+    var(--i484-accent) 52%,
+    var(--i484-base-muted) 48%
+  );
+  --i484-scrollbar-thumb-hover: color-mix(
+    in oklch,
+    var(--i484-accent) 68%,
+    var(--i484-base-muted) 32%
+  );
+}
+
+/* Paper theme asymmetric boost for cool pigments (prevent warm paper from dulling blues/teals) */
+[data-i484-theme="paper"][data-i484-accent="seiji"],
+[data-i484-theme="paper"][data-i484-accent="asagi"],
+[data-i484-theme="paper"][data-i484-accent="ai"],
+[data-i484-theme="paper"][data-i484-accent="fujizumi"],
+[data-i484-theme="paper"] [data-i484-accent="seiji"],
+[data-i484-theme="paper"] [data-i484-accent="asagi"],
+[data-i484-theme="paper"] [data-i484-accent="ai"],
+[data-i484-theme="paper"] [data-i484-accent="fujizumi"] {
+  --i484-stock-pct: 18%;
+  --i484-stock-hover-pct: 25%;
 }
 
 /* ============================================================================
@@ -410,14 +456,63 @@
 }
 
 /* ============================================================================
- * Base Root Surface Helper & Reduced Motion
+ * Base Root Surface Helper, Scrollbar & Reduced Motion
  * ============================================================================ */
+
+@supports (scrollbar-color: auto) and (scrollbar-width: thin) {
+  :root,
+  .i484-root {
+    scrollbar-color: var(--i484-scrollbar-thumb) var(--i484-scrollbar-track);
+    scrollbar-width: thin;
+  }
+}
 
 .i484-root {
   font-family: var(--i484-font-sans);
   -webkit-font-smoothing: antialiased;
   color: var(--i484-ink);
   background-color: var(--i484-bg);
+}
+
+@media (prefers-contrast: more) {
+  :root,
+  [data-i484-theme],
+  [data-i484-accent],
+  [data-i484-tint] {
+    --i484-scrollbar-thumb: var(--i484-ink);
+    --i484-scrollbar-thumb-hover: var(--i484-ink);
+    --i484-scrollbar-track: var(--i484-bg);
+  }
+}
+
+/* biome-ignore lint/suspicious/useBaseline: intentional legacy WebKit fallback gated by @supports not */
+@supports not (scrollbar-color: auto) {
+  :root,
+  .i484-root {
+    scrollbar-width: auto;
+  }
+
+  :root::-webkit-scrollbar,
+  .i484-root::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  :root::-webkit-scrollbar-thumb,
+  .i484-root::-webkit-scrollbar-thumb {
+    background-color: var(--i484-scrollbar-thumb);
+    border-radius: var(--i484-radius-outer);
+  }
+
+  :root::-webkit-scrollbar-thumb:hover,
+  .i484-root::-webkit-scrollbar-thumb:hover {
+    background-color: var(--i484-scrollbar-thumb-hover);
+  }
+
+  :root::-webkit-scrollbar-track,
+  .i484-root::-webkit-scrollbar-track {
+    background-color: var(--i484-scrollbar-track);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

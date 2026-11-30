@@ -14,7 +14,7 @@ export interface I484ProviderProps {
   accent?: I484AccentId | `#${string}`;
   children: ReactNode;
   className?: string;
-  /** Corner radius preset: "4px" (package default) | "2px" (sharp architectural) */
+  /** Corner radius preset: "2px" (sharp package default) | "4px" (soft package) */
   radius?: I484RadiusPreset;
   style?: CSSProperties;
   /** Mirror theme/accent/tint/radius onto <html> so portaled Dialog/Popover/Select inherit tokens (default: true) */
@@ -29,7 +29,7 @@ export function I484Provider({
   theme = "light",
   accent = "ai",
   tint = "subtle",
-  radius = "4px",
+  radius = "2px",
   syncDocument = true,
   className,
   style,

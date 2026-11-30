@@ -153,27 +153,39 @@ export function CopyButton({
       size={size}
       variant="secondary"
     >
-      {copied ? (
-        <svg
-          aria-hidden="true"
-          className={styles.copyCheckSvg}
-          fill="none"
-          height="13"
-          viewBox="0 0 14 14"
-          width="13"
-        >
-          <path
-            className={styles.copyCheckPath}
-            d="M2.5 7.3L5.6 10.4L11.5 3.8"
-            stroke="currentColor"
-            strokeLinecap="square"
-            strokeWidth="2"
-          />
-        </svg>
-      ) : (
-        <RiFileCopyLine aria-hidden="true" size={14} />
-      )}
-      <span>{buttonText}</span>
+      <span className={styles.copySlot}>
+        <span aria-hidden="true" className={styles.copySizer}>
+          <RiFileCopyLine size={14} />
+          <span>{label}</span>
+        </span>
+        <span aria-hidden="true" className={styles.copySizer}>
+          <RiFileCopyLine size={14} />
+          <span>{copiedLabel}</span>
+        </span>
+        <span className={styles.copyActive}>
+          {copied ? (
+            <svg
+              aria-hidden="true"
+              className={styles.copyCheckSvg}
+              fill="none"
+              height="13"
+              viewBox="0 0 14 14"
+              width="13"
+            >
+              <path
+                className={styles.copyCheckPath}
+                d="M2.5 7.3L5.6 10.4L11.5 3.8"
+                stroke="currentColor"
+                strokeLinecap="square"
+                strokeWidth="2"
+              />
+            </svg>
+          ) : (
+            <RiFileCopyLine aria-hidden="true" size={14} />
+          )}
+          <span>{buttonText}</span>
+        </span>
+      </span>
     </Button>
   );
 }

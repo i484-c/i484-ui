@@ -29,38 +29,71 @@
 
 /* --- P3 Package Card (15% OKLCH Stock + Same-Hue 1px Diagram Lines) --- */
 .cardPackage {
+  --_card-border: var(--i484-stock-line);
+  position: relative;
   padding: 0;
   overflow: hidden;
   color: var(--i484-stock-ink);
   background-color: var(--i484-stock-bg);
-  border-color: var(--i484-stock-line);
+  background-clip: padding-box;
+  border: 0;
+}
+
+.cardPackage::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  content: "";
+  border-color: var(--_card-border);
+  border-style: solid;
+  border-width: var(--i484-border-width);
+  border-radius: inherit;
+  transition: border-color var(--i484-dur-fast) ease;
 }
 
 .cardInteractive {
   cursor: pointer;
 }
 
-.cardInteractive:hover,
 .cardInteractive:focus-visible {
   outline: none;
   background-color: var(--i484-accent-tint);
   border-color: var(--i484-accent-mid);
 }
 
-.cardPackage.cardInteractive:hover,
 .cardPackage.cardInteractive:focus-visible {
-  background-color: var(--i484-stock-hover);
-  border-color: var(--i484-stock-line-strong);
-}
-
-.cardPackage.cardInteractive:focus-visible {
+  --_card-border: var(--i484-stock-line-strong);
   outline: 2px solid var(--i484-accent);
   outline-offset: 2px;
+  background-color: var(--i484-stock-hover);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cardInteractive:hover {
+    background-color: var(--i484-accent-tint);
+    border-color: var(--i484-accent-mid);
+  }
+
+  .cardPackage.cardInteractive:hover {
+    --_card-border: var(--i484-stock-line-strong);
+    background-color: var(--i484-stock-hover);
+  }
+}
+
+.cardSpan2 {
+  grid-column: span 2;
+}
+
+@media (max-width: 720px) {
+  .cardSpan2 {
+    grid-column: span 1;
+  }
 }
 
 /* Diagonal Rule — Selected State: border tightens */
 .cardSelected {
-  border-color: var(--i484-stock-line-strong);
+  --_card-border: var(--i484-stock-line-strong);
 }
 
 /* --- P3 Split Top Band --- */
@@ -82,18 +115,37 @@
 }
 
 .cardBandCell {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   font-family: var(--i484-font-mono);
   font-size: 11.5px;
   font-weight: 600;
+  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   background-color: var(--i484-cell-bg);
   border-right: 1px solid var(--i484-band-div);
-  transition:
-    background-color var(--i484-dur-fast) var(--i484-ease),
-    color var(--i484-dur-fast) var(--i484-ease);
+}
+
+.cardBandCellBase {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardBandCellWipe {
+  position: absolute;
+  inset: -1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--i484-bg);
+  pointer-events: none;
+  background-color: var(--i484-ink);
+  clip-path: inset(0 0 101% 0);
+  transition: clip-path var(--i484-dur-exit) var(--i484-ease);
 }
 
 .cardBandMeta {
@@ -106,6 +158,7 @@
   font-family: var(--i484-font-mono);
   font-size: 11.5px;
   font-weight: 600;
+  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   letter-spacing: var(--i484-tracking-wide);
 }
@@ -122,6 +175,28 @@
   opacity: 0.84;
 }
 
+/* --- P3 2:1 Wide Split Slot (1px auxiliary vertical hairline) --- */
+.cardSplit {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+}
+
+.cardSplit > * + * {
+  border-left: 1px solid var(--i484-stock-line-sub);
+}
+
+@media (max-width: 720px) {
+  .cardSplit {
+    grid-template-columns: 1fr;
+  }
+
+  .cardSplit > * + * {
+    border-top: 1px solid var(--i484-stock-line-sub);
+    border-left: 0;
+  }
+}
+
 /* --- P3 Media Slot (Pure achromatic mat; zero hover zoom) --- */
 .cardMedia {
   display: flex;
@@ -129,17 +204,22 @@
   justify-content: center;
   overflow: hidden;
   background-color: var(--i484-surface);
-  border-bottom: 1px solid var(--i484-stock-line);
+  border-bottom: 1px solid var(--i484-stock-line-sub);
 }
 
-/* --- P3 Spec Footer (5% Lightness-Step Plane + Bottom-Right Ink-Wipe Cell) --- */
+.cardSplit > .cardMedia {
+  border-bottom: 0;
+}
+
+/* --- P3 Spec Footer (5% Plane + 92px Fixed-Width 9% Standby Action Cell + Ink-Wipe) --- */
 .cardSpecFooter {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr 92px;
   min-height: var(--i484-foot-h);
   margin-top: auto;
   font-family: var(--i484-font-mono);
   font-size: 11px;
+  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   color: var(--i484-stock-muted);
   background-color: var(--i484-foot-bg);
@@ -162,38 +242,44 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 84px;
+  width: 92px;
   overflow: hidden;
   font-weight: 600;
   color: var(--i484-stock-ink);
   white-space: nowrap;
-  border-left: 1px solid var(--i484-stock-line);
+  background-color: var(--i484-foot-act-bg);
+  border-left: 1px solid var(--i484-stock-line-sub);
 }
 
 .cardSpecActionBase {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0 14px;
+  padding: 0 10px;
 }
 
 .cardSpecActionWipe {
   position: absolute;
-  inset: 0;
+  inset: -1px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0 14px;
+  padding: 0 10px;
   color: var(--i484-bg);
   pointer-events: none;
   background-color: var(--i484-ink);
-  clip-path: inset(100% 0 0 0);
+  clip-path: inset(101% 0 0 0);
   transition: clip-path var(--i484-dur-base) var(--i484-ease);
 }
 
-.cardInteractive:hover .cardSpecActionWipe,
 .cardInteractive:focus-visible .cardSpecActionWipe {
   clip-path: inset(0 0 0 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cardInteractive:hover .cardSpecActionWipe {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 .cardDeck {
@@ -253,10 +339,9 @@
   border-top-color: var(--i484-stock-line);
 }
 
-.cardSelected .cardBandCell {
-  color: var(--i484-bg);
-  background-color: var(--i484-ink);
-  border-right-color: var(--i484-ink);
+.cardSelected .cardBandCellWipe {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--i484-dur-fast) var(--i484-ease);
 }
 
 /* --- P3 CardSkeleton --- */
@@ -379,12 +464,24 @@
 
 /* --- P3 EmptyState (Dashed Package Spec) --- */
 .emptyState {
+  position: relative;
   overflow: hidden;
   background-color: var(--i484-foot-bg);
+  background-clip: padding-box;
+  border: 0;
+  border-radius: var(--i484-radius-outer);
+}
+
+.emptyState::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  content: "";
   border-color: var(--i484-stock-line);
   border-style: dashed;
   border-width: var(--i484-border-width);
-  border-radius: var(--i484-radius-outer);
+  border-radius: inherit;
 }
 
 .emptyBand {
@@ -488,18 +585,43 @@
 
 /* --- P3 Table (Pigment Header + Same-Hue 1px Internal Grid) --- */
 .tableWrap {
+  position: relative;
   width: 100%;
-  overflow-x: auto;
+  overflow: hidden;
   background-color: var(--i484-surface);
+  background-clip: padding-box;
+  border: 0;
+  border-radius: var(--i484-radius-outer);
+}
+
+.tableWrap::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  content: "";
   border-color: var(--i484-stock-line);
   border-style: solid;
   border-width: var(--i484-border-width);
-  border-radius: var(--i484-radius-outer);
+  border-radius: inherit;
+}
+
+.tableScroller {
+  width: 100%;
+  overflow-x: auto;
+}
+
+@supports (scrollbar-color: auto) and (scrollbar-width: thin) {
+  .tableScroller {
+    scrollbar-color: var(--i484-scrollbar-thumb) var(--i484-scrollbar-track);
+    scrollbar-width: thin;
+  }
 }
 
 .table {
   width: 100%;
   font-size: var(--i484-text-sm);
+  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   border-collapse: collapse;
 }
@@ -508,7 +630,7 @@
 .table td {
   padding: 11px 14px;
   text-align: left;
-  border-bottom-color: var(--i484-stock-line);
+  border-bottom-color: var(--i484-stock-line-sub);
   border-bottom-style: solid;
   border-bottom-width: var(--i484-border-width);
 }
@@ -520,6 +642,7 @@
   color: var(--i484-accent-ink);
   letter-spacing: var(--i484-tracking-wide);
   background-color: var(--i484-accent);
+  border-bottom-color: var(--i484-stock-line);
 }
 
 .table th + th {
@@ -527,7 +650,7 @@
 }
 
 .table td + td {
-  border-left: 1px solid var(--i484-stock-line);
+  border-left: 1px solid var(--i484-stock-line-sub);
 }
 
 .table tbody tr {
@@ -542,11 +665,12 @@
   border-bottom: 0;
 }
 
-/* --- ScrollArea --- */
+/* --- ScrollArea (P3 Same-Hue Track + 2px Outer-Radius Thumb) --- */
 .scrollRoot {
   position: relative;
   overflow: hidden;
-  border-color: var(--i484-border);
+  background-color: var(--i484-surface);
+  border-color: var(--i484-stock-line);
   border-style: solid;
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-outer);
@@ -561,11 +685,19 @@
   display: flex;
   width: 10px;
   padding: 2px;
-  background: transparent;
+  background-color: var(--i484-foot-bg);
+  border-left: 1px solid var(--i484-stock-line-sub);
 }
 
 .scrollThumb {
   width: 100%;
-  background-color: var(--i484-border);
-  border-radius: var(--i484-radius-inner);
+  background-color: var(--i484-scrollbar-thumb);
+  border-radius: var(--i484-radius-outer);
+  transition: background-color var(--i484-dur-fast) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scrollThumb:hover {
+    background-color: var(--i484-scrollbar-thumb-hover);
+  }
 }

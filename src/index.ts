@@ -84,6 +84,7 @@ export {
   type CardSkeletonProps,
   CardSpecFooter,
   type CardSpecFooterProps,
+  CardSplit,
   EmptyState,
   type EmptyStateProps,
   ScrollArea,
