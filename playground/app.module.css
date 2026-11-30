@@ -19,10 +19,12 @@
   position: sticky;
   top: 0;
   z-index: 30;
-  background-color: var(--i484-bg);
+  background-color: var(--i484-surface);
+  border-top: 3px solid var(--i484-accent);
   border-bottom-color: var(--i484-border);
   border-bottom-style: solid;
   border-bottom-width: var(--i484-border-width);
+  transition: border-top-color var(--i484-dur-fast) ease;
 }
 
 .headerInner {
@@ -117,7 +119,8 @@
 }
 
 .swatchBtn:hover {
-  border-color: var(--i484-ink);
+  background-color: var(--i484-accent-tint);
+  border-color: var(--i484-accent-mid);
 }
 
 .swatchHex {
@@ -128,14 +131,14 @@
 }
 
 .swatchBtnActive {
-  color: var(--i484-bg);
-  background-color: var(--i484-ink);
-  border-color: var(--i484-ink);
+  color: var(--i484-accent-deep);
+  background-color: var(--i484-accent-soft);
+  border-color: var(--i484-accent);
 }
 
 .swatchBtnActive .swatchHex {
-  color: var(--i484-bg);
-  opacity: 0.78;
+  color: var(--i484-accent-deep);
+  opacity: 0.8;
 }
 
 .swatchDot {
@@ -161,12 +164,75 @@
   gap: 12px;
 }
 
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.sectionNote {
+  font-size: var(--i484-text-xs);
+  color: var(--i484-muted);
+}
+
+.deckIndex {
+  font-family: var(--i484-font-mono);
+  font-size: var(--i484-text-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--i484-muted);
+}
+
+.deckTitle {
+  margin: 0;
+  font-size: var(--i484-text-md);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--i484-ink);
+  letter-spacing: var(--i484-tracking-tight);
+}
+
+.deckDesc {
+  margin: 0;
+  font-size: var(--i484-text-sm);
+  line-height: 1.6;
+  color: var(--i484-muted);
+}
+
+.deckFooter {
+  justify-content: space-between;
+}
+
+.deckMeta {
+  font-family: var(--i484-font-mono);
+  font-size: var(--i484-text-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--i484-muted);
+}
+
 .sectionTitle {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
   margin: 0;
   font-size: var(--i484-text-md);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--i484-ink);
+  letter-spacing: var(--i484-tracking-tight);
+}
+
+.sectionTitle::before {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  content: "";
+  background-color: var(--i484-accent);
+  border-radius: var(--i484-radius-inner);
+  transition: background-color var(--i484-dur-fast) ease;
 }
 
 .twoCol {

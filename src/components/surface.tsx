@@ -1,18 +1,166 @@
 import { ScrollArea as BaseScrollArea } from "@base-ui/react/scroll-area";
-import type { HTMLAttributes, ReactNode, TableHTMLAttributes } from "react";
+import type {
+  CSSProperties,
+  HTMLAttributes,
+  ReactNode,
+  TableHTMLAttributes,
+} from "react";
+import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 import styles from "./surface.module.css";
 
 /* --- Card --- */
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
+  /** Local semantic genre color (recalculates P3 stock, diagram lines, and 5-step accent scale) */
+  accent?: I484AccentId;
+  /** Add a crisp 3px left geometric accent bar (for plain cards) */
+  accentEdge?: boolean;
   elevated?: boolean;
-  tone?: "surface" | "bg";
+  /** Quiet interactive hover state (border tightens + bottom-right action cell ink-wipes) */
+  interactive?: boolean;
+  /** Selected state (diagonal rule: top-left index cell inverts to solid ink + strong border) */
+  selected?: boolean;
+  tone?: "surface" | "bg" | "tinted";
+  /** "package" = P3 Two-Tone Tinted Stock (15% stock + 1px diagram lines + 5% footer); "plain" = neutral surface */
+  variant?: "plain" | "package";
 }
 
-export function Card({ tone = "surface", className, ...props }: CardProps) {
+export function Card({
+  accent,
+  variant = "plain",
+  tone = "surface",
+  accentEdge = false,
+  interactive = false,
+  selected = false,
+  className,
+  ...props
+}: CardProps) {
   return (
     <div
-      className={cn(styles.card, tone === "bg" && styles.cardBg, className)}
+      className={cn(
+        styles.card,
+        variant === "package" && styles.cardPackage,
+        variant === "plain" && tone === "bg" && styles.cardBg,
+        variant === "plain" && tone === "tinted" && styles.cardTinted,
+        variant === "plain" && accentEdge && styles.cardAccentEdge,
+        interactive && styles.cardInteractive,
+        selected && styles.cardSelected,
+        className
+      )}
+      data-i484-accent={accent}
+      data-selected={selected ? "true" : undefined}
+      {...props}
+    />
+  );
+}
+
+/* --- CardBand (P3 Split Top Band: Left Index Cell | Right Genre & Meta) --- */
+export interface CardBandProps extends HTMLAttributes<HTMLDivElement> {
+  /** Left square index/code cell (e.g. "01", "DB", icon) */
+  index?: ReactNode;
+  /** Primary genre or section label */
+  label: ReactNode;
+  /** Secondary right-aligned metadata (e.g. date, count) */
+  meta?: ReactNode;
+  /** Compact 36px height (40px index cell) for media or sidebar cards */
+  slim?: boolean;
+}
+
+export function CardBand({
+  index,
+  label,
+  meta,
+  slim = false,
+  className,
+  ...props
+}: CardBandProps) {
+  return (
+    <div
+      className={cn(
+        styles.cardBand,
+        slim && styles.cardBandSlim,
+        index === undefined && styles.cardBandNoCell,
+        className
+      )}
+      {...props}
+    >
+      {index === undefined ? null : (
+        <div className={styles.cardBandCell}>{index}</div>
+      )}
+      <div className={styles.cardBandMeta}>
+        <span className={styles.cardBandLabel}>{label}</span>
+        {meta === undefined ? null : (
+          <span className={styles.cardBandSub}>{meta}</span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* --- CardMedia (Information-first achromatic photo frame; zero hover zoom) --- */
+export function CardMedia({
+  className,
+  ...props
+}: HTMLAttributes<HTMLDivElement>) {
+  return <div className={cn(styles.cardMedia, className)} {...props} />;
+}
+
+/* --- CardSpecFooter (P3 5% Lightness-Step Footer + Ink-Wipe Action Cell) --- */
+export interface CardSpecFooterProps extends HTMLAttributes<HTMLDivElement> {
+  /** Right action label (e.g. "OPEN →", "VIEW →"); receives ink-wipe on interactive Card hover */
+  action?: ReactNode;
+  /** Left metadata slot (e.g. "ITEMS: 12 件") */
+  meta?: ReactNode;
+}
+
+export function CardSpecFooter({
+  meta,
+  action,
+  className,
+  ...props
+}: CardSpecFooterProps) {
+  return (
+    <div
+      className={cn(
+        styles.cardSpecFooter,
+        action === undefined && styles.cardSpecFooterSingle,
+        className
+      )}
+      {...props}
+    >
+      <span className={styles.cardSpecMeta}>{meta}</span>
+      {action === undefined ? null : (
+        <span className={styles.cardSpecAction}>
+          <span className={styles.cardSpecActionBase}>{action}</span>
+          <span aria-hidden="true" className={styles.cardSpecActionWipe}>
+            {action}
+          </span>
+        </span>
+      )}
+    </div>
+  );
+}
+
+/* --- CardDeck (Uniform parallel grid for genre-coded cards) --- */
+export interface CardDeckProps extends HTMLAttributes<HTMLDivElement> {
+  /** Minimum width of each card column in px (default: 280) */
+  minCardWidth?: number;
+}
+
+export function CardDeck({
+  minCardWidth = 280,
+  className,
+  style,
+  ...props
+}: CardDeckProps) {
+  const deckStyle: CSSProperties = {
+    ...style,
+    ["--i484-deck-min" as string]: `${minCardWidth}px`,
+  };
+  return (
+    <div
+      className={cn(styles.cardDeck, className)}
+      style={deckStyle}
       {...props}
     />
   );
@@ -62,18 +210,39 @@ export function Separator({
 }
 
 /* --- Badge --- */
-export type BadgeTone = "neutral" | "accent" | "success" | "warning" | "danger";
+export type BadgeTone =
+  | "neutral"
+  | "soft"
+  | "accent"
+  | "success"
+  | "warning"
+  | "danger";
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
+  /** Optional local semantic genre color for standalone badges */
+  accent?: I484AccentId;
+  /** Show a crisp 6px geometric square marker */
+  dot?: boolean;
   tone?: BadgeTone;
 }
 
-export function Badge({ tone = "neutral", className, ...props }: BadgeProps) {
+export function Badge({
+  accent,
+  tone = "neutral",
+  dot = false,
+  className,
+  children,
+  ...props
+}: BadgeProps) {
   return (
     <span
       className={cn(styles.badge, styles[`badge_${tone}`], className)}
+      data-i484-accent={accent}
       {...props}
-    />
+    >
+      {dot ? <span aria-hidden="true" className={styles.badgeDot} /> : null}
+      {children}
+    </span>
   );
 }
 
@@ -100,19 +269,86 @@ export function Skeleton({
   );
 }
 
-/* --- EmptyState --- */
+/* --- CardSkeleton (P3 silhouette skeleton with zero layout shift) --- */
+export interface CardSkeletonProps {
+  accent?: I484AccentId;
+  className?: string;
+  slim?: boolean;
+}
+
+export function CardSkeleton({
+  accent,
+  slim = false,
+  className,
+}: CardSkeletonProps) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        styles.card,
+        styles.cardPackage,
+        styles.cardSkeleton,
+        className
+      )}
+      data-i484-accent={accent}
+    >
+      <div
+        className={cn(
+          styles.cardBand,
+          slim && styles.cardBandSlim,
+          styles.cardSkelBand
+        )}
+      >
+        <div className={cn(styles.cardBandCell, styles.cardSkelCell)} />
+        <div className={styles.cardBandMeta}>
+          <Skeleton height={12} width="42%" />
+          <Skeleton height={10} width="24%" />
+        </div>
+      </div>
+      <div className={styles.cardBody}>
+        <Skeleton height={18} width="78%" />
+        <Skeleton height={13} width="100%" />
+        <Skeleton height={13} width="64%" />
+      </div>
+      <div className={styles.cardSpecFooter}>
+        <span className={styles.cardSpecMeta}>
+          <Skeleton height={10} width={72} />
+        </span>
+        <span className={styles.cardSpecAction}>
+          <Skeleton height={10} width={44} />
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/* --- EmptyState (P3 Dashed Package Spec) --- */
 export interface EmptyStateProps {
+  accent?: I484AccentId;
   action?: ReactNode;
+  bandLabel?: string;
   description?: string;
   title: string;
 }
 
-export function EmptyState({ title, description, action }: EmptyStateProps) {
+export function EmptyState({
+  accent,
+  bandLabel = "EMPTY / 00",
+  title,
+  description,
+  action,
+}: EmptyStateProps) {
   return (
-    <div className={styles.emptyState}>
-      <p className={styles.emptyTitle}>{title}</p>
-      {description ? <p className={styles.emptyDesc}>{description}</p> : null}
-      {action ? <div className={styles.emptyAction}>{action}</div> : null}
+    <div className={styles.emptyState} data-i484-accent={accent}>
+      <div className={styles.emptyBand}>
+        <span className={styles.emptyBandCell}>00</span>
+        <span className={styles.emptyBandLabel}>{bandLabel}</span>
+      </div>
+      <div className={styles.emptyBody}>
+        <p className={styles.emptyTitle}>{title}</p>
+        {description ? <p className={styles.emptyDesc}>{description}</p> : null}
+        {action ? <div className={styles.emptyAction}>{action}</div> : null}
+      </div>
     </div>
   );
 }

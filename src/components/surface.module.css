@@ -1,26 +1,222 @@
 .card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   padding: var(--i484-card-pad);
   background-color: var(--i484-surface);
   border-color: var(--i484-border);
   border-style: solid;
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-outer);
+  transition:
+    border-color var(--i484-dur-fast) ease,
+    background-color var(--i484-dur-fast) ease;
 }
 
 .cardBg {
   background-color: var(--i484-bg);
 }
 
+.cardTinted {
+  background-color: var(--i484-accent-tint);
+  border-color: var(--i484-accent-mid);
+}
+
+.cardAccentEdge {
+  border-left-color: var(--i484-accent);
+  border-left-width: 3px;
+}
+
+/* --- P3 Package Card (15% OKLCH Stock + Same-Hue 1px Diagram Lines) --- */
+.cardPackage {
+  padding: 0;
+  overflow: hidden;
+  color: var(--i484-stock-ink);
+  background-color: var(--i484-stock-bg);
+  border-color: var(--i484-stock-line);
+}
+
+.cardInteractive {
+  cursor: pointer;
+}
+
+.cardInteractive:hover,
+.cardInteractive:focus-visible {
+  outline: none;
+  background-color: var(--i484-accent-tint);
+  border-color: var(--i484-accent-mid);
+}
+
+.cardPackage.cardInteractive:hover,
+.cardPackage.cardInteractive:focus-visible {
+  background-color: var(--i484-stock-hover);
+  border-color: var(--i484-stock-line-strong);
+}
+
+.cardPackage.cardInteractive:focus-visible {
+  outline: 2px solid var(--i484-accent);
+  outline-offset: 2px;
+}
+
+/* Diagonal Rule — Selected State: border tightens */
+.cardSelected {
+  border-color: var(--i484-stock-line-strong);
+}
+
+/* --- P3 Split Top Band --- */
+.cardBand {
+  display: grid;
+  grid-template-columns: var(--i484-cell-w) 1fr;
+  height: var(--i484-band-h);
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+}
+
+.cardBandSlim {
+  grid-template-columns: var(--i484-cell-w-slim) 1fr;
+  height: var(--i484-band-h-slim);
+}
+
+.cardBandNoCell {
+  grid-template-columns: 1fr;
+}
+
+.cardBandCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--i484-font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background-color: var(--i484-cell-bg);
+  border-right: 1px solid var(--i484-band-div);
+  transition:
+    background-color var(--i484-dur-fast) var(--i484-ease),
+    color var(--i484-dur-fast) var(--i484-ease);
+}
+
+.cardBandMeta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 0 14px;
+  font-family: var(--i484-font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--i484-tracking-wide);
+}
+
+.cardBandLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardBandSub {
+  flex-shrink: 0;
+  font-weight: 400;
+  opacity: 0.84;
+}
+
+/* --- P3 Media Slot (Pure achromatic mat; zero hover zoom) --- */
+.cardMedia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--i484-surface);
+  border-bottom: 1px solid var(--i484-stock-line);
+}
+
+/* --- P3 Spec Footer (5% Lightness-Step Plane + Bottom-Right Ink-Wipe Cell) --- */
+.cardSpecFooter {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  min-height: var(--i484-foot-h);
+  margin-top: auto;
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--i484-stock-muted);
+  background-color: var(--i484-foot-bg);
+  border-top: 1px solid var(--i484-stock-line);
+}
+
+.cardSpecFooterSingle {
+  grid-template-columns: 1fr;
+}
+
+.cardSpecMeta {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 16px;
+}
+
+.cardSpecAction {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 84px;
+  overflow: hidden;
+  font-weight: 600;
+  color: var(--i484-stock-ink);
+  white-space: nowrap;
+  border-left: 1px solid var(--i484-stock-line);
+}
+
+.cardSpecActionBase {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+}
+
+.cardSpecActionWipe {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  color: var(--i484-bg);
+  pointer-events: none;
+  background-color: var(--i484-ink);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--i484-dur-base) var(--i484-ease);
+}
+
+.cardInteractive:hover .cardSpecActionWipe,
+.cardInteractive:focus-visible .cardSpecActionWipe {
+  clip-path: inset(0 0 0 0);
+}
+
+.cardDeck {
+  display: grid;
+  grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, var(--i484-deck-min, 280px)), 1fr)
+    );
+  gap: var(--i484-space-4);
+  align-items: stretch;
+}
+
 .cardHeader {
   display: flex;
   gap: var(--i484-space-3);
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   margin-bottom: var(--i484-space-3);
 }
 
 .cardBody {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: var(--i484-space-3);
 }
@@ -31,12 +227,54 @@
   align-items: center;
   justify-content: flex-end;
   padding-top: var(--i484-space-4);
-  margin-top: var(--i484-space-4);
+  margin-top: auto;
   border-top-color: var(--i484-border);
   border-top-style: solid;
   border-top-width: var(--i484-border-width);
 }
 
+.cardBody + .cardFooter {
+  margin-top: var(--i484-space-4);
+}
+
+.cardPackage .cardHeader {
+  padding: 16px 20px 0;
+  margin-bottom: 0;
+}
+
+.cardPackage .cardBody {
+  padding: 18px 20px 16px;
+}
+
+.cardPackage .cardFooter {
+  padding: 12px 20px;
+  margin-top: auto;
+  background-color: var(--i484-foot-bg);
+  border-top-color: var(--i484-stock-line);
+}
+
+.cardSelected .cardBandCell {
+  color: var(--i484-bg);
+  background-color: var(--i484-ink);
+  border-right-color: var(--i484-ink);
+}
+
+/* --- P3 CardSkeleton --- */
+.cardSkeleton {
+  pointer-events: none;
+}
+
+.cardSkelBand {
+  background-color: var(--i484-accent-soft);
+  border-bottom: 1px solid var(--i484-stock-line);
+}
+
+.cardSkelCell {
+  background-color: var(--i484-stock-line);
+  border-right-color: var(--i484-stock-line);
+}
+
+/* --- Separator --- */
 .sepHorizontal {
   width: 100%;
   height: 0;
@@ -55,10 +293,11 @@
   border-left-width: var(--i484-border-width);
 }
 
+/* --- Badge --- */
 .badge {
   display: inline-flex;
   flex-shrink: 0;
-  gap: 4px;
+  gap: 5px;
   align-items: center;
   height: 24px;
   padding: 0 8px;
@@ -72,10 +311,29 @@
   border-radius: var(--i484-radius-inner);
 }
 
+.badgeDot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  background-color: currentColor;
+  border-radius: var(--i484-radius-inner);
+}
+
 .badge_neutral {
   color: var(--i484-muted);
   background-color: var(--i484-bg);
-  border-color: var(--i484-border);
+  border-color: transparent;
+}
+
+.badge_soft {
+  color: var(--i484-accent-deep);
+  background-color: var(--i484-accent-soft);
+  border-color: transparent;
+}
+
+.badge_soft .badgeDot {
+  background-color: var(--i484-accent);
 }
 
 .badge_accent {
@@ -102,6 +360,7 @@
   border-color: var(--i484-danger);
 }
 
+/* --- Skeleton --- */
 .skeleton {
   background-color: color-mix(in oklch, var(--i484-border) 55%, var(--i484-bg));
   border-radius: var(--i484-radius-inner);
@@ -118,37 +377,69 @@
   }
 }
 
+/* --- P3 EmptyState (Dashed Package Spec) --- */
 .emptyState {
+  overflow: hidden;
+  background-color: var(--i484-foot-bg);
+  border-color: var(--i484-stock-line);
+  border-style: dashed;
+  border-width: var(--i484-border-width);
+  border-radius: var(--i484-radius-outer);
+}
+
+.emptyBand {
+  display: grid;
+  grid-template-columns: var(--i484-cell-w-slim) 1fr;
+  height: var(--i484-band-h-slim);
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--i484-stock-muted);
+  background-color: var(--i484-stock-bg);
+  border-bottom: 1px dashed var(--i484-stock-line);
+}
+
+.emptyBandCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px dashed var(--i484-stock-line);
+}
+
+.emptyBandLabel {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  letter-spacing: var(--i484-tracking-wide);
+}
+
+.emptyBody {
   display: flex;
   flex-direction: column;
   gap: var(--i484-space-2);
   align-items: flex-start;
-  padding: var(--i484-space-6);
-  background-color: var(--i484-bg);
-  border-color: var(--i484-border);
-  border-style: dashed;
-  border-width: var(--i484-border-width);
-  border-radius: var(--i484-radius-outer);
+  padding: var(--i484-space-5);
 }
 
 .emptyTitle {
   margin: 0;
   font-size: var(--i484-text-md);
   font-weight: 700;
-  color: var(--i484-ink);
+  color: var(--i484-stock-ink);
 }
 
 .emptyDesc {
   margin: 0;
   font-size: var(--i484-text-sm);
   line-height: 1.6;
-  color: var(--i484-muted);
+  color: var(--i484-stock-muted);
 }
 
 .emptyAction {
   margin-top: var(--i484-space-2);
 }
 
+/* --- Breadcrumb --- */
 .breadcrumb {
   font-size: var(--i484-text-xs);
 }
@@ -195,11 +486,12 @@
   color: var(--i484-ink);
 }
 
+/* --- P3 Table (Pigment Header + Same-Hue 1px Internal Grid) --- */
 .tableWrap {
   width: 100%;
   overflow-x: auto;
-  background-color: var(--i484-bg);
-  border-color: var(--i484-border);
+  background-color: var(--i484-surface);
+  border-color: var(--i484-stock-line);
   border-style: solid;
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-outer);
@@ -214,18 +506,28 @@
 
 .table th,
 .table td {
-  padding: 12px 16px;
+  padding: 11px 14px;
   text-align: left;
-  border-bottom-color: var(--i484-border);
+  border-bottom-color: var(--i484-stock-line);
   border-bottom-style: solid;
   border-bottom-width: var(--i484-border-width);
 }
 
 .table th {
-  font-size: var(--i484-text-xs);
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
   font-weight: 600;
-  color: var(--i484-muted);
-  background-color: var(--i484-surface);
+  color: var(--i484-accent-ink);
+  letter-spacing: var(--i484-tracking-wide);
+  background-color: var(--i484-accent);
+}
+
+.table th + th {
+  border-left: 1px solid var(--i484-band-div);
+}
+
+.table td + td {
+  border-left: 1px solid var(--i484-stock-line);
 }
 
 .table tbody tr {
@@ -233,13 +535,14 @@
 }
 
 .table tbody tr:hover {
-  background-color: var(--i484-surface);
+  background-color: var(--i484-stock-bg);
 }
 
 .table tbody tr:last-child td {
   border-bottom: 0;
 }
 
+/* --- ScrollArea --- */
 .scrollRoot {
   position: relative;
   overflow: hidden;

@@ -7,6 +7,7 @@ import {
 import { useState } from "react";
 import type {
   I484AccentId,
+  I484RadiusPreset,
   I484ThemeId,
   I484TintStrength,
   StatusButtonState,
@@ -20,9 +21,13 @@ import {
   Breadcrumb,
   Button,
   Card,
+  CardBand,
   CardBody,
+  CardDeck,
   CardFooter,
   CardHeader,
+  CardSkeleton,
+  CardSpecFooter,
   Checkbox,
   Combobox,
   CommandPalette,
@@ -64,13 +69,87 @@ const TINT_OPTIONS: Array<{ id: I484TintStrength; label: string }> = [
   { id: "strong", label: "しっかり" },
 ];
 
+const DECK_ITEMS: Array<{
+  accent: I484AccentId;
+  code: string;
+  date: string;
+  desc: string;
+  genre: string;
+  index: string;
+  meta: string;
+  title: string;
+}> = [
+  {
+    index: "01",
+    code: "ART-01",
+    date: "2026.11.28",
+    genre: "記事",
+    accent: "fukamidori",
+    title: "余白と比率だけで情報の優先度を伝える設計",
+    desc: "同じ規格・同じ定位置のまま、色だけでジャンルを直感的に伝える設計ノート。",
+    meta: "12 件",
+  },
+  {
+    index: "02",
+    code: "WRK-02",
+    date: "2026.11.24",
+    genre: "制作",
+    accent: "shu",
+    title: "i484-ui コンポーネント基盤 v0.1",
+    desc: "Webアプリ・コンポーネント基盤・ツールの実装記録と検証メモ。",
+    meta: "08 件",
+  },
+  {
+    index: "03",
+    code: "RSC-03",
+    date: "2026.11.20",
+    genre: "リサーチ",
+    accent: "ai",
+    title: "モダニズム建築と日用品の規格美",
+    desc: "Standard Products の棚や建築図面に共通する「定位置のルール性」の観察メモ。",
+    meta: "42 件",
+  },
+  {
+    index: "04",
+    code: "IDA-04",
+    date: "2026.11.16",
+    genre: "アイデア",
+    accent: "oudo",
+    title: "カードデッキ型ナビゲーションの試作メモ",
+    desc: "同じ規格のカードを色ごとに並列展開し、一目でジャンルを判別する実験案。",
+    meta: "19 件",
+  },
+  {
+    index: "05",
+    code: "FAV-05",
+    date: "2026.11.11",
+    genre: "好きなもの",
+    accent: "enji",
+    title: "日常的に使って気持ちいい道具と本棚",
+    desc: "手触り・比率・過度な主張のなさで選んだ文房具、建築写真集、ガジェットの記録。",
+    meta: "15 件",
+  },
+  {
+    index: "06",
+    code: "DOC-06",
+    date: "2026.11.04",
+    genre: "設計メモ",
+    accent: "seiji",
+    title: "OKLCH color-mix() による色寄せ定数表",
+    desc: "ライト・ペーパー・ダークの3土台で視認性を保ちながら色相を馴染ませる計算式。",
+    meta: "06 件",
+  },
+];
+
 export function PlaygroundApp() {
-  const [theme, setTheme] = useState<I484ThemeId>("high-contrast");
+  const [theme, setTheme] = useState<I484ThemeId>("light");
   const [accent, setAccent] = useState<I484AccentId>("ai");
+  const [selectedCard, setSelectedCard] = useState<string>("03");
   const [tint, setTint] = useState<I484TintStrength>("subtle");
+  const [radius, setRadius] = useState<I484RadiusPreset>("4px");
   const [status, setStatus] = useState<StatusButtonState>("idle");
   const [sliderVal, setSliderVal] = useState(64);
-  const [selectVal, setSelectVal] = useState("high-contrast");
+  const [selectVal, setSelectVal] = useState("light");
   const [comboVal, setComboVal] = useState<string | null>("ai");
   const [page, setPage] = useState(2);
   const [cmdOpen, setCmdOpen] = useState(false);
@@ -105,6 +184,7 @@ export function PlaygroundApp() {
     <I484Provider
       accent={accent}
       className={styles.page}
+      radius={radius}
       theme={theme}
       tint={tint}
     >
@@ -114,15 +194,18 @@ export function PlaygroundApp() {
             <div>
               <h1 className={styles.brandTitle}>i484-ui</h1>
               <p className={styles.brandSub}>
-                化粧を落とした素体の美しさ — {activeThemeDef?.name}（
-                {activeThemeDef?.borderWidth}） × {activeAccentDef?.name}（
-                {activeAccentDef?.hex}）
+                同じ構造に、色で違う顔を — {activeThemeDef?.name} ×{" "}
+                {activeAccentDef?.name}（{activeAccentDef?.hex}）× 角丸 {radius}
               </p>
             </div>
             <div className={styles.badges}>
               <Badge tone="accent">v0.1.0</Badge>
-              <Badge>ゆったり 40px</Badge>
-              <Badge>剛体ピタッと着地</Badge>
+              <Badge dot tone="soft">
+                P3 パッケージ仕様 ({radius})
+              </Badge>
+              <Badge dot tone="soft">
+                15% 色紙 × 5% 下端
+              </Badge>
             </div>
           </div>
 
@@ -137,7 +220,23 @@ export function PlaygroundApp() {
                     size="sm"
                     variant={theme === t.id ? "primary" : "secondary"}
                   >
-                    {t.name} {t.borderWidth === "2px" ? "2px" : ""}
+                    {t.name}
+                  </Button>
+                ))}
+              </div>
+            </div>
+
+            <div className={styles.controlCluster}>
+              <span className={styles.clusterLabel}>角丸</span>
+              <div className={styles.pillRow}>
+                {(["4px", "2px"] as const).map((r) => (
+                  <Button
+                    key={r}
+                    onClick={() => setRadius(r)}
+                    size="sm"
+                    variant={radius === r ? "primary" : "secondary"}
+                  >
+                    {r}
                   </Button>
                 ))}
               </div>
@@ -193,12 +292,70 @@ export function PlaygroundApp() {
           ]}
         />
 
+        {/* Section 00: P3 Package CardDeck (Diagonal Rule + Ink-Wipe Action Cell) */}
+        <section className={styles.section}>
+          <div className={styles.sectionHead}>
+            <h2 className={styles.sectionTitle}>
+              00. P3 パッケージ・カードデッキ（天帯分割 × 15%色紙 ×
+              対角線ルール）
+            </h2>
+            <span className={styles.sectionNote}>
+              ホバーで右下インク幕引き・クリックで左上連番セル選択反転＆全体色同期
+            </span>
+          </div>
+          <CardDeck minCardWidth={300}>
+            {DECK_ITEMS.map((item) => {
+              const isSelected = selectedCard === item.index;
+              return (
+                <Card
+                  accent={item.accent}
+                  interactive
+                  key={item.index}
+                  onClick={() => {
+                    setSelectedCard(item.index);
+                    setAccent(item.accent);
+                    notify(
+                      `「${item.genre}」を選択（左上セル反転＋全体色同期）`
+                    );
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedCard(item.index);
+                      setAccent(item.accent);
+                    }
+                  }}
+                  role="button"
+                  selected={isSelected}
+                  tabIndex={0}
+                  variant="package"
+                >
+                  <CardBand
+                    index={isSelected ? "✓" : item.index}
+                    label={`${item.genre} / ${item.code}`}
+                    meta={item.date}
+                  />
+                  <CardBody>
+                    <h3 className={styles.deckTitle}>{item.title}</h3>
+                    <p className={styles.deckDesc}>{item.desc}</p>
+                  </CardBody>
+                  <CardSpecFooter
+                    action="OPEN →"
+                    meta={`ITEMS: ${item.meta}`}
+                  />
+                </Card>
+              );
+            })}
+          </CardDeck>
+        </section>
+
         {/* Section 1: Signature Actions */}
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>
             01. ボタン &amp; シグネチャーモーション
           </h2>
-          <Card>
+          <Card variant="package">
+            <CardBand index="01" label="ACTIONS / MOTION" meta="40px AIRY" />
             <CardBody>
               <div className={styles.flexRow}>
                 <Button variant="primary">主ボタン</Button>
@@ -248,11 +405,13 @@ export function PlaygroundApp() {
             <Card>
               <CardHeader>
                 <strong>入力フィールド</strong>
-                <Badge>Base UI Field / Select</Badge>
+                <Badge dot tone="soft">
+                  Base UI Field / Select
+                </Badge>
               </CardHeader>
               <CardBody>
                 <Field
-                  description="4px 微角丸・高さ 40px のゆったり骨格"
+                  description="2px 精巧エッジ・高さ 40px のゆったり骨格"
                   label="プロジェクト名"
                 >
                   <Input defaultValue="i484-ui コンポーネント基盤" />
@@ -261,13 +420,9 @@ export function PlaygroundApp() {
                   <Select
                     onValueChange={setSelectVal}
                     options={[
-                      { value: "kinari", label: "生成り・紙（1px）" },
-                      { value: "pure-white", label: "純白（1px）" },
-                      {
-                        value: "high-contrast",
-                        label: "ハイコントラスト（2px）",
-                      },
-                      { value: "dark-sumi", label: "ダーク墨（1px）" },
+                      { value: "light", label: "ライト（無彩色）" },
+                      { value: "paper", label: "ペーパー（生成り）" },
+                      { value: "dark", label: "ダーク（墨）" },
                     ]}
                     value={selectVal}
                   />
@@ -488,8 +643,26 @@ export function PlaygroundApp() {
         {/* Section 4: Data Display */}
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>
-            04. テーブル・スクロール・スケルトン・空状態
+            04. テーブル・P3 スケルトン・空状態
           </h2>
+          <CardDeck minCardWidth={300}>
+            <CardSkeleton accent={accent} />
+            <EmptyState
+              accent={accent}
+              action={
+                <Button
+                  onClick={() => notify("新規リファレンス追加")}
+                  size="sm"
+                  variant="primary"
+                >
+                  新規登録
+                </Button>
+              }
+              bandLabel="EMPTY / 00"
+              description="同じ P3 パッケージ骨格の点線カードで、0件画面でも世界観を保ちます。"
+              title="まだエントリがありません"
+            />
+          </CardDeck>
           <div className={styles.twoCol}>
             <Table>
               <thead>
@@ -588,7 +761,7 @@ export function PlaygroundApp() {
                       確認
                     </Button>
                   }
-                  description="シトロン等の高明度差し色時は自動でコントラスト抑制が働きます。"
+                  description="黄蘗等の高明度差し色時は自動でコントラスト抑制が働きます。"
                   title="高明度アクセントの注意"
                   tone="warning"
                 />
@@ -664,7 +837,7 @@ export function PlaygroundApp() {
           ...I484_THEMES.map((t) => ({
             id: `theme-${t.id}`,
             group: "土台",
-            label: `${t.name}（${t.borderWidth}）に切替`,
+            label: `${t.name}に切替`,
             keywords: t.id,
             onSelect: () => {
               setTheme(t.id);

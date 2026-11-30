@@ -1,15 +1,18 @@
 # @ishibashi/i484-ui
 
-化粧を落とした素体の美しさ。マットな質感、キレのある線、揃った矩形骨格、そして剛体レール＋ポンッ出現の2系統モーションでつくる個人用デザインシステム＆UIコンポーネントライブラリです。
+**「意味のない装飾はノイズ」「定位置のルール性」「色＝意味・ジャンルの伝達」「カードデッキのような並列のワクワク」** を軸にした個人用デザインシステム＆UIコンポーネントライブラリです。
 
 ## 特徴
 
 - **2層構造**
   - **`@ishibashi/i484-ui/tokens.css`**：フレームワーク非依存の純 CSS トークン。Astro / 素の HTML / Vue など React 以外の案件でもそのまま利用可能。
   - **`@ishibashi/i484-ui`**：React 19 + TypeScript + CSS Modules によるコンポーネント集（`@base-ui/react`・`motion`・`@remixicon/react` を内包）。
-- **4土台 × 実用12色マット顔料 × OKLCH 色寄せ**
-  - 土台：`kinari`（生成り・紙 1px）/ `pure-white`（純白 1px）/ `high-contrast`（ハイコントラスト 2px）/ `dark-sumi`（ダーク墨 1px）
-  - 差し色：実用12色プリセット（`shu`, `enji`, `terracotta`, `oudo`, `citron`, `wakakusa`, `fukamidori`, `seiji`, `asagi`, `ai`, `fujizumi`, `haicha`）または任意 `#RRGGBB`（高明度時は自動でコントラスト抑制）
+- **3土台 × 実用12色和顔料 × P3 パッケージ仕様（OKLCH 15% 色紙 × 5% 2段面フッター）**
+  - 土台：`light`（ライト・無彩色）/ `paper`（ペーパー・生成り）/ `dark`（ダーク・墨）
+  - 差し色：和顔料12色（`shu` 朱, `enji` 臙脂, `kaki` 柿, `oudo` 黄土, `kihada` 黄蘗, `wakakusa` 若草, `fukamidori` 深緑, `seiji` 青磁, `asagi` 浅葱, `ai` 藍, `fujizumi` 藤墨, `haicha` 灰茶）または任意 `#RRGGBB`（高明度時は自動でコントラスト抑制）
+  - **P3 パッケージカード（`Card variant="package"`）**：`44px` 天帯分割（`48px` 左連番セル | ジャンル・メタ）＋ `15%` OKLCH 色紙本文＋同色相 `1px` 図面罫線＋ `5%` 明度抜き 2 段面フッター（`CardSpecFooter`）
+  - **対角線ルール＆インク幕引き**：ホバーで右下 `OPEN →` セルが `clip-path` インク幕引き反転、選択中（`selected`）は左上連番セルが黒塗り反転。写真枠（`CardMedia`）は無彩色マット抜き・ホバー無ズームで情報ファーストを徹底。
+  - **P3 統一骨格**：`CardSkeleton` / `EmptyState` / `Alert`（左 `36px` 顔料セル）/ `Table`（天塗りヘッダー＋内罫線）/ `Dialog` & `AlertDialog`（天帯分割＋色紙本文＋2段面フッター）まで一本の文法で統一。
   - 色寄せ：`none` / `subtle` / `strong`（`color-mix(in oklch, ...)`）
 - **骨格・書体・アイコン**
   - 密度：ゆったり（標準高さ `40px` / 小 `32px` / 大 `46px`、カード余白 `20px`）
@@ -39,7 +42,7 @@ import { Button, Card, CardBody, I484Provider } from "@ishibashi/i484-ui";
 
 export function App() {
   return (
-    <I484Provider theme="high-contrast" accent="ai" tint="subtle">
+    <I484Provider theme="light" accent="ai" tint="subtle">
       <Card>
         <CardBody>
           <Button variant="primary">保存する</Button>
@@ -54,7 +57,7 @@ export function App() {
 ### 2. 非 React プロジェクトでの利用（`tokens.css` 単体）
 
 ```html
-<html data-i484-theme="high-contrast" data-i484-accent="ai" data-i484-tint="subtle">
+<html data-i484-theme="light" data-i484-accent="ai" data-i484-tint="subtle">
   <head>
     <link rel="stylesheet" href="node_modules/@ishibashi/i484-ui/dist/tokens.css" />
   </head>

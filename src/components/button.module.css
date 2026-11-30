@@ -82,13 +82,14 @@
 
 .secondary {
   color: var(--i484-ink);
-  background-color: var(--i484-bg);
+  background-color: var(--i484-surface);
   border-color: var(--i484-border);
 }
 
 .secondary:hover:not(:disabled) {
-  background-color: var(--i484-surface);
-  border-color: var(--i484-ink);
+  color: var(--i484-accent-deep);
+  background-color: var(--i484-accent-tint);
+  border-color: var(--i484-accent-mid);
 }
 
 .ghost {
@@ -98,7 +99,8 @@
 }
 
 .ghost:hover:not(:disabled) {
-  background-color: var(--i484-surface);
+  color: var(--i484-accent-deep);
+  background-color: var(--i484-accent-tint);
 }
 
 .danger {
@@ -116,8 +118,9 @@
 .inkWipe {
   overflow: hidden;
   color: var(--i484-ink);
-  background-color: var(--i484-bg);
-  border-color: var(--i484-ink);
+  background-color: var(--i484-surface);
+  border-color: var(--i484-border-strong);
+  border-width: var(--i484-border-strong-width);
 }
 
 .inkWipeBase {

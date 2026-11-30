@@ -37,11 +37,11 @@
 }
 
 .tabBtn:hover {
-  color: var(--i484-ink);
+  color: var(--i484-accent-deep);
 }
 
 .tabBtn[data-active] {
-  color: var(--i484-bg);
+  color: var(--i484-accent-ink);
 }
 
 .tabBtn:focus-visible {
@@ -53,7 +53,7 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-color: var(--i484-ink);
+  background-color: var(--i484-accent);
   border-radius: var(--i484-radius-inner);
 }
 
@@ -109,7 +109,7 @@
 }
 
 .accTrigger:hover {
-  background-color: var(--i484-surface);
+  background-color: var(--i484-accent-tint);
 }
 
 .accTrigger:focus-visible {
@@ -120,10 +120,13 @@
 .accChevron {
   flex-shrink: 0;
   color: var(--i484-muted);
-  transition: transform var(--i484-dur-base) var(--i484-ease);
+  transition:
+    transform var(--i484-dur-base) var(--i484-ease),
+    color var(--i484-dur-fast) ease;
 }
 
 .accTrigger[data-panel-open] .accChevron {
+  color: var(--i484-accent);
   transform: rotate(180deg);
 }
 
@@ -175,8 +178,8 @@
   width: 100%;
   height: 8px;
   overflow: hidden;
-  background-color: var(--i484-surface);
-  border-color: var(--i484-border);
+  background-color: var(--i484-accent-soft);
+  border-color: transparent;
   border-style: solid;
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-inner);

@@ -1,11 +1,10 @@
-/* --- Alert / Callout (bg separation + uniform border + 24px solid inverted stamp) --- */
+/* --- Alert / Callout (P3 full-height 36px pigment cell + clean surface body + same-hue 1px line) --- */
 .alert {
-  display: flex;
-  gap: var(--i484-space-3);
-  align-items: flex-start;
-  padding: 14px 16px;
-  background-color: var(--i484-bg);
-  border-color: var(--i484-border);
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  overflow: hidden;
+  background-color: var(--i484-surface);
+  border-color: var(--i484-stock-line);
   border-style: solid;
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-outer);
@@ -13,13 +12,10 @@
 
 .alertStamp {
   display: inline-flex;
-  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
-  margin-top: 1px;
-  border-radius: var(--i484-radius-inner);
+  width: 36px;
+  min-height: 36px;
 }
 
 .alertStamp_neutral {
@@ -53,6 +49,7 @@
   flex-direction: column;
   gap: 4px;
   min-width: 0;
+  padding: 13px 16px;
 }
 
 .alertTitle {
@@ -103,9 +100,9 @@
   overflow: hidden;
   font-family: var(--i484-font-mono);
   font-weight: 700;
-  color: var(--i484-ink);
-  background-color: var(--i484-surface);
-  border-color: var(--i484-border);
+  color: var(--i484-accent-deep);
+  background-color: var(--i484-accent-soft);
+  border-color: transparent;
   border-style: solid;
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-outer);
@@ -218,7 +215,9 @@
 }
 
 .pageBtn:hover:not(:disabled) {
-  border-color: var(--i484-ink);
+  color: var(--i484-accent-deep);
+  background-color: var(--i484-accent-tint);
+  border-color: var(--i484-accent-mid);
 }
 
 .pageBtn:active:not(:disabled) {
@@ -226,9 +225,9 @@
 }
 
 .pageBtnActive {
-  color: var(--i484-bg);
-  background-color: var(--i484-ink);
-  border-color: var(--i484-ink);
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  border-color: var(--i484-accent);
 }
 
 /* --- Combobox --- */
@@ -256,7 +255,9 @@
 }
 
 .comboInput:focus {
+  background-color: var(--i484-surface);
   border-color: var(--i484-accent);
+  box-shadow: 0 0 0 2px var(--i484-accent-soft);
 }
 
 .comboTrigger {
@@ -280,10 +281,12 @@
   max-height: 240px;
   padding: 6px;
   overflow-y: auto;
-  background-color: var(--i484-bg);
-  border-color: var(--i484-border);
+  background-color: var(--i484-foot-bg);
+  border-color: var(--i484-stock-line-strong);
   border-style: solid;
   border-width: var(--i484-border-width);
+  border-top-color: var(--i484-accent);
+  border-top-width: 3px;
   border-radius: var(--i484-radius-outer);
   box-shadow: var(--i484-overlay-shadow);
   transform: translateY(0) scale(1);
@@ -326,7 +329,8 @@
 }
 
 .comboItem[data-highlighted] {
-  background-color: var(--i484-surface);
+  color: var(--i484-accent-deep);
+  background-color: var(--i484-accent-soft);
 }
 
 .comboCheck {
@@ -358,10 +362,12 @@
   width: min(540px, calc(100vw - 32px));
   overflow: hidden;
   color: var(--i484-ink);
-  background-color: var(--i484-bg);
-  border-color: var(--i484-border);
+  background-color: var(--i484-surface);
+  border-color: var(--i484-stock-line-strong);
   border-style: solid;
   border-width: var(--i484-border-width);
+  border-top-color: var(--i484-accent);
+  border-top-width: 3px;
   border-radius: var(--i484-radius-outer);
   box-shadow: var(--i484-overlay-shadow);
   transform: translateX(-50%);
@@ -427,13 +433,13 @@
 }
 
 .cmdItemActive {
-  color: var(--i484-bg);
-  background-color: var(--i484-ink);
+  color: var(--i484-accent-deep);
+  background-color: var(--i484-accent-soft);
 }
 
 .cmdItemActive .cmdGroup {
-  color: var(--i484-bg);
-  opacity: 0.7;
+  color: var(--i484-accent-deep);
+  opacity: 0.78;
 }
 
 .cmdItemMain {

@@ -1,7 +1,7 @@
 /* ============================================================================
- * i484-ui / tokens.css (Framework-Agnostic Design Tokens)
+ * i484-ui / tokens.css (Framework-Agnostic Design Tokens — P3 Package Spec)
  * Usage (any stack):
- *   <html data-i484-theme="high-contrast" data-i484-accent="ai" data-i484-tint="subtle">
+ *   <html data-i484-theme="light" data-i484-accent="ai" data-i484-tint="subtle">
  * ============================================================================ */
 
 :root {
@@ -18,6 +18,8 @@
   --i484-text-lg: 1rem;
   --i484-text-xl: 1.25rem;
   --i484-text-2xl: 1.5rem;
+  --i484-tracking-tight: -0.02em;
+  --i484-tracking-wide: 0.04em;
 
   /* --- Spacing (4px base) --- */
   --i484-space-1: 4px;
@@ -28,13 +30,18 @@
   --i484-space-6: 24px;
   --i484-space-8: 32px;
 
-  /* --- Density: Airy (ゆったり) --- */
+  /* --- Density & P3 Package Module Ratios --- */
   --i484-ctrl-h-sm: 32px;
   --i484-ctrl-h-md: 40px;
   --i484-ctrl-h-lg: 46px;
   --i484-card-pad: 20px;
+  --i484-band-h: 44px;
+  --i484-band-h-slim: 36px;
+  --i484-cell-w: 48px;
+  --i484-cell-w-slim: 40px;
+  --i484-foot-h: 38px;
 
-  /* --- Shape: Micro-radius (微角丸) --- */
+  /* --- Shape: Crisp Package Radius (4px outer / 2px inner) --- */
   --i484-radius-none: 0px;
   --i484-radius-inner: 2px;
   --i484-radius-outer: 4px;
@@ -52,32 +59,34 @@
   --i484-dur-fade: 80ms;
   --i484-press-y: 1px;
 
-  /* --- Semantic status colors (from Practical 12 matte palette) --- */
-  --i484-success: #2f684e;
-  --i484-warning: #c5892b;
-  --i484-danger: #c84b3c;
+  /* --- Semantic status colors (from Clarified 12 Matte Pigments) --- */
+  --i484-success: #22734e;
+  --i484-warning: #d6941e;
+  --i484-danger: #d64937;
   --i484-status-ink: #ffffff;
 }
 
 :root,
 [data-i484-theme] {
-  /* --- Default Base Theme: kinari (生成り・紙) --- */
-  --i484-base-bg: #f7f6f2;
-  --i484-base-surface: #efede7;
-  --i484-base-border: #d4d2cc;
-  --i484-base-muted: #5a5955;
-  --i484-base-ink: #161616;
+  /* --- Default Base Theme: light (ライト) --- */
+  --i484-base-bg: #f5f5f5;
+  --i484-base-surface: #ffffff;
+  --i484-base-border: #e2e2e0;
+  --i484-base-border-strong: #121212;
+  --i484-base-muted: #595959;
+  --i484-base-ink: #121212;
   --i484-border-width: 1px;
-  --i484-overlay-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  --i484-backdrop: rgba(16, 16, 15, 0.36);
+  --i484-border-strong-width: 2px;
+  --i484-overlay-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  --i484-backdrop: rgba(16, 16, 15, 0.38);
 
-  /* --- Default Accent: shu (朱) --- */
-  --i484-accent: #c84b3c;
+  /* --- Default Accent: ai (藍) --- */
+  --i484-accent: #255091;
   --i484-accent-ink: #ffffff;
 
   /* --- Default Tint Weights (Light Subtle) --- */
   --i484-tint-bg: 3%;
-  --i484-tint-surface: 6.5%;
+  --i484-tint-surface: 1.5%;
   --i484-tint-border: 14%;
   --i484-tint-muted: 18%;
   --i484-tint-ink: 16%;
@@ -98,6 +107,11 @@
     var(--i484-base-border),
     var(--i484-accent) var(--i484-tint-border)
   );
+  --i484-border-strong: color-mix(
+    in oklch,
+    var(--i484-base-border-strong),
+    var(--i484-accent) var(--i484-tint-ink)
+  );
   --i484-muted: color-mix(
     in oklch,
     var(--i484-base-muted),
@@ -108,121 +122,241 @@
     var(--i484-base-ink),
     var(--i484-accent) var(--i484-tint-ink)
   );
+
+  /* --- P3 Stock & 5-Step Accent Scale Parameters (Light / Paper) --- */
+  --i484-stock-pct: 15%;
+  --i484-stock-hover-pct: 22%;
+  --i484-foot-pct: 5%;
+  --i484-stock-line-pct: 22%;
+  --i484-stock-ink-mix: 32%;
+  --i484-stock-ink-base: var(--i484-base-ink);
+  --i484-stock-muted-base: var(--i484-base-muted);
+  --i484-stock-strong-mix: 56%;
+  --i484-stock-strong-target: var(--i484-base-ink);
+  --i484-cell-mix: 82%;
+
+  --i484-accent-tint-pct: 7%;
+  --i484-accent-soft-pct: 15%;
+  --i484-accent-mid-pct: 36%;
+  --i484-accent-deep-mix: 32%;
+  --i484-accent-deep-target: var(--i484-base-ink);
+}
+
+/* Compute P3 stock, diagram lines & 5-step accent scale from pure base tokens so local [data-i484-accent] never cross-contaminates hues */
+:root,
+[data-i484-theme],
+[data-i484-accent] {
+  --i484-stock-bg: color-mix(
+    in oklch,
+    var(--i484-base-surface),
+    var(--i484-accent) var(--i484-stock-pct)
+  );
+  --i484-stock-hover: color-mix(
+    in oklch,
+    var(--i484-base-surface),
+    var(--i484-accent) var(--i484-stock-hover-pct)
+  );
+  --i484-foot-bg: color-mix(
+    in oklch,
+    var(--i484-base-surface),
+    var(--i484-accent) var(--i484-foot-pct)
+  );
+  --i484-stock-ink: color-mix(
+    in oklch,
+    var(--i484-stock-ink-base),
+    var(--i484-accent) var(--i484-stock-ink-mix)
+  );
+  --i484-stock-muted: color-mix(
+    in oklch,
+    var(--i484-stock-muted-base),
+    var(--i484-accent) var(--i484-stock-ink-mix)
+  );
+  --i484-stock-line: color-mix(
+    in oklch,
+    var(--i484-accent) var(--i484-stock-line-pct),
+    var(--i484-base-border)
+  );
+  --i484-stock-line-strong: color-mix(
+    in oklch,
+    var(--i484-accent) var(--i484-stock-strong-mix),
+    var(--i484-stock-strong-target)
+  );
+  --i484-cell-bg: color-mix(
+    in oklch,
+    var(--i484-accent) var(--i484-cell-mix),
+    #000000
+  );
+  --i484-band-div: color-mix(in srgb, var(--i484-accent-ink) 24%, transparent);
+
+  --i484-accent-tint: color-mix(
+    in oklch,
+    var(--i484-base-surface),
+    var(--i484-accent) var(--i484-accent-tint-pct)
+  );
+  --i484-accent-soft: color-mix(
+    in oklch,
+    var(--i484-base-surface),
+    var(--i484-accent) var(--i484-accent-soft-pct)
+  );
+  --i484-accent-mid: color-mix(
+    in oklch,
+    var(--i484-base-surface),
+    var(--i484-accent) var(--i484-accent-mid-pct)
+  );
+  --i484-accent-deep: color-mix(
+    in oklch,
+    var(--i484-accent),
+    var(--i484-accent-deep-target) var(--i484-accent-deep-mix)
+  );
 }
 
 /* ============================================================================
- * Base Themes (4 presets)
+ * Base Themes (3 presets: light / paper / dark)
  * ============================================================================ */
 
-[data-i484-theme="kinari"] {
-  --i484-base-bg: #f7f6f2;
-  --i484-base-surface: #efede7;
-  --i484-base-border: #d4d2cc;
-  --i484-base-muted: #5a5955;
-  --i484-base-ink: #161616;
-  --i484-border-width: 1px;
-  --i484-overlay-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  color-scheme: light;
-}
-
-[data-i484-theme="pure-white"] {
-  --i484-base-bg: #ffffff;
-  --i484-base-surface: #f4f4f2;
-  --i484-base-border: #d8d8d4;
-  --i484-base-muted: #5e5e5c;
-  --i484-base-ink: #111111;
-  --i484-border-width: 1px;
-  --i484-overlay-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  color-scheme: light;
-}
-
-[data-i484-theme="high-contrast"] {
-  --i484-base-bg: #ffffff;
-  --i484-base-surface: #f5f5f5;
-  --i484-base-border: #121212;
+[data-i484-theme="light"] {
+  --i484-base-bg: #f5f5f5;
+  --i484-base-surface: #ffffff;
+  --i484-base-border: #e2e2e0;
+  --i484-base-border-strong: #121212;
   --i484-base-muted: #595959;
   --i484-base-ink: #121212;
-  --i484-border-width: 2px;
-  --i484-overlay-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  --i484-overlay-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
   color-scheme: light;
 }
 
-[data-i484-theme="dark-sumi"] {
+[data-i484-theme="paper"] {
+  --i484-base-bg: #efe9dc;
+  --i484-base-surface: #faf6ee;
+  --i484-base-border: #d8cfc0;
+  --i484-base-border-strong: #231f1a;
+  --i484-base-muted: #665e52;
+  --i484-base-ink: #231f1a;
+  --i484-overlay-shadow: 0 12px 32px rgba(35, 31, 26, 0.12);
+  /* Preserve cohesive paper warmth across bg and card surface */
+  --i484-tint-bg: 0.6%;
+  --i484-tint-surface: 0%;
+  --i484-tint-border: 6%;
+  --i484-tint-muted: 8%;
+  --i484-tint-ink: 6%;
+  color-scheme: light;
+}
+
+[data-i484-theme="dark"] {
   --i484-base-bg: #141413;
   --i484-base-surface: #1e1e1c;
-  --i484-base-border: #343430;
+  --i484-base-border: #2c2c28;
+  --i484-base-border-strong: #f2f1ec;
   --i484-base-muted: #9e9d96;
   --i484-base-ink: #f2f1ec;
-  --i484-border-width: 1px;
-  --i484-overlay-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
-  --i484-backdrop: rgba(0, 0, 0, 0.56);
+  --i484-overlay-shadow: 0 16px 40px rgba(0, 0, 0, 0.52);
+  --i484-backdrop: rgba(0, 0, 0, 0.58);
   --i484-tint-bg: 4.5%;
   --i484-tint-surface: 8%;
   --i484-tint-border: 20%;
   --i484-tint-muted: 14%;
   --i484-tint-ink: 5%;
+  --i484-stock-pct: 20%;
+  --i484-stock-hover-pct: 27%;
+  --i484-foot-pct: 10%;
+  --i484-stock-line-pct: 32%;
+  --i484-stock-ink-mix: 18%;
+  --i484-stock-ink-base: #ffffff;
+  --i484-stock-muted-base: #d4d3ce;
+  --i484-stock-strong-mix: 68%;
+  --i484-stock-strong-target: #ffffff;
+  --i484-cell-mix: 76%;
+  --i484-accent-tint-pct: 12%;
+  --i484-accent-soft-pct: 22%;
+  --i484-accent-mid-pct: 48%;
+  --i484-accent-deep-mix: 44%;
+  --i484-accent-deep-target: #ffffff;
   color-scheme: dark;
 }
 
+/* Ensure dark-theme local [data-i484-accent] scopes inherit dark P3 stock math */
+[data-i484-theme="dark"] [data-i484-accent] {
+  --i484-stock-pct: 20%;
+  --i484-stock-hover-pct: 27%;
+  --i484-foot-pct: 10%;
+  --i484-stock-line-pct: 32%;
+  --i484-stock-ink-mix: 18%;
+  --i484-stock-ink-base: #ffffff;
+  --i484-stock-muted-base: #d4d3ce;
+  --i484-stock-strong-mix: 68%;
+  --i484-stock-strong-target: #ffffff;
+  --i484-cell-mix: 76%;
+  --i484-accent-tint-pct: 12%;
+  --i484-accent-soft-pct: 22%;
+  --i484-accent-mid-pct: 48%;
+  --i484-accent-deep-mix: 44%;
+  --i484-accent-deep-target: #ffffff;
+}
+
 /* ============================================================================
- * Practical 12 Matte Accents
+ * Practical 12 Matte Pigments (Clarified Japanese & Architectural Pigments)
  * ============================================================================ */
 
 [data-i484-accent="shu"] {
-  --i484-accent: #c84b3c;
+  --i484-accent: #d64937;
   --i484-accent-ink: #ffffff;
 }
 [data-i484-accent="enji"] {
-  --i484-accent: #9e3b4a;
+  --i484-accent: #b0334b;
   --i484-accent-ink: #ffffff;
 }
-[data-i484-accent="terracotta"] {
-  --i484-accent: #b96444;
+[data-i484-accent="kaki"] {
+  --i484-accent: #c9643b;
   --i484-accent-ink: #ffffff;
 }
 [data-i484-accent="oudo"] {
-  --i484-accent: #c5892b;
+  --i484-accent: #d6941e;
   --i484-accent-ink: #ffffff;
 }
-[data-i484-accent="citron"] {
-  --i484-accent: #d6dc28;
+[data-i484-accent="kihada"] {
+  --i484-accent: #dfdf24;
   --i484-accent-ink: #161616;
 }
 [data-i484-accent="wakakusa"] {
-  --i484-accent: #6f8f4a;
+  --i484-accent: #6b9938;
   --i484-accent-ink: #ffffff;
 }
 [data-i484-accent="fukamidori"] {
-  --i484-accent: #2f684e;
+  --i484-accent: #22734e;
   --i484-accent-ink: #ffffff;
 }
 [data-i484-accent="seiji"] {
-  --i484-accent: #3a7a7c;
+  --i484-accent: #288588;
   --i484-accent-ink: #ffffff;
 }
 [data-i484-accent="asagi"] {
-  --i484-accent: #3b6e8c;
+  --i484-accent: #2c749e;
   --i484-accent-ink: #ffffff;
 }
 [data-i484-accent="ai"] {
-  --i484-accent: #2b4c7e;
+  --i484-accent: #255091;
   --i484-accent-ink: #ffffff;
 }
 [data-i484-accent="fujizumi"] {
-  --i484-accent: #5c5478;
+  --i484-accent: #5f518a;
   --i484-accent-ink: #ffffff;
 }
 [data-i484-accent="haicha"] {
-  --i484-accent: #6e655b;
+  --i484-accent: #6b6054;
   --i484-accent-ink: #ffffff;
 }
 
-/* High-lightness light-mode suppression (e.g. citron) */
-[data-i484-accent="citron"]:not([data-i484-theme="dark-sumi"]),
-[data-i484-high-lightness="true"]:not([data-i484-theme="dark-sumi"]) {
+/* High-lightness light-mode suppression (e.g. kihada) */
+[data-i484-accent="kihada"]:not([data-i484-theme="dark"]),
+[data-i484-high-lightness="true"]:not([data-i484-theme="dark"]) {
   --i484-tint-border: 10%;
   --i484-tint-muted: 8%;
   --i484-tint-ink: 5%;
+  --i484-stock-ink-mix: 16%;
+  --i484-cell-mix: 88%;
+  --i484-accent-tint-pct: 12%;
+  --i484-accent-soft-pct: 24%;
+  --i484-accent-deep-mix: 64%;
 }
 
 /* ============================================================================
@@ -245,7 +379,7 @@
   --i484-tint-ink: 28.8%;
 }
 
-[data-i484-theme="dark-sumi"][data-i484-tint="strong"] {
+[data-i484-theme="dark"][data-i484-tint="strong"] {
   --i484-tint-bg: 8.1%;
   --i484-tint-surface: 14.4%;
   --i484-tint-border: 36%;
@@ -253,15 +387,26 @@
   --i484-tint-ink: 9%;
 }
 
-[data-i484-accent="citron"][data-i484-tint="strong"]:not(
-  [data-i484-theme="dark-sumi"]
+[data-i484-accent="kihada"][data-i484-tint="strong"]:not(
+  [data-i484-theme="dark"]
 ),
 [data-i484-high-lightness="true"][data-i484-tint="strong"]:not(
-  [data-i484-theme="dark-sumi"]
+  [data-i484-theme="dark"]
 ) {
   --i484-tint-border: 18%;
   --i484-tint-muted: 14.4%;
   --i484-tint-ink: 9%;
+}
+
+/* --- Radius Presets (4px default / 2px sharp) --- */
+[data-i484-radius="4px"] {
+  --i484-radius-inner: 2px;
+  --i484-radius-outer: 4px;
+}
+
+[data-i484-radius="2px"] {
+  --i484-radius-inner: 1px;
+  --i484-radius-outer: 2px;
 }
 
 /* ============================================================================

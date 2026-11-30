@@ -9,11 +9,13 @@ import type { ReactElement, ReactNode } from "react";
 import { useId, useState } from "react";
 import { I484_SPRING } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
-import { Button, IconButton } from "./button.tsx";
+import { Button } from "./button.tsx";
 import styles from "./overlays.module.css";
 
-/* --- Dialog (Base UI) --- */
+/* --- Dialog (Base UI + P3 Two-Tone Package Header & Stock Body) --- */
 export interface DialogProps {
+  /** Optional 2-char left index cell code in the 44px top band (default: "DL") */
+  bandCode?: string;
   children: ReactNode;
   description?: string;
   footer?: ReactNode;
@@ -27,6 +29,7 @@ export function Dialog({
   trigger,
   open,
   onOpenChange,
+  bandCode = "DL",
   title,
   description,
   children,
@@ -38,24 +41,35 @@ export function Dialog({
       <BaseDialog.Portal>
         <BaseDialog.Backdrop className={styles.backdrop} />
         <BaseDialog.Popup className={styles.dialogPopup}>
-          <div className={styles.dialogHeader}>
-            <BaseDialog.Title className={styles.dialogTitle}>
-              {title}
-            </BaseDialog.Title>
-            <BaseDialog.Close
-              render={
-                <IconButton aria-label="閉じる" size="sm" variant="ghost">
-                  <RiCloseLine aria-hidden="true" size={16} />
-                </IconButton>
-              }
-            />
+          <div className={styles.dialogBand}>
+            <span aria-hidden="true" className={styles.dialogBandCell}>
+              {bandCode}
+            </span>
+            <div className={styles.dialogBandMain}>
+              <BaseDialog.Title className={styles.dialogTitle}>
+                {title}
+              </BaseDialog.Title>
+              <BaseDialog.Close
+                render={
+                  <button
+                    aria-label="閉じる"
+                    className={styles.dialogCloseBtn}
+                    type="button"
+                  >
+                    <RiCloseLine aria-hidden="true" size={16} />
+                  </button>
+                }
+              />
+            </div>
           </div>
-          {description ? (
-            <BaseDialog.Description className={styles.dialogDesc}>
-              {description}
-            </BaseDialog.Description>
-          ) : null}
-          <div className={styles.dialogBody}>{children}</div>
+          <div className={styles.dialogMain}>
+            {description ? (
+              <BaseDialog.Description className={styles.dialogDesc}>
+                {description}
+              </BaseDialog.Description>
+            ) : null}
+            <div className={styles.dialogBody}>{children}</div>
+          </div>
           {footer ? <div className={styles.dialogFooter}>{footer}</div> : null}
         </BaseDialog.Popup>
       </BaseDialog.Portal>
@@ -63,7 +77,7 @@ export function Dialog({
   );
 }
 
-/* --- AlertDialog (Base UI) --- */
+/* --- AlertDialog (Base UI + P3 Danger Band) --- */
 export interface AlertDialogProps {
   cancelLabel?: string;
   confirmLabel?: string;
@@ -86,13 +100,25 @@ export function AlertDialog({
       <BaseAlertDialog.Trigger render={trigger} />
       <BaseAlertDialog.Portal>
         <BaseAlertDialog.Backdrop className={styles.backdrop} />
-        <BaseAlertDialog.Popup className={styles.dialogPopup}>
-          <BaseAlertDialog.Title className={styles.dialogTitle}>
-            {title}
-          </BaseAlertDialog.Title>
-          <BaseAlertDialog.Description className={styles.dialogDesc}>
-            {description}
-          </BaseAlertDialog.Description>
+        <BaseAlertDialog.Popup
+          className={styles.dialogPopup}
+          data-i484-accent="shu"
+        >
+          <div className={styles.dialogBand}>
+            <span aria-hidden="true" className={styles.dialogBandCell}>
+              !
+            </span>
+            <div className={styles.dialogBandMain}>
+              <BaseAlertDialog.Title className={styles.dialogTitle}>
+                {title}
+              </BaseAlertDialog.Title>
+            </div>
+          </div>
+          <div className={styles.dialogMain}>
+            <BaseAlertDialog.Description className={styles.dialogDesc}>
+              {description}
+            </BaseAlertDialog.Description>
+          </div>
           <div className={styles.dialogFooter}>
             <BaseAlertDialog.Close
               render={<Button variant="secondary">{cancelLabel}</Button>}
@@ -111,8 +137,10 @@ export function AlertDialog({
   );
 }
 
-/* --- Drawer (Base UI Dialog styled as right-edge slide panel) --- */
+/* --- Drawer (Base UI Dialog styled as P3 right-edge slide panel) --- */
 export interface DrawerProps {
+  /** Optional 2-char left index cell code in the 44px top band (default: "DR") */
+  bandCode?: string;
   children: ReactNode;
   footer?: ReactNode;
   onOpenChange?: (open: boolean) => void;
@@ -125,6 +153,7 @@ export function Drawer({
   trigger,
   open,
   onOpenChange,
+  bandCode = "DR",
   title,
   children,
   footer,
@@ -135,17 +164,26 @@ export function Drawer({
       <BaseDialog.Portal>
         <BaseDialog.Backdrop className={styles.backdrop} />
         <BaseDialog.Popup className={styles.drawerPopup}>
-          <div className={styles.dialogHeader}>
-            <BaseDialog.Title className={styles.dialogTitle}>
-              {title}
-            </BaseDialog.Title>
-            <BaseDialog.Close
-              render={
-                <IconButton aria-label="閉じる" size="sm" variant="ghost">
-                  <RiCloseLine aria-hidden="true" size={16} />
-                </IconButton>
-              }
-            />
+          <div className={styles.dialogBand}>
+            <span aria-hidden="true" className={styles.dialogBandCell}>
+              {bandCode}
+            </span>
+            <div className={styles.dialogBandMain}>
+              <BaseDialog.Title className={styles.dialogTitle}>
+                {title}
+              </BaseDialog.Title>
+              <BaseDialog.Close
+                render={
+                  <button
+                    aria-label="閉じる"
+                    className={styles.dialogCloseBtn}
+                    type="button"
+                  >
+                    <RiCloseLine aria-hidden="true" size={16} />
+                  </button>
+                }
+              />
+            </div>
           </div>
           <div className={styles.drawerBody}>{children}</div>
           {footer ? <div className={styles.dialogFooter}>{footer}</div> : null}
@@ -155,7 +193,7 @@ export function Drawer({
   );
 }
 
-/* --- Popover (Base UI) --- */
+/* --- Popover (Base UI + P3 slim header band when titled) --- */
 export interface PopoverProps {
   children: ReactNode;
   title?: string;
@@ -170,11 +208,13 @@ export function Popover({ trigger, title, children }: PopoverProps) {
         <BasePopover.Positioner sideOffset={8}>
           <BasePopover.Popup className={styles.popoverPopup}>
             {title ? (
-              <BasePopover.Title className={styles.popoverTitle}>
-                {title}
-              </BasePopover.Title>
+              <div className={styles.popoverBand}>
+                <BasePopover.Title className={styles.popoverTitle}>
+                  {title}
+                </BasePopover.Title>
+              </div>
             ) : null}
-            {children}
+            <div className={styles.popoverBody}>{children}</div>
           </BasePopover.Popup>
         </BasePopover.Positioner>
       </BasePopover.Portal>
