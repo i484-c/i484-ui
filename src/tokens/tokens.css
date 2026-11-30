@@ -322,7 +322,7 @@
  * ============================================================================ */
 
 [data-i484-accent="shu"] {
-  --i484-accent: #d64937;
+  --i484-accent: #c23b2b;
   --i484-accent-ink: #ffffff;
 }
 [data-i484-accent="enji"] {
@@ -335,7 +335,9 @@
 }
 [data-i484-accent="oudo"] {
   --i484-accent: #d6941e;
-  --i484-accent-ink: #ffffff;
+  --i484-accent-ink: #161616;
+  --i484-accent-deep-mix: 46%;
+  --i484-cell-mix: 90%;
 }
 [data-i484-accent="kihada"] {
   --i484-accent: #dfdf24;
@@ -350,7 +352,7 @@
   --i484-accent-ink: #ffffff;
 }
 [data-i484-accent="seiji"] {
-  --i484-accent: #288588;
+  --i484-accent: #1f7578;
   --i484-accent-ink: #ffffff;
 }
 [data-i484-accent="asagi"] {
