@@ -5,7 +5,7 @@
   align-items: center;
   justify-content: center;
   font-family: inherit;
-  font-weight: 600;
+  font-weight: var(--i484-weight-medium);
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;

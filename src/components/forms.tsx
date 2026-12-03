@@ -9,6 +9,7 @@ import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
 import { RiArrowDownSLine, RiCheckLine } from "@remixicon/react";
 import type {
+  CSSProperties,
   InputHTMLAttributes,
   ReactNode,
   TextareaHTMLAttributes,
@@ -311,6 +312,7 @@ export function ToggleGroup({
 /* --- Select (Base UI) --- */
 export interface SelectOption {
   label: string;
+  style?: CSSProperties;
   value: string;
 }
 
@@ -348,7 +350,10 @@ export function Select({
         aria-label={ariaLabel}
         className={styles.selectTrigger}
       >
-        <BaseSelect.Value className={styles.selectValue}>
+        <BaseSelect.Value
+          className={styles.selectValue}
+          style={activeOption?.style}
+        >
           {activeOption?.label ?? placeholder}
         </BaseSelect.Value>
         <BaseSelect.Icon className={styles.selectIcon}>
@@ -366,6 +371,7 @@ export function Select({
               <BaseSelect.Item
                 className={styles.selectItem}
                 key={opt.value}
+                style={opt.style}
                 value={opt.value}
               >
                 <BaseSelect.ItemText>{opt.label}</BaseSelect.ItemText>

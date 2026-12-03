@@ -6,7 +6,7 @@
 
 .fieldLabel {
   font-size: var(--i484-text-xs);
-  font-weight: 600;
+  font-weight: var(--i484-weight-medium);
   color: var(--i484-muted);
 }
 
@@ -19,7 +19,7 @@
 .fieldError {
   margin: 0;
   font-size: var(--i484-text-xs);
-  font-weight: 600;
+  font-weight: var(--i484-weight-medium);
   color: var(--i484-danger);
 }
 
@@ -27,6 +27,7 @@
 .textarea {
   width: 100%;
   font-family: inherit;
+  font-weight: var(--i484-weight-body);
   color: var(--i484-ink);
   outline: none;
   background-color: var(--i484-surface);
@@ -91,7 +92,9 @@
 }
 
 .controlText {
+  font-family: var(--i484-font-sans);
   font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-body);
   color: var(--i484-ink);
 }
 
@@ -328,7 +331,7 @@
   padding: 0 14px;
   font-family: inherit;
   font-size: var(--i484-text-xs);
-  font-weight: 600;
+  font-weight: var(--i484-weight-medium);
   color: var(--i484-stock-muted);
   cursor: pointer;
   background: transparent;
@@ -372,6 +375,7 @@
   padding: 0 14px;
   font-family: inherit;
   font-size: var(--i484-text-md);
+  font-weight: var(--i484-weight-body);
   color: var(--i484-ink);
   cursor: pointer;
   background-color: var(--i484-surface);
@@ -410,6 +414,9 @@
   min-width: var(--anchor-width);
   padding: 6px;
   overflow: hidden;
+  font-family: var(--i484-font-sans);
+  font-weight: var(--i484-weight-body);
+  -webkit-font-smoothing: antialiased;
   background-color: var(--i484-foot-bg);
   border-color: var(--i484-stock-line-strong);
   border-style: solid;
@@ -445,7 +452,9 @@
   justify-content: space-between;
   height: 36px;
   padding: 0 10px;
+  font-family: var(--i484-font-sans);
   font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-body);
   color: var(--i484-ink);
   cursor: pointer;
   outline: none;

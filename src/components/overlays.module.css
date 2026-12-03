@@ -32,6 +32,9 @@
   max-height: calc(100dvh - 48px);
   padding: 0;
   overflow: hidden;
+  font-family: var(--i484-font-sans);
+  font-weight: var(--i484-weight-body);
+  -webkit-font-smoothing: antialiased;
   color: var(--i484-stock-ink);
   background-color: var(--i484-stock-bg);
   background-clip: padding-box;
@@ -80,6 +83,9 @@
   width: min(420px, 100vw);
   padding: 0;
   overflow: hidden;
+  font-family: var(--i484-font-sans);
+  font-weight: var(--i484-weight-body);
+  -webkit-font-smoothing: antialiased;
   color: var(--i484-stock-ink);
   background-color: var(--i484-stock-bg);
   border-left-color: var(--i484-stock-line-strong);
@@ -113,7 +119,7 @@
   justify-content: center;
   font-family: var(--i484-font-mono);
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: var(--i484-weight-medium);
   background-color: var(--i484-cell-bg);
   border-right: 1px solid var(--i484-band-div);
 }
@@ -185,8 +191,9 @@
   margin: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+  font-family: var(--i484-font-heading);
   font-size: var(--i484-text-md);
-  font-weight: 700;
+  font-weight: var(--i484-weight-bold);
   color: inherit;
   white-space: nowrap;
 }
@@ -255,6 +262,9 @@
   max-width: 340px;
   padding: 0;
   overflow: hidden;
+  font-family: var(--i484-font-sans);
+  font-weight: var(--i484-weight-body);
+  -webkit-font-smoothing: antialiased;
   color: var(--i484-stock-ink);
   background-color: var(--i484-stock-bg);
   background-clip: padding-box;
@@ -304,8 +314,9 @@
 
 .popoverTitle {
   margin: 0;
+  font-family: var(--i484-font-heading);
   font-size: var(--i484-text-xs);
-  font-weight: 700;
+  font-weight: var(--i484-weight-bold);
   letter-spacing: var(--i484-tracking-wide);
 }
 
@@ -317,6 +328,9 @@
   min-width: 220px;
   padding: 6px;
   overflow: hidden;
+  font-family: var(--i484-font-sans);
+  font-weight: var(--i484-weight-body);
+  -webkit-font-smoothing: antialiased;
   color: var(--i484-stock-ink);
   background-color: var(--i484-foot-bg);
   border-color: var(--i484-stock-line-strong);
@@ -390,8 +404,10 @@
   gap: 8px;
   align-items: center;
   padding: 5px 10px;
+  font-family: var(--i484-font-sans);
   font-size: var(--i484-text-xs);
-  font-weight: 600;
+  font-weight: var(--i484-weight-medium);
+  -webkit-font-smoothing: antialiased;
   color: var(--i484-stock-ink);
   background-color: var(--i484-surface);
   border: 1px solid var(--i484-stock-line-strong);
@@ -428,8 +444,10 @@
   display: inline-grid;
   grid-template-columns: 36px 1fr;
   overflow: hidden;
+  font-family: var(--i484-font-sans);
   font-size: var(--i484-text-sm);
-  font-weight: 600;
+  font-weight: var(--i484-weight-medium);
+  -webkit-font-smoothing: antialiased;
   color: var(--i484-stock-ink);
   background-color: var(--i484-stock-bg);
   background-clip: padding-box;
@@ -456,7 +474,7 @@
   min-height: 36px;
   font-family: var(--i484-font-mono);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: var(--i484-weight-bold);
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
 }

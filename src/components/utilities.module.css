@@ -65,8 +65,9 @@
 }
 
 .alertTitle {
+  font-family: var(--i484-font-heading);
   font-size: var(--i484-text-sm);
-  font-weight: 700;
+  font-weight: var(--i484-weight-bold);
   color: var(--i484-ink);
 }
 
@@ -93,7 +94,7 @@
   padding: 0 6px;
   font-family: var(--i484-font-mono);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: var(--i484-weight-medium);
   font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -115,7 +116,7 @@
   justify-content: center;
   overflow: hidden;
   font-family: var(--i484-font-mono);
-  font-weight: 700;
+  font-weight: var(--i484-weight-bold);
   color: var(--i484-accent-deep);
   background-color: var(--i484-accent-soft);
   border-color: transparent;
@@ -240,7 +241,7 @@
   padding: 0;
   font-family: var(--i484-font-mono);
   font-size: var(--i484-text-xs);
-  font-weight: 600;
+  font-weight: var(--i484-weight-medium);
   font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   color: var(--i484-stock-ink);
@@ -294,6 +295,7 @@
   padding: 0 38px 0 14px;
   font-family: inherit;
   font-size: var(--i484-text-md);
+  font-weight: var(--i484-weight-body);
   color: var(--i484-ink);
   outline: none;
   background-color: var(--i484-surface);
@@ -334,6 +336,9 @@
   max-height: 240px;
   padding: 6px;
   overflow-y: auto;
+  font-family: var(--i484-font-sans);
+  font-weight: var(--i484-weight-body);
+  -webkit-font-smoothing: antialiased;
   background-color: var(--i484-foot-bg);
   border-color: var(--i484-stock-line-strong);
   border-style: solid;
@@ -419,6 +424,9 @@
   flex-direction: column;
   width: min(540px, calc(100vw - 32px));
   overflow: hidden;
+  font-family: var(--i484-font-sans);
+  font-weight: var(--i484-weight-body);
+  -webkit-font-smoothing: antialiased;
   color: var(--i484-stock-ink);
   background-color: var(--i484-foot-bg);
   border-color: var(--i484-stock-line-strong);
@@ -453,6 +461,7 @@
   height: 100%;
   font-family: inherit;
   font-size: var(--i484-text-md);
+  font-weight: var(--i484-weight-body);
   color: var(--i484-ink);
   outline: none;
   background: transparent;
@@ -484,6 +493,7 @@
   padding: 0 10px;
   font-family: inherit;
   font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-body);
   color: var(--i484-ink);
   text-align: left;
   cursor: pointer;
@@ -494,7 +504,7 @@
 
 .cmdGroup {
   font-size: var(--i484-text-xs);
-  font-weight: 600;
+  font-weight: var(--i484-weight-medium);
   color: var(--i484-muted);
 }
 

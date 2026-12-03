@@ -121,8 +121,8 @@
   justify-content: center;
   overflow: hidden;
   font-family: var(--i484-font-mono);
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: calc(var(--i484-text-md) - 2.5px);
+  font-weight: var(--i484-weight-medium);
   font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   background-color: var(--i484-cell-bg);
@@ -155,9 +155,9 @@
   justify-content: space-between;
   min-width: 0;
   padding: 0 14px;
-  font-family: var(--i484-font-sans);
-  font-size: 12px;
-  font-weight: 600;
+  font-family: var(--i484-font-heading);
+  font-size: calc(var(--i484-text-md) - 2px);
+  font-weight: var(--i484-weight-medium);
   letter-spacing: 0.01em;
 }
 
@@ -170,8 +170,8 @@
 .cardBandSub {
   flex-shrink: 0;
   font-family: var(--i484-font-mono);
-  font-size: 11.5px;
-  font-weight: 400;
+  font-size: calc(var(--i484-text-md) - 2.5px);
+  font-weight: var(--i484-weight-body);
   font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   letter-spacing: var(--i484-tracking-wide);
@@ -247,7 +247,7 @@
   justify-content: center;
   width: 92px;
   overflow: hidden;
-  font-weight: 600;
+  font-weight: var(--i484-weight-medium);
   color: var(--i484-stock-ink);
   white-space: nowrap;
   background-color: var(--i484-foot-act-bg);
@@ -390,7 +390,7 @@
   height: 24px;
   padding: 0 8px;
   font-size: var(--i484-text-xs);
-  font-weight: 600;
+  font-weight: var(--i484-weight-medium);
   font-variant-numeric: tabular-nums;
   line-height: 1;
   white-space: nowrap;
@@ -493,7 +493,7 @@
   height: var(--i484-band-h-slim);
   font-family: var(--i484-font-mono);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: var(--i484-weight-medium);
   color: var(--i484-stock-muted);
   background-color: var(--i484-stock-bg);
   border-bottom: 1px dashed var(--i484-stock-line);
@@ -525,8 +525,9 @@
 
 .emptyTitle {
   margin: 0;
+  font-family: var(--i484-font-heading);
   font-size: var(--i484-text-md);
-  font-weight: 700;
+  font-weight: var(--i484-weight-bold);
   color: var(--i484-stock-ink);
 }
 
@@ -584,7 +585,7 @@
 }
 
 .breadcrumbCurrent {
-  font-weight: 600;
+  font-weight: var(--i484-weight-medium);
   color: var(--i484-ink);
 }
 
@@ -643,7 +644,7 @@
 .table th {
   font-family: var(--i484-font-mono);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: var(--i484-weight-medium);
   color: var(--i484-accent-ink);
   letter-spacing: var(--i484-tracking-wide);
   background-color: var(--i484-accent);

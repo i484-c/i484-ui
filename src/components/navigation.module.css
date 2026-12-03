@@ -37,7 +37,7 @@
   padding: 0 16px;
   font-family: inherit;
   font-size: var(--i484-text-sm);
-  font-weight: 600;
+  font-weight: var(--i484-weight-medium);
   color: var(--i484-stock-muted);
   cursor: pointer;
   background: transparent;
@@ -127,7 +127,7 @@
   padding: 0;
   font-family: inherit;
   font-size: var(--i484-text-sm);
-  font-weight: 600;
+  font-weight: var(--i484-weight-medium);
   color: var(--i484-stock-ink);
   text-align: left;
   cursor: pointer;
@@ -153,7 +153,7 @@
   justify-content: center;
   font-family: var(--i484-font-mono);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: var(--i484-weight-medium);
   font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   color: var(--i484-stock-strong);
@@ -168,6 +168,7 @@
   display: flex;
   align-items: center;
   padding: 10px 14px;
+  font-family: var(--i484-font-heading);
   line-height: 1.45;
 }
 
@@ -233,7 +234,7 @@
 }
 
 .progressLabel {
-  font-weight: 600;
+  font-weight: var(--i484-weight-medium);
   color: var(--i484-stock-ink);
 }
 

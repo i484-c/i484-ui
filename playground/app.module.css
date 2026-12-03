@@ -10,6 +10,7 @@
 
 .page {
   min-height: 100dvh;
+  font-weight: var(--i484-weight-body);
   transition:
     background-color var(--i484-dur-fast) ease,
     color var(--i484-dur-fast) ease;
@@ -30,30 +31,31 @@
 .headerInner {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-width: 1120px;
-  padding: 16px 24px;
+  gap: 6px;
+  max-width: 1440px;
+  padding: 10px 20px;
   margin: 0 auto;
 }
 
 .brandRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 8px;
   align-items: center;
   justify-content: space-between;
 }
 
 .brandTitle {
   margin: 0;
-  font-size: var(--i484-text-xl);
-  font-weight: 800;
+  font-family: var(--i484-font-heading);
+  font-size: var(--i484-text-lg);
+  font-weight: var(--i484-weight-bold);
   letter-spacing: -0.02em;
 }
 
 .brandSub {
-  margin: 2px 0 0;
-  font-size: var(--i484-text-xs);
+  margin: 0;
+  font-size: 11.5px;
   font-variant-numeric: tabular-nums;
   color: var(--i484-muted);
 }
@@ -67,7 +69,7 @@
 .toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 24px;
+  gap: 6px 14px;
   align-items: center;
   justify-content: space-between;
 }
@@ -75,12 +77,12 @@
 .controlCluster {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
 }
 
 .clusterLabel {
-  font-size: var(--i484-text-xs);
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--i484-muted);
 }
@@ -88,23 +90,23 @@
 .pillRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px;
 }
 
 .paletteRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px;
 }
 
 .swatchBtn {
   display: inline-flex;
-  gap: 6px;
+  gap: 5px;
   align-items: center;
-  height: 28px;
-  padding: 0 9px 0 7px;
+  height: 24px;
+  padding: 0 7px 0 6px;
   font-family: inherit;
-  font-size: var(--i484-text-xs);
+  font-size: 11px;
   font-weight: 600;
   color: var(--i484-ink);
   cursor: pointer;
@@ -125,7 +127,7 @@
 
 .swatchHex {
   font-family: var(--i484-font-mono);
-  font-size: 11px;
+  font-size: 10px;
   font-variant-numeric: tabular-nums;
   color: var(--i484-muted);
 }
@@ -152,10 +154,19 @@
 .main {
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  max-width: 1120px;
-  padding: 28px 24px 80px;
+  gap: 24px;
+  max-width: 1440px;
+  padding: 18px 20px 64px;
   margin: 0 auto;
+}
+
+.main :is(h1, h2, h3, h4, th) {
+  font-family: var(--i484-font-heading);
+  font-weight: var(--i484-weight-bold);
+}
+
+.main :is(p, td, li) {
+  font-weight: var(--i484-weight-body);
 }
 
 .section {
@@ -187,8 +198,9 @@
 
 .deckTitle {
   margin: 0;
+  font-family: var(--i484-font-heading);
   font-size: var(--i484-text-md);
-  font-weight: 700;
+  font-weight: var(--i484-weight-bold);
   line-height: 1.4;
   color: var(--i484-ink);
   letter-spacing: var(--i484-tracking-tight);
@@ -197,6 +209,7 @@
 .deckDesc {
   margin: 0;
   font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-body);
   line-height: 1.6;
   color: var(--i484-muted);
 }
@@ -217,8 +230,9 @@
   gap: 10px;
   align-items: center;
   margin: 0;
+  font-family: var(--i484-font-heading);
   font-size: var(--i484-text-md);
-  font-weight: 700;
+  font-weight: var(--i484-weight-bold);
   font-variant-numeric: tabular-nums;
   color: var(--i484-ink);
   letter-spacing: var(--i484-tracking-tight);
@@ -258,6 +272,7 @@
 .mutedText {
   margin: 0;
   font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-body);
   line-height: 1.65;
   color: var(--i484-muted);
 }
