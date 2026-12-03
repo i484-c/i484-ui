@@ -5,10 +5,10 @@
  * ============================================================================ */
 
 :root {
-  /* --- Typography (Kiwi Maru + IBM Plex Mono; customizable on :root) --- */
+  /* --- Typography (M PLUS Rounded 1c + IBM Plex Mono; customizable on :root) --- */
   --i484-font-sans:
-    "Kiwi Maru", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI",
-    sans-serif;
+    "M PLUS Rounded 1c", "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+    "Yu Gothic UI", sans-serif;
   --i484-font-heading: var(--i484-font-sans);
   --i484-font-mono:
     "IBM Plex Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -20,7 +20,7 @@
   --i484-text-xl: 1.25rem;
   --i484-text-2xl: 1.5rem;
   --i484-weight-body: 400;
-  --i484-weight-medium: 600;
+  --i484-weight-medium: 500;
   --i484-weight-bold: 700;
   --i484-tracking-tight: -0.02em;
   --i484-tracking-wide: 0.04em;

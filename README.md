@@ -17,7 +17,7 @@
 - **骨格・書体・アイコン**
   - 密度：ゆったり（標準高さ `40px` / 小 `32px` / 大 `46px`、カード余白 `20px`）
   - 角丸：微角丸（外側 `2px` / 内側 `1px`）
-  - 書体：`Kiwi Maru`（見出し・本文／疑似太字あり）＋ `IBM Plex Mono`（`:root` の `--i484-font-sans` / `--i484-font-heading` / `--i484-font-mono` で上書き可能）
+  - 書体：`M PLUS Rounded 1c`（400 / 500 / 700）＋ `IBM Plex Mono`（`:root` の `--i484-font-sans` / `--i484-font-heading` / `--i484-font-mono` で上書き可能）
   - アイコン：`@remixicon/react`（直角のキレ＋Line/Fill）
 - **2系統モーション（`prefers-reduced-motion` 対応）**
   - 移動・切替系（剛体レール）：`cubic-bezier(0.2, 0.9, 0.3, 1)`（`140 / 220 / 260ms`・`translateY(1px)` 押下・跳ねゼロ）
@@ -75,7 +75,7 @@ export function App() {
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Kiwi+Maru:wght@300;400;500&display=swap"
+  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap"
   rel="stylesheet"
 />
 ```
