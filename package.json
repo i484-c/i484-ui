@@ -22,6 +22,7 @@
     "dev": "vite --port 4320",
     "build": "pnpm run build:lib && pnpm run copy:tokens",
     "build:lib": "vite build --config vite.lib.config.ts",
+    "build:playground": "vite build",
     "copy:tokens": "node -e \"const fs=require('node:fs'); fs.mkdirSync('dist',{recursive:true}); fs.copyFileSync('src/tokens/tokens.css','dist/tokens.css');\"",
     "typecheck": "tsc --noEmit",
     "lint": "ultracite check src/ playground/",
