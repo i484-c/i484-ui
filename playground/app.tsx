@@ -4,8 +4,9 @@ import {
   RiEqualizerLine,
   RiMoreLine,
   RiSearchLine,
+  RiShuffleLine,
 } from "@remixicon/react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type {
   I484AccentId,
   I484AccentValue,
@@ -72,10 +73,12 @@ import {
   ToastProvider,
   ToggleGroup,
   Tooltip,
+  useI484Theme,
   useToast,
 } from "../src/index.ts";
 import styles from "./app.module.css";
 import {
+  ART_DECK_SEED,
   MotionLabSection,
   PrintTokensView,
   ThemeBarSection,
@@ -375,15 +378,40 @@ function syncPlaygroundUrl(
   }
 }
 
+const TINT_CHOICES: readonly I484TintStrength[] = [
+  "minimal",
+  "standard",
+  "deep",
+];
+
+function isTypingElement(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) {
+    return false;
+  }
+  const tag = target.tagName;
+  return (
+    tag === "INPUT" ||
+    tag === "TEXTAREA" ||
+    tag === "SELECT" ||
+    target.isContentEditable
+  );
+}
+
+function pickRandomItem<T>(list: readonly T[]): T | undefined {
+  return list[Math.floor(Math.random() * list.length)] ?? list[0];
+}
+
 function PlaygroundHeader({
   themeName,
   accentLabel,
   onOpenCmd,
   onOpenExport,
+  onShuffleVibe,
 }: {
   accentLabel: string;
   onOpenCmd: () => void;
   onOpenExport: () => void;
+  onShuffleVibe: (origin?: { clientX: number; clientY: number }) => void;
   themeName: string;
 }) {
   return (
@@ -391,9 +419,11 @@ function PlaygroundHeader({
       <div className={styles.headerOneRow}>
         <div className={styles.brandCompact}>
           <h1 className={styles.brandTitle}>i484-ui</h1>
-          <Badge tone="soft">
-            {themeName} × {accentLabel}
-          </Badge>
+          <span className={styles.brandCompactBadge}>
+            <Badge tone="soft">
+              {themeName} × {accentLabel}
+            </Badge>
+          </span>
         </div>
 
         <ThemeBar
@@ -403,6 +433,18 @@ function PlaygroundHeader({
         />
 
         <div className={styles.headerActions}>
+          <Button
+            aria-label="ランダム・バイブ抽選（Rキー）"
+            onClick={(e) =>
+              onShuffleVibe({ clientX: e.clientX, clientY: e.clientY })
+            }
+            size="sm"
+            title="ランダム・バイブ抽選 (R)"
+            variant="secondary"
+          >
+            <RiShuffleLine aria-hidden="true" size={14} />
+            <Kbd>R</Kbd>
+          </Button>
           <Button
             aria-label="コマンドパレットを開く"
             onClick={onOpenCmd}
@@ -421,6 +463,47 @@ function PlaygroundHeader({
   );
 }
 
+function VibeShortcutBridge({
+  onTrigger,
+  triggerRef,
+}: {
+  onTrigger: (
+    startTransition: ReturnType<typeof useI484Theme>["startTransition"],
+    origin?: { clientX: number; clientY: number }
+  ) => void;
+  triggerRef: {
+    current: ((origin?: { clientX: number; clientY: number }) => void) | null;
+  };
+}) {
+  const { startTransition } = useI484Theme();
+
+  useEffect(() => {
+    triggerRef.current = (origin) => onTrigger(startTransition, origin);
+    return () => {
+      triggerRef.current = null;
+    };
+  }, [onTrigger, startTransition, triggerRef]);
+
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if (
+        (e.key === "r" || e.key === "R") &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        !isTypingElement(e.target)
+      ) {
+        e.preventDefault();
+        onTrigger(startTransition);
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onTrigger, startTransition]);
+
+  return null;
+}
+
 function resolveThemeDef(theme: I484ThemeId) {
   return I484_THEMES.find((item) => item.id === theme) ?? I484_THEMES[0];
 }
@@ -436,6 +519,74 @@ function resolveDeckSelection(selectedCard: string) {
   };
 }
 
+function buildCommandPaletteItems(opts: {
+  onOpenExport: () => void;
+  onSelectAccent: (id: I484AccentId, name: string) => void;
+  onSelectTab: (tab: PlaygroundTab, label: string) => void;
+  onSelectTheme: (id: I484ThemeId, name: string) => void;
+  onShuffleVibe: () => void;
+  onTogglePrintSim: () => void;
+  onToggleSiteWideSync: () => void;
+  printSim: boolean;
+  siteWideSync: boolean;
+}) {
+  return [
+    {
+      id: "action-shuffle-vibe",
+      group: "体験ギミック",
+      label: "ランダム・バイブ抽選（R キー）",
+      keywords: "shuffle random vibe r 抽選 ランダム",
+      onSelect: opts.onShuffleVibe,
+    },
+    {
+      id: "action-toggle-sync",
+      group: "体験ギミック",
+      label: opts.siteWideSync
+        ? "デッキ配色を「個別顔料」へ切替"
+        : "デッキ配色を「全体同期」へ切替",
+      keywords: "sync site-wide multi pigment 全体同期 個別顔料",
+      onSelect: opts.onToggleSiteWideSync,
+    },
+    {
+      id: "action-toggle-print",
+      group: "体験ギミック",
+      label: opts.printSim
+        ? "Print 模擬プレビューを OFF にする"
+        : "Print 模擬プレビューを ON にする",
+      keywords: "print paper-safe 印刷 模擬",
+      onSelect: opts.onTogglePrintSim,
+    },
+    {
+      id: "action-open-export",
+      group: "体験ギミック",
+      label: "テーマ書き出しドロワーを開く",
+      keywords: "export css html theme 書き出し",
+      onSelect: opts.onOpenExport,
+    },
+    ...PLAYGROUND_TABS.map((tab) => ({
+      id: `tab-${tab.id}`,
+      group: "ビュー切替",
+      label: `${tab.code} ${tab.label} へ移動`,
+      keywords: `${tab.id} ${tab.label} ${tab.code}`,
+      onSelect: () => opts.onSelectTab(tab.id as PlaygroundTab, tab.label),
+    })),
+    ...I484_THEMES.map((t) => ({
+      id: `theme-${t.id}`,
+      group: "土台（3種）",
+      label: `${t.name}に切替`,
+      keywords: `${t.id} ${t.name}`,
+      onSelect: () => opts.onSelectTheme(t.id, t.name),
+    })),
+    ...I484_PALETTE.map((swatch) => ({
+      id: `accent-${swatch.id}`,
+      group: "和顔料（全12色）",
+      label: `${swatch.name}（${swatch.hex}）を適用`,
+      keywords: `${swatch.id} ${swatch.name} ${swatch.hex}`,
+      onSelect: () => opts.onSelectAccent(swatch.id, swatch.name),
+    })),
+  ];
+}
+
 function PlaygroundContent() {
   const { toast: pushToast } = useToast();
   const [initialQuery] = useState(readInitialQueryParams);
@@ -443,6 +594,10 @@ function PlaygroundContent() {
   const [accent, setAccent] = useState<I484AccentValue>(initialQuery.accent);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [selectedCard, setSelectedCard] = useState<string>("03");
+  const [selectedArtId, setSelectedArtId] = useState<string>("art-miyajima");
+  const [siteWideSync, setSiteWideSync] = useState<boolean>(true);
+  const [printSim, setPrintSim] = useState<boolean>(false);
+  const [paperSafeSim, setPaperSafeSim] = useState<boolean>(true);
   const [deckDrawerOpen, setDeckDrawerOpen] = useState(false);
   const [exportDrawerOpen, setExportDrawerOpen] = useState(false);
   const [tint, setTint] = useState<I484TintStrength>(initialQuery.tint);
@@ -465,16 +620,53 @@ function PlaygroundContent() {
     readInitialTab()
   );
   const [droppedFiles, setDroppedFiles] = useState<File[]>([]);
+  const shuffleTriggerRef = useRef<
+    ((origin?: { clientX: number; clientY: number }) => void) | null
+  >(null);
 
   useEffect(() => {
     syncPlaygroundUrl(activeTab, theme, accent, tint);
   }, [activeTab, theme, accent, tint]);
 
-  function notify(msg: string) {
+  const notify = useCallback((msg: string) => {
     setToast(msg);
     window.setTimeout(() => {
       setToast((prev) => (prev === msg ? null : prev));
     }, 2400);
+  }, []);
+
+  const runShuffleVibe = useCallback(
+    (
+      startTransition: ReturnType<typeof useI484Theme>["startTransition"],
+      origin?: { clientX: number; clientY: number }
+    ) => {
+      const nextTheme = pickRandomItem(I484_THEMES);
+      const nextAccent = pickRandomItem(I484_PALETTE);
+      const nextTint = pickRandomItem(TINT_CHOICES);
+      const nextArt = pickRandomItem(ART_DECK_SEED);
+      if (!(nextTheme && nextAccent && nextTint && nextArt)) {
+        return;
+      }
+      startTransition(
+        "pigment",
+        () => {
+          setTheme(nextTheme.id);
+          setAccent(nextAccent.id);
+          setTint(nextTint);
+          setSelectedArtId(nextArt.id);
+        },
+        origin
+      );
+      const shortTitle = nextArt.title.split("（")[0] ?? nextArt.title;
+      pushToast({
+        message: `${nextTheme.name} × ${nextAccent.name} × ${shortTitle}`,
+      });
+    },
+    [pushToast]
+  );
+
+  function triggerShuffleVibe(origin?: { clientX: number; clientY: number }) {
+    shuffleTriggerRef.current?.(origin);
   }
 
   function handleStatusDemo() {
@@ -522,10 +714,16 @@ function PlaygroundContent() {
       theme={theme}
       tint={tint}
     >
+      <VibeShortcutBridge
+        onTrigger={runShuffleVibe}
+        triggerRef={shuffleTriggerRef}
+      />
+
       <PlaygroundHeader
         accentLabel={activeAccentLabel}
         onOpenCmd={() => setCmdOpen(true)}
         onOpenExport={() => setExportDrawerOpen(true)}
+        onShuffleVibe={triggerShuffleVibe}
         themeName={activeThemeDef?.name ?? "ライト"}
       />
 
@@ -543,10 +741,24 @@ function PlaygroundContent() {
           </span>
         </div>
 
-        {activeTab === "showcase" && <TrilogyShowcaseSection />}
+        {activeTab === "showcase" && (
+          <TrilogyShowcaseSection
+            onPrintSimChange={setPrintSim}
+            onSelectedArtIdChange={setSelectedArtId}
+            onShuffleVibe={() => triggerShuffleVibe()}
+            onSiteWideSyncChange={setSiteWideSync}
+            printSim={printSim}
+            selectedArtId={selectedArtId}
+            siteWideSync={siteWideSync}
+          />
+        )}
         {activeTab === "motion" && <MotionLabSection />}
         {activeTab === "tokens" && (
-          <PrintTokensView onOpenExport={() => setExportDrawerOpen(true)} />
+          <PrintTokensView
+            onOpenExport={() => setExportDrawerOpen(true)}
+            onPaperSafeSimChange={setPaperSafeSim}
+            paperSafeSim={paperSafeSim}
+          />
         )}
 
         {isComponentsView && (
@@ -1341,28 +1553,41 @@ function PlaygroundContent() {
       </main>
 
       <CommandPalette
-        items={[
-          ...I484_THEMES.map((t) => ({
-            id: `theme-${t.id}`,
-            group: "土台",
-            label: `${t.name}に切替`,
-            keywords: t.id,
-            onSelect: () => {
-              setTheme(t.id);
-              notify(`土台を「${t.name}」に変更しました`);
-            },
-          })),
-          ...I484_PALETTE.slice(0, 6).map((swatch) => ({
-            id: `accent-${swatch.id}`,
-            group: "差し色",
-            label: `${swatch.name}（${swatch.hex}）を適用`,
-            keywords: `${swatch.id} ${swatch.hex}`,
-            onSelect: () => {
-              setAccent(swatch.id);
-              notify(`差し色を「${swatch.name}」に変更しました`);
-            },
-          })),
-        ]}
+        items={buildCommandPaletteItems({
+          siteWideSync,
+          printSim,
+          onShuffleVibe: () => triggerShuffleVibe(),
+          onToggleSiteWideSync: () => {
+            setSiteWideSync((prev) => {
+              notify(prev ? "個別顔料モードに切替" : "全体同期モードに切替");
+              return !prev;
+            });
+          },
+          onTogglePrintSim: () => {
+            setPrintSim((prev) => {
+              setPaperSafeSim(!prev);
+              notify(
+                prev
+                  ? "Print 模擬プレビューを OFF にしました"
+                  : "Print 模擬プレビューを ON にしました"
+              );
+              return !prev;
+            });
+          },
+          onOpenExport: () => setExportDrawerOpen(true),
+          onSelectTab: (tab, label) => {
+            setActiveTab(tab);
+            notify(`${label} へ移動しました`);
+          },
+          onSelectTheme: (id, name) => {
+            setTheme(id);
+            notify(`土台を「${name}」に変更しました`);
+          },
+          onSelectAccent: (id, name) => {
+            setAccent(id);
+            notify(`和顔料を「${name}」に変更しました`);
+          },
+        })}
         onOpenChange={setCmdOpen}
         open={cmdOpen}
       />

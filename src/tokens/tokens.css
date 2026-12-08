@@ -353,6 +353,43 @@
   --i484-accent-deep-target: #ffffff;
 }
 
+/* Reset light/paper math when nested inside a dark-theme ancestor (e.g. Print preview, Split Compare) */
+[data-i484-theme="dark"] [data-i484-theme="light"],
+[data-i484-theme="dark"] [data-i484-theme="paper"] {
+  --i484-tint-bg: 2.5%;
+  --i484-tint-surface: 0%;
+  --i484-tint-border: 14%;
+  --i484-tint-muted: 16%;
+  --i484-tint-ink: 10%;
+  --i484-stock-pct: 15%;
+  --i484-stock-hover-pct: 22%;
+  --i484-foot-pct: 6%;
+  --i484-foot-act-pct: 9%;
+  --i484-stock-line-pct: 24%;
+  --i484-stock-line-sub-pct: 14%;
+  --i484-stock-ink-mix: 32%;
+  --i484-stock-ink-base: var(--i484-base-ink);
+  --i484-stock-muted-base: var(--i484-base-muted);
+  --i484-stock-strong-mix: 64%;
+  --i484-stock-strong-target: var(--i484-base-ink);
+  --i484-cell-mix: 86%;
+  --i484-accent-tint-pct: 7%;
+  --i484-accent-soft-pct: 15%;
+  --i484-accent-mid-pct: 36%;
+  --i484-accent-deep-mix: 72%;
+  --i484-accent-deep-target: var(--i484-base-ink);
+  --i484-accent-ui: var(--i484-accent);
+  --i484-surface-sheen: inset 0 1px 0 oklch(1 0 0 / 0.45);
+}
+
+[data-i484-theme="dark"] [data-i484-theme="paper"] {
+  --i484-tint-bg: 0.6%;
+  --i484-tint-surface: 0%;
+  --i484-tint-border: 6%;
+  --i484-tint-muted: 8%;
+  --i484-tint-ink: 6%;
+}
+
 /* ============================================================================
  * Practical 12 Matte Pigments (Clarified Japanese & Architectural Pigments)
  * ============================================================================ */

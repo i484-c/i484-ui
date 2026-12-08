@@ -180,15 +180,20 @@ export function I484Provider({
         return;
       }
 
-      // 4-stage Pigment Soak (400ms temporary attribute, zero hover latency)
-      root.dataset.i484Soaking = "true";
+      // 4-stage Pigment Soak (pigment/tint only; base transitions use View Transitions wipe cleanly)
       if (soakTimerRef.current !== null) {
         window.clearTimeout(soakTimerRef.current);
-      }
-      soakTimerRef.current = window.setTimeout(() => {
-        delete root.dataset.i484Soaking;
         soakTimerRef.current = null;
-      }, 400);
+      }
+      if (kind === "base") {
+        delete root.dataset.i484Soaking;
+      } else {
+        root.dataset.i484Soaking = "true";
+        soakTimerRef.current = window.setTimeout(() => {
+          delete root.dataset.i484Soaking;
+          soakTimerRef.current = null;
+        }, 400);
+      }
 
       const docWithVT = document as Document & {
         startViewTransition?: (cb: () => void) => { finished: Promise<void> };

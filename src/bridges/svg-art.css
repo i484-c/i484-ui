@@ -18,7 +18,8 @@
 }
 
 /* Fallback dark anchor & haze/grain base before @supports override */
-[data-i484-theme="dark"] .i484-art-slot {
+[data-i484-theme="dark"] .i484-art-slot,
+.i484-tone-invert .i484-art-slot {
   --art-5: color-mix(in oklch, var(--i484-accent) 22%, #080807);
   --art-shade-ink: color-mix(in oklch, var(--i484-accent) 16%, #050504);
   --art-haze-opacity: 0.1;
@@ -46,10 +47,22 @@
     );
   }
 
-  [data-i484-theme="dark"] .i484-art-slot {
+  [data-i484-theme="dark"] .i484-art-slot,
+  .i484-tone-invert .i484-art-slot {
     --art-5: oklch(from var(--i484-accent) 0.1 calc(c * 0.45) calc(h + 175));
     --art-shade-ink: oklch(
       from var(--i484-accent) 0.06 calc(c * 0.25) calc(h + 12)
+    );
+  }
+
+  [data-i484-theme="dark"] [data-i484-theme="light"] .i484-art-slot,
+  [data-i484-theme="dark"] [data-i484-theme="paper"] .i484-art-slot {
+    --art-5: oklch(
+      from var(--i484-accent) max(0.3, calc(l - 0.16)) calc(c * 0.75)
+        calc(h + 175)
+    );
+    --art-shade-ink: oklch(
+      from var(--i484-accent) 0.22 calc(c * 0.65) calc(h + 12)
     );
   }
 }

@@ -100,13 +100,19 @@
   position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 16px;
+  gap: 8px 10px;
   align-items: center;
-  padding: 10px 14px;
+  padding: 6px 10px;
   background-color: var(--i484-stock-bg);
   background-clip: padding-box;
   border: 0;
   border-radius: var(--i484-radius-outer);
+}
+
+@media (min-width: 1024px) {
+  .themeBar {
+    flex-wrap: nowrap;
+  }
 }
 
 .themeBar::after {
@@ -121,7 +127,7 @@
 
 .barGroup {
   display: inline-flex;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
 }
 
@@ -134,7 +140,7 @@
 
 .barDivider {
   width: 1px;
-  height: 20px;
+  height: 18px;
   background-color: var(--i484-stock-line-sub);
 }
 
@@ -163,11 +169,11 @@
 .segmentBtn {
   position: relative;
   display: inline-flex;
-  gap: 5px;
+  gap: 4px;
   align-items: center;
   justify-content: center;
-  height: 28px;
-  padding: 0 10px;
+  height: 26px;
+  padding: 0 8px;
   font-family: inherit;
   font-size: var(--i484-text-xs);
   font-weight: var(--i484-weight-medium);

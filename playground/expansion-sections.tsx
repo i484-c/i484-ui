@@ -51,8 +51,13 @@ import miyajimaSvg from "./assets/02-miyajima-torii.svg?raw";
 import matterhornSvg from "./assets/03-matterhorn-lake.svg?raw";
 import eiffelSvg from "./assets/04-eiffel-tower.svg?raw";
 import msmSvg from "./assets/06-mont-saint-michel.svg?raw";
+import {
+  AmbientTimeWidget,
+  PersistentSlideStage,
+  SplitCurtainCompare,
+} from "./trilogy-stage.tsx";
 
-interface ArtDeckItem {
+export interface ArtDeckItem {
   accent: I484AccentId;
   category: "建築" | "風景" | "幾何学";
   code: string;
@@ -64,14 +69,14 @@ interface ArtDeckItem {
   title: string;
 }
 
-const ART_DECK_SEED: ArtDeckItem[] = [
+export const ART_DECK_SEED: ArtDeckItem[] = [
   {
     id: "art-miyajima",
     code: "FIG-01",
     category: "建築",
     accent: "shu",
     focus: "center",
-    ratio: "16/9",
+    ratio: "16/10",
     title: "宮島・大鳥居（02-miyajima-torii）",
     desc: "i484-svg-art 実作品。カードのローカル和顔料を .i484-art-slot 経由で 108 通り自動同期。",
     svg: miyajimaSvg,
@@ -82,9 +87,9 @@ const ART_DECK_SEED: ArtDeckItem[] = [
     category: "幾何学",
     accent: "ai",
     focus: "top",
-    ratio: "4/3",
+    ratio: "16/10",
     title: "エッフェル塔（04-eiffel-tower）",
-    desc: "縦長シルエットを ArtFrame focus='top' で破綻なく切り出し、ホバー無ズームを維持。",
+    desc: "縦長シルエットを ArtFrame ratio='16/10' + focus='top' で隣接カードと完全に高さを揃えて切り出し。",
     svg: eiffelSvg,
   },
   {
@@ -93,7 +98,7 @@ const ART_DECK_SEED: ArtDeckItem[] = [
     category: "風景",
     accent: "fukamidori",
     focus: "center",
-    ratio: "16/9",
+    ratio: "16/10",
     title: "マッターホルン湖（03-matterhorn-lake）",
     desc: "水面反射と山脈の 2 トーン陰影。暗背景でも --art-5 / --art-shade-ink の明度逆転なし。",
     svg: matterhornSvg,
@@ -104,7 +109,7 @@ const ART_DECK_SEED: ArtDeckItem[] = [
     category: "建築",
     accent: "seiji",
     focus: "bottom",
-    ratio: "16/9",
+    ratio: "16/10",
     title: "モン・サン＝ミッシェル（06-mont-saint-michel）",
     desc: "海面と尖塔のシルエットを 3 土台×12 顔料×3 濃度でリアルタイム変身。",
     svg: msmSvg,
@@ -115,7 +120,7 @@ const ART_DECK_SEED: ArtDeckItem[] = [
     category: "風景",
     accent: "oudo",
     focus: "center",
-    ratio: "16/9",
+    ratio: "16/10",
     title: "宮島・黄土バリエーション（ID 名前空間検証）",
     desc: "同一 SVG を複数カードに並べても useId() 自動名前空間化で clipPath/ID 衝突ゼロ。",
     svg: miyajimaSvg,
@@ -126,7 +131,7 @@ const ART_DECK_SEED: ArtDeckItem[] = [
     category: "幾何学",
     accent: "enji",
     focus: "center",
-    ratio: "16/9",
+    ratio: "16/10",
     title: "マッターホルン・臙脂バリエーション",
     desc: "同じ SVG テンプレートがローカル [data-i484-accent] だけで別作品の表情に変化。",
     svg: matterhornSvg,
@@ -612,16 +617,248 @@ export function MotionLabSection() {
   );
 }
 
-export function TrilogyShowcaseSection() {
+function resolveCompanionAccent(
+  currentAccent: string,
+  offset: number
+): I484AccentId | undefined {
+  if (!isI484AccentId(currentAccent)) {
+    return undefined;
+  }
+  const idx = I484_PALETTE.findIndex((p) => p.id === currentAccent);
+  if (idx < 0) {
+    return undefined;
+  }
+  const next = I484_PALETTE[(idx + offset) % I484_PALETTE.length];
+  return next?.id;
+}
+
+function TrilogyArtDeckGrid({
+  items,
+  selectedArtId,
+  siteWideSync,
+  companionMix,
+  accent,
+  activeAccentLabel,
+  artMood,
+  onOpenDetail,
+  onResetCategory,
+}: {
+  accent: string;
+  activeAccentLabel: string;
+  artMood: I484ArtMood;
+  companionMix: boolean;
+  items: ArtDeckItem[];
+  onOpenDetail: (id: string) => void;
+  onResetCategory: () => void;
+  selectedArtId: string;
+  siteWideSync: boolean;
+}) {
+  if (items.length === 0) {
+    return (
+      <EmptyState
+        action={
+          <Button onClick={onResetCategory} size="sm" variant="primary">
+            すべて表示へ戻す
+          </Button>
+        }
+        art={<I484Art variant="box-empty" />}
+        bandLabel="EMPTY / BUILT-IN ART"
+        description="EmptyState に内蔵の 1px 幾何線画 <I484Art variant='box-empty' /> を直接挿し込み、現在の和顔料と土台へ自動追従します。"
+        title="該当するアートカードがありません"
+      />
+    );
+  }
+
+  return (
+    <CardDeck alignRows columns={3} keyboardNavigation>
+      {items.map((item, idx) => {
+        const isSelected = selectedArtId === item.id;
+        let cardAccent: I484AccentId | undefined;
+        if (!siteWideSync) {
+          cardAccent = item.accent;
+        } else if (companionMix && (idx === 1 || idx === 2)) {
+          cardAccent = resolveCompanionAccent(accent, idx);
+        }
+        const cardBandMeta = cardAccent ?? activeAccentLabel;
+
+        return (
+          <Card
+            accent={cardAccent}
+            interactive
+            key={item.id}
+            onClick={() => onOpenDetail(item.id)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onOpenDetail(item.id);
+              }
+            }}
+            role="button"
+            selected={isSelected}
+            tabIndex={0}
+            variant="package"
+          >
+            <CardBand
+              index={String(idx + 1).padStart(2, "0")}
+              label={`${item.category} / ${item.code}`}
+              meta={cardBandMeta}
+            />
+            <div className={`i484-art-slot ${styles.artSlotFrame}`}>
+              <ArtFrame
+                caption={item.title}
+                focus={item.focus}
+                mat="none"
+                plateCode={item.code}
+                ratio="16/10"
+              >
+                <I484Art
+                  aspectRatio="16 / 10"
+                  mood={artMood}
+                  reveal
+                  svg={item.svg}
+                />
+              </ArtFrame>
+            </div>
+            <CardBody>
+              <h3 className={styles.deckTitle}>{item.title}</h3>
+              <p className={styles.deckDesc}>{item.desc}</p>
+            </CardBody>
+            <CardSpecFooter
+              action={isSelected ? "スライド連携中 ↗" : "詳細・スライド反映 →"}
+              meta={item.code}
+            />
+          </Card>
+        );
+      })}
+    </CardDeck>
+  );
+}
+
+function TrilogyDetailSheet({
+  item,
+  index,
+  open,
+  siteWideSync,
+  artMood,
+  cameraIndex,
+  onCameraIndexChange,
+  onOpenChange,
+  onStep,
+}: {
+  artMood: I484ArtMood;
+  cameraIndex: number;
+  index: number;
+  item: ArtDeckItem | undefined;
+  onCameraIndexChange: (next: number) => void;
+  onOpenChange: (open: boolean) => void;
+  onStep: (delta: number) => void;
+  open: boolean;
+  siteWideSync: boolean;
+}) {
+  if (!item) {
+    return null;
+  }
+  const sheetAccent = siteWideSync ? undefined : item.accent;
+
+  return (
+    <CardDetailSheet
+      accent={sheetAccent}
+      bandIndex={String(index + 1).padStart(2, "0")}
+      bandLabel={`${item.category} / ${item.title}`}
+      bandMeta={item.code}
+      footer={
+        <div className={styles.flexRow}>
+          <Button onClick={() => onStep(-1)} size="sm" variant="secondary">
+            ← 前のカード
+          </Button>
+          <Button onClick={() => onStep(1)} size="sm" variant="primary">
+            次のカード →
+          </Button>
+        </div>
+      }
+      onNext={() => onStep(1)}
+      onOpenChange={onOpenChange}
+      onPrev={() => onStep(-1)}
+      open={open}
+      transitionId={item.id}
+    >
+      <div className={styles.stack}>
+        <CameraStage
+          accent={sheetAccent}
+          activeIndex={cameraIndex}
+          dotGrid
+          onActiveIndexChange={onCameraIndexChange}
+          ratio="16/9"
+          showHud
+          stops={CAMERA_STOPS}
+        >
+          <div
+            className={`i484-art-slot ${styles.stageCanvas}`}
+            data-i484-accent={sheetAccent}
+          >
+            <ArtFrame
+              caption={item.title}
+              focus={item.focus}
+              mat="thin"
+              plateCode={item.code}
+              ratio="16/10"
+            >
+              <I484Art aspectRatio="16 / 10" mood={artMood} svg={item.svg} />
+            </ArtFrame>
+          </div>
+        </CameraStage>
+
+        <p className={styles.deckDesc}>{item.desc}</p>
+        <span className={styles.sectionNote}>
+          CameraStage の右下 HUD またはキーボード ← / →
+          で3つのカメラ視点を滑らかにパン・ズームできます。
+        </span>
+      </div>
+    </CardDetailSheet>
+  );
+}
+
+export interface TrilogyShowcaseProps {
+  onPrintSimChange?: (next: boolean) => void;
+  onSelectedArtIdChange?: (id: string) => void;
+  onShuffleVibe?: () => void;
+  onSiteWideSyncChange?: (next: boolean) => void;
+  printSim?: boolean;
+  selectedArtId?: string;
+  siteWideSync?: boolean;
+}
+
+export function TrilogyShowcaseSection({
+  siteWideSync: controlledSync,
+  onSiteWideSyncChange,
+  selectedArtId: controlledArtId,
+  onSelectedArtIdChange,
+  printSim: controlledPrintSim,
+  onPrintSimChange,
+  onShuffleVibe,
+}: TrilogyShowcaseProps = {}) {
   const { accent, theme, tint } = useI484Theme();
   const [artCategory, setArtCategory] = useState<string>("すべて");
   const [artMood, setArtMood] = useState<I484ArtMood>("day");
   const [artItems, setArtItems] = useState<ArtDeckItem[]>(ART_DECK_SEED);
-  const [selectedArtId, setSelectedArtId] = useState<string | null>("art-1");
+  const [internalArtId, setInternalArtId] = useState<string>("art-miyajima");
+  const [internalSync, setInternalSync] = useState<boolean>(true);
+  const [companionMix, setCompanionMix] = useState<boolean>(false);
+  const [internalPrintSim, setInternalPrintSim] = useState<boolean>(false);
   const [detailOpen, setDetailOpen] = useState(false);
   const [cameraIndex, setCameraIndex] = useState(0);
 
+  const siteWideSync = controlledSync ?? internalSync;
+  const setSiteWideSync = onSiteWideSyncChange ?? setInternalSync;
+  const selectedArtId = controlledArtId ?? internalArtId;
+  const setSelectedArtId = onSelectedArtIdChange ?? setInternalArtId;
+  const printSim = controlledPrintSim ?? internalPrintSim;
+  const setPrintSim = onPrintSimChange ?? setInternalPrintSim;
+
   const activeAccentHex = resolveActiveHex(accent);
+  const activeAccentLabel = isI484AccentId(accent)
+    ? (I484_PALETTE.find((p) => p.id === accent)?.id ?? accent)
+    : activeAccentHex.toUpperCase();
 
   let filteredArtItems: ArtDeckItem[];
   if (artCategory === "すべて") {
@@ -636,7 +873,10 @@ export function TrilogyShowcaseSection() {
     0,
     filteredArtItems.findIndex((item) => item.id === selectedArtId)
   );
-  const activeArtItem = filteredArtItems[activeArtIdx] ?? artItems[0];
+  const activeArtItem =
+    filteredArtItems[activeArtIdx] ??
+    artItems.find((item) => item.id === selectedArtId) ??
+    artItems[0];
 
   function openArtDetail(id: string) {
     setSelectedArtId(id);
@@ -676,8 +916,13 @@ export function TrilogyShowcaseSection() {
           09. 3部作ライブショーケース（i484-ui × i484-svg-art × i484-slides）
         </h2>
         <div className={styles.flexRow}>
+          {onShuffleVibe ? (
+            <Button onClick={onShuffleVibe} size="sm" variant="primary">
+              <RiShuffleLine aria-hidden="true" size={14} />
+              Shuffle Vibe (R)
+            </Button>
+          ) : null}
           <Button onClick={shuffleArtItems} size="sm" variant="secondary">
-            <RiShuffleLine aria-hidden="true" size={14} />
             並び替え（すーっ）
           </Button>
           <Button
@@ -708,12 +953,12 @@ export function TrilogyShowcaseSection() {
               UI・SVGアート・スライドが同時変身
             </h3>
             <p className={styles.heroBody}>
-              <code>bridges/svg-art.css</code>{" "}
-              が現在の土台・色寄せ・カード単位の和顔料を <code>--art-1</code>〜
-              <code>--art-5</code> と <code>--art-haze-opacity</code>{" "}
-              へ自動変換します。下のカードをクリックすると{" "}
-              <code>CardDetailSheet</code> が開き、内部の{" "}
-              <code>CameraStage</code> で3つの視点を巡回できます。
+              <code>bridges/svg-art.css</code> が現在の土台・色寄せ・和顔料を{" "}
+              <code>--art-1</code>〜<code>--art-5</code> と{" "}
+              <code>--art-haze-opacity</code>{" "}
+              へ自動変換します。カードをクリックすると下の常設スライドが即座に差し替わり、
+              <code>CardDetailSheet</code> で <code>CameraStage</code>{" "}
+              を操作できます。
             </p>
             <div className={styles.flexRow}>
               <Button
@@ -738,18 +983,22 @@ export function TrilogyShowcaseSection() {
           </div>
         }
         media={
-          <div className={`i484-art-slot ${styles.artSlotFrame}`}>
+          <div
+            className={`i484-art-slot ${styles.artSlotFrame}`}
+            data-active-theme={theme}
+          >
             <ArtFrame
               caption={`ACTIVE BRIDGE: ${theme} × ${tint} × ${activeAccentHex.toUpperCase()}`}
+              focus={activeArtItem?.focus ?? "center"}
               mat="gallery"
               plateCode="TRI-00"
-              ratio="16/9"
+              ratio="16/10"
             >
               <I484Art
-                aspectRatio="16 / 9"
+                aspectRatio="16 / 10"
                 mood={artMood}
                 reveal
-                svg={miyajimaSvg}
+                svg={activeArtItem?.svg ?? miyajimaSvg}
               />
             </ArtFrame>
           </div>
@@ -758,169 +1007,98 @@ export function TrilogyShowcaseSection() {
         ruled
       />
 
-      <div className={styles.flexRow}>
-        {["すべて", "建築", "風景", "幾何学", "空状態"].map((cat) => (
-          <FilterChip
-            key={cat}
-            onClick={() => setArtCategory(cat)}
-            selected={artCategory === cat}
-          >
-            {cat}
-          </FilterChip>
-        ))}
+      {/* B. Site-Wide Sync vs Multi-Pigment Deck Toolbar */}
+      <div className={styles.sectionHead}>
+        <div className={styles.flexRow}>
+          {["すべて", "建築", "風景", "幾何学", "空状態"].map((cat) => (
+            <FilterChip
+              key={cat}
+              onClick={() => setArtCategory(cat)}
+              selected={artCategory === cat}
+            >
+              {cat}
+            </FilterChip>
+          ))}
+        </div>
+        <div className={styles.flexRow}>
+          <SegmentedControl
+            ariaLabel="デッキ配色モード"
+            onValueChange={(next) => setSiteWideSync(next === "site")}
+            options={[
+              { value: "site", label: "全体同期 (Site-Wide)" },
+              { value: "multi", label: "個別顔料 (Multi-Pigment)" },
+            ]}
+            size="sm"
+            value={siteWideSync ? "site" : "multi"}
+          />
+          {siteWideSync ? (
+            <Switch
+              checked={companionMix}
+              label="隣接色相ミックス"
+              onCheckedChange={setCompanionMix}
+            />
+          ) : null}
+        </div>
       </div>
 
-      {filteredArtItems.length > 0 ? (
-        <CardDeck alignRows columns={3} keyboardNavigation>
-          {filteredArtItems.map((item, idx) => {
-            const isSelected = selectedArtId === item.id;
-            return (
-              <Card
-                accent={item.accent}
-                interactive
-                key={item.id}
-                onClick={() => openArtDetail(item.id)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    openArtDetail(item.id);
-                  }
-                }}
-                role="button"
-                selected={isSelected}
-                tabIndex={0}
-                variant="package"
-              >
-                <CardBand
-                  index={String(idx + 1).padStart(2, "0")}
-                  label={`${item.category} / ${item.code}`}
-                  meta={item.accent}
-                />
-                <div className={`i484-art-slot ${styles.artSlotFrame}`}>
-                  <ArtFrame
-                    caption={item.title}
-                    focus={item.focus}
-                    mat="none"
-                    plateCode={item.code}
-                    ratio={item.ratio}
-                  >
-                    <I484Art
-                      aspectRatio={item.ratio === "4/3" ? "4 / 3" : "16 / 9"}
-                      mood={artMood}
-                      reveal
-                      svg={item.svg}
-                    />
-                  </ArtFrame>
-                </div>
-                <CardBody>
-                  <h3 className={styles.deckTitle}>{item.title}</h3>
-                  <p className={styles.deckDesc}>{item.desc}</p>
-                </CardBody>
-                <CardSpecFooter
-                  action={isSelected ? "詳細を表示 ↗" : "詳細を開く →"}
-                  meta={item.code}
-                />
-              </Card>
-            );
-          })}
-        </CardDeck>
-      ) : (
-        <EmptyState
-          action={
-            <Button
-              onClick={() => setArtCategory("すべて")}
-              size="sm"
-              variant="primary"
-            >
-              すべて表示へ戻す
-            </Button>
-          }
-          art={<I484Art variant="box-empty" />}
-          bandLabel="EMPTY / BUILT-IN ART"
-          description="EmptyState に内蔵の 1px 幾何線画 <I484Art variant='box-empty' /> を直接挿し込み、現在の和顔料と土台へ自動追従します。"
-          title="該当するアートカードがありません"
-        />
-      )}
+      <TrilogyArtDeckGrid
+        accent={accent}
+        activeAccentLabel={activeAccentLabel}
+        artMood={artMood}
+        companionMix={companionMix}
+        items={filteredArtItems}
+        onOpenDetail={openArtDetail}
+        onResetCategory={() => setArtCategory("すべて")}
+        selectedArtId={selectedArtId}
+        siteWideSync={siteWideSync}
+      />
 
+      {/* C. Persistent 5-Slide Interactive Stage */}
       {activeArtItem ? (
-        <CardDetailSheet
-          accent={activeArtItem.accent}
-          bandIndex={String(activeArtIdx + 1).padStart(2, "0")}
-          bandLabel={`${activeArtItem.category} / ${activeArtItem.title}`}
-          bandMeta={activeArtItem.code}
-          footer={
-            <div className={styles.flexRow}>
-              <Button
-                onClick={() => stepArtDetail(-1)}
-                size="sm"
-                variant="secondary"
-              >
-                ← 前のカード
-              </Button>
-              <Button
-                onClick={() => stepArtDetail(1)}
-                size="sm"
-                variant="primary"
-              >
-                次のカード →
-              </Button>
-            </div>
-          }
-          onNext={() => stepArtDetail(1)}
-          onOpenChange={setDetailOpen}
-          onPrev={() => stepArtDetail(-1)}
-          open={detailOpen}
-          transitionId={activeArtItem.id}
-        >
-          <div className={styles.stack}>
-            <CameraStage
-              accent={activeArtItem.accent}
-              activeIndex={cameraIndex}
-              dotGrid
-              onActiveIndexChange={setCameraIndex}
-              ratio="16/9"
-              showHud
-              stops={CAMERA_STOPS}
-            >
-              <div
-                className={`i484-art-slot ${styles.stageCanvas}`}
-                data-i484-accent={activeArtItem.accent}
-              >
-                <ArtFrame
-                  caption={activeArtItem.title}
-                  focus={activeArtItem.focus}
-                  mat="thin"
-                  plateCode={activeArtItem.code}
-                  ratio="16/9"
-                >
-                  <I484Art
-                    aspectRatio="16 / 9"
-                    mood={artMood}
-                    svg={activeArtItem.svg}
-                  />
-                </ArtFrame>
-              </div>
-            </CameraStage>
-
-            <p className={styles.deckDesc}>{activeArtItem.desc}</p>
-            <span className={styles.sectionNote}>
-              CameraStage の右下 HUD またはキーボード ← / →
-              で3つのカメラ視点を滑らかにパン・ズームできます。
-            </span>
-          </div>
-        </CardDetailSheet>
+        <PersistentSlideStage
+          artMood={artMood}
+          artwork={activeArtItem}
+          onPrintSimChange={setPrintSim}
+          printSim={printSim}
+        />
       ) : null}
+
+      {/* D1 & D3. Split Curtain Compare + Ambient Time Slider */}
+      {activeArtItem ? (
+        <div className={styles.twoCol}>
+          <SplitCurtainCompare artMood={artMood} artwork={activeArtItem} />
+          <AmbientTimeWidget artwork={activeArtItem} />
+        </div>
+      ) : null}
+
+      <TrilogyDetailSheet
+        artMood={artMood}
+        cameraIndex={cameraIndex}
+        index={activeArtIdx}
+        item={activeArtItem}
+        onCameraIndexChange={setCameraIndex}
+        onOpenChange={setDetailOpen}
+        onStep={stepArtDetail}
+        open={detailOpen}
+        siteWideSync={siteWideSync}
+      />
     </section>
   );
 }
 
 export function PrintTokensView({
   onOpenExport,
+  paperSafeSim: controlledPaperSafe,
+  onPaperSafeSimChange,
 }: {
   onOpenExport?: () => void;
+  onPaperSafeSimChange?: (next: boolean) => void;
+  paperSafeSim?: boolean;
 }) {
   const { accent, setAccent, setTheme, setTint, theme, tint } = useI484Theme();
-  const [paperSafeSim, setPaperSafeSim] = useState(true);
+  const [internalPaperSafe, setInternalPaperSafe] = useState(true);
+  const paperSafeSim = controlledPaperSafe ?? internalPaperSafe;
+  const setPaperSafeSim = onPaperSafeSimChange ?? setInternalPaperSafe;
 
   const activePreset = isI484AccentId(accent)
     ? I484_PALETTE.find((item) => item.id === accent)
@@ -1053,6 +1231,7 @@ export function PrintTokensView({
               className={styles.printSimBox}
               data-i484-accent={isI484AccentId(accent) ? accent : undefined}
               data-i484-theme={paperSafeSim ? "light" : theme}
+              data-i484-tint={paperSafeSim ? "minimal" : tint}
             >
               <div className={styles.printSimHead}>
                 <Stamp
