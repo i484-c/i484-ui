@@ -1,0 +1,784 @@
+<svg
+  aria-label="Neuschwanstein Castle in editorial geometric style"
+  height="720"
+  role="img"
+  viewBox="0 0 1280 720"
+  width="1280"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <style>
+    @supports (color: color-mix(in oklch, red, black)) {
+      .neus-root {
+        --_art-light-shade: color-mix(
+          in oklch,
+          var(--art-light, #f4f1ea),
+          var(--art-shade-ink, #0d1406) 12%
+        );
+        --_art-1-shade: color-mix(
+          in oklch,
+          var(--art-1, #8d9aa6),
+          var(--art-shade-ink, #0d1406) 15%
+        );
+        --_art-2-shade: color-mix(
+          in oklch,
+          var(--art-2, #c46852),
+          var(--art-shade-ink, #0d1406) 17%
+        );
+        --_art-3-shade: color-mix(
+          in oklch,
+          var(--art-3, #d4b26a),
+          var(--art-shade-ink, #0d1406) 15%
+        );
+        --_art-4-shade: color-mix(
+          in oklch,
+          var(--art-4, #688296),
+          var(--art-shade-ink, #0d1406) 18%
+        );
+        --_art-5-shade: color-mix(
+          in oklch,
+          var(--art-5, #2b4a2c),
+          var(--art-shade-ink, #0d1406) 20%
+        );
+      }
+    }
+    .art-grain {
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      opacity: 0.045;
+    }
+    @media print {
+      .art-grain {
+        display: none;
+      }
+    }
+    </style>
+
+    <filter height="100%" id="neus-grain" width="100%" x="0%" y="0%">
+      <feTurbulence
+        baseFrequency="0.82"
+        numOctaves="3"
+        stitchTiles="stitch"
+        type="fractalNoise"
+      />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+
+    <!-- Arched gallery arcade clipPaths (zero tiny window rects) -->
+    <clipPath id="neus-rear-gal-clip">
+      <path
+        d="M 314 148 L 314 131 A 4 4 0 0 1 322 131 L 322 148 Z M 328 148 L 328 131 A 4 4 0 0 1 336 131 L 336 148 Z"
+      />
+    </clipPath>
+
+    <clipPath id="neus-west-arcade-clip">
+      <path
+        d="M 193 294 L 193 266 A 10 10 0 0 1 213 266 L 213 294 Z M 234 294 L 234 266 A 10 10 0 0 1 254 266 L 254 294 Z M 193 366 L 193 336 A 10 10 0 0 1 213 336 L 213 366 Z M 234 366 L 234 336 A 10 10 0 0 1 254 336 L 254 366 Z M 193 438 L 193 408 A 10 10 0 0 1 213 408 L 213 438 Z M 234 438 L 234 408 A 10 10 0 0 1 254 408 L 254 438 Z"
+      />
+    </clipPath>
+
+    <clipPath id="neus-palas-arcades-clip">
+      <!-- Tier 1: upper Romanesque gallery (y=320..352) -->
+      <path
+        d="M 296 352 L 296 330 A 9 9 0 0 1 314 330 L 314 352 Z M 322 352 L 322 330 A 9 9 0 0 1 340 330 L 340 352 Z M 348 352 L 348 330 A 9 9 0 0 1 366 330 L 366 352 Z M 452 352 L 452 330 A 9 9 0 0 1 470 330 L 470 352 Z M 478 352 L 478 330 A 9 9 0 0 1 496 330 L 496 352 Z M 586 352 L 586 330 A 7 7 0 0 1 600 330 L 600 352 Z M 296 404 L 296 382 A 9 9 0 0 1 314 382 L 314 404 Z M 322 404 L 322 382 A 9 9 0 0 1 340 382 L 340 404 Z M 348 404 L 348 382 A 9 9 0 0 1 366 382 L 366 404 Z M 452 404 L 452 382 A 9 9 0 0 1 470 382 L 470 404 Z M 478 404 L 478 382 A 9 9 0 0 1 496 382 L 496 404 Z M 586 404 L 586 382 A 7 7 0 0 1 600 382 L 600 404 Z M 296 458 L 296 436 A 9 9 0 0 1 314 436 L 314 458 Z M 322 458 L 322 436 A 9 9 0 0 1 340 436 L 340 458 Z M 348 458 L 348 436 A 9 9 0 0 1 366 436 L 366 458 Z M 452 458 L 452 436 A 9 9 0 0 1 470 436 L 470 458 Z M 478 458 L 478 436 A 9 9 0 0 1 496 436 L 496 458 Z M 586 458 L 586 436 A 7 7 0 0 1 600 436 L 600 458 Z"
+      />
+    </clipPath>
+
+    <clipPath id="neus-balcony-loggia-clip">
+      <path
+        d="M 530 388 L 530 364 A 8 8 0 0 1 546 364 L 546 388 Z M 554 388 L 554 364 A 8 8 0 0 1 570 364 L 570 388 Z M 530 430 L 530 406 A 8 8 0 0 1 546 406 L 546 430 Z M 554 430 L 554 406 A 8 8 0 0 1 570 406 L 570 430 Z"
+      />
+    </clipPath>
+
+    <clipPath id="neus-turret-gal-clip">
+      <path
+        d="M 402 236 L 402 222 A 4 4 0 0 1 410 222 L 410 236 Z M 415 236 L 415 222 A 4 4 0 0 1 423 222 L 423 236 Z M 428 236 L 428 222 A 4 4 0 0 1 436 222 L 436 236 Z"
+      />
+    </clipPath>
+
+    <clipPath id="neus-courtyard-arcades-clip">
+      <path
+        d="M 656 426 L 656 404 A 7 7 0 0 1 670 404 L 670 426 Z M 678 426 L 678 404 A 7 7 0 0 1 692 404 L 692 426 Z M 722 432 L 722 410 A 7 7 0 0 1 736 410 L 736 432 Z M 744 432 L 744 410 A 7 7 0 0 1 758 410 L 758 432 Z M 766 432 L 766 410 A 7 7 0 0 1 780 410 L 780 432 Z M 788 432 L 788 410 A 7 7 0 0 1 802 410 L 802 432 Z"
+      />
+    </clipPath>
+
+    <clipPath id="neus-gate-arcade-clip">
+      <path
+        d="M 1016 454 L 1016 432 A 7 7 0 0 1 1030 432 L 1030 454 Z M 1038 454 L 1038 432 A 7 7 0 0 1 1052 432 L 1052 454 Z M 1060 454 L 1060 432 A 7 7 0 0 1 1074 432 L 1074 454 Z"
+      />
+    </clipPath>
+  </defs>
+
+  <g class="neus-root">
+    <!-- L0: Quiet alpine sky -->
+    <rect fill="var(--art-bg, #A6C2DF)" height="720" width="1280" />
+
+    <!-- L1: Distant Bavarian mountains, alpine lakes & rolling foothills -->
+    <path
+      d="M 0 314 L 82 302 L 184 316 L 265 326 L 265 384 L 0 384 Z"
+      fill="var(--art-4, #688296)"
+    />
+    <path
+      d="M 595 326 L 690 312 L 772 302 L 855 316 L 955 308 L 1065 302 L 1175 316 L 1280 310 L 1280 392 L 595 392 Z"
+      fill="var(--art-4, #688296)"
+    />
+
+    <!-- Left valley shoreline, alpine lake & rolling foothills -->
+    <path
+      d="M 0 330 L 235 344 L 235 388 L 0 388 Z"
+      fill="var(--art-5-shade, var(--_art-5-shade, #263E23))"
+    />
+    <path
+      d="M 0 342 L 118 348 L 210 356 L 160 364 L 0 362 Z"
+      fill="var(--art-bg, #A6C2DF)"
+    />
+    <path
+      d="M 0 360 L 235 368 L 235 550 L 0 550 Z"
+      fill="var(--art-5, #2B4A2C)"
+    />
+    <path
+      d="M 0 394 L 112 400 L 195 412 L 195 436 L 0 426 Z"
+      fill="var(--art-3, #D4B26A)"
+    />
+
+    <!-- Continuous center-to-right valley, alpine lakes & sunlit meadow slopes -->
+    <path
+      d="M 600 346 L 945 344 L 1280 338 L 1280 560 L 600 560 Z"
+      fill="var(--art-5, #2B4A2C)"
+    />
+    <path
+      d="M 605 334 L 785 338 L 840 346 L 745 352 L 605 350 Z"
+      fill="var(--art-bg, #A6C2DF)"
+    />
+    <path
+      d="M 1030 374 L 1175 366 L 1280 364 L 1280 384 L 1130 386 Z"
+      fill="var(--art-bg, #A6C2DF)"
+    />
+    <path
+      d="M 960 426 L 1135 414 L 1280 410 L 1280 444 L 960 448 Z"
+      fill="var(--art-3, #D4B26A)"
+    />
+
+    <!-- Single Continuous Castle Base Silhouette (prevents any floating gaps or disconnects) -->
+    <path
+      d="M 138 620 L 138 292 L 176 206 L 302 202 L 302 154 L 348 154 L 348 202 L 598 200 L 614 298 L 614 342 L 690 342 L 690 326 L 718 326 L 718 366 L 822 366 L 822 248 L 892 248 L 892 426 L 974 426 L 974 378 L 1084 378 L 1084 430 L 1104 430 L 1104 414 L 1140 414 L 1140 620 Z"
+      fill="var(--art-1-shade, var(--_art-1-shade, #73858D))"
+    />
+
+    <!-- L2-L4: Rear Tall Round Tower (Marienbau, overlap construction) -->
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="323,18 327,18 329,48 321,48"
+    />
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="325,44 298,118 352,118"
+    />
+    <polygon fill="var(--art-4, #688296)" points="325,44 352,118 320,118" />
+    <rect
+      fill="var(--art-1-shade, var(--_art-1-shade, #73858D))"
+      height="36"
+      width="34"
+      x="308"
+      y="118"
+    />
+    <rect
+      fill="var(--art-light, #F4F1EA)"
+      height="36"
+      width="20"
+      x="322"
+      y="118"
+    />
+    <g clip-path="url(#neus-rear-gal-clip)">
+      <rect
+        fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+        height="28"
+        width="30"
+        x="310"
+        y="122"
+      />
+    </g>
+    <rect fill="var(--art-1, #8D9AA6)" height="20" width="62" x="294" y="154" />
+    <rect
+      fill="var(--art-light, #F4F1EA)"
+      height="20"
+      width="38"
+      x="318"
+      y="154"
+    />
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="294,174 356,174 348,183 302,183"
+    />
+    <rect fill="var(--art-1, #8D9AA6)" height="54" width="46" x="302" y="182" />
+    <rect
+      fill="var(--art-light, #F4F1EA)"
+      height="54"
+      width="28"
+      x="320"
+      y="182"
+    />
+    <path
+      d="M 329 212 L 329 196 A 3 3 0 0 1 335 196 L 335 212 Z"
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+    />
+
+    <!-- Main Palas: West Bartizan & Shaded West Gable Wall -->
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="152,232 134,264 170,264"
+    />
+    <polygon fill="var(--art-4, #688296)" points="152,232 170,264 150,264" />
+    <rect
+      fill="var(--art-1-shade, var(--_art-1-shade, #73858D))"
+      height="60"
+      width="30"
+      x="138"
+      y="264"
+    />
+
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="174,186 178,186 180,206 172,206"
+    />
+    <path
+      d="M 138 292 L 176 204 L 284 292 L 284 526 L 138 526 Z"
+      fill="var(--art-1, #8D9AA6)"
+    />
+    <path
+      d="M 138 292 L 176 204 L 182 222 L 154 298 L 154 526 L 138 526 Z"
+      fill="var(--art-1-shade, var(--_art-1-shade, #73858D))"
+    />
+    <!-- West Gable architectural blind-arch bays & horizontal story string-courses -->
+    <g clip-path="url(#neus-west-arcade-clip)">
+      <rect
+        fill="var(--art-1-shade, var(--_art-1-shade, #73858D))"
+        height="196"
+        width="72"
+        x="188"
+        y="250"
+      />
+      <path
+        d="M 188 266 L 260 266 L 260 294 L 188 294 Z M 188 338 L 260 338 L 260 366 L 188 366 Z M 188 410 L 260 410 L 260 438 L 188 438 Z"
+        fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      />
+    </g>
+    <path
+      d="M 172 308 L 280 308 L 280 314 L 172 314 Z M 172 380 L 280 380 L 280 386 L 172 386 Z"
+      fill="var(--art-1-shade, var(--_art-1-shade, #73858D))"
+    />
+
+    <!-- Projecting West Oriel (Erker) -->
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="134,298 176,298 182,314 130,314"
+    />
+    <rect
+      fill="var(--art-1-shade, var(--_art-1-shade, #73858D))"
+      height="84"
+      width="44"
+      x="134"
+      y="314"
+    />
+    <path
+      d="M 150 384 L 150 332 A 6 6 0 0 1 162 332 L 162 384 Z"
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+    />
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="134,398 178,398 166,412 144,412"
+    />
+
+    <!-- Main Palas Steep Slate Roof & Stepped East Gable -->
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="176,204 598,198 616,296 276,296"
+    />
+    <polygon
+      fill="var(--art-4, #688296)"
+      points="176,204 598,198 602,216 196,220"
+    />
+    <!-- East Gable (with dark slate coping & shaded outer rib for cross-palette safety) -->
+    <polygon
+      fill="var(--art-1, #8D9AA6)"
+      points="582,202 598,192 616,296 592,296"
+    />
+    <polygon
+      fill="var(--art-light, #F4F1EA)"
+      points="596,196 606,196 616,296 602,296"
+    />
+    <polygon
+      fill="var(--art-1, #8D9AA6)"
+      points="604,196 608,196 618,296 612,296"
+    />
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="582,202 608,192 610,200 584,210"
+    />
+
+    <!-- 5 Sculptural Terracotta Roof Dormers -->
+    <path
+      d="M 274 264 L 274 242 L 285 228 L 296 242 L 296 264 Z M 334 264 L 334 242 L 345 228 L 356 242 L 356 264 Z M 462 264 L 462 242 L 473 228 L 484 242 L 484 264 Z M 512 264 L 512 242 L 523 228 L 534 242 L 534 264 Z M 558 264 L 558 242 L 569 228 L 580 242 L 580 264 Z"
+      fill="var(--art-2, #C46852)"
+    />
+    <path
+      d="M 281 260 L 281 245 A 4 4 0 0 1 289 245 L 289 260 Z M 341 260 L 341 245 A 4 4 0 0 1 349 245 L 349 260 Z M 469 260 L 469 245 A 4 4 0 0 1 477 245 L 477 260 Z M 519 260 L 519 245 A 4 4 0 0 1 527 245 L 527 260 Z M 565 260 L 565 245 A 4 4 0 0 1 573 245 L 573 260 Z"
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+    />
+
+    <!-- Main Palas Sunlit South Facade (overlaps West Gable cleanly) -->
+    <rect
+      fill="var(--art-light, #F4F1EA)"
+      height="226"
+      width="340"
+      x="276"
+      y="296"
+    />
+    <!-- Deep Overhanging Eave Cast Shadow -->
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="276,294 616,294 616,308 276,310"
+    />
+    <!-- Palas Arched Gallery Arcades (clipPath with recessed 3D reveal) -->
+    <g clip-path="url(#neus-palas-arcades-clip)">
+      <rect
+        fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+        height="148"
+        width="314"
+        x="292"
+        y="316"
+      />
+      <!-- Left inner shadow reveal in each arch bay -->
+      <path
+        d="M 294 318 L 302 318 L 302 464 L 294 464 Z M 320 318 L 328 318 L 328 464 L 320 464 Z M 346 318 L 354 318 L 354 464 L 346 464 Z M 450 318 L 458 318 L 458 464 L 450 464 Z M 476 318 L 484 318 L 484 464 L 476 464 Z"
+        fill="var(--art-1-shade, var(--_art-1-shade, #73858D))"
+      />
+    </g>
+    <!-- Horizontal string-course moldings & vertical stone pilaster ribs -->
+    <path
+      d="M 276 362 L 616 362 L 616 367 L 276 367 Z M 276 414 L 616 414 L 616 419 L 276 419 Z M 276 470 L 616 470 L 616 476 L 276 476 Z"
+      fill="var(--art-1, #8D9AA6)"
+    />
+    <path
+      d="M 284 308 L 290 308 L 290 476 L 284 476 Z M 372 308 L 378 308 L 378 476 L 372 476 Z M 500 308 L 506 308 L 506 476 L 500 476 Z M 604 308 L 612 308 L 612 496 L 604 496 Z"
+      fill="var(--art-1, #8D9AA6)"
+    />
+
+    <!-- Two-Story Projecting Sängersaal Balcony Wing -->
+    <polygon
+      fill="var(--art-1-shade, var(--_art-1-shade, #73858D))"
+      points="502,340 520,340 520,458 502,442"
+    />
+    <rect
+      fill="var(--art-1, #8D9AA6)"
+      height="100"
+      width="68"
+      x="512"
+      y="344"
+    />
+    <rect
+      fill="var(--art-light, #F4F1EA)"
+      height="100"
+      width="56"
+      x="524"
+      y="344"
+    />
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="512,330 580,330 588,346 506,346"
+    />
+    <g clip-path="url(#neus-balcony-loggia-clip)">
+      <rect
+        fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+        height="82"
+        width="48"
+        x="526"
+        y="352"
+      />
+    </g>
+    <path
+      d="M 524 394 L 580 394 L 580 399 L 524 399 Z"
+      fill="var(--art-1, #8D9AA6)"
+    />
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="512,444 580,444 570,458 518,458"
+    />
+
+    <!-- Front Stair Turret (Octagonal, with cast shadow on Palas) -->
+    <rect
+      fill="var(--art-1-shade, var(--_art-1-shade, #73858D))"
+      height="260"
+      width="24"
+      x="382"
+      y="246"
+    />
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="417,114 419,114 420,134 416,134"
+    />
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="418,132 396,214 440,214"
+    />
+    <polygon fill="var(--art-4, #688296)" points="418,132 440,214 415,214" />
+    <rect fill="var(--art-1, #8D9AA6)" height="28" width="48" x="394" y="214" />
+    <rect
+      fill="var(--art-light, #F4F1EA)"
+      height="28"
+      width="28"
+      x="414"
+      y="214"
+    />
+    <g clip-path="url(#neus-turret-gal-clip)">
+      <rect
+        fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+        height="22"
+        width="42"
+        x="398"
+        y="216"
+      />
+    </g>
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="394,242 442,242 436,251 400,251"
+    />
+    <rect
+      fill="var(--art-1, #8D9AA6)"
+      height="256"
+      width="40"
+      x="398"
+      y="250"
+    />
+    <rect
+      fill="var(--art-light, #F4F1EA)"
+      height="256"
+      width="23"
+      x="415"
+      y="250"
+    />
+    <path
+      d="M 424 308 L 424 282 A 3 3 0 0 1 430 282 L 430 308 Z M 424 374 L 424 348 A 3 3 0 0 1 430 348 L 430 374 Z M 424 440 L 424 414 A 3 3 0 0 1 430 414 L 430 440 Z"
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+    />
+
+    <!-- Middle Courtyard Turret, Knights' House & Bower Wing -->
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="704,276 686,326 722,326"
+    />
+    <polygon fill="var(--art-4, #688296)" points="704,276 722,326 702,326" />
+    <rect fill="var(--art-1, #8D9AA6)" height="44" width="28" x="690" y="326" />
+    <rect
+      fill="var(--art-light, #F4F1EA)"
+      height="44"
+      width="16"
+      x="702"
+      y="326"
+    />
+
+    <!-- Knights' House (overlap construction) -->
+    <rect
+      fill="var(--art-1, #8D9AA6)"
+      height="114"
+      width="104"
+      x="610"
+      y="366"
+    />
+    <rect
+      fill="var(--art-light, #F4F1EA)"
+      height="114"
+      width="68"
+      x="646"
+      y="366"
+    />
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="614,342 706,342 718,368 614,368"
+    />
+    <polygon
+      fill="var(--art-4, #688296)"
+      points="650,342 706,342 718,368 656,368"
+    />
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="614,368 714,368 714,376 614,376"
+    />
+
+    <!-- Bower Wing -->
+    <rect
+      fill="var(--art-1, #8D9AA6)"
+      height="94"
+      width="120"
+      x="708"
+      y="386"
+    />
+    <rect
+      fill="var(--art-light, #F4F1EA)"
+      height="94"
+      width="114"
+      x="714"
+      y="386"
+    />
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="706,364 816,364 828,388 706,388"
+    />
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="706,388 826,388 826,395 706,395"
+    />
+
+    <g clip-path="url(#neus-courtyard-arcades-clip)">
+      <rect
+        fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+        height="42"
+        width="156"
+        x="652"
+        y="394"
+      />
+    </g>
+    <path
+      d="M 646 440 L 826 440 L 826 445 L 646 445 Z"
+      fill="var(--art-1, #8D9AA6)"
+    />
+
+    <!-- Sculpted Limestone Crag & Courtyard Retaining Bastion -->
+    <polygon
+      fill="var(--art-1-shade, var(--_art-1-shade, #73858D))"
+      points="274,492 598,484 612,566 274,566"
+    />
+    <polygon
+      fill="var(--art-1, #8D9AA6)"
+      points="296,496 420,490 486,512 586,490 598,554 316,560"
+    />
+
+    <polygon
+      fill="var(--art-3-shade, var(--_art-3-shade, #AF9958))"
+      points="596,466 774,466 774,606 596,590"
+    />
+    <polygon
+      fill="var(--art-3, #D4B26A)"
+      points="656,466 774,466 774,606 656,596"
+    />
+    <polygon
+      fill="var(--art-2, #C46852)"
+      points="596,466 774,466 774,480 596,480"
+    />
+    <!-- Iconic Tall Vaulted Retaining Arch -->
+    <path
+      d="M 684 598 L 684 516 A 18 18 0 0 1 720 516 L 720 598 Z"
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+    />
+    <path
+      d="M 684 598 L 684 516 A 18 18 0 0 1 702 498 L 696 516 L 696 598 Z"
+      fill="var(--art-1-shade, var(--_art-1-shade, #73858D))"
+    />
+    <!-- East Bastion Cliff Facet -->
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="766,468 858,468 872,586 766,606"
+    />
+    <polygon
+      fill="var(--art-1-shade, var(--_art-1-shade, #73858D))"
+      points="784,484 834,474 848,556 792,566"
+    />
+
+    <!-- Square Watchtower (Viereckturm, overlap construction) -->
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="857,198 859,198 860,216 856,216"
+    />
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="858,210 826,248 890,248"
+    />
+    <polygon fill="var(--art-4, #688296)" points="858,210 890,248 854,248" />
+    <rect fill="var(--art-1, #8D9AA6)" height="38" width="52" x="832" y="248" />
+    <rect
+      fill="var(--art-light, #F4F1EA)"
+      height="38"
+      width="32"
+      x="852"
+      y="248"
+    />
+    <path
+      d="M 858 278 L 858 260 A 4 4 0 0 1 866 260 L 866 278 Z M 870 278 L 870 260 A 4 4 0 0 1 878 260 L 878 278 Z"
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+    />
+    <rect fill="var(--art-1, #8D9AA6)" height="24" width="86" x="814" y="286" />
+    <rect
+      fill="var(--art-light, #F4F1EA)"
+      height="24"
+      width="56"
+      x="844"
+      y="286"
+    />
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="814,310 900,310 892,322 822,322"
+    />
+    <rect
+      fill="var(--art-1, #8D9AA6)"
+      height="174"
+      width="70"
+      x="822"
+      y="322"
+    />
+    <rect
+      fill="var(--art-light, #F4F1EA)"
+      height="174"
+      width="44"
+      x="848"
+      y="322"
+    />
+    <path
+      d="M 860 374 L 860 352 A 3 3 0 0 1 866 352 L 866 374 Z M 872 374 L 872 352 A 3 3 0 0 1 878 352 L 878 374 Z M 860 424 L 860 402 A 3 3 0 0 1 866 402 L 866 424 Z M 872 424 L 872 402 A 3 3 0 0 1 878 402 L 878 424 Z"
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+    />
+
+    <!-- Curtain Wall connecting Watchtower (x=892) to Gatehouse (x=974) -->
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="890,424 978,424 978,438 890,438"
+    />
+    <rect fill="var(--art-1, #8D9AA6)" height="82" width="88" x="890" y="438" />
+    <rect
+      fill="var(--art-light, #F4F1EA)"
+      height="82"
+      width="76"
+      x="902"
+      y="438"
+    />
+    <path
+      d="M 918 474 L 918 454 A 5 5 0 0 1 928 454 L 928 474 Z M 942 474 L 942 454 A 5 5 0 0 1 952 454 L 952 474 Z"
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+    />
+
+    <!-- Red Gatehouse (Torbau, x=974..1084) -->
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="984,376 1074,376 1088,412 970,412"
+    />
+    <polygon
+      fill="var(--art-4, #688296)"
+      points="1014,376 1074,376 1088,412 1022,412"
+    />
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A05C31))"
+      height="106"
+      width="110"
+      x="974"
+      y="412"
+    />
+    <rect
+      fill="var(--art-2, #C46852)"
+      height="106"
+      width="76"
+      x="1008"
+      y="412"
+    />
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="974,412 1084,412 1084,420 974,420"
+    />
+    <g clip-path="url(#neus-gate-arcade-clip)">
+      <rect
+        fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+        height="36"
+        width="66"
+        x="1012"
+        y="422"
+      />
+    </g>
+    <path
+      d="M 974 466 L 1084 466 L 1084 472 L 974 472 Z"
+      fill="var(--art-3, #D4B26A)"
+    />
+
+    <!-- Eastern Curtain Wall & Corner Turret (x=1104..1142) -->
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="1082,428 1108,428 1108,440 1082,440"
+    />
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A05C31))"
+      height="80"
+      width="26"
+      x="1082"
+      y="440"
+    />
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+      points="1122,386 1100,416 1144,416"
+    />
+    <polygon fill="var(--art-4, #688296)" points="1122,386 1144,416 1120,416" />
+    <rect
+      fill="var(--art-1, #8D9AA6)"
+      height="104"
+      width="36"
+      x="1104"
+      y="416"
+    />
+    <rect
+      fill="var(--art-light, #F4F1EA)"
+      height="104"
+      width="20"
+      x="1120"
+      y="416"
+    />
+    <path
+      d="M 1126 456 L 1126 436 A 3 3 0 0 1 1132 436 L 1132 456 Z"
+      fill="var(--art-4-shade, var(--_art-4-shade, #4F6E79))"
+    />
+
+    <!-- L4: 4 Sculptural 2-Tone Serrated Alpine Forest Ridges (replaces 20 stamped pine polygons) -->
+    <!-- Ridge 1: Back Left-Center Forest Ridge framing the Palas crag -->
+    <path
+      d="M 0 472 L 38 452 L 58 465 L 92 436 L 116 458 L 146 444 L 170 478 L 194 418 L 214 452 L 234 434 L 266 498 L 318 504 L 354 486 L 388 508 L 434 504 L 464 462 L 486 488 L 516 472 L 548 518 L 606 534 L 624 620 L 0 620 Z"
+      fill="var(--art-5-shade, var(--_art-5-shade, #263E23))"
+    />
+    <path
+      d="M 92 436 L 116 458 L 146 444 L 170 478 L 194 418 L 214 452 L 234 434 L 266 498 L 318 504 L 354 486 L 388 508 L 434 504 L 464 462 L 486 488 L 516 472 L 548 518 L 606 534 L 614 600 L 145 552 Z"
+      fill="var(--art-5, #2B4A2C)"
+    />
+
+    <!-- Ridge 2: Back Right Forest Ridge framing Watchtower, Gatehouse & Corner Turret -->
+    <path
+      d="M 730 582 L 774 522 L 806 536 L 838 468 L 866 436 L 896 478 L 928 456 L 964 494 L 1004 478 L 1036 496 L 1074 476 L 1108 492 L 1146 468 L 1186 486 L 1228 466 L 1280 488 L 1280 630 L 730 630 Z"
+      fill="var(--art-5-shade, var(--_art-5-shade, #263E23))"
+    />
+    <path
+      d="M 866 436 L 896 478 L 928 456 L 964 494 L 1004 478 L 1036 496 L 1074 476 L 1108 492 L 1146 468 L 1186 486 L 1228 466 L 1280 488 L 1280 598 L 908 552 Z"
+      fill="var(--art-5, #2B4A2C)"
+    />
+
+    <!-- Ridge 3: Midground Central Ravine Ridge sweeping across the lower crag -->
+    <path
+      d="M 0 524 L 48 508 L 92 528 L 146 496 L 194 528 L 254 514 L 308 542 L 368 526 L 428 552 L 492 538 L 564 568 L 636 562 L 692 586 L 758 558 L 818 528 L 876 544 L 946 518 L 1008 542 L 1084 516 L 1154 538 L 1226 518 L 1280 536 L 1280 680 L 0 680 Z"
+      fill="var(--art-5-shade, var(--_art-5-shade, #263E23))"
+    />
+    <path
+      d="M 146 496 L 194 528 L 254 514 L 308 542 L 368 526 L 428 552 L 492 538 L 564 568 L 594 622 L 195 572 Z M 818 528 L 876 544 L 946 518 L 1008 542 L 1084 516 L 1154 538 L 1226 518 L 1280 536 L 1280 622 L 856 574 Z"
+      fill="var(--art-5, #2B4A2C)"
+    />
+
+    <!-- Ridge 4: Foreground Deep Alpine Slope framing the bottom edge -->
+    <path
+      d="M 0 584 L 74 564 L 138 594 L 216 574 L 296 604 L 378 584 L 468 614 L 558 594 L 648 624 L 738 602 L 824 622 L 912 588 L 998 612 L 1086 584 L 1178 608 L 1254 584 L 1280 596 L 1280 720 L 0 720 Z"
+      fill="var(--art-5-shade, var(--_art-5-shade, #263E23))"
+    />
+    <path
+      d="M 0 618 L 74 564 L 138 594 L 216 574 L 296 604 L 378 584 L 468 614 L 510 720 L 0 720 Z M 860 720 L 912 588 L 998 612 L 1086 584 L 1178 608 L 1254 584 L 1280 596 L 1280 720 Z"
+      fill="var(--art-5, #2B4A2C)"
+    />
+
+    <!-- Subtle paper grain (auto-disabled on @media print) -->
+    <rect
+      class="art-grain"
+      filter="url(#neus-grain)"
+      height="720"
+      width="1280"
+    />
+  </g>
+</svg>

@@ -47,9 +47,11 @@ import {
   useI484Theme,
 } from "../src/index.ts";
 import styles from "./app.module.css";
+import colosseumSvg from "./assets/01-colosseum.svg?raw";
 import miyajimaSvg from "./assets/02-miyajima-torii.svg?raw";
 import matterhornSvg from "./assets/03-matterhorn-lake.svg?raw";
 import eiffelSvg from "./assets/04-eiffel-tower.svg?raw";
+import neuschwansteinSvg from "./assets/05-neuschwanstein.svg?raw";
 import msmSvg from "./assets/06-mont-saint-michel.svg?raw";
 import {
   AmbientTimeWidget,
@@ -68,7 +70,6 @@ export interface ArtDeckItem {
   ratio: ArtFrameRatio;
   svg: string;
   title: string;
-  variationOffset?: number;
 }
 
 export const ART_DECK_SEED: ArtDeckItem[] = [
@@ -121,30 +122,28 @@ export const ART_DECK_SEED: ArtDeckItem[] = [
     svg: msmSvg,
   },
   {
-    id: "art-miyajima-oudo",
+    id: "art-colosseum",
     code: "FIG-05",
-    category: "風景",
+    category: "建築",
     accent: "oudo",
     focus: "center",
     ratio: "16/10",
-    title: "宮島・隣接色バリエーション",
-    fileName: "02-miyajima-torii.svg（ID 名前空間検証）",
-    desc: "同一 SVG でも useId() 名前空間化＋隣接色相＆deep でニュアンス差別化。",
-    svg: miyajimaSvg,
-    variationOffset: 1,
+    title: "コロッセオ",
+    fileName: "01-colosseum.svg",
+    desc: "円形闘技場の連続アーチと陰影を 3 土台×12 顔料×3 濃度で一斉同期。",
+    svg: colosseumSvg,
   },
   {
-    id: "art-matterhorn-enji",
+    id: "art-neuschwanstein",
     code: "FIG-06",
-    category: "幾何学",
+    category: "風景",
     accent: "enji",
     focus: "center",
     ratio: "16/10",
-    title: "マッターホルン・深色バリエーション",
-    fileName: "03-matterhorn-lake.svg（ID 名前空間検証）",
-    desc: "隣接色相＋deep 濃度を自動適用し、全体同期時でも奥行きある配色を確認。",
-    svg: matterhornSvg,
-    variationOffset: 2,
+    title: "ノイシュヴァンシュタイン城",
+    fileName: "05-neuschwanstein.svg",
+    desc: "山麓の白亜の城と森の層を、線なしフラット面と和顔料ブリッジで描画。",
+    svg: neuschwansteinSvg,
   },
 ];
 
@@ -651,35 +650,23 @@ function resolveDeckCardTone(
   activeAccentLabel: string
 ): {
   cardAccent: I484AccentId | undefined;
-  cardTint: I484TintStrength | undefined;
   footerMeta: string;
 } {
   if (!siteWideSync) {
     return {
       cardAccent: item.accent,
-      cardTint: undefined,
       footerMeta: item.accent,
-    };
-  }
-  if (item.variationOffset !== undefined) {
-    const comp = resolveCompanionAccent(accent, item.variationOffset);
-    return {
-      cardAccent: comp,
-      cardTint: "deep",
-      footerMeta: comp ? `${comp} · deep` : "deep",
     };
   }
   if (companionMix && (idx === 1 || idx === 2)) {
     const comp = resolveCompanionAccent(accent, idx);
     return {
       cardAccent: comp,
-      cardTint: undefined,
       footerMeta: comp ?? activeAccentLabel,
     };
   }
   return {
     cardAccent: undefined,
-    cardTint: undefined,
     footerMeta: activeAccentLabel,
   };
 }
@@ -725,7 +712,7 @@ function TrilogyArtDeckGrid({
     <CardDeck alignRows columns={3} keyboardNavigation>
       {items.map((item, idx) => {
         const isSelected = selectedArtId === item.id;
-        const { cardAccent, cardTint, footerMeta } = resolveDeckCardTone(
+        const { cardAccent, footerMeta } = resolveDeckCardTone(
           item,
           idx,
           siteWideSync,
@@ -737,7 +724,6 @@ function TrilogyArtDeckGrid({
         return (
           <Card
             accent={cardAccent}
-            data-i484-tint={cardTint}
             interactive
             key={item.id}
             onClick={() => onOpenDetail(item.id)}
