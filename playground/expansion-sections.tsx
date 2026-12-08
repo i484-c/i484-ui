@@ -3,6 +3,8 @@ import type { CSSProperties } from "react";
 import { useState } from "react";
 import "../src/bridges/svg-art.css";
 import type {
+  ArtFrameFocus,
+  ArtFrameRatio,
   CameraStop,
   FieldStatus,
   I484AccentId,
@@ -28,6 +30,7 @@ import {
   FilterChip,
   getRelativeLuminance,
   I484_PALETTE,
+  I484_THEMES,
   I484Art,
   IndexRail,
   Input,
@@ -44,124 +47,89 @@ import {
   useI484Theme,
 } from "../src/index.ts";
 import styles from "./app.module.css";
-
-const SAMPLE_ARCH_SVG = `<svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <clipPath id="frameClip"><rect x="0" y="0" width="400" height="225" /></clipPath>
-  </defs>
-  <g clip-path="url(#frameClip)">
-    <rect x="0" y="0" width="400" height="225" fill="var(--art-bg, #F2ECE6)" />
-    <rect x="0" y="0" width="400" height="120" fill="var(--art-3, #D4B58C)" opacity="var(--art-haze-opacity, 0.18)" />
-    <circle cx="322" cy="54" r="22" fill="var(--art-light, #FFFFFF)" opacity="0.92" />
-    <circle class="art-mood-night-only" cx="322" cy="54" r="14" fill="var(--art-2, #255091)" opacity="0.55" />
-    <rect x="0" y="172" width="400" height="53" fill="var(--art-4, #7D8A97)" opacity="0.35" />
-    <rect x="52" y="88" width="64" height="84" fill="var(--art-1, #7C9BC8)" />
-    <rect x="116" y="88" width="32" height="84" fill="var(--art-5, #1D3B68)" />
-    <rect x="172" y="56" width="84" height="116" fill="var(--art-2, #255091)" />
-    <rect x="256" y="56" width="38" height="116" fill="var(--art-shade-ink, #17263A)" />
-    <rect x="192" y="78" width="16" height="22" fill="var(--art-light, #FFFFFF)" />
-    <rect x="220" y="78" width="16" height="22" fill="var(--art-light, #FFFFFF)" />
-    <rect class="art-mood-night-only" x="192" y="114" width="16" height="22" fill="var(--art-3, #F5D76E)" />
-    <rect class="art-mood-night-only" x="220" y="114" width="16" height="22" fill="var(--art-3, #F5D76E)" />
-  </g>
-</svg>`;
-
-const SAMPLE_HORIZON_SVG = `<svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <clipPath id="frameClip"><rect x="0" y="0" width="400" height="225" /></clipPath>
-  </defs>
-  <g clip-path="url(#frameClip)">
-    <rect x="0" y="0" width="400" height="225" fill="var(--art-bg, #F2ECE6)" />
-    <rect x="0" y="0" width="400" height="110" fill="var(--art-1, #7BB296)" opacity="var(--art-haze-opacity, 0.18)" />
-    <polygon points="0,168 128,74 256,168" fill="var(--art-1, #6EA387)" />
-    <polygon points="128,74 256,168 168,168" fill="var(--art-5, #194A33)" />
-    <polygon points="168,168 292,94 400,168" fill="var(--art-2, #22734E)" />
-    <polygon points="292,94 400,168 326,168" fill="var(--art-shade-ink, #132C20)" />
-    <rect x="0" y="168" width="400" height="57" fill="var(--art-4, #708B7C)" opacity="0.34" />
-    <circle class="art-mood-night-only" cx="92" cy="48" r="10" fill="var(--art-3, #F5D76E)" />
-    <circle class="art-mood-night-only" cx="342" cy="42" r="4" fill="var(--art-light, #FFFFFF)" />
-  </g>
-</svg>`;
-
-const SAMPLE_TOWER_SVG = `<svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <clipPath id="frameClip"><rect x="0" y="0" width="400" height="225" /></clipPath>
-  </defs>
-  <g clip-path="url(#frameClip)">
-    <rect x="0" y="0" width="400" height="225" fill="var(--art-bg, #F2ECE6)" />
-    <rect x="0" y="0" width="400" height="130" fill="var(--art-3, #E6B59C)" opacity="var(--art-haze-opacity, 0.18)" />
-    <rect x="0" y="176" width="400" height="49" fill="var(--art-4, #967A72)" opacity="0.32" />
-    <polygon points="172,176 196,42 204,42 228,176" fill="var(--art-2, #C23B2B)" />
-    <polygon points="200,42 204,42 228,176 200,176" fill="var(--art-5, #7B2218)" />
-    <rect x="186" y="72" width="28" height="14" fill="var(--art-light, #FFFFFF)" />
-    <circle class="art-mood-night-only" cx="200" cy="36" r="7" fill="var(--art-3, #F5D76E)" />
-  </g>
-</svg>`;
+import miyajimaSvg from "./assets/02-miyajima-torii.svg?raw";
+import matterhornSvg from "./assets/03-matterhorn-lake.svg?raw";
+import eiffelSvg from "./assets/04-eiffel-tower.svg?raw";
+import msmSvg from "./assets/06-mont-saint-michel.svg?raw";
 
 interface ArtDeckItem {
   accent: I484AccentId;
   category: "建築" | "風景" | "幾何学";
   code: string;
   desc: string;
+  focus: ArtFrameFocus;
   id: string;
+  ratio: ArtFrameRatio;
   svg: string;
   title: string;
 }
 
 const ART_DECK_SEED: ArtDeckItem[] = [
   {
-    id: "art-1",
-    code: "ARC-01",
+    id: "art-miyajima",
+    code: "FIG-01",
     category: "建築",
-    accent: "ai",
-    title: "段々建築と明暗2トーン",
-    desc: ".i484-art-slot 経由でカードの和顔料と土台を 108 通り自動継承。",
-    svg: SAMPLE_ARCH_SVG,
+    accent: "shu",
+    focus: "center",
+    ratio: "16/9",
+    title: "宮島・大鳥居（02-miyajima-torii）",
+    desc: "i484-svg-art 実作品。カードのローカル和顔料を .i484-art-slot 経由で 108 通り自動同期。",
+    svg: miyajimaSvg,
   },
   {
-    id: "art-2",
-    code: "LND-02",
+    id: "art-eiffel",
+    code: "FIG-02",
+    category: "幾何学",
+    accent: "ai",
+    focus: "top",
+    ratio: "4/3",
+    title: "エッフェル塔（04-eiffel-tower）",
+    desc: "縦長シルエットを ArtFrame focus='top' で破綻なく切り出し、ホバー無ズームを維持。",
+    svg: eiffelSvg,
+  },
+  {
+    id: "art-matterhorn",
+    code: "FIG-03",
     category: "風景",
     accent: "fukamidori",
-    title: "連山の尾根と水平線",
-    desc: "同一の clipPath ID を持っても useId() で衝突ゼロ描画。",
-    svg: SAMPLE_HORIZON_SVG,
+    focus: "center",
+    ratio: "16/9",
+    title: "マッターホルン湖（03-matterhorn-lake）",
+    desc: "水面反射と山脈の 2 トーン陰影。暗背景でも --art-5 / --art-shade-ink の明度逆転なし。",
+    svg: matterhornSvg,
   },
   {
-    id: "art-3",
-    code: "GEO-03",
-    category: "幾何学",
-    accent: "shu",
-    title: "灯台シルエットと夜間点灯",
-    desc: "夜ムードまたはダーク土台で .art-mood-night-only が静かに点灯。",
-    svg: SAMPLE_TOWER_SVG,
-  },
-  {
-    id: "art-4",
-    code: "ARC-04",
+    id: "art-msm",
+    code: "FIG-04",
     category: "建築",
-    accent: "oudo",
-    title: "同一SVGの別顔料バリエーション",
-    desc: "同じ SVG テンプレートでもカードごとの色帯と連動して表情が変化。",
-    svg: SAMPLE_ARCH_SVG,
-  },
-  {
-    id: "art-5",
-    code: "LND-05",
-    category: "風景",
     accent: "seiji",
-    title: "余白30%以上の静かな地平",
-    desc: "ArtFrame のホバー無ズーム原則と P3 パッケージ額装を維持。",
-    svg: SAMPLE_HORIZON_SVG,
+    focus: "bottom",
+    ratio: "16/9",
+    title: "モン・サン＝ミッシェル（06-mont-saint-michel）",
+    desc: "海面と尖塔のシルエットを 3 土台×12 顔料×3 濃度でリアルタイム変身。",
+    svg: msmSvg,
   },
   {
-    id: "art-6",
-    code: "GEO-06",
+    id: "art-miyajima-oudo",
+    code: "FIG-05",
+    category: "風景",
+    accent: "oudo",
+    focus: "center",
+    ratio: "16/9",
+    title: "宮島・黄土バリエーション（ID 名前空間検証）",
+    desc: "同一 SVG を複数カードに並べても useId() 自動名前空間化で clipPath/ID 衝突ゼロ。",
+    svg: miyajimaSvg,
+  },
+  {
+    id: "art-matterhorn-enji",
+    code: "FIG-06",
     category: "幾何学",
     accent: "enji",
-    title: "規格カード×印刷対応レイアウト",
-    desc: "@media print 時は操作UIを隠しカード分断とノイズを自動抑制。",
-    svg: SAMPLE_TOWER_SVG,
+    focus: "center",
+    ratio: "16/9",
+    title: "マッターホルン・臙脂バリエーション",
+    desc: "同じ SVG テンプレートがローカル [data-i484-accent] だけで別作品の表情に変化。",
+    svg: matterhornSvg,
   },
 ];
 
@@ -253,7 +221,7 @@ function resolveActiveHex(accent: string): string {
   return accent;
 }
 
-function ThemeBarSection() {
+export function ThemeBarSection() {
   const { accent, setAccent, setTint, theme, tint } = useI484Theme();
   const [railVal, setRailVal] = useState("overview");
 
@@ -356,7 +324,7 @@ function ThemeBarSection() {
   );
 }
 
-function MotionLabSection() {
+export function MotionLabSection() {
   const { reducedMotion, setReducedMotion } = useI484Theme();
   const [motionMode, setMotionMode] = useState<MotionMode>(
     reducedMotion ? "reduced" : "normal"
@@ -644,7 +612,7 @@ function MotionLabSection() {
   );
 }
 
-function TrilogyShowcaseSection() {
+export function TrilogyShowcaseSection() {
   const { accent, theme, tint } = useI484Theme();
   const [artCategory, setArtCategory] = useState<string>("すべて");
   const [artMood, setArtMood] = useState<I484ArtMood>("day");
@@ -781,7 +749,7 @@ function TrilogyShowcaseSection() {
                 aspectRatio="16 / 9"
                 mood={artMood}
                 reveal
-                svg={SAMPLE_ARCH_SVG}
+                svg={miyajimaSvg}
               />
             </ArtFrame>
           </div>
@@ -829,9 +797,15 @@ function TrilogyShowcaseSection() {
                   meta={item.accent}
                 />
                 <div className={`i484-art-slot ${styles.artSlotFrame}`}>
-                  <ArtFrame mat="none" plateCode={item.code} ratio="16/9">
+                  <ArtFrame
+                    caption={item.title}
+                    focus={item.focus}
+                    mat="none"
+                    plateCode={item.code}
+                    ratio={item.ratio}
+                  >
                     <I484Art
-                      aspectRatio="16 / 9"
+                      aspectRatio={item.ratio === "4/3" ? "4 / 3" : "16 / 9"}
                       mood={artMood}
                       reveal
                       svg={item.svg}
@@ -913,7 +887,8 @@ function TrilogyShowcaseSection() {
                 data-i484-accent={activeArtItem.accent}
               >
                 <ArtFrame
-                  caption={`${activeArtItem.code} · ${activeArtItem.accent}`}
+                  caption={activeArtItem.title}
+                  focus={activeArtItem.focus}
                   mat="thin"
                   plateCode={activeArtItem.code}
                   ratio="16/9"
@@ -935,6 +910,201 @@ function TrilogyShowcaseSection() {
           </div>
         </CardDetailSheet>
       ) : null}
+    </section>
+  );
+}
+
+export function PrintTokensView({
+  onOpenExport,
+}: {
+  onOpenExport?: () => void;
+}) {
+  const { accent, setAccent, setTheme, setTint, theme, tint } = useI484Theme();
+  const [paperSafeSim, setPaperSafeSim] = useState(true);
+
+  const activePreset = isI484AccentId(accent)
+    ? I484_PALETTE.find((item) => item.id === accent)
+    : undefined;
+  const activeHex = activePreset?.hex ?? accent;
+  const lum = getRelativeLuminance(activeHex);
+  const inkHex = lum >= 0.197 ? "#161616" : "#FFFFFF";
+  const isHighLum = lum >= 0.55;
+
+  const htmlSnippet = `<html data-i484-theme="${theme}" data-i484-accent="${accent}" data-i484-tint="${tint}"${paperSafeSim ? ' data-i484-print="paper-safe"' : ""}>`;
+  const bridgeSnippet = `@import "@ishibashi/i484-ui/tokens.css";
+@import "@ishibashi/i484-ui/bridges/svg-art.css";
+@import "@ishibashi/i484-ui/bridges/slides.css";
+@import "@ishibashi/i484-ui/print.css";`;
+
+  return (
+    <section className={styles.section}>
+      <div className={styles.sectionHead}>
+        <div>
+          <h2 className={styles.sectionTitle}>
+            Print &amp; Tokens（108 通り OKLCH
+            トークン監査・印刷模擬・書き出し）
+          </h2>
+          <span className={styles.sectionNote}>
+            --i484-accent-ui / --i484-warning-ink / paper-safe
+            印刷フォールバック
+          </span>
+        </div>
+        <div className={styles.flexRow}>
+          <Switch
+            checked={paperSafeSim}
+            label="paper-safe 印刷模擬"
+            onCheckedChange={setPaperSafeSim}
+          />
+          <Button onClick={() => window.print()} size="sm" variant="secondary">
+            <RiPrinterLine aria-hidden="true" size={14} />
+            実印刷プレビュー
+          </Button>
+          {onOpenExport ? (
+            <Button onClick={onOpenExport} size="sm" variant="primary">
+              テーマ書き出しドロワー
+            </Button>
+          ) : null}
+        </div>
+      </div>
+
+      <div className={styles.twoCol}>
+        <Card variant="package">
+          <CardBand
+            index="PT"
+            label="108 通り OKLCH コントラスト確認（3土台 × 12和顔料 × 3濃度）"
+          />
+          <CardBody>
+            <div className={styles.luminanceBar}>
+              <span
+                aria-hidden="true"
+                className={styles.swatchDot}
+                style={{ backgroundColor: activeHex }}
+              />
+              <span>
+                現在: <strong>{activePreset?.name ?? "カスタム"}</strong> (
+                {activeHex})
+              </span>
+              <Badge tone="soft">L = {lum.toFixed(3)}</Badge>
+              <Badge tone={isHighLum ? "warning" : "neutral"}>
+                {isHighLum ? "高明度自動抑制 ON" : "標準コントラスト"}
+              </Badge>
+              <Badge tone="neutral">INK: {inkHex}</Badge>
+            </div>
+
+            <div className={styles.flexRow}>
+              {I484_THEMES.map((t) => (
+                <Button
+                  key={t.id}
+                  onClick={() => setTheme(t.id)}
+                  size="sm"
+                  variant={theme === t.id ? "primary" : "secondary"}
+                >
+                  {t.name}
+                </Button>
+              ))}
+              {(["minimal", "standard", "deep"] as const).map((mode) => (
+                <Button
+                  key={mode}
+                  onClick={() => setTint(mode)}
+                  size="sm"
+                  variant={tint === mode ? "primary" : "secondary"}
+                >
+                  {mode}
+                </Button>
+              ))}
+            </div>
+
+            <div className={styles.paletteRow}>
+              {I484_PALETTE.map((swatch) => (
+                <button
+                  aria-pressed={accent === swatch.id}
+                  className={`${styles.swatchBtn} ${accent === swatch.id ? styles.swatchBtnActive : ""}`}
+                  key={swatch.id}
+                  onClick={() => setAccent(swatch.id)}
+                  type="button"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={styles.swatchDot}
+                    style={{ backgroundColor: swatch.hex }}
+                  />
+                  <span>{swatch.name}</span>
+                  <span className={styles.swatchHex}>{swatch.hex}</span>
+                </button>
+              ))}
+            </div>
+
+            <div className={styles.flexRow}>
+              <Badge tone="success">成功 #22734E</Badge>
+              <Badge tone="warning">警告 #D6941E（墨文字）</Badge>
+              <Badge tone="danger">危険 #C23B2B</Badge>
+              <Badge tone="accent">accent-ui 視認保証</Badge>
+            </div>
+          </CardBody>
+        </Card>
+
+        <Card variant="package">
+          <CardBand
+            index="PR"
+            label="@media print 模擬プレビュー ＆ スニペット"
+          />
+          <CardBody>
+            <div
+              className={styles.printSimBox}
+              data-i484-accent={isI484AccentId(accent) ? accent : undefined}
+              data-i484-theme={paperSafeSim ? "light" : theme}
+            >
+              <div className={styles.printSimHead}>
+                <Stamp
+                  code="A4"
+                  label={paperSafeSim ? "PAPER-SAFE" : "EXACT"}
+                  tone="ink"
+                />
+                <span className={styles.sectionNote}>
+                  影・スクロールバー・操作UI (.i484-print-hide) を自動除去
+                </span>
+              </div>
+              <SpecGrid
+                columns={2}
+                items={[
+                  {
+                    key: "theme",
+                    label: "印刷土台",
+                    value: paperSafeSim ? "light (白紙)" : theme,
+                  },
+                  {
+                    key: "accent",
+                    label: "和顔料",
+                    value: activePreset?.name ?? activeHex,
+                  },
+                  { key: "break", label: "改ページ保護", value: "avoid" },
+                  {
+                    key: "grain",
+                    label: "紙繊維ノイズ",
+                    value: "display: none",
+                  },
+                ]}
+              />
+            </div>
+
+            <div className={styles.codeBlock}>
+              <div className={styles.codeBlockHead}>
+                <span>HTML 属性</span>
+                <CopyButton label="コピー" size="sm" value={htmlSnippet} />
+              </div>
+              <pre className={styles.codePre}>{htmlSnippet}</pre>
+            </div>
+
+            <div className={styles.codeBlock}>
+              <div className={styles.codeBlockHead}>
+                <span>CSS サブパス・ブリッジ</span>
+                <CopyButton label="コピー" size="sm" value={bridgeSnippet} />
+              </div>
+              <pre className={styles.codePre}>{bridgeSnippet}</pre>
+            </div>
+          </CardBody>
+        </Card>
+      </div>
     </section>
   );
 }

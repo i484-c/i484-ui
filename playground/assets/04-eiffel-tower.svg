@@ -1,0 +1,787 @@
+<svg
+  aria-label="Editorial geometric illustration of the Eiffel Tower seen from Champ de Mars"
+  height="1280"
+  role="img"
+  viewBox="0 0 692 1280"
+  width="692"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <style>
+    @supports (color: color-mix(in oklch, red, black)) {
+      .eiff-root {
+        --_art-light-shade: color-mix(
+          in oklch,
+          var(--art-light, #f0f4f9),
+          var(--art-shade-ink, #00112c) 12%
+        );
+        --_art-1-shade: color-mix(
+          in oklch,
+          var(--art-1, #6b8aa6),
+          var(--art-shade-ink, #00112c) 15%
+        );
+        --_art-2-shade: color-mix(
+          in oklch,
+          var(--art-2, #b38359),
+          var(--art-shade-ink, #00112c) 17%
+        );
+        --_art-3-shade: color-mix(
+          in oklch,
+          var(--art-3, #81a1b3),
+          var(--art-shade-ink, #00112c) 15%
+        );
+        --_art-4-shade: color-mix(
+          in oklch,
+          var(--art-4, #4b6b46),
+          var(--art-shade-ink, #00112c) 18%
+        );
+        --_art-5-shade: color-mix(
+          in oklch,
+          var(--art-5, #1f241a),
+          var(--art-shade-ink, #00112c) 20%
+        );
+      }
+    }
+    .art-grain {
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      opacity: 0.045;
+    }
+    @media print {
+      .art-grain {
+        display: none;
+      }
+    }
+    </style>
+
+    <filter height="100%" id="eiff-grain" width="100%" x="0%" y="0%">
+      <feTurbulence
+        baseFrequency="0.82"
+        numOctaves="3"
+        stitchTiles="stitch"
+        type="fractalNoise"
+      />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+  </defs>
+
+  <g class="eiff-root">
+    <!-- L0: Quiet Parisian Sky -->
+    <rect fill="var(--art-bg, #263F5E)" height="1280" width="692" />
+
+    <!-- L1: Distant Palais de Chaillot / Pavilion visible through the Great Arch -->
+    <g>
+      <rect
+        fill="var(--art-light-shade, var(--_art-light-shade, #CFD5DE))"
+        height="44"
+        width="256"
+        x="216"
+        y="1044"
+      />
+      <rect
+        fill="var(--art-light, #F0F4F9)"
+        height="44"
+        width="128"
+        x="216"
+        y="1044"
+      />
+      <rect
+        fill="var(--art-light-shade, var(--_art-light-shade, #CFD5DE))"
+        height="70"
+        width="80"
+        x="304"
+        y="1018"
+      />
+      <rect
+        fill="var(--art-light, #F0F4F9)"
+        height="70"
+        width="44"
+        x="304"
+        y="1018"
+      />
+      <!-- Subtle colonnade piers -->
+      <rect
+        fill="var(--art-4-shade, var(--_art-4-shade, #2B5D46))"
+        height="36"
+        opacity="0.32"
+        width="6"
+        x="314"
+        y="1040"
+      />
+      <rect
+        fill="var(--art-4-shade, var(--_art-4-shade, #2B5D46))"
+        height="36"
+        opacity="0.32"
+        width="6"
+        x="330"
+        y="1040"
+      />
+      <rect
+        fill="var(--art-4-shade, var(--_art-4-shade, #2B5D46))"
+        height="36"
+        opacity="0.32"
+        width="6"
+        x="352"
+        y="1040"
+      />
+      <rect
+        fill="var(--art-4-shade, var(--_art-4-shade, #2B5D46))"
+        height="36"
+        opacity="0.32"
+        width="6"
+        x="368"
+        y="1040"
+      />
+    </g>
+
+    <!-- L2-L4: Eiffel Tower Architecture (center x=344; light from upper left) -->
+    <!-- A. Recessed Rear Legs & Structural Shadows behind Front Piers -->
+    <g>
+      <!-- Rear legs below 1st deck -->
+      <polygon
+        fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+        points="244,908 266,908 220,1088 192,1088"
+      />
+      <polygon
+        fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+        points="422,908 444,908 496,1088 468,1088"
+      />
+      <!-- Rear legs between 1st & 2nd decks -->
+      <polygon
+        fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+        points="296,696 312,696 292,850 268,850"
+      />
+      <polygon
+        fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+        points="376,696 392,696 420,850 396,850"
+      />
+    </g>
+
+    <!-- B. Continuous Structural Base Silhouette of Front Legs, Arch Ring & 1st/2nd/3rd Tiers -->
+    <!-- Preserves true open sky bays between legs and inside the arch -->
+    <path
+      d="M 114,1088
+             Q 162,1008 204,908
+             L 276,908
+             Q 234,1012 186,1088 Z"
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+    />
+    <path
+      d="M 502,1088
+             Q 454,1012 412,908
+             L 484,908
+             Q 526,1008 574,1088 Z"
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+    />
+    <!-- Great Arch Ring connecting 1st deck and both lower legs -->
+    <path
+      d="M 184,1088
+             Q 230,948 344,948
+             Q 458,948 504,1088
+             L 482,1088
+             Q 440,966 344,966
+             Q 248,966 206,1088 Z"
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+    />
+    <path
+      d="M 218,908 L 470,908 L 456,948 Q 344,934 232,948 Z"
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      opacity="0.22"
+    />
+
+    <!-- Mid-tier outer legs (between 1st & 2nd decks) -->
+    <path
+      d="M 212,850 Q 248,772 268,696 L 314,696 Q 298,772 278,850 Z"
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+    />
+    <path
+      d="M 410,850 Q 390,772 374,696 L 420,696 Q 440,772 476,850 Z"
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+    />
+
+    <!-- C. Lit Left Front Piers, Trusses & Arch Lacework (NO stencil cutouts; true girder bars) -->
+    <!-- Lower left leg lit outer chord & inner face -->
+    <path
+      d="M 114,1088 Q 162,1008 204,908 L 228,908 Q 186,1008 140,1088 Z"
+      fill="var(--art-2, #B38359)"
+    />
+    <path
+      d="M 156,1088 Q 198,1008 238,908 L 250,908 Q 210,1008 170,1088 Z"
+      fill="var(--art-2, #B38359)"
+    />
+    <!-- Lower left leg X-bracing girders -->
+    <polygon
+      fill="var(--art-2, #B38359)"
+      points="150,1052 210,1010 214,1018 154,1060"
+    />
+    <polygon
+      fill="var(--art-2, #B38359)"
+      points="172,1002 232,958 236,966 176,1010"
+    />
+    <polygon
+      fill="var(--art-2, #B38359)"
+      points="192,952 252,912 256,920 196,960"
+    />
+    <polygon
+      fill="var(--art-2, #B38359)"
+      points="164,1010 200,1056 192,1062 156,1016"
+    />
+    <polygon
+      fill="var(--art-2, #B38359)"
+      points="186,958 222,1004 214,1010 178,964"
+    />
+
+    <!-- Lower right leg lit front edge & X-bracing -->
+    <path
+      d="M 412,908 L 430,908 Q 470,1012 518,1088 L 502,1088 Q 454,1012 412,908 Z"
+      fill="var(--art-2, #B38359)"
+    />
+    <polygon
+      fill="var(--art-2, #B38359)"
+      points="434,914 494,958 490,966 430,922"
+    />
+    <polygon
+      fill="var(--art-2, #B38359)"
+      points="454,960 516,1004 512,1012 450,968"
+    />
+    <polygon
+      fill="var(--art-2, #B38359)"
+      points="476,1010 538,1054 534,1062 472,1018"
+    />
+
+    <!-- Decorative Arch Spandrel Ribs & Lit Extrados -->
+    <path
+      d="M 192,1088 Q 238,954 344,954 Q 450,954 496,1088 L 488,1088 Q 444,962 344,962 Q 244,962 200,1088 Z"
+      fill="var(--art-2, #B38359)"
+    />
+    <path
+      d="M 206,1088 Q 248,966 344,966 Q 440,966 482,1088"
+      fill="none"
+      opacity="0.45"
+      stroke="var(--art-light, #F0F4F9)"
+      stroke-width="1.5"
+    />
+    <!-- Vertical spandrel struts between arch and 1st deck -->
+    <rect fill="var(--art-2, #B38359)" height="58" width="6" x="272" y="908" />
+    <rect fill="var(--art-2, #B38359)" height="48" width="6" x="296" y="908" />
+    <rect fill="var(--art-2, #B38359)" height="44" width="6" x="320" y="908" />
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      height="42"
+      width="6"
+      x="342"
+      y="908"
+    />
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      height="44"
+      width="6"
+      x="364"
+      y="908"
+    />
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      height="48"
+      width="6"
+      x="388"
+      y="908"
+    />
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      height="58"
+      width="6"
+      x="412"
+      y="908"
+    />
+
+    <!-- D. 1st Observation Deck (y=850..908) -->
+    <rect
+      fill="var(--art-2, #B38359)"
+      height="12"
+      width="280"
+      x="204"
+      y="850"
+    />
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      height="12"
+      width="120"
+      x="364"
+      y="850"
+    />
+    <rect
+      fill="var(--art-5-shade, var(--_art-5-shade, #161F2C))"
+      height="24"
+      width="292"
+      x="198"
+      y="862"
+    />
+    <!-- Rhythmic gallery pilasters -->
+    <path
+      d="M 210,862 h 10 v 24 h -10 Z
+             M 236,862 h 10 v 24 h -10 Z
+             M 262,862 h 10 v 24 h -10 Z
+             M 288,862 h 10 v 24 h -10 Z
+             M 314,862 h 10 v 24 h -10 Z
+             M 340,862 h 10 v 24 h -10 Z"
+      fill="var(--art-2, #B38359)"
+    />
+    <path
+      d="M 366,862 h 10 v 24 h -10 Z
+             M 392,862 h 10 v 24 h -10 Z
+             M 418,862 h 10 v 24 h -10 Z
+             M 444,862 h 10 v 24 h -10 Z
+             M 470,862 h 10 v 24 h -10 Z"
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+    />
+    <!-- Cantilevered lower frieze & deep soffit -->
+    <rect
+      fill="var(--art-2, #B38359)"
+      height="10"
+      width="304"
+      x="192"
+      y="886"
+    />
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      height="10"
+      width="136"
+      x="360"
+      y="886"
+    />
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      height="12"
+      width="292"
+      x="198"
+      y="896"
+    />
+    <rect
+      fill="var(--art-light, #F0F4F9)"
+      height="2"
+      opacity="0.55"
+      width="160"
+      x="204"
+      y="850"
+    />
+
+    <!-- E. Mid-Tier Piers & Open Sky Truss Bay (y=696..850) -->
+    <!-- Lit left front leg chords + horizontal ribs + X-bracing -->
+    <path
+      d="M 212,850 Q 248,772 268,696 L 286,696 Q 266,772 232,850 Z"
+      fill="var(--art-2, #B38359)"
+    />
+    <path
+      d="M 248,850 Q 276,772 294,696 L 304,696 Q 286,772 260,850 Z"
+      fill="var(--art-2, #B38359)"
+    />
+    <rect fill="var(--art-2, #B38359)" height="6" width="54" x="236" y="792" />
+    <rect fill="var(--art-2, #B38359)" height="6" width="50" x="252" y="742" />
+    <polygon
+      fill="var(--art-2, #B38359)"
+      points="236,842 276,796 282,802 242,848"
+    />
+    <polygon
+      fill="var(--art-2, #B38359)"
+      points="254,790 292,746 298,752 260,796"
+    />
+    <polygon
+      fill="var(--art-2, #B38359)"
+      points="270,740 302,700 308,706 276,746"
+    />
+
+    <!-- Right mid-tier leg lit inner edge + horizontal ribs + X-bracing -->
+    <path
+      d="M 374,696 L 386,696 Q 404,772 426,850 L 410,850 Q 390,772 374,696 Z"
+      fill="var(--art-2, #B38359)"
+    />
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      height="6"
+      width="50"
+      x="388"
+      y="742"
+    />
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      height="6"
+      width="54"
+      x="398"
+      y="792"
+    />
+    <polygon
+      fill="var(--art-2, #B38359)"
+      opacity="0.6"
+      points="412,796 452,842 446,848 406,802"
+    />
+    <polygon
+      fill="var(--art-2, #B38359)"
+      opacity="0.6"
+      points="396,746 434,790 428,796 390,752"
+    />
+    <polygon
+      fill="var(--art-2, #B38359)"
+      opacity="0.6"
+      points="384,700 416,740 410,746 378,706"
+    />
+
+    <!-- F. 2nd Observation Deck (y=646..696) -->
+    <rect
+      fill="var(--art-2, #B38359)"
+      height="10"
+      width="140"
+      x="274"
+      y="646"
+    />
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      height="10"
+      width="62"
+      x="352"
+      y="646"
+    />
+    <rect
+      fill="var(--art-5-shade, var(--_art-5-shade, #161F2C))"
+      height="18"
+      width="152"
+      x="268"
+      y="656"
+    />
+    <path
+      d="M 276,656 h 8 v 18 h -8 Z
+             M 298,656 h 8 v 18 h -8 Z
+             M 320,656 h 8 v 18 h -8 Z
+             M 342,656 h 8 v 18 h -8 Z"
+      fill="var(--art-2, #B38359)"
+    />
+    <path
+      d="M 364,656 h 8 v 18 h -8 Z
+             M 386,656 h 8 v 18 h -8 Z
+             M 408,656 h 8 v 18 h -8 Z"
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+    />
+    <rect
+      fill="var(--art-2, #B38359)"
+      height="10"
+      width="160"
+      x="264"
+      y="674"
+    />
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      height="10"
+      width="72"
+      x="352"
+      y="674"
+    />
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      height="12"
+      width="152"
+      x="268"
+      y="684"
+    />
+    <rect
+      fill="var(--art-light, #F0F4F9)"
+      height="2"
+      opacity="0.55"
+      width="80"
+      x="274"
+      y="646"
+    />
+
+    <!-- G. Upper Sweeping Shaft (y=212..646) — True Open-Lattice Converging Chords -->
+    <!-- Crisp diagonal X-bracing inside upper open shaft bays (tucked behind outer chords & belt girders) -->
+    <polygon
+      fill="var(--art-2, #B38359)"
+      points="330,322 362,366 356,366 324,322"
+    />
+    <polygon
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      points="358,322 326,366 332,366 364,322"
+    />
+    <polygon
+      fill="var(--art-2, #B38359)"
+      points="326,372 364,416 358,416 320,372"
+    />
+    <polygon
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      points="362,372 322,416 328,416 368,372"
+    />
+    <polygon
+      fill="var(--art-2, #B38359)"
+      points="322,422 368,468 361,468 316,422"
+    />
+    <polygon
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      points="365,422 318,468 325,468 371,422"
+    />
+    <polygon
+      fill="var(--art-2, #B38359)"
+      points="316,475 374,522 366,522 310,475"
+    />
+    <polygon
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      points="371,475 312,522 320,522 377,475"
+    />
+    <polygon
+      fill="var(--art-2, #B38359)"
+      points="310,529 382,580 374,580 304,529"
+    />
+    <polygon
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      points="377,529 306,580 314,580 383,529"
+    />
+    <polygon
+      fill="var(--art-2, #B38359)"
+      points="301,588 388,646 379,646 295,588"
+    />
+    <polygon
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      points="386,588 298,646 307,646 392,588"
+    />
+
+    <!-- Outer left converging lit column -->
+    <path
+      d="M 282,646 Q 318,450 328,212 L 340,212 Q 332,450 304,646 Z"
+      fill="var(--art-2, #B38359)"
+    />
+    <!-- Outer right converging shadow column -->
+    <path
+      d="M 348,212 L 360,212 Q 370,450 406,646 L 384,646 Q 356,450 348,212 Z"
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+    />
+    <!-- Central upper solid core above y=310 -->
+    <polygon
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      points="334,212 354,212 362,318 326,318"
+    />
+    <polygon
+      fill="var(--art-2, #B38359)"
+      points="334,212 344,212 344,318 326,318"
+    />
+
+    <!-- Horizontal structural belt girders along upper shaft -->
+    <rect fill="var(--art-2, #B38359)" height="6" width="42" x="323" y="316" />
+    <rect fill="var(--art-2, #B38359)" height="6" width="50" x="319" y="366" />
+    <rect fill="var(--art-2, #B38359)" height="6" width="58" x="315" y="416" />
+    <rect fill="var(--art-2, #B38359)" height="7" width="68" x="310" y="468" />
+    <rect fill="var(--art-2, #B38359)" height="7" width="82" x="303" y="522" />
+    <rect fill="var(--art-2, #B38359)" height="8" width="100" x="294" y="580" />
+    <!-- Shadow right halves of belt girders -->
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      height="6"
+      width="17"
+      x="348"
+      y="316"
+    />
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      height="6"
+      width="21"
+      x="348"
+      y="366"
+    />
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      height="6"
+      width="25"
+      x="348"
+      y="416"
+    />
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      height="7"
+      width="30"
+      x="348"
+      y="468"
+    />
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      height="7"
+      width="37"
+      x="348"
+      y="522"
+    />
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      height="8"
+      width="46"
+      x="348"
+      y="580"
+    />
+
+    <!-- H. 3rd Observation Deck, Lantern Cupola & Antenna Spire (y=72..212) -->
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      height="24"
+      width="48"
+      x="320"
+      y="178"
+    />
+    <rect fill="var(--art-2, #B38359)" height="24" width="26" x="320" y="178" />
+    <rect
+      fill="var(--art-5-shade, var(--_art-5-shade, #161F2C))"
+      height="10"
+      width="40"
+      x="324"
+      y="185"
+    />
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      height="10"
+      width="40"
+      x="324"
+      y="202"
+    />
+    <!-- Cupola -->
+    <rect
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      height="40"
+      width="20"
+      x="334"
+      y="138"
+    />
+    <rect fill="var(--art-2, #B38359)" height="40" width="10" x="334" y="138" />
+    <rect
+      fill="var(--art-5-shade, var(--_art-5-shade, #161F2C))"
+      height="5"
+      width="24"
+      x="332"
+      y="156"
+    />
+    <!-- Broadcast antenna spire -->
+    <polygon
+      fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+      points="344,72 348,138 340,138"
+    />
+    <polygon fill="var(--art-2, #B38359)" points="344,72 344,138 340,138" />
+
+    <!-- L2-L3: Flanking Geometric Park Trees (NO circle blobs; sharp faceted clipped hedges) -->
+    <!-- Left allée trees (bleed crop at x=0) -->
+    <g>
+      <path
+        d="M 0,926 L 68,922 L 116,954 L 160,968 L 208,1022 L 216,1088 L 0,1088 Z"
+        fill="var(--art-5-shade, var(--_art-5-shade, #161F2C))"
+      />
+      <polygon
+        fill="var(--art-5, #1F241A)"
+        points="0,926 68,922 98,966 86,988 0,1008"
+      />
+      <polygon
+        fill="var(--art-5, #1F241A)"
+        points="78,936 116,954 150,1004 128,1018 88,978"
+      />
+      <polygon
+        fill="var(--art-5, #1F241A)"
+        points="128,964 160,968 194,1016 172,1034 140,1002"
+      />
+      <polygon
+        fill="var(--art-5-shade, var(--_art-5-shade, #161F2C))"
+        points="0,1012 96,994 142,1046 0,1062"
+      />
+      <rect
+        fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+        height="44"
+        opacity="0.65"
+        width="8"
+        x="34"
+        y="1044"
+      />
+      <rect
+        fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+        height="38"
+        opacity="0.65"
+        width="7"
+        x="108"
+        y="1050"
+      />
+    </g>
+
+    <!-- Right allée trees (bleed crop at x=692) -->
+    <g>
+      <path
+        d="M 474,1088 L 490,1034 L 542,988 L 616,962 L 692,954 L 692,1088 Z"
+        fill="var(--art-5-shade, var(--_art-5-shade, #161F2C))"
+      />
+      <polygon
+        fill="var(--art-5, #1F241A)"
+        points="490,1034 542,988 576,1018 524,1060"
+      />
+      <polygon
+        fill="var(--art-5, #1F241A)"
+        points="546,988 616,962 638,1008 584,1016"
+      />
+      <polygon
+        fill="var(--art-5, #1F241A)"
+        points="622,962 692,954 692,1012 646,1010"
+      />
+      <rect
+        fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+        height="40"
+        opacity="0.65"
+        width="7"
+        x="572"
+        y="1048"
+      />
+      <rect
+        fill="var(--art-2-shade, var(--_art-2-shade, #A06558))"
+        height="46"
+        opacity="0.65"
+        width="8"
+        x="646"
+        y="1042"
+      />
+    </g>
+
+    <!-- L1-L3: Champ de Mars Foreground Lawn (y=1088..1280) -->
+    <g>
+      <rect
+        fill="var(--art-5, #1F241A)"
+        height="192"
+        width="692"
+        x="0"
+        y="1088"
+      />
+      <!-- Gravel terrace strip along horizon -->
+      <rect
+        fill="var(--art-3, #81A1B3)"
+        height="8"
+        opacity="0.68"
+        width="692"
+        x="0"
+        y="1088"
+      />
+      <!-- Converging perspective lawn bands & tree shadows -->
+      <polygon
+        fill="var(--art-5-shade, var(--_art-5-shade, #161F2C))"
+        opacity="0.48"
+        points="0,1096 190,1096 86,1280 0,1280"
+      />
+      <polygon
+        fill="var(--art-5-shade, var(--_art-5-shade, #161F2C))"
+        opacity="0.48"
+        points="502,1096 692,1096 692,1280 606,1280"
+      />
+      <polygon
+        fill="var(--art-3, #81A1B3)"
+        opacity="0.16"
+        points="274,1096 414,1096 456,1280 232,1280"
+      />
+      <polygon
+        fill="var(--art-5-shade, var(--_art-5-shade, #161F2C))"
+        opacity="0.22"
+        points="0,1208 692,1184 692,1280 0,1280"
+      />
+    </g>
+
+    <!-- Subtle paper grain (auto-disabled on @media print) -->
+    <rect
+      class="art-grain"
+      filter="url(#eiff-grain)"
+      height="1280"
+      width="692"
+    />
+  </g>
+</svg>

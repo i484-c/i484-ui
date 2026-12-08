@@ -28,6 +28,63 @@
   transition: border-top-color var(--i484-dur-fast) ease;
 }
 
+.headerOneRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1440px;
+  min-height: 48px;
+  padding: 6px 20px;
+  margin: 0 auto;
+}
+
+.brandCompact {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.headerThemeBar {
+  flex: 1 1 auto;
+  justify-content: center;
+  padding: 6px 10px;
+}
+
+.headerActions {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.navBarRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.printSimBox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  color: var(--i484-ink);
+  background-color: var(--i484-bg);
+  border: 1px dashed var(--i484-stock-line-strong);
+  border-radius: var(--i484-radius-outer);
+}
+
+.printSimHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .headerInner {
   display: flex;
   flex-direction: column;

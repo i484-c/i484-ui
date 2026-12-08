@@ -43,6 +43,7 @@ import {
   I484_THEMES,
   I484Provider,
   IconButton,
+  IndexRail,
   Input,
   isI484AccentId,
   Kbd,
@@ -65,6 +66,7 @@ import {
   Table,
   Tabs,
   Textarea,
+  ThemeBar,
   ThemeControls,
   ToastBanner,
   ToastProvider,
@@ -73,13 +75,47 @@ import {
   useToast,
 } from "../src/index.ts";
 import styles from "./app.module.css";
-import { ExpansionSections } from "./expansion-sections.tsx";
+import {
+  MotionLabSection,
+  PrintTokensView,
+  ThemeBarSection,
+  TrilogyShowcaseSection,
+} from "./expansion-sections.tsx";
 
-const TINT_OPTIONS: Array<{ id: I484TintStrength; label: string }> = [
-  { id: "minimal", label: "ミニマル" },
-  { id: "standard", label: "スタンダード" },
-  { id: "deep", label: "ディープ" },
-];
+type PlaygroundTab = "showcase" | "motion" | "components" | "tokens";
+
+const PLAYGROUND_TABS = [
+  { id: "showcase", code: "01", label: "Showcase", accent: "ai" as const },
+  { id: "motion", code: "02", label: "Motion Lab", accent: "shu" as const },
+  {
+    id: "components",
+    code: "03",
+    label: "Components",
+    accent: "fukamidori" as const,
+  },
+  {
+    id: "tokens",
+    code: "04",
+    label: "Print & Tokens",
+    accent: "seiji" as const,
+  },
+] as const;
+
+function readInitialTab(): PlaygroundTab {
+  if (typeof window === "undefined") {
+    return "showcase";
+  }
+  const param = new URLSearchParams(window.location.search).get("tab");
+  if (
+    param === "showcase" ||
+    param === "motion" ||
+    param === "components" ||
+    param === "tokens"
+  ) {
+    return param;
+  }
+  return "showcase";
+}
 
 const DECK_ITEMS: Array<{
   accent: I484AccentId;
@@ -318,6 +354,88 @@ export function PlaygroundApp() {
   );
 }
 
+function syncPlaygroundUrl(
+  activeTab: PlaygroundTab,
+  theme: I484ThemeId,
+  accent: I484AccentValue,
+  tint: I484TintStrength
+) {
+  if (typeof window === "undefined") {
+    return;
+  }
+  const url = new URL(window.location.href);
+  url.searchParams.set("tab", activeTab);
+  url.searchParams.set("theme", theme);
+  url.searchParams.set("accent", accent);
+  url.searchParams.set("tint", tint);
+  const nextRelativeUrl = `${url.pathname}${url.search}${url.hash}`;
+  const currentRelativeUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (nextRelativeUrl !== currentRelativeUrl) {
+    window.history.replaceState(null, "", nextRelativeUrl);
+  }
+}
+
+function PlaygroundHeader({
+  themeName,
+  accentLabel,
+  onOpenCmd,
+  onOpenExport,
+}: {
+  accentLabel: string;
+  onOpenCmd: () => void;
+  onOpenExport: () => void;
+  themeName: string;
+}) {
+  return (
+    <header className={`${styles.header} i484-print-hide`}>
+      <div className={styles.headerOneRow}>
+        <div className={styles.brandCompact}>
+          <h1 className={styles.brandTitle}>i484-ui</h1>
+          <Badge tone="soft">
+            {themeName} × {accentLabel}
+          </Badge>
+        </div>
+
+        <ThemeBar
+          allowCustomAccent
+          className={styles.headerThemeBar}
+          useViewTransition
+        />
+
+        <div className={styles.headerActions}>
+          <Button
+            aria-label="コマンドパレットを開く"
+            onClick={onOpenCmd}
+            size="sm"
+            variant="secondary"
+          >
+            <Kbd>⌘K</Kbd>
+          </Button>
+          <Button onClick={onOpenExport} size="sm" variant="secondary">
+            <RiCodeSSlashLine aria-hidden="true" size={14} />
+            書き出し
+          </Button>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function resolveThemeDef(theme: I484ThemeId) {
+  return I484_THEMES.find((item) => item.id === theme) ?? I484_THEMES[0];
+}
+
+function resolveDeckSelection(selectedCard: string) {
+  const index = Math.max(
+    0,
+    DECK_ITEMS.findIndex((item) => item.index === selectedCard)
+  );
+  return {
+    index,
+    item: DECK_ITEMS[index] ?? DECK_ITEMS[0],
+  };
+}
+
 function PlaygroundContent() {
   const { toast: pushToast } = useToast();
   const [initialQuery] = useState(readInitialQueryParams);
@@ -343,22 +461,14 @@ function PlaygroundContent() {
     "motion",
   ]);
   const [gridGap, setGridGap] = useState<number | null>(16);
+  const [activeTab, setActiveTab] = useState<PlaygroundTab>(() =>
+    readInitialTab()
+  );
   const [droppedFiles, setDroppedFiles] = useState<File[]>([]);
 
   useEffect(() => {
-    if (typeof window === "undefined") {
-      return;
-    }
-    const url = new URL(window.location.href);
-    url.searchParams.set("theme", theme);
-    url.searchParams.set("accent", accent);
-    url.searchParams.set("tint", tint);
-    const nextRelativeUrl = `${url.pathname}${url.search}${url.hash}`;
-    const currentRelativeUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-    if (nextRelativeUrl !== currentRelativeUrl) {
-      window.history.replaceState(null, "", nextRelativeUrl);
-    }
-  }, [theme, accent, tint]);
+    syncPlaygroundUrl(activeTab, theme, accent, tint);
+  }, [activeTab, theme, accent, tint]);
 
   function notify(msg: string) {
     setToast(msg);
@@ -383,13 +493,12 @@ function PlaygroundContent() {
   const activeAccentDef = accentMeta.def;
   const activeAccentHex = accentMeta.hex;
   const activeAccentLabel = accentMeta.label;
-  const activeThemeDef =
-    I484_THEMES.find((item) => item.id === theme) ?? I484_THEMES[0];
-  const selectedDeckIdx = Math.max(
-    0,
-    DECK_ITEMS.findIndex((item) => item.index === selectedCard)
-  );
-  const activeDeckItem = DECK_ITEMS[selectedDeckIdx] ?? DECK_ITEMS[0];
+  const activeThemeDef = resolveThemeDef(theme);
+  const presetAccent: I484AccentId = activeAccentDef?.id ?? "ai";
+  const isComponentsView = activeTab === "components";
+  const deckSelection = resolveDeckSelection(selectedCard);
+  const selectedDeckIdx = deckSelection.index;
+  const activeDeckItem = deckSelection.item;
 
   function stepDeck(delta: number) {
     const nextIdx =
@@ -413,861 +522,822 @@ function PlaygroundContent() {
       theme={theme}
       tint={tint}
     >
-      <header className={`${styles.header} i484-print-hide`}>
-        <div className={styles.headerInner}>
-          <div className={styles.brandRow}>
-            <div>
-              <h1 className={styles.brandTitle}>i484-ui</h1>
-              <p className={styles.brandSub}>
-                同じ構造に、色で違う顔を — {activeThemeDef?.name} ×{" "}
-                {activeAccentLabel}（{activeAccentHex}）× 角丸 2px
-              </p>
-            </div>
-            <div className={styles.badges}>
-              <Badge tone="accent">v0.1.0</Badge>
-              <Badge dot tone="soft">
-                P3 パッケージ仕様 (2px)
-              </Badge>
-              <Button
-                onClick={() => setExportDrawerOpen(true)}
-                size="sm"
-                variant="secondary"
-              >
-                <RiCodeSSlashLine aria-hidden="true" size={14} />
-                テーマ書き出し
-              </Button>
-            </div>
-          </div>
-
-          <div className={styles.toolbar}>
-            <div className={styles.controlCluster}>
-              <span className={styles.clusterLabel}>土台</span>
-              <div className={styles.pillRow}>
-                {I484_THEMES.map((t) => (
-                  <Button
-                    key={t.id}
-                    onClick={() => setTheme(t.id)}
-                    size="sm"
-                    variant={theme === t.id ? "primary" : "secondary"}
-                  >
-                    {t.name}
-                  </Button>
-                ))}
-              </div>
-            </div>
-
-            <div className={styles.controlCluster}>
-              <span className={styles.clusterLabel}>色寄せ</span>
-              <div className={styles.pillRow}>
-                {TINT_OPTIONS.map((opt) => (
-                  <Button
-                    key={opt.id}
-                    onClick={() => setTint(opt.id)}
-                    size="sm"
-                    variant={tint === opt.id ? "primary" : "secondary"}
-                  >
-                    {opt.label}
-                  </Button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className={styles.paletteRow}>
-            {I484_PALETTE.map((swatch) => (
-              <button
-                aria-pressed={accent === swatch.id}
-                className={`${styles.swatchBtn} ${
-                  accent === swatch.id ? styles.swatchBtnActive : ""
-                }`}
-                key={swatch.id}
-                onClick={() => setAccent(swatch.id)}
-                type="button"
-              >
-                <span
-                  aria-hidden="true"
-                  className={styles.swatchDot}
-                  style={{ backgroundColor: swatch.hex }}
-                />
-                <span>{swatch.name}</span>
-                <span className={styles.swatchHex}>{swatch.hex}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
+      <PlaygroundHeader
+        accentLabel={activeAccentLabel}
+        onOpenCmd={() => setCmdOpen(true)}
+        onOpenExport={() => setExportDrawerOpen(true)}
+        themeName={activeThemeDef?.name ?? "ライト"}
+      />
 
       <main className={styles.main}>
-        <Breadcrumb
-          items={[
-            { label: "i484デザイン", onClick: () => notify("ルートへ移動") },
-            { label: "i484-ui", onClick: () => notify("ライブラリ概要") },
-            { label: "コンポーネントカタログ" },
-          ]}
-        />
+        <div className={`${styles.navBarRow} i484-print-hide`}>
+          <IndexRail
+            ariaLabel="Playground ビュー切替"
+            items={PLAYGROUND_TABS}
+            onChange={(next) => setActiveTab(next as PlaygroundTab)}
+            value={activeTab}
+          />
+          <span className={styles.brandSub}>
+            {activeThemeDef?.name} × {activeAccentLabel}（{activeAccentHex}）×
+            角丸 2px
+          </span>
+        </div>
 
-        {/* Section 00: P3 Package CardDeck (Diagonal Rule + Ink-Wipe Action Cell) */}
-        <section className={styles.section}>
-          <div className={styles.sectionHead}>
-            <div>
-              <h2 className={styles.sectionTitle}>
-                00. P3 パッケージ・カードデッキ（天帯分割 × 15%色紙 ×
-                対角線ルール）
-              </h2>
-              <span className={styles.sectionNote}>
-                ホバーで右下インク幕引き・クリックで左上セル反転幕引き＆全体色同期
-              </span>
-            </div>
-            <Button
-              onClick={() => setDeckDrawerOpen(true)}
-              size="sm"
-              variant="secondary"
-            >
-              詳細ドロワーでめくる (←/→)
-            </Button>
-          </div>
-          <CardDeck minCardWidth={300}>
-            {DECK_ITEMS.map((item) => {
-              const isSelected = selectedCard === item.index;
-              return (
-                <Card
-                  accent={item.accent}
-                  interactive
-                  key={item.index}
-                  onClick={() => {
-                    setSelectedCard(item.index);
-                    setAccent(item.accent);
-                    notify(
-                      `「${item.genre}」を選択（左上セル反転＋全体色同期）`
-                    );
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setSelectedCard(item.index);
-                      setAccent(item.accent);
-                    }
-                  }}
-                  role="button"
-                  selected={isSelected}
-                  tabIndex={0}
-                  variant="package"
-                >
-                  <CardBand
-                    index={item.index}
-                    label={`${item.genre} / ${item.code}`}
-                    meta={item.date}
-                  />
-                  <CardBody>
-                    <h3 className={styles.deckTitle}>{item.title}</h3>
-                    <p className={styles.deckDesc}>{item.desc}</p>
-                  </CardBody>
-                  <CardSpecFooter
-                    action="OPEN →"
-                    meta={`ITEMS: ${item.meta}`}
-                  />
-                </Card>
-              );
-            })}
-          </CardDeck>
-        </section>
+        {activeTab === "showcase" && <TrilogyShowcaseSection />}
+        {activeTab === "motion" && <MotionLabSection />}
+        {activeTab === "tokens" && (
+          <PrintTokensView onOpenExport={() => setExportDrawerOpen(true)} />
+        )}
 
-        {/* Section 1: Signature Actions */}
-        <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>
-            01. ボタン &amp; シグネチャーモーション
-          </h2>
-          <Card variant="package">
-            <CardBand index="01" label="ボタン・モーション" />
-            <CardBody>
-              <div className={styles.flexRow}>
-                <Button variant="primary">主ボタン</Button>
-                <Button variant="secondary">副ボタン</Button>
-                <Button variant="ghost">ゴースト</Button>
-                <Button variant="danger">削除</Button>
-                <Button variant="ink-wipe">インク幕引き（ホバー）</Button>
-                <StatusButton
-                  doneLabel="保存完了"
-                  idleLabel="剛体ステータス保存"
-                  loadingLabel="保存中..."
-                  onClick={handleStatusDemo}
-                  status={status}
-                />
-                <Tooltip content="新規作成" shortcut="N">
-                  <IconButton
-                    aria-label="新規作成"
-                    onClick={() => notify("新規作成をクリック")}
-                    variant="secondary"
-                  >
-                    <RiAddLine aria-hidden="true" size={16} />
-                  </IconButton>
-                </Tooltip>
-              </div>
-              <Separator />
-              <div className={styles.flexRow}>
-                <Button size="sm">小 32px</Button>
-                <Button size="md">標準 40px</Button>
-                <Button size="lg">大 46px</Button>
-                <ToggleGroup
-                  defaultValue={["grid"]}
-                  options={[
-                    { value: "grid", label: "グリッド" },
-                    { value: "list", label: "リスト" },
-                    { value: "table", label: "テーブル" },
-                  ]}
-                />
-              </div>
-            </CardBody>
-          </Card>
-        </section>
-
-        {/* Section 2: Forms */}
-        <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>02. フォーム &amp; 入力部品</h2>
-          <div className={styles.twoCol}>
-            <Card variant="package">
-              <CardBand index="2A" label="入力フィールド" />
-              <CardBody>
-                <Field
-                  description="2px 精巧エッジ・高さ 40px のゆったり骨格"
-                  label="プロジェクト名"
-                >
-                  <Input defaultValue="i484-ui コンポーネント基盤" />
-                </Field>
-                <Field label="土台プリセット（Base UI Select）">
-                  <Select
-                    onValueChange={setSelectVal}
-                    options={[
-                      { value: "light", label: "ライト（無彩色）" },
-                      { value: "paper", label: "ペーパー（生成り）" },
-                      { value: "dark", label: "ダーク（墨）" },
-                    ]}
-                    value={selectVal}
-                  />
-                </Field>
-                <Field label="メモ">
-                  <Textarea
-                    defaultValue="装飾を足さず、左軸揃え・tabular-nums で整える。"
-                    rows={2}
-                  />
-                </Field>
-              </CardBody>
-              <CardFooter>
-                <Button variant="secondary">キャンセル</Button>
-                <Button
-                  onClick={() => notify("フォーム内容を保存しました")}
-                  variant="primary"
-                >
-                  保存する
-                </Button>
-              </CardFooter>
-            </Card>
-
-            <Card variant="package">
-              <CardBand
-                index="2B"
-                label="トグル・一筆書きチェック・スライダー"
-              />
-              <CardBody>
-                <div className={styles.stack}>
-                  <Checkbox
-                    defaultChecked
-                    label="一筆書きチェック（クリックで描画アニメ）"
-                  />
-                  <Checkbox label="高明度差し色時の自動コントラスト抑制" />
-                  <Switch
-                    defaultChecked
-                    label="レールスライドスイッチ（変形せず端にピタッと着地）"
-                  />
-                </div>
-                <Separator />
-                <RadioGroup
-                  onValueChange={setRadioVal}
-                  options={[
-                    { value: "expo", label: "ゆったりスムース（Expo-out）" },
-                    { value: "instant", label: "キーボード即応（0ms）" },
-                  ]}
-                  orientation="horizontal"
-                  value={radioVal}
-                />
-                <Separator />
-                <Field label={`色寄せ強度プレビュー値: ${sliderVal}%`}>
-                  <Slider onValueChange={setSliderVal} value={sliderVal} />
-                </Field>
-                <Progress label="コンポーネント実装進捗" value={sliderVal} />
-              </CardBody>
-            </Card>
-          </div>
-        </section>
-
-        {/* Section 3: Navigation & Overlays */}
-        <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>
-            03. タブスライド・開閉・オーバーレイ（P3 統一骨格）
-          </h2>
-          <div className={styles.twoCol}>
-            <Card variant="package">
-              <CardBand index="3A" label="スライドタブ・アコーディオン" />
-              <CardBody>
-                <Tabs
-                  items={[
-                    {
-                      value: "overview",
-                      label: "概要",
-                      content:
-                        "反転ブロックが隣のタブへ継ぎ目なく滑ります。途中で別タブを押しても割り込み反転します。",
-                    },
-                    {
-                      value: "tokens",
-                      label: "トークン",
-                      content:
-                        "非React案件でも i484-ui/tokens.css を読み込むだけで3土台×和顔料12色×OKLCH色寄せがそのまま動きます。",
-                    },
-                    {
-                      value: "motion",
-                      label: "動き",
-                      content:
-                        "Expo-out (0.19, 1, 0.22, 1) で初速は遅れず、終盤だけ静かに減速して収まります。",
-                    },
-                  ]}
-                />
-                <Separator />
-                <Accordion
-                  defaultValue={["a1"]}
-                  items={[
-                    {
-                      value: "a1",
-                      title: "なぜ Base UI と Motion を内蔵しているのか？",
-                      content:
-                        "裏側の操作性・アクセシビリティを Base UI、連続レイアウト移動を Motion に任せ、外装と手触りの味付けだけを i484-ui で統一するためです。",
-                    },
-                    {
-                      value: "a2",
-                      title: "黄蘗（きはだ）選択時のコントラスト対策は？",
-                      content:
-                        "高明度の差し色時は自動でボタン文字を墨（#161616）にし、ライト土台での線・補・墨の色寄せ比率を抑制します。",
-                    },
-                  ]}
-                />
-              </CardBody>
-            </Card>
-
-            <Card variant="package">
-              <CardBand
-                index="3B"
-                label="オーバーレイ・共有ハイライトメニュー"
-              />
-              <CardBody>
-                <div className={styles.flexRow}>
-                  <Menu
-                    items={[
-                      {
-                        label: "CSS変数をコピー",
-                        shortcut: "⌘C",
-                        onSelect: () => notify("CSS変数をコピーしました"),
-                      },
-                      {
-                        label: "複製して編集",
-                        shortcut: "⌘D",
-                        onSelect: () => notify("複製しました"),
-                      },
-                      {
-                        label: "削除する",
-                        shortcut: "⌫",
-                        danger: true,
-                        onSelect: () => notify("削除アクション"),
-                      },
-                    ]}
-                    trigger={
-                      <Button variant="secondary">
-                        <RiMoreLine aria-hidden="true" size={16} />
-                        滑るメニュー
-                      </Button>
-                    }
-                  />
-
-                  <Popover
-                    title="フィルタ設定"
-                    trigger={
-                      <Button variant="secondary">
-                        <RiEqualizerLine aria-hidden="true" size={16} />
-                        ポップオーバー
-                      </Button>
-                    }
-                  >
-                    <p className={styles.mutedText}>
-                      トリガー起点から 320ms Expo-out で静かに展開します。
-                    </p>
-                  </Popover>
-
-                  <Dialog
-                    description="背景フェードと同時に本体が 97% → 100% で静かに立ち上がります。"
-                    footer={
-                      <Button
-                        onClick={() => notify("モーダル確定")}
-                        variant="primary"
-                      >
-                        確定
-                      </Button>
-                    }
-                    title="確認ダイアログ"
-                    trigger={<Button variant="secondary">モーダル</Button>}
-                  >
-                    <Field label="ボード名">
-                      <Input defaultValue="i484デザイン" />
-                    </Field>
-                  </Dialog>
-
-                  <Drawer
-                    footer={
-                      <Button
-                        onClick={() => notify("ドロワー保存")}
-                        variant="primary"
-                      >
-                        適用
-                      </Button>
-                    }
-                    title="詳細ドロワー"
-                    trigger={<Button variant="secondary">ドロワー</Button>}
-                  >
-                    <p className={styles.mutedText}>
-                      右端から 400ms Expo-out で滑らかにスライドインします。
-                    </p>
-                  </Drawer>
-
-                  <AlertDialog
-                    description="この操作は取り消せません。本当に削除しますか？"
-                    onConfirm={() => notify("削除を実行しました")}
-                    title="削除の確認"
-                    trigger={<Button variant="danger">確認アラート</Button>}
-                  />
-                </div>
-                <Separator />
-                <div className={styles.flexRow}>
-                  <Badge tone="neutral">中立</Badge>
-                  <Badge tone="accent">差し色</Badge>
-                  <Badge tone="success">成功（深緑）</Badge>
-                  <Badge tone="warning">警告（黄土）</Badge>
-                  <Badge tone="danger">危険（朱）</Badge>
-                </div>
-              </CardBody>
-            </Card>
-          </div>
-        </section>
-
-        {/* Section 4: Data Display */}
-        <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>
-            04. テーブル・P3 スケルトン・空状態
-          </h2>
-          <CardDeck minCardWidth={300}>
-            <CardSkeleton accent={isI484AccentId(accent) ? accent : "ai"} />
-            <EmptyState
-              accent={isI484AccentId(accent) ? accent : "ai"}
-              action={
-                <Button
-                  onClick={() => notify("新規リファレンス追加")}
-                  size="sm"
-                  variant="primary"
-                >
-                  新規登録
-                </Button>
-              }
-              bandLabel="EMPTY / 00"
-              description="同じ P3 パッケージ骨格の点線カードで、0件画面でも世界観を保ちます。"
-              title="まだエントリがありません"
+        {isComponentsView && (
+          <>
+            <ThemeBarSection />
+            <Breadcrumb
+              items={[
+                {
+                  label: "i484デザイン",
+                  onClick: () => notify("ルートへ移動"),
+                },
+                { label: "i484-ui", onClick: () => notify("ライブラリ概要") },
+                { label: "コンポーネントカタログ" },
+              ]}
             />
-          </CardDeck>
-          <div className={styles.twoCol}>
-            <Table>
-              <thead>
-                <tr>
-                  <th>トークン</th>
-                  <th>値</th>
-                  <th>更新</th>
-                  <th>状態</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>--i484-ctrl-h-md</td>
-                  <td>40px</td>
-                  <td>11/29 23:40</td>
-                  <td>
-                    <Badge tone="success">確定</Badge>
-                  </td>
-                </tr>
-                <tr>
-                  <td>--i484-radius-outer</td>
-                  <td>2px</td>
-                  <td>11/30 17:00</td>
-                  <td>
-                    <Badge tone="success">確定</Badge>
-                  </td>
-                </tr>
-                <tr>
-                  <td>--i484-dur-base</td>
-                  <td>320ms</td>
-                  <td>11/29 23:40</td>
-                  <td>
-                    <Badge tone="accent">ゆったり</Badge>
-                  </td>
-                </tr>
-              </tbody>
-            </Table>
 
-            <div className={styles.stack}>
-              <Card tone="bg">
+            {/* Section 00: P3 Package CardDeck (Diagonal Rule + Ink-Wipe Action Cell) */}
+            <section className={styles.section}>
+              <div className={styles.sectionHead}>
+                <div>
+                  <h2 className={styles.sectionTitle}>
+                    00. P3 パッケージ・カードデッキ（天帯分割 × 15%色紙 ×
+                    対角線ルール）
+                  </h2>
+                  <span className={styles.sectionNote}>
+                    ホバーで右下インク幕引き・クリックで左上セル反転幕引き＆全体色同期
+                  </span>
+                </div>
+                <Button
+                  onClick={() => setDeckDrawerOpen(true)}
+                  size="sm"
+                  variant="secondary"
+                >
+                  詳細ドロワーでめくる (←/→)
+                </Button>
+              </div>
+              <CardDeck minCardWidth={300}>
+                {DECK_ITEMS.map((item) => {
+                  const isSelected = selectedCard === item.index;
+                  return (
+                    <Card
+                      accent={item.accent}
+                      interactive
+                      key={item.index}
+                      onClick={() => {
+                        setSelectedCard(item.index);
+                        setAccent(item.accent);
+                        notify(
+                          `「${item.genre}」を選択（左上セル反転＋全体色同期）`
+                        );
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setSelectedCard(item.index);
+                          setAccent(item.accent);
+                        }
+                      }}
+                      role="button"
+                      selected={isSelected}
+                      tabIndex={0}
+                      variant="package"
+                    >
+                      <CardBand
+                        index={item.index}
+                        label={`${item.genre} / ${item.code}`}
+                        meta={item.date}
+                      />
+                      <CardBody>
+                        <h3 className={styles.deckTitle}>{item.title}</h3>
+                        <p className={styles.deckDesc}>{item.desc}</p>
+                      </CardBody>
+                      <CardSpecFooter
+                        action="OPEN →"
+                        meta={`ITEMS: ${item.meta}`}
+                      />
+                    </Card>
+                  );
+                })}
+              </CardDeck>
+            </section>
+
+            {/* Section 1: Signature Actions */}
+            <section className={styles.section}>
+              <h2 className={styles.sectionTitle}>
+                01. ボタン &amp; シグネチャーモーション
+              </h2>
+              <Card variant="package">
+                <CardBand index="01" label="ボタン・モーション" />
                 <CardBody>
-                  <Skeleton height={18} width="45%" />
-                  <Skeleton height={14} width="90%" />
-                  <Skeleton height={14} width="72%" />
+                  <div className={styles.flexRow}>
+                    <Button variant="primary">主ボタン</Button>
+                    <Button variant="secondary">副ボタン</Button>
+                    <Button variant="ghost">ゴースト</Button>
+                    <Button variant="danger">削除</Button>
+                    <Button variant="ink-wipe">インク幕引き（ホバー）</Button>
+                    <StatusButton
+                      doneLabel="保存完了"
+                      idleLabel="剛体ステータス保存"
+                      loadingLabel="保存中..."
+                      onClick={handleStatusDemo}
+                      status={status}
+                    />
+                    <Tooltip content="新規作成" shortcut="N">
+                      <IconButton
+                        aria-label="新規作成"
+                        onClick={() => notify("新規作成をクリック")}
+                        variant="secondary"
+                      >
+                        <RiAddLine aria-hidden="true" size={16} />
+                      </IconButton>
+                    </Tooltip>
+                  </div>
+                  <Separator />
+                  <div className={styles.flexRow}>
+                    <Button size="sm">小 32px</Button>
+                    <Button size="md">標準 40px</Button>
+                    <Button size="lg">大 46px</Button>
+                    <ToggleGroup
+                      defaultValue={["grid"]}
+                      options={[
+                        { value: "grid", label: "グリッド" },
+                        { value: "list", label: "リスト" },
+                        { value: "table", label: "テーブル" },
+                      ]}
+                    />
+                  </div>
                 </CardBody>
               </Card>
-              <ScrollArea maxHeight={110}>
-                <div className={styles.scrollInner}>
-                  <EmptyState
-                    action={
-                      <Button
-                        onClick={() => notify("検索をリセット")}
-                        size="sm"
-                      >
-                        <RiSearchLine aria-hidden="true" size={15} />
-                        条件をリセット
-                      </Button>
-                    }
-                    description="条件に一致する項目はまだありません。"
-                    title="データなし（EmptyState）"
+            </section>
+
+            {/* Section 2: Forms */}
+            <section className={styles.section}>
+              <h2 className={styles.sectionTitle}>
+                02. フォーム &amp; 入力部品
+              </h2>
+              <div className={styles.twoCol}>
+                <Card variant="package">
+                  <CardBand index="2A" label="入力フィールド" />
+                  <CardBody>
+                    <Field
+                      description="2px 精巧エッジ・高さ 40px のゆったり骨格"
+                      label="プロジェクト名"
+                    >
+                      <Input defaultValue="i484-ui コンポーネント基盤" />
+                    </Field>
+                    <Field label="土台プリセット（Base UI Select）">
+                      <Select
+                        onValueChange={setSelectVal}
+                        options={[
+                          { value: "light", label: "ライト（無彩色）" },
+                          { value: "paper", label: "ペーパー（生成り）" },
+                          { value: "dark", label: "ダーク（墨）" },
+                        ]}
+                        value={selectVal}
+                      />
+                    </Field>
+                    <Field label="メモ">
+                      <Textarea
+                        defaultValue="装飾を足さず、左軸揃え・tabular-nums で整える。"
+                        rows={2}
+                      />
+                    </Field>
+                  </CardBody>
+                  <CardFooter>
+                    <Button variant="secondary">キャンセル</Button>
+                    <Button
+                      onClick={() => notify("フォーム内容を保存しました")}
+                      variant="primary"
+                    >
+                      保存する
+                    </Button>
+                  </CardFooter>
+                </Card>
+
+                <Card variant="package">
+                  <CardBand
+                    index="2B"
+                    label="トグル・一筆書きチェック・スライダー"
                   />
-                </div>
-              </ScrollArea>
-            </div>
-          </div>
-        </section>
-        {/* Section 5: Practical Utilities */}
-        <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>
-            05. 実用コンポーネント（Alert / Combobox / ⌘K / Copy / Pagination /
-            Avatar）
-          </h2>
-          <div className={styles.twoCol}>
-            <Card variant="package">
-              <CardBand index="5A" label="Alert（インライン通知枠）" />
-              <CardBody>
-                <Alert
-                  description="色・枠線・余白トークンは i484-ui/tokens.css 単体で非React案件でも利用できます。"
-                  title="トークン単体利用が可能"
-                  tone="accent"
-                />
-                <Alert
-                  description="実用12色の深緑・黄土・朱でトーンを統一しています。"
-                  title="ビルドが正常に完了しました"
-                  tone="success"
-                />
-                <Alert
+                  <CardBody>
+                    <div className={styles.stack}>
+                      <Checkbox
+                        defaultChecked
+                        label="一筆書きチェック（クリックで描画アニメ）"
+                      />
+                      <Checkbox label="高明度差し色時の自動コントラスト抑制" />
+                      <Switch
+                        defaultChecked
+                        label="レールスライドスイッチ（変形せず端にピタッと着地）"
+                      />
+                    </div>
+                    <Separator />
+                    <RadioGroup
+                      onValueChange={setRadioVal}
+                      options={[
+                        {
+                          value: "expo",
+                          label: "ゆったりスムース（Expo-out）",
+                        },
+                        { value: "instant", label: "キーボード即応（0ms）" },
+                      ]}
+                      orientation="horizontal"
+                      value={radioVal}
+                    />
+                    <Separator />
+                    <Field label={`色寄せ強度プレビュー値: ${sliderVal}%`}>
+                      <Slider onValueChange={setSliderVal} value={sliderVal} />
+                    </Field>
+                    <Progress
+                      label="コンポーネント実装進捗"
+                      value={sliderVal}
+                    />
+                  </CardBody>
+                </Card>
+              </div>
+            </section>
+
+            {/* Section 3: Navigation & Overlays */}
+            <section className={styles.section}>
+              <h2 className={styles.sectionTitle}>
+                03. タブスライド・開閉・オーバーレイ（P3 統一骨格）
+              </h2>
+              <div className={styles.twoCol}>
+                <Card variant="package">
+                  <CardBand index="3A" label="スライドタブ・アコーディオン" />
+                  <CardBody>
+                    <Tabs
+                      items={[
+                        {
+                          value: "overview",
+                          label: "概要",
+                          content:
+                            "反転ブロックが隣のタブへ継ぎ目なく滑ります。途中で別タブを押しても割り込み反転します。",
+                        },
+                        {
+                          value: "tokens",
+                          label: "トークン",
+                          content:
+                            "非React案件でも i484-ui/tokens.css を読み込むだけで3土台×和顔料12色×OKLCH色寄せがそのまま動きます。",
+                        },
+                        {
+                          value: "motion",
+                          label: "動き",
+                          content:
+                            "Expo-out (0.19, 1, 0.22, 1) で初速は遅れず、終盤だけ静かに減速して収まります。",
+                        },
+                      ]}
+                    />
+                    <Separator />
+                    <Accordion
+                      defaultValue={["a1"]}
+                      items={[
+                        {
+                          value: "a1",
+                          title: "なぜ Base UI と Motion を内蔵しているのか？",
+                          content:
+                            "裏側の操作性・アクセシビリティを Base UI、連続レイアウト移動を Motion に任せ、外装と手触りの味付けだけを i484-ui で統一するためです。",
+                        },
+                        {
+                          value: "a2",
+                          title: "黄蘗（きはだ）選択時のコントラスト対策は？",
+                          content:
+                            "高明度の差し色時は自動でボタン文字を墨（#161616）にし、ライト土台での線・補・墨の色寄せ比率を抑制します。",
+                        },
+                      ]}
+                    />
+                  </CardBody>
+                </Card>
+
+                <Card variant="package">
+                  <CardBand
+                    index="3B"
+                    label="オーバーレイ・共有ハイライトメニュー"
+                  />
+                  <CardBody>
+                    <div className={styles.flexRow}>
+                      <Menu
+                        items={[
+                          {
+                            label: "CSS変数をコピー",
+                            shortcut: "⌘C",
+                            onSelect: () => notify("CSS変数をコピーしました"),
+                          },
+                          {
+                            label: "複製して編集",
+                            shortcut: "⌘D",
+                            onSelect: () => notify("複製しました"),
+                          },
+                          {
+                            label: "削除する",
+                            shortcut: "⌫",
+                            danger: true,
+                            onSelect: () => notify("削除アクション"),
+                          },
+                        ]}
+                        trigger={
+                          <Button variant="secondary">
+                            <RiMoreLine aria-hidden="true" size={16} />
+                            滑るメニュー
+                          </Button>
+                        }
+                      />
+
+                      <Popover
+                        title="フィルタ設定"
+                        trigger={
+                          <Button variant="secondary">
+                            <RiEqualizerLine aria-hidden="true" size={16} />
+                            ポップオーバー
+                          </Button>
+                        }
+                      >
+                        <p className={styles.mutedText}>
+                          トリガー起点から 320ms Expo-out で静かに展開します。
+                        </p>
+                      </Popover>
+
+                      <Dialog
+                        description="背景フェードと同時に本体が 97% → 100% で静かに立ち上がります。"
+                        footer={
+                          <Button
+                            onClick={() => notify("モーダル確定")}
+                            variant="primary"
+                          >
+                            確定
+                          </Button>
+                        }
+                        title="確認ダイアログ"
+                        trigger={<Button variant="secondary">モーダル</Button>}
+                      >
+                        <Field label="ボード名">
+                          <Input defaultValue="i484デザイン" />
+                        </Field>
+                      </Dialog>
+
+                      <Drawer
+                        footer={
+                          <Button
+                            onClick={() => notify("ドロワー保存")}
+                            variant="primary"
+                          >
+                            適用
+                          </Button>
+                        }
+                        title="詳細ドロワー"
+                        trigger={<Button variant="secondary">ドロワー</Button>}
+                      >
+                        <p className={styles.mutedText}>
+                          右端から 400ms Expo-out で滑らかにスライドインします。
+                        </p>
+                      </Drawer>
+
+                      <AlertDialog
+                        description="この操作は取り消せません。本当に削除しますか？"
+                        onConfirm={() => notify("削除を実行しました")}
+                        title="削除の確認"
+                        trigger={<Button variant="danger">確認アラート</Button>}
+                      />
+                    </div>
+                    <Separator />
+                    <div className={styles.flexRow}>
+                      <Badge tone="neutral">中立</Badge>
+                      <Badge tone="accent">差し色</Badge>
+                      <Badge tone="success">成功（深緑）</Badge>
+                      <Badge tone="warning">警告（黄土）</Badge>
+                      <Badge tone="danger">危険（朱）</Badge>
+                    </div>
+                  </CardBody>
+                </Card>
+              </div>
+            </section>
+
+            {/* Section 4: Data Display */}
+            <section className={styles.section}>
+              <h2 className={styles.sectionTitle}>
+                04. テーブル・P3 スケルトン・空状態
+              </h2>
+              <CardDeck minCardWidth={300}>
+                <CardSkeleton accent={isI484AccentId(accent) ? accent : "ai"} />
+                <EmptyState
+                  accent={isI484AccentId(accent) ? accent : "ai"}
                   action={
                     <Button
-                      onClick={() => notify("再チェックを実行")}
+                      onClick={() => notify("新規リファレンス追加")}
                       size="sm"
+                      variant="primary"
                     >
-                      確認
+                      新規登録
                     </Button>
                   }
-                  description="黄蘗等の高明度差し色時は自動でコントラスト抑制が働きます。"
-                  title="高明度アクセントの注意"
-                  tone="warning"
+                  bandLabel="EMPTY / 00"
+                  description="同じ P3 パッケージ骨格の点線カードで、0件画面でも世界観を保ちます。"
+                  title="まだエントリがありません"
                 />
-                <Alert
-                  description="この操作は取り消せません。"
-                  title="設定の競合を検出"
-                  tone="danger"
-                />
-              </CardBody>
-            </Card>
+              </CardDeck>
+              <div className={styles.twoCol}>
+                <Table>
+                  <thead>
+                    <tr>
+                      <th>トークン</th>
+                      <th>値</th>
+                      <th>更新</th>
+                      <th>状態</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>--i484-ctrl-h-md</td>
+                      <td>40px</td>
+                      <td>11/29 23:40</td>
+                      <td>
+                        <Badge tone="success">確定</Badge>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>--i484-radius-outer</td>
+                      <td>2px</td>
+                      <td>11/30 17:00</td>
+                      <td>
+                        <Badge tone="success">確定</Badge>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>--i484-dur-base</td>
+                      <td>320ms</td>
+                      <td>11/29 23:40</td>
+                      <td>
+                        <Badge tone="accent">ゆったり</Badge>
+                      </td>
+                    </tr>
+                  </tbody>
+                </Table>
 
-            <Card variant="package">
-              <CardBand index="5B" label="Combobox / ⌘K パレット / 小物類" />
-              <CardBody>
-                <div className={styles.flexRow}>
+                <div className={styles.stack}>
+                  <Card tone="bg">
+                    <CardBody>
+                      <Skeleton height={18} width="45%" />
+                      <Skeleton height={14} width="90%" />
+                      <Skeleton height={14} width="72%" />
+                    </CardBody>
+                  </Card>
+                  <ScrollArea maxHeight={110}>
+                    <div className={styles.scrollInner}>
+                      <EmptyState
+                        action={
+                          <Button
+                            onClick={() => notify("検索をリセット")}
+                            size="sm"
+                          >
+                            <RiSearchLine aria-hidden="true" size={15} />
+                            条件をリセット
+                          </Button>
+                        }
+                        description="条件に一致する項目はまだありません。"
+                        title="データなし（EmptyState）"
+                      />
+                    </div>
+                  </ScrollArea>
+                </div>
+              </div>
+            </section>
+            {/* Section 5: Practical Utilities */}
+            <section className={styles.section}>
+              <h2 className={styles.sectionTitle}>
+                05. 実用コンポーネント（Alert / Combobox / ⌘K / Copy /
+                Pagination / Avatar）
+              </h2>
+              <div className={styles.twoCol}>
+                <Card variant="package">
+                  <CardBand index="5A" label="Alert（インライン通知枠）" />
+                  <CardBody>
+                    <Alert
+                      description="色・枠線・余白トークンは i484-ui/tokens.css 単体で非React案件でも利用できます。"
+                      title="トークン単体利用が可能"
+                      tone="accent"
+                    />
+                    <Alert
+                      description="実用12色の深緑・黄土・朱でトーンを統一しています。"
+                      title="ビルドが正常に完了しました"
+                      tone="success"
+                    />
+                    <Alert
+                      action={
+                        <Button
+                          onClick={() => notify("再チェックを実行")}
+                          size="sm"
+                        >
+                          確認
+                        </Button>
+                      }
+                      description="黄蘗等の高明度差し色時は自動でコントラスト抑制が働きます。"
+                      title="高明度アクセントの注意"
+                      tone="warning"
+                    />
+                    <Alert
+                      description="この操作は取り消せません。"
+                      title="設定の競合を検出"
+                      tone="danger"
+                    />
+                  </CardBody>
+                </Card>
+
+                <Card variant="package">
+                  <CardBand
+                    index="5B"
+                    label="Combobox / ⌘K パレット / 小物類"
+                  />
+                  <CardBody>
+                    <div className={styles.flexRow}>
+                      <Button
+                        onClick={() => setCmdOpen(true)}
+                        size="sm"
+                        variant="secondary"
+                      >
+                        コマンド <Kbd>⌘K</Kbd>
+                      </Button>
+                    </div>
+                    <Field label="検索付きセレクト（Base UI Combobox）">
+                      <Combobox
+                        onValueChange={(next) => {
+                          setComboVal(next);
+                          if (next) {
+                            setAccent(next as I484AccentId);
+                          }
+                        }}
+                        options={I484_PALETTE.map((swatch) => ({
+                          value: swatch.id,
+                          label: `${swatch.name}（${swatch.hex}）`,
+                        }))}
+                        placeholder="色名やHEXで絞り込み..."
+                        value={comboVal}
+                      />
+                    </Field>
+                    <Separator />
+                    <div className={styles.flexRow}>
+                      <CopyButton
+                        label={`${activeAccentDef?.hex ?? "#255091"} をコピー`}
+                        onCopied={(val) => notify(`${val} をコピーしました`)}
+                        value={activeAccentDef?.hex ?? "#255091"}
+                      />
+                      <Avatar alt="i484" fallback="i4" size="sm" />
+                      <Avatar alt="Koudai" fallback="KD" size="md" />
+                      <Avatar alt="Design" fallback="DS" size="lg" />
+                      <Kbd>⌘</Kbd>
+                      <Kbd>K</Kbd>
+                      <Kbd>ESC</Kbd>
+                    </div>
+                    <Separator />
+                    <div className={styles.flexRow}>
+                      <Pagination
+                        onPageChange={(next) => {
+                          setPage(next);
+                          notify(`ページ ${next} へ移動`);
+                        }}
+                        page={page}
+                        totalPages={5}
+                      />
+                    </div>
+                  </CardBody>
+                </Card>
+              </div>
+            </section>
+
+            {/* 06. Extended Practical & Structure Components */}
+            <section className={styles.section}>
+              <SectionHeader
+                action={
                   <Button
-                    onClick={() => setCmdOpen(true)}
+                    onClick={() =>
+                      pushToast({
+                        message: `現在の仕様: ${activeThemeDef?.name ?? theme} × ${activeAccentDef?.name ?? accent}`,
+                        tone: "accent",
+                      })
+                    }
                     size="sm"
                     variant="secondary"
                   >
-                    コマンド <Kbd>⌘K</Kbd>
+                    通知スタックを追加
                   </Button>
-                </div>
-                <Field label="検索付きセレクト（Base UI Combobox）">
-                  <Combobox
-                    onValueChange={(next) => {
-                      setComboVal(next);
-                      if (next) {
-                        setAccent(next as I484AccentId);
-                      }
-                    }}
-                    options={I484_PALETTE.map((swatch) => ({
-                      value: swatch.id,
-                      label: `${swatch.name}（${swatch.hex}）`,
-                    }))}
-                    placeholder="色名やHEXで絞り込み..."
-                    value={comboVal}
-                  />
-                </Field>
-                <Separator />
-                <div className={styles.flexRow}>
-                  <CopyButton
-                    label={`${activeAccentDef?.hex ?? "#255091"} をコピー`}
-                    onCopied={(val) => notify(`${val} をコピーしました`)}
-                    value={activeAccentDef?.hex ?? "#255091"}
-                  />
-                  <Avatar alt="i484" fallback="i4" size="sm" />
-                  <Avatar alt="Koudai" fallback="KD" size="md" />
-                  <Avatar alt="Design" fallback="DS" size="lg" />
-                  <Kbd>⌘</Kbd>
-                  <Kbd>K</Kbd>
-                  <Kbd>ESC</Kbd>
-                </div>
-                <Separator />
-                <div className={styles.flexRow}>
-                  <Pagination
-                    onPageChange={(next) => {
-                      setPage(next);
-                      notify(`ページ ${next} へ移動`);
-                    }}
-                    page={page}
-                    totalPages={5}
-                  />
-                </div>
-              </CardBody>
-            </Card>
-          </div>
-        </section>
-
-        {/* 06. Extended Practical & Structure Components */}
-        <section className={styles.section}>
-          <SectionHeader
-            action={
-              <Button
-                onClick={() =>
-                  pushToast({
-                    message: `現在の仕様: ${activeThemeDef?.name ?? theme} × ${activeAccentDef?.name ?? accent}`,
-                    tone: "accent",
-                  })
                 }
-                size="sm"
-                variant="secondary"
-              >
-                通知スタックを追加
-              </Button>
-            }
-            code="06"
-            description="FilterChip / SearchInput / FileDropzone / NumberInput / SectionHeader / SpecList / ToastProvider / ThemeControls"
-            title="実務・構成コンポーネント"
-          />
-          <div className={styles.twoCol}>
-            <Card variant="package">
-              <CardBand
-                index="6A"
-                label="検索・フィルターチップ・数値・ドロップ枠"
+                code="06"
+                description="FilterChip / SearchInput / FileDropzone / NumberInput / SectionHeader / SpecList / ToastProvider / ThemeControls"
+                title="実務・構成コンポーネント"
               />
-              <CardBody>
-                <Field label="検索欄（/ キーでフォーカス・クリアセル付き）">
-                  <SearchInput
-                    enableShortcut
-                    onValueChange={setSearchQuery}
-                    placeholder="デザイン参照やタグを検索..."
-                    shortcut="/"
-                    value={searchQuery}
+              <div className={styles.twoCol}>
+                <Card variant="package">
+                  <CardBand
+                    index="6A"
+                    label="検索・フィルターチップ・数値・ドロップ枠"
                   />
-                </Field>
+                  <CardBody>
+                    <Field label="検索欄（/ キーでフォーカス・クリアセル付き）">
+                      <SearchInput
+                        enableShortcut
+                        onValueChange={setSearchQuery}
+                        placeholder="デザイン参照やタグを検索..."
+                        shortcut="/"
+                        value={searchQuery}
+                      />
+                    </Field>
 
-                <Field label="フィルターチップ（選択トグル・和顔料ドット・×解除）">
-                  <div className={styles.flexRow}>
-                    {chips.map((chip) => {
-                      const active = selectedChips.includes(chip.id);
-                      return (
-                        <FilterChip
-                          accent={chip.accent}
-                          count={chip.count}
-                          dot
-                          key={chip.id}
-                          onClick={() =>
-                            setSelectedChips((prev) =>
-                              prev.includes(chip.id)
-                                ? prev.filter((id) => id !== chip.id)
-                                : [...prev, chip.id]
-                            )
-                          }
-                          onRemove={() =>
-                            setChips((prev) =>
-                              prev.filter((item) => item.id !== chip.id)
-                            )
-                          }
-                          selected={active}
-                        >
-                          {chip.label}
-                        </FilterChip>
-                      );
-                    })}
-                    {chips.length < INITIAL_CHIPS.length ? (
-                      <Button
-                        onClick={() => {
-                          setChips(INITIAL_CHIPS);
-                          setSelectedChips(["ui", "motion"]);
-                        }}
-                        size="sm"
-                        variant="ghost"
-                      >
-                        戻す
-                      </Button>
-                    ) : null}
-                  </div>
-                </Field>
+                    <Field label="フィルターチップ（選択トグル・和顔料ドット・×解除）">
+                      <div className={styles.flexRow}>
+                        {chips.map((chip) => {
+                          const active = selectedChips.includes(chip.id);
+                          return (
+                            <FilterChip
+                              accent={chip.accent}
+                              count={chip.count}
+                              dot
+                              key={chip.id}
+                              onClick={() =>
+                                setSelectedChips((prev) =>
+                                  prev.includes(chip.id)
+                                    ? prev.filter((id) => id !== chip.id)
+                                    : [...prev, chip.id]
+                                )
+                              }
+                              onRemove={() =>
+                                setChips((prev) =>
+                                  prev.filter((item) => item.id !== chip.id)
+                                )
+                              }
+                              selected={active}
+                            >
+                              {chip.label}
+                            </FilterChip>
+                          );
+                        })}
+                        {chips.length < INITIAL_CHIPS.length ? (
+                          <Button
+                            onClick={() => {
+                              setChips(INITIAL_CHIPS);
+                              setSelectedChips(["ui", "motion"]);
+                            }}
+                            size="sm"
+                            variant="ghost"
+                          >
+                            戻す
+                          </Button>
+                        ) : null}
+                      </div>
+                    </Field>
 
-                <Field label="3セル連結数値ステッパー（Base UI NumberField）">
-                  <div className={styles.flexRow}>
-                    <NumberInput
-                      ariaLabel="グリッド余白"
-                      max={48}
-                      min={0}
-                      onValueChange={setGridGap}
-                      step={4}
-                      unit="px"
-                      value={gridGap}
-                    />
-                    <span className={styles.sectionNote}>
-                      現在値: {gridGap ?? 0}px
-                    </span>
-                  </div>
-                </Field>
+                    <Field label="3セル連結数値ステッパー（Base UI NumberField）">
+                      <div className={styles.flexRow}>
+                        <NumberInput
+                          ariaLabel="グリッド余白"
+                          max={48}
+                          min={0}
+                          onValueChange={setGridGap}
+                          step={4}
+                          unit="px"
+                          value={gridGap}
+                        />
+                        <span className={styles.sectionNote}>
+                          現在値: {gridGap ?? 0}px
+                        </span>
+                      </div>
+                    </Field>
 
-                <FileDropzone
-                  accept="image/*,video/*"
-                  files={droppedFiles}
-                  onFiles={(next) => {
-                    setDroppedFiles((prev) => [...prev, ...next]);
-                    pushToast({
-                      message: `${next.length} 件のファイルを追加しました`,
-                      tone: "success",
-                    });
-                  }}
-                  onRemoveFile={(idx) =>
-                    setDroppedFiles((prev) => prev.filter((_, i) => i !== idx))
-                  }
-                />
-              </CardBody>
-            </Card>
-
-            <Card variant="package">
-              <CardBand
-                index="6B"
-                label="仕様表・複数通知スタック・テーマ制御"
-              />
-              <CardBody>
-                <SpecList
-                  items={[
-                    {
-                      key: "theme",
-                      label: "土台",
-                      value: `${activeThemeDef?.name ?? theme} (${theme})`,
-                    },
-                    {
-                      key: "accent",
-                      label: "和顔料",
-                      value: `${activeAccentDef?.name ?? accent} / ${activeAccentDef?.hex ?? ""}`,
-                      mono: true,
-                    },
-                    {
-                      key: "radius",
-                      label: "角丸",
-                      value: "2px / 1px",
-                      mono: true,
-                    },
-                    {
-                      key: "gap",
-                      label: "グリッド余白",
-                      value: `${gridGap ?? 0}px`,
-                      mono: true,
-                    },
-                  ]}
-                />
-
-                <Separator />
-
-                <Field label="ToastProvider スタック通知（右下に最大4件スタック）">
-                  <div className={styles.flexRow}>
-                    <Button
-                      onClick={() =>
+                    <FileDropzone
+                      accept="image/*,video/*"
+                      files={droppedFiles}
+                      onFiles={(next) => {
+                        setDroppedFiles((prev) => [...prev, ...next]);
                         pushToast({
-                          message: "設計トークンを同期しました",
-                          tone: "accent",
-                        })
-                      }
-                      size="sm"
-                      variant="secondary"
-                    >
-                      通常通知
-                    </Button>
-                    <Button
-                      onClick={() =>
-                        pushToast({
-                          message: "ビルドと検証が完了しました",
+                          message: `${next.length} 件のファイルを追加しました`,
                           tone: "success",
-                        })
+                        });
+                      }}
+                      onRemoveFile={(idx) =>
+                        setDroppedFiles((prev) =>
+                          prev.filter((_, i) => i !== idx)
+                        )
                       }
-                      size="sm"
-                      variant="secondary"
-                    >
-                      成功通知
-                    </Button>
-                    <Button
-                      onClick={() =>
-                        pushToast({
-                          message: "未保存の項目が 2 件あります",
-                          tone: "warning",
-                        })
-                      }
-                      size="sm"
-                      variant="secondary"
-                    >
-                      警告通知
-                    </Button>
-                    <Button
-                      onClick={() =>
-                        pushToast({
-                          message: "接続に失敗しました",
-                          tone: "danger",
-                        })
-                      }
-                      size="sm"
-                      variant="danger"
-                    >
-                      危険通知
-                    </Button>
-                  </div>
-                </Field>
+                    />
+                  </CardBody>
+                </Card>
 
-                <Separator />
-
-                <Field label="ThemeControls（3土台×和顔料12色スイッチャー部品）">
-                  <ThemeControls
-                    accent={isI484AccentId(accent) ? accent : "ai"}
-                    onAccentChange={(next) => {
-                      setAccent(next);
-                      setComboVal(next);
-                    }}
-                    onThemeChange={setTheme}
-                    onTintChange={setTint}
-                    theme={theme}
-                    tint={tint}
+                <Card variant="package">
+                  <CardBand
+                    index="6B"
+                    label="仕様表・複数通知スタック・テーマ制御"
                   />
-                </Field>
-              </CardBody>
-            </Card>
-          </div>
-        </section>
+                  <CardBody>
+                    <SpecList
+                      items={[
+                        {
+                          key: "theme",
+                          label: "土台",
+                          value: `${activeThemeDef?.name ?? theme} (${theme})`,
+                        },
+                        {
+                          key: "accent",
+                          label: "和顔料",
+                          value: `${activeAccentDef?.name ?? accent} / ${activeAccentDef?.hex ?? ""}`,
+                          mono: true,
+                        },
+                        {
+                          key: "radius",
+                          label: "角丸",
+                          value: "2px / 1px",
+                          mono: true,
+                        },
+                        {
+                          key: "gap",
+                          label: "グリッド余白",
+                          value: `${gridGap ?? 0}px`,
+                          mono: true,
+                        },
+                      ]}
+                    />
 
-        <ExpansionSections />
+                    <Separator />
+
+                    <Field label="ToastProvider スタック通知（右下に最大4件スタック）">
+                      <div className={styles.flexRow}>
+                        <Button
+                          onClick={() =>
+                            pushToast({
+                              message: "設計トークンを同期しました",
+                              tone: "accent",
+                            })
+                          }
+                          size="sm"
+                          variant="secondary"
+                        >
+                          通常通知
+                        </Button>
+                        <Button
+                          onClick={() =>
+                            pushToast({
+                              message: "ビルドと検証が完了しました",
+                              tone: "success",
+                            })
+                          }
+                          size="sm"
+                          variant="secondary"
+                        >
+                          成功通知
+                        </Button>
+                        <Button
+                          onClick={() =>
+                            pushToast({
+                              message: "未保存の項目が 2 件あります",
+                              tone: "warning",
+                            })
+                          }
+                          size="sm"
+                          variant="secondary"
+                        >
+                          警告通知
+                        </Button>
+                        <Button
+                          onClick={() =>
+                            pushToast({
+                              message: "接続に失敗しました",
+                              tone: "danger",
+                            })
+                          }
+                          size="sm"
+                          variant="danger"
+                        >
+                          危険通知
+                        </Button>
+                      </div>
+                    </Field>
+
+                    <Separator />
+
+                    <Field label="ThemeControls（3土台×和顔料12色スイッチャー部品）">
+                      <ThemeControls
+                        accent={presetAccent}
+                        onAccentChange={(next) => {
+                          setAccent(next);
+                          setComboVal(next);
+                        }}
+                        onThemeChange={setTheme}
+                        onTintChange={setTint}
+                        theme={theme}
+                        tint={tint}
+                      />
+                    </Field>
+                  </CardBody>
+                </Card>
+              </div>
+            </section>
+          </>
+        )}
       </main>
 
       <CommandPalette

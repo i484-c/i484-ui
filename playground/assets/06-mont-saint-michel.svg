@@ -1,0 +1,643 @@
+<svg
+  aria-label="Mont-Saint-Michel at sunset over tidal flats in flat geometric planes"
+  height="960"
+  role="img"
+  viewBox="0 0 1280 960"
+  width="1280"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <style>
+    @supports (color: color-mix(in oklch, red, black)) {
+      .msm-root {
+        --_art-light-shade: color-mix(
+          in oklch,
+          var(--art-light, #f2f3f6),
+          var(--art-shade-ink, #101118) 12%
+        );
+        --_art-1-shade: color-mix(
+          in oklch,
+          var(--art-1, #88817e),
+          var(--art-shade-ink, #101118) 15%
+        );
+        --_art-2-shade: color-mix(
+          in oklch,
+          var(--art-2, #c7a99b),
+          var(--art-shade-ink, #101118) 17%
+        );
+        --_art-3-shade: color-mix(
+          in oklch,
+          var(--art-3, #c4b3a8),
+          var(--art-shade-ink, #101118) 15%
+        );
+        --_art-4-shade: color-mix(
+          in oklch,
+          var(--art-4, #6f727c),
+          var(--art-shade-ink, #101118) 18%
+        );
+        --_art-5-shade: color-mix(
+          in oklch,
+          var(--art-5, #2b2c34),
+          var(--art-shade-ink, #101118) 20%
+        );
+      }
+    }
+    .art-grain {
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      opacity: 0.04;
+    }
+    @media print {
+      .art-grain {
+        display: none;
+      }
+    }
+    </style>
+
+    <filter height="100%" id="msm-grain" width="100%" x="0%" y="0%">
+      <feTurbulence
+        baseFrequency="0.82"
+        numOctaves="3"
+        stitchTiles="stitch"
+        type="fractalNoise"
+      />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+
+    <!-- Sunset glow concentrated near horizon y=460..562, keeping upper sky quiet -->
+    <linearGradient id="msm-sunset-glow" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="var(--art-3, #C4B3A8)" stop-opacity="0" />
+      <stop
+        offset="35%"
+        stop-color="var(--art-3, #C4B3A8)"
+        stop-opacity="0.48"
+      />
+      <stop
+        offset="100%"
+        stop-color="var(--art-3, #C4B3A8)"
+        stop-opacity="0.92"
+      />
+    </linearGradient>
+
+    <radialGradient cx="0.26" cy="1" id="msm-horizon-bloom" r="0.68">
+      <stop
+        offset="0%"
+        stop-color="var(--art-light, #F2F3F6)"
+        stop-opacity="0.5"
+      />
+      <stop
+        offset="55%"
+        stop-color="var(--art-3, #C4B3A8)"
+        stop-opacity="0.32"
+      />
+      <stop offset="100%" stop-color="var(--art-3, #C4B3A8)" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient cx="0.28" cy="0" id="msm-water-sheen" r="0.78">
+      <stop
+        offset="0%"
+        stop-color="var(--art-3, #C4B3A8)"
+        stop-opacity="0.92"
+      />
+      <stop
+        offset="55%"
+        stop-color="var(--art-3, #C4B3A8)"
+        stop-opacity="0.58"
+      />
+      <stop offset="100%" stop-color="var(--art-3, #C4B3A8)" stop-opacity="0" />
+    </radialGradient>
+
+    <clipPath id="msm-water-clip">
+      <rect height="376" width="1280" x="0" y="584" />
+    </clipPath>
+
+    <!-- Reflection fade mask matching inverted mount extent y=584..714 -->
+    <linearGradient id="msm-reflect-grad" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72" />
+      <stop offset="58%" stop-color="#FFFFFF" stop-opacity="0.46" />
+      <stop offset="88%" stop-color="#FFFFFF" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <mask
+      height="140"
+      id="msm-reflect-mask"
+      maskUnits="userSpaceOnUse"
+      width="300"
+      x="260"
+      y="580"
+    >
+      <rect
+        fill="url(#msm-reflect-grad)"
+        height="132"
+        width="300"
+        x="260"
+        y="584"
+      />
+    </mask>
+
+    <!-- Reusable Mont-Saint-Michel mount & abbey group (x=282..534, y=414..562) -->
+    <g id="msm-mount-group">
+      <!-- Continuous base silhouette behind all abbey/village/rampart planes (zero sliver gaps) -->
+      <path
+        d="M 282 562 L 284 550 L 294 542 L 302 532 L 314 522 L 328 518 L 340 510 L 352 512 L 364 500 L 376 494 L 382 478 L 392 472 L 401 464 L 406 452 L 410 434 L 412 414 L 414 434 L 418 452 L 424 464 L 434 470 L 444 474 L 456 478 L 466 486 L 474 494 L 488 498 L 502 510 L 512 526 L 524 536 L 532 548 L 534 562 Z"
+        fill="var(--art-5, #2B2C34)"
+      />
+
+      <!-- Wooded slopes & rock shoulders (left & right flanks) -->
+      <polygon
+        fill="var(--art-5-shade, var(--_art-5-shade, #25262E))"
+        points="292,546 306,530 322,520 338,512 356,514 374,498 378,530 342,544 308,548"
+      />
+      <polygon
+        fill="var(--art-5, #2B2C34)"
+        points="306,532 322,520 336,524 328,538 308,542"
+      />
+      <polygon
+        fill="var(--art-4-shade, var(--_art-4-shade, #5C5F68))"
+        points="340,510 354,514 366,502 374,512 358,526 338,522"
+      />
+      <polygon
+        fill="var(--art-5-shade, var(--_art-5-shade, #25262E))"
+        points="464,492 486,498 504,512 516,530 526,544 486,546 462,526"
+      />
+      <polygon
+        fill="var(--art-4-shade, var(--_art-4-shade, #5C5F68))"
+        points="464,494 478,498 486,518 468,522"
+      />
+
+      <!-- Abbey Church & La Merveille (2-tone left-lit / right-shaded architecture) -->
+      <!-- Spire: full-width shaded backing + lit west overlap -->
+      <polygon fill="var(--art-5, #2B2C34)" points="412,414 409,452 417,452" />
+      <polygon fill="var(--art-2, #C7A99B)" points="412,414 409,450 413,452" />
+
+      <!-- Crossing tower & lantern: full-width shaded backing + left-lit overlap + west rim -->
+      <polygon
+        fill="var(--art-5, #2B2C34)"
+        points="404,452 421,452 424,476 402,476"
+      />
+      <polygon
+        fill="var(--art-4, #6F727C)"
+        points="404,452 413,452 413,476 402,476"
+      />
+      <polygon
+        fill="var(--art-2, #C7A99B)"
+        points="404,452 407,452 406,474 402,474"
+      />
+
+      <!-- Abbey west wing & transept -->
+      <polygon
+        fill="var(--art-4, #6F727C)"
+        points="378,480 396,472 404,476 404,510 376,510"
+      />
+      <polygon
+        fill="var(--art-3, #C4B3A8)"
+        points="378,480 384,478 384,508 376,508"
+      />
+      <polygon
+        fill="var(--art-4-shade, var(--_art-4-shade, #5C5F68))"
+        points="392,472 402,472 402,494 392,494"
+      />
+
+      <!-- Abbey east choir & La Merveille main masonry block -->
+      <polygon
+        fill="var(--art-4, #6F727C)"
+        points="420,470 444,474 464,484 466,518 418,518"
+      />
+      <polygon
+        fill="var(--art-3, #C4B3A8)"
+        points="420,470 426,472 426,516 418,516"
+      />
+      <polygon
+        fill="var(--art-4-shade, var(--_art-4-shade, #5C5F68))"
+        points="444,474 464,484 466,518 446,518"
+      />
+
+      <!-- Gothic vertical buttress ribs along La Merveille (L3 architectural rhythm) -->
+      <rect
+        fill="var(--art-5, #2B2C34)"
+        height="24"
+        width="4"
+        x="388"
+        y="486"
+      />
+      <rect
+        fill="var(--art-5, #2B2C34)"
+        height="34"
+        width="4"
+        x="408"
+        y="478"
+      />
+      <rect
+        fill="var(--art-5, #2B2C34)"
+        height="36"
+        width="4"
+        x="428"
+        y="478"
+      />
+      <rect
+        fill="var(--art-5, #2B2C34)"
+        height="34"
+        width="4"
+        x="438"
+        y="480"
+      />
+      <rect
+        fill="var(--art-5-shade, var(--_art-5-shade, #25262E))"
+        height="32"
+        width="4"
+        x="449"
+        y="484"
+      />
+      <rect
+        fill="var(--art-5-shade, var(--_art-5-shade, #25262E))"
+        height="28"
+        width="4"
+        x="459"
+        y="488"
+      />
+
+      <!-- Lower abbey terrace & retaining arcade wall -->
+      <polygon
+        fill="var(--art-4-shade, var(--_art-4-shade, #5C5F68))"
+        points="374,508 466,514 468,530 372,526"
+      />
+      <polygon
+        fill="var(--art-3, #C4B3A8)"
+        points="374,508 416,510 416,516 374,514"
+      />
+
+      <!-- Village stepped houses & gabled roofs (2-tone west lit / east shade) -->
+      <polygon
+        fill="var(--art-3, #C4B3A8)"
+        points="304,544 316,536 326,544 326,552 304,552"
+      />
+      <polygon
+        fill="var(--art-4-shade, var(--_art-4-shade, #5C5F68))"
+        points="316,536 326,544 326,552 316,552"
+      />
+
+      <polygon
+        fill="var(--art-3, #C4B3A8)"
+        points="332,538 346,528 360,538 360,550 332,550"
+      />
+      <polygon
+        fill="var(--art-5, #2B2C34)"
+        points="346,528 360,538 360,550 346,550"
+      />
+
+      <polygon
+        fill="var(--art-4, #6F727C)"
+        points="362,530 384,524 396,534 396,550 362,550"
+      />
+      <polygon
+        fill="var(--art-2, #C7A99B)"
+        points="362,530 374,526 374,548 362,548"
+      />
+
+      <polygon
+        fill="var(--art-4, #6F727C)"
+        points="396,526 426,526 426,548 396,548"
+      />
+      <polygon
+        fill="var(--art-3, #C4B3A8)"
+        points="396,526 410,526 410,548 396,548"
+      />
+      <polygon
+        fill="var(--art-4-shade, var(--_art-4-shade, #5C5F68))"
+        points="416,524 438,530 438,548 416,548"
+      />
+
+      <polygon
+        fill="var(--art-4, #6F727C)"
+        points="438,528 468,530 468,548 438,548"
+      />
+      <polygon
+        fill="var(--art-3, #C4B3A8)"
+        points="438,528 450,528 450,548 438,548"
+      />
+
+      <polygon
+        fill="var(--art-4-shade, var(--_art-4-shade, #5C5F68))"
+        points="468,532 496,534 496,550 468,550"
+      />
+      <polygon
+        fill="var(--art-3, #C4B3A8)"
+        points="468,532 478,532 478,550 468,550"
+      />
+
+      <polygon
+        fill="var(--art-5, #2B2C34)"
+        points="494,536 518,540 520,552 494,552"
+      />
+      <polygon
+        fill="var(--art-4, #6F727C)"
+        points="494,536 504,538 504,550 494,550"
+      />
+
+      <!-- Fortified outer rampart curtain wall & bastion towers (y=544..562) -->
+      <rect
+        fill="var(--art-4, #6F727C)"
+        height="14"
+        width="252"
+        x="282"
+        y="548"
+      />
+      <rect
+        fill="var(--art-3, #C4B3A8)"
+        height="14"
+        width="106"
+        x="282"
+        y="548"
+      />
+      <rect
+        fill="var(--art-4-shade, var(--_art-4-shade, #5C5F68))"
+        height="14"
+        width="90"
+        x="444"
+        y="548"
+      />
+
+      <!-- Bastion towers along curtain wall (full-width shaded backing + left-lit overlap) -->
+      <rect
+        fill="var(--art-4-shade, var(--_art-4-shade, #5C5F68))"
+        height="18"
+        width="18"
+        x="282"
+        y="544"
+      />
+      <rect
+        fill="var(--art-3, #C4B3A8)"
+        height="18"
+        width="8"
+        x="282"
+        y="544"
+      />
+
+      <rect
+        fill="var(--art-4-shade, var(--_art-4-shade, #5C5F68))"
+        height="18"
+        width="16"
+        x="328"
+        y="544"
+      />
+      <rect
+        fill="var(--art-2, #C7A99B)"
+        height="18"
+        width="7"
+        x="328"
+        y="544"
+      />
+
+      <rect
+        fill="var(--art-5, #2B2C34)"
+        height="19"
+        width="16"
+        x="372"
+        y="543"
+      />
+      <rect
+        fill="var(--art-3, #C4B3A8)"
+        height="19"
+        width="7"
+        x="372"
+        y="543"
+      />
+
+      <rect
+        fill="var(--art-5, #2B2C34)"
+        height="18"
+        width="16"
+        x="418"
+        y="544"
+      />
+      <rect
+        fill="var(--art-3, #C4B3A8)"
+        height="18"
+        width="7"
+        x="418"
+        y="544"
+      />
+
+      <rect
+        fill="var(--art-5, #2B2C34)"
+        height="19"
+        width="18"
+        x="468"
+        y="543"
+      />
+      <rect
+        fill="var(--art-4, #6F727C)"
+        height="19"
+        width="8"
+        x="468"
+        y="543"
+      />
+
+      <rect
+        fill="var(--art-5-shade, var(--_art-5-shade, #25262E))"
+        height="18"
+        width="20"
+        x="514"
+        y="544"
+      />
+      <rect
+        fill="var(--art-4, #6F727C)"
+        height="18"
+        width="8"
+        x="514"
+        y="544"
+      />
+    </g>
+  </defs>
+
+  <g class="msm-root">
+    <!-- L0: Quiet slate-blue sky canvas & sunset horizon glow (y=0..562) -->
+    <rect fill="var(--art-bg, #9BA6B8)" height="960" width="1280" />
+    <rect
+      fill="url(#msm-sunset-glow)"
+      height="106"
+      width="1280"
+      x="0"
+      y="458"
+    />
+    <rect
+      fill="url(#msm-horizon-bloom)"
+      height="132"
+      width="720"
+      x="0"
+      y="432"
+    />
+
+    <!-- Minimal stepped cloud strata bleeding off left & right edges (upper sky y=0..350 stays clean) -->
+    <polygon
+      fill="var(--art-1, #88817E)"
+      opacity="0.28"
+      points="0,418 118,418 176,374 226,374 252,408 320,416 260,446 0,446"
+    />
+    <polygon
+      fill="var(--art-light, #F2F3F6)"
+      opacity="0.42"
+      points="0,444 268,444 336,432 232,460 0,462"
+    />
+    <polygon
+      fill="var(--art-light, #F2F3F6)"
+      opacity="0.26"
+      points="640,404 820,378 960,382 1140,368 1280,368 1280,424 610,424"
+    />
+    <polygon
+      fill="var(--art-3, #C4B3A8)"
+      opacity="0.24"
+      points="560,422 1040,414 1280,414 1280,444 590,440"
+    />
+
+    <!-- L1: Distant causeway, horizon flats & 2-tone sunset tidal channel (y=560..584) -->
+    <rect fill="var(--art-4, #6F727C)" height="5" width="1280" x="0" y="560" />
+    <rect fill="var(--art-5, #2B2C34)" height="3" width="288" x="0" y="561" />
+    <rect fill="var(--art-3, #C4B3A8)" height="20" width="1280" x="0" y="564" />
+    <polygon
+      fill="var(--art-4, #6F727C)"
+      points="530,564 1280,564 1280,584 440,584"
+    />
+    <polygon
+      fill="var(--art-4-shade, var(--_art-4-shade, #5C5F68))"
+      points="0,575 340,576 410,584 0,584"
+    />
+
+    <!-- L1-L3: Tidal bay, reflection, sandbars & foreground mudflats (y=584..960) -->
+    <g clip-path="url(#msm-water-clip)">
+      <!-- Water base: cool slate water with natural sunset reflection pool -->
+      <rect
+        fill="var(--art-4, #6F727C)"
+        height="376"
+        width="1280"
+        x="0"
+        y="584"
+      />
+      <rect
+        fill="url(#msm-water-sheen)"
+        height="220"
+        width="980"
+        x="0"
+        y="584"
+      />
+      <polygon
+        fill="var(--art-light, #F2F3F6)"
+        opacity="0.18"
+        points="0,584 560,584 480,618 0,624"
+      />
+
+      <!-- Inverted mount reflection inside outer mask wrapper -->
+      <g mask="url(#msm-reflect-mask)">
+        <use
+          href="#msm-mount-group"
+          transform="translate(0, 1078) scale(1, -0.88)"
+        />
+      </g>
+
+      <!-- Subtle calm horizontal water ripples crossing the reflection -->
+      <rect
+        fill="var(--art-3, #C4B3A8)"
+        height="3"
+        opacity="0.48"
+        width="290"
+        x="260"
+        y="592"
+      />
+      <rect
+        fill="var(--art-3, #C4B3A8)"
+        height="3"
+        opacity="0.38"
+        width="240"
+        x="280"
+        y="612"
+      />
+      <rect
+        fill="var(--art-3, #C4B3A8)"
+        height="2"
+        opacity="0.4"
+        width="160"
+        x="330"
+        y="638"
+      />
+
+      <!-- Right-side diagonal tidal sandbar wedge (major foreground-midground edge) -->
+      <polygon
+        fill="var(--art-4, #6F727C)"
+        points="620,594 1280,596 1280,668 880,624"
+      />
+      <polygon
+        fill="var(--art-4-shade, var(--_art-4-shade, #5C5F68))"
+        points="740,606 1280,622 1280,664 960,628"
+      />
+      <polygon
+        fill="var(--art-5, #2B2C34)"
+        points="1020,628 1280,642 1280,670 1120,646"
+      />
+
+      <!-- Mid-bay wet sand terraces & sweeping tidal mudflats -->
+      <polygon
+        fill="var(--art-4, #6F727C)"
+        opacity="0.72"
+        points="0,608 240,604 160,624 0,628"
+      />
+      <polygon
+        fill="var(--art-4-shade, var(--_art-4-shade, #5C5F68))"
+        points="0,726 520,748 920,712 1280,742 1280,960 0,960"
+      />
+      <polygon
+        fill="var(--art-3, #C4B3A8)"
+        opacity="0.45"
+        points="0,746 380,774 440,792 0,778"
+      />
+      <polygon
+        fill="var(--art-4, #6F727C)"
+        points="0,788 540,818 880,792 1280,828 1280,960 0,960"
+      />
+      <polygon
+        fill="var(--art-4-shade, var(--_art-4-shade, #5C5F68))"
+        points="0,872 520,896 860,874 1280,904 1280,960 0,960"
+      />
+
+      <!-- Sleek tapered tidal seaweed/mudbank ridges (natural horizontal rhythm) -->
+      <polygon
+        fill="var(--art-5, #2B2C34)"
+        points="106,637 196,634 182,640 118,640"
+      />
+      <polygon
+        fill="var(--art-5, #2B2C34)"
+        points="536,626 608,624 596,630 548,630"
+      />
+      <polygon
+        fill="var(--art-5, #2B2C34)"
+        points="804,666 916,664 898,672 820,671"
+      />
+      <polygon
+        fill="var(--art-5-shade, var(--_art-5-shade, #25262E))"
+        points="962,692 1088,688 1074,698 978,698"
+      />
+      <polygon
+        fill="var(--art-5, #2B2C34)"
+        points="1054,726 1198,720 1184,732 1072,732"
+      />
+      <polygon
+        fill="var(--art-5-shade, var(--_art-5-shade, #25262E))"
+        points="914,805 978,800 970,813 924,812"
+      />
+      <polygon
+        fill="var(--art-5, #2B2C34)"
+        points="1136,845 1246,846 1236,855 1148,853"
+      />
+    </g>
+
+    <!-- L2-L4: Primary subject Mont-Saint-Michel -->
+    <use href="#msm-mount-group" />
+
+    <!-- Subtle paper grain (auto-disabled on @media print) -->
+    <rect
+      class="art-grain"
+      filter="url(#msm-grain)"
+      height="960"
+      width="1280"
+    />
+  </g>
+</svg>
