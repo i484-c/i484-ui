@@ -64,7 +64,7 @@ export function isI484AccentId(value: string): value is I484AccentId {
 
 function linearize(channel255: number): number {
   const s = channel255 / 255;
-  return s <= 0.039_28 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  return s <= 0.040_45 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
 }
 
 export function getRelativeLuminance(hex: string): number {

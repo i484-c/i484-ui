@@ -1,4 +1,4 @@
-/* --- ScaleProgress (Ruler-Tick Progress Bar + Fixed-Width Right Cell) --- */
+/* --- ScaleProgress (Ruler-Tick Progress Bar + ScaleX Fill + Threshold + Complete Stamp) --- */
 
 .wrap {
   display: flex;
@@ -22,7 +22,7 @@
 .barShell {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 60px;
+  grid-template-columns: 1fr minmax(56px, auto);
   height: 26px;
   overflow: hidden;
   background-color: var(--i484-foot-bg);
@@ -50,8 +50,9 @@
 
 .fill {
   position: absolute;
-  inset: 0 auto 0 0;
+  inset: 0;
   background-color: var(--i484-accent);
+  transform-origin: left center;
 }
 
 .ticks {
@@ -75,19 +76,35 @@
   visibility: hidden;
 }
 
+.threshold {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 2px;
+  pointer-events: none;
+  background-color: var(--i484-ink);
+  transform: translateX(-1px);
+}
+
 .valueCell {
   display: flex;
   gap: 4px;
   align-items: center;
   justify-content: center;
+  padding: 0 8px;
   font-family: var(--i484-font-mono);
   font-size: var(--i484-text-xs);
   font-weight: var(--i484-weight-bold);
   font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   color: var(--i484-stock-ink);
+  white-space: nowrap;
   background-color: var(--i484-foot-bg);
   border-left: 1px solid var(--i484-stock-line);
+  transition:
+    background-color var(--i484-dur-fast) var(--i484-ease),
+    color var(--i484-dur-fast) var(--i484-ease);
 }
 
 .valueCellDone {
@@ -95,8 +112,16 @@
   background-color: var(--i484-accent);
 }
 
+.valueText {
+  line-height: 1;
+}
+
 .doneIcon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+.doneCheckSvg {
+  display: block;
 }

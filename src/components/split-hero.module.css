@@ -1,0 +1,119 @@
+/* --- SplitHero (Asymmetric Architectural Split-Bleed Hero) --- */
+
+.hero {
+  position: relative;
+  width: 100%;
+  container-name: i484-split-hero;
+  container-type: inline-size;
+  overflow: hidden;
+  color: var(--i484-ink);
+  background-color: var(--i484-surface);
+  border-radius: var(--i484-radius-outer);
+}
+
+.ruled {
+  border-color: var(--i484-stock-line);
+  border-style: solid;
+  border-width: var(--i484-border-width);
+}
+
+.fullBleed {
+  border-right-width: 0;
+  border-left-width: 0;
+  border-radius: 0;
+}
+
+.grid {
+  display: grid;
+  min-height: var(--i484-hero-min-h, auto);
+}
+
+.ratio11 {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.ratio23 {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.ratio32 {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.ratio57 {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.ratio75 {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.leadPane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--i484-space-4);
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.mediaPane {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ruled .grid > * + * {
+  border-left: 1px solid var(--i484-stock-line);
+}
+
+.toneAccent {
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+}
+
+.toneInk {
+  color: var(--i484-bg);
+  background-color: var(--i484-ink);
+}
+
+.toneStock {
+  color: var(--i484-stock-ink);
+  background-color: var(--i484-stock-bg);
+}
+
+.toneSubtle {
+  color: var(--i484-ink);
+  background-color: var(--i484-foot-bg);
+}
+
+.bleedLeft {
+  /* Marker class for left-side bleed alignment */
+  isolation: isolate;
+}
+
+.mediaFirst {
+  order: 0;
+}
+
+@container i484-split-hero (max-width: 720px) {
+  .ratio11,
+  .ratio23,
+  .ratio32,
+  .ratio57,
+  .ratio75 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ruled .grid > * + * {
+    border-top: 1px solid var(--i484-stock-line);
+    border-left: 0;
+  }
+
+  .mediaFirst {
+    order: -1;
+  }
+}

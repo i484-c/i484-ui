@@ -12,18 +12,33 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "import": "./dist/tokens.js"
+    },
+    "./motion": {
+      "types": "./dist/motion.d.ts",
+      "import": "./dist/motion.js"
+    },
     "./styles.css": "./dist/i484-ui.css",
-    "./tokens.css": "./dist/tokens.css"
+    "./tokens.css": "./dist/tokens.css",
+    "./print.css": "./dist/print.css",
+    "./bridges/svg-art.css": "./dist/bridges/svg-art.css",
+    "./bridges/slides.css": "./dist/bridges/slides.css"
   },
+  "sideEffects": [
+    "**/*.css"
+  ],
   "files": [
     "dist"
   ],
   "scripts": {
+    "prepare": "pnpm build",
     "dev": "vite --port 4320",
     "build": "pnpm run build:lib && pnpm run copy:tokens",
     "build:lib": "vite build --config vite.lib.config.ts",
     "build:playground": "vite build",
-    "copy:tokens": "node -e \"const fs=require('node:fs'); fs.mkdirSync('dist',{recursive:true}); fs.copyFileSync('src/tokens/tokens.css','dist/tokens.css');\"",
+    "copy:tokens": "node -e \"const fs=require('node:fs'); fs.mkdirSync('dist/bridges',{recursive:true}); fs.copyFileSync('src/tokens/tokens.css','dist/tokens.css'); fs.copyFileSync('src/tokens/print.css','dist/print.css'); fs.copyFileSync('src/bridges/svg-art.css','dist/bridges/svg-art.css'); fs.copyFileSync('src/bridges/slides.css','dist/bridges/slides.css');\"",
     "typecheck": "tsc --noEmit",
     "lint": "ultracite check src/ playground/",
     "format": "ultracite fix src/ playground/"

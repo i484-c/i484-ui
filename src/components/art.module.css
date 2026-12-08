@@ -9,6 +9,13 @@
   border-radius: var(--i484-radius-inner);
 }
 
+.artVariant {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+}
+
 .artFrame svg {
   display: block;
   width: 100%;
@@ -16,6 +23,11 @@
   transition:
     fill var(--i484-dur-base) var(--i484-ease),
     stroke var(--i484-dur-base) var(--i484-ease);
+}
+
+.variantSvg {
+  max-width: 160px;
+  height: auto;
 }
 
 .fitCover svg {

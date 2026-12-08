@@ -1,0 +1,298 @@
+import { RiArrowLeftSLine, RiArrowRightSLine } from "@remixicon/react";
+import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { I484AccentId } from "../tokens/palette.ts";
+import { cn } from "../utils/cn.ts";
+import styles from "./slide-stage.module.css";
+
+/* --- SlideEmbed (P3 Framed Iframe + FULLSCREEN ↗) --- */
+export type SlideEmbedRatio = "16/9" | "4/3";
+
+export interface SlideEmbedProps extends HTMLAttributes<HTMLDivElement> {
+  /** Local pigment accent for the P3 package frame */
+  accent?: I484AccentId;
+  /** Enable fullscreen button & iframe allowFullScreen (default: true) */
+  allowFullscreen?: boolean;
+  /** Left index cell code in the slim top band (default: "SL") */
+  index?: string;
+  /** Optional 1-based initial slide number appended as hash when not present */
+  initialSlide?: number;
+  /** Embed aspect ratio (default: "16/9") */
+  ratio?: SlideEmbedRatio;
+  /** Slide deck URL */
+  src: string;
+  /** Accessible title & top band label */
+  title: string;
+  /** Optional total slide count shown in top band metadata */
+  totalSlides?: number;
+}
+
+function buildSlideSrc(src: string, initialSlide?: number): string {
+  if (initialSlide === undefined || src.includes("#")) {
+    return src;
+  }
+  return `${src}#${initialSlide}`;
+}
+
+export function SlideEmbed({
+  src,
+  title,
+  index = "SL",
+  initialSlide,
+  totalSlides,
+  ratio = "16/9",
+  allowFullscreen = true,
+  accent,
+  className,
+  ...props
+}: SlideEmbedProps) {
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const resolvedSrc = buildSlideSrc(src, initialSlide);
+
+  const handleFullscreen = useCallback(() => {
+    const stage = stageRef.current;
+    if (stage && typeof stage.requestFullscreen === "function") {
+      stage.requestFullscreen().catch(() => {
+        window.open(resolvedSrc, "_blank", "noopener,noreferrer");
+      });
+      return;
+    }
+    window.open(resolvedSrc, "_blank", "noopener,noreferrer");
+  }, [resolvedSrc]);
+
+  const slideMeta =
+    totalSlides === undefined
+      ? undefined
+      : `${String(initialSlide ?? 1).padStart(2, "0")} / ${String(totalSlides).padStart(2, "0")}`;
+
+  return (
+    <div
+      className={cn(styles.embed, className)}
+      data-i484-accent={accent}
+      {...props}
+    >
+      <div className={styles.embedBand}>
+        <span aria-hidden="true" className={styles.embedBandCell}>
+          {index}
+        </span>
+        <div className={styles.embedBandMain}>
+          <span className={styles.embedTitle}>{title}</span>
+          {slideMeta ? (
+            <span className={styles.embedMeta}>{slideMeta}</span>
+          ) : null}
+        </div>
+      </div>
+
+      <div
+        className={cn(
+          styles.embedStage,
+          ratio === "4/3" ? styles.ratio43 : styles.ratio169
+        )}
+        ref={stageRef}
+      >
+        <iframe
+          allowFullScreen={allowFullscreen}
+          className={styles.embedIframe}
+          loading="lazy"
+          sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-forms"
+          src={resolvedSrc}
+          title={title}
+        />
+      </div>
+
+      <div className={styles.embedFooter}>
+        <span className={styles.embedFooterMeta}>
+          {totalSlides === undefined
+            ? `SLIDE · ${ratio}`
+            : `SLIDES: ${totalSlides} · ${ratio}`}
+        </span>
+        {allowFullscreen ? (
+          <button
+            className={styles.fullscreenBtn}
+            onClick={handleFullscreen}
+            type="button"
+          >
+            FULLSCREEN ↗
+          </button>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+/* --- CameraStage (Spatial 2D Pan/Zoom Stage with 24px Dot Grid & P3 Mini-Band HUD) --- */
+export interface CameraStop {
+  id: string;
+  label: string;
+  note?: string;
+  /** Zoom scale (default: 1) */
+  scale?: number;
+  /** Horizontal camera translation in px (default: 0) */
+  x?: number;
+  /** Vertical camera translation in px (default: 0) */
+  y?: number;
+}
+
+export type CameraStageRatio = "16/9" | "16/10" | "4/3" | "3/2" | "1/1";
+
+export interface CameraStageProps extends HTMLAttributes<HTMLDivElement> {
+  /** Local pigment accent */
+  accent?: I484AccentId;
+  /** Controlled active stop index */
+  activeIndex?: number;
+  children: ReactNode;
+  /** Initial stop index when uncontrolled (default: 0) */
+  defaultIndex?: number;
+  /** Render 24px architectural dot grid backdrop (default: true) */
+  dotGrid?: boolean;
+  /** Callback when active stop index changes */
+  onActiveIndexChange?: (index: number) => void;
+  /** Stage aspect ratio (default: "16/9") */
+  ratio?: CameraStageRatio;
+  /** Render bottom-right P3 mini-band HUD (default: true) */
+  showHud?: boolean;
+  /** Ordered camera waypoints */
+  stops: readonly CameraStop[];
+}
+
+function clampIndex(index: number, length: number): number {
+  if (length <= 0) {
+    return 0;
+  }
+  return Math.min(length - 1, Math.max(0, index));
+}
+
+export function CameraStage({
+  stops,
+  activeIndex,
+  defaultIndex = 0,
+  onActiveIndexChange,
+  dotGrid = true,
+  showHud = true,
+  ratio = "16/9",
+  accent,
+  className,
+  style,
+  children,
+  ...props
+}: CameraStageProps) {
+  const stageRef = useRef<HTMLElement | null>(null);
+  const [uncontrolledIndex, setUncontrolledIndex] = useState(() =>
+    clampIndex(defaultIndex, stops.length)
+  );
+  const currentIndex = clampIndex(
+    activeIndex ?? uncontrolledIndex,
+    stops.length
+  );
+  const currentStop = stops[currentIndex];
+
+  const selectIndex = useCallback(
+    (next: number) => {
+      const clamped = clampIndex(next, stops.length);
+      if (activeIndex === undefined) {
+        setUncontrolledIndex(clamped);
+      }
+      onActiveIndexChange?.(clamped);
+    },
+    [activeIndex, onActiveIndexChange, stops.length]
+  );
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || stops.length <= 1) {
+      return;
+    }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.defaultPrevented) {
+        return;
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        selectIndex(currentIndex + 1);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        selectIndex(currentIndex - 1);
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        selectIndex(0);
+      } else if (event.key === "End") {
+        event.preventDefault();
+        selectIndex(stops.length - 1);
+      }
+    }
+    stage.addEventListener("keydown", handleKeyDown);
+    return () => stage.removeEventListener("keydown", handleKeyDown);
+  }, [currentIndex, selectIndex, stops.length]);
+
+  const stageStyle: CSSProperties = {
+    ...style,
+    ["--i484-stage-ratio" as string]: ratio,
+    ["--i484-cam-x" as string]: `${currentStop?.x ?? 0}px`,
+    ["--i484-cam-y" as string]: `${currentStop?.y ?? 0}px`,
+    ["--i484-cam-scale" as string]: String(currentStop?.scale ?? 1),
+  };
+
+  const countLabel = `${String(currentIndex + 1).padStart(2, "0")}/${String(Math.max(1, stops.length)).padStart(2, "0")}`;
+
+  return (
+    <section
+      aria-label={
+        currentStop ? `カメラステージ: ${currentStop.label}` : "カメラステージ"
+      }
+      aria-roledescription="camera stage"
+      className={cn(styles.cameraStage, dotGrid && styles.dotGrid, className)}
+      data-i484-accent={accent}
+      ref={stageRef}
+      style={stageStyle}
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: stage supports ArrowLeft/ArrowRight keyboard navigation
+      tabIndex={0}
+      {...props}
+    >
+      <div className={styles.cameraCanvas}>{children}</div>
+
+      {showHud && stops.length > 0 ? (
+        <div className={styles.hud}>
+          <span className={styles.hudIndex}>{countLabel}</span>
+          <span className={styles.hudLabel}>{currentStop?.label ?? ""}</span>
+          <div className={styles.hudDots} role="tablist">
+            {stops.map((stop, idx) => {
+              const active = idx === currentIndex;
+              return (
+                <button
+                  aria-label={stop.label}
+                  aria-selected={active}
+                  className={cn(styles.hudDot, active && styles.hudDotActive)}
+                  key={stop.id}
+                  onClick={() => selectIndex(idx)}
+                  role="tab"
+                  title={stop.label}
+                  type="button"
+                />
+              );
+            })}
+          </div>
+          <div className={styles.hudArrows}>
+            <button
+              aria-label="前の視点 (←)"
+              className={styles.hudBtn}
+              disabled={currentIndex <= 0}
+              onClick={() => selectIndex(currentIndex - 1)}
+              type="button"
+            >
+              <RiArrowLeftSLine aria-hidden="true" size={14} />
+            </button>
+            <button
+              aria-label="次の視点 (→)"
+              className={styles.hudBtn}
+              disabled={currentIndex >= stops.length - 1}
+              onClick={() => selectIndex(currentIndex + 1)}
+              type="button"
+            >
+              <RiArrowRightSLine aria-hidden="true" size={14} />
+            </button>
+          </div>
+        </div>
+      ) : null}
+    </section>
+  );
+}

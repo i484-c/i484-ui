@@ -1,4 +1,4 @@
-/* --- CardDeck (Parallel P3 Package Grid with Glide Layout Alignment & Keyboard Nav) --- */
+/* --- CardDeck (Parallel P3 Package Grid with @container, Subgrid, Rhythm & 2D Keyboard Nav) --- */
 
 .deck {
   display: grid;
@@ -8,6 +8,16 @@
     );
   gap: 16px;
   align-items: stretch;
+  container-name: i484-deck;
+  container-type: inline-size;
+}
+
+.densityCompact {
+  gap: 12px;
+}
+
+.packingDense {
+  grid-auto-flow: row dense;
 }
 
 .deckCols2 {
@@ -22,6 +32,14 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+.rhythmLeadWide > :first-child {
+  grid-column: span 2;
+}
+
+.rhythmEditorial > :nth-child(6n + 1) {
+  grid-column: span 2;
+}
+
 .deckSlot {
   display: flex;
   flex-direction: column;
@@ -32,8 +50,27 @@
 }
 
 .deckSlot:focus-visible {
-  outline: 2px solid var(--i484-accent);
+  outline: 2px solid var(--i484-accent-ui);
   outline-offset: 2px;
+}
+
+[data-kb-nav="true"] .deckSlot:focus-visible {
+  transition-duration: 0ms;
+}
+
+@supports (grid-template-rows: subgrid) {
+  .alignRows > * {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+  }
+}
+
+@container i484-deck (max-width: 600px) {
+  .rhythmLeadWide > :first-child,
+  .rhythmEditorial > :nth-child(6n + 1) {
+    grid-column: span 1;
+  }
 }
 
 @media (max-width: 1024px) {
@@ -53,6 +90,11 @@
   .deckCols3,
   .deckCols4 {
     grid-template-columns: 1fr;
+  }
+
+  .rhythmLeadWide > :first-child,
+  .rhythmEditorial > :nth-child(6n + 1) {
+    grid-column: span 1;
   }
 }
 

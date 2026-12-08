@@ -1,10 +1,11 @@
 import {
   RiAddLine,
+  RiCodeSSlashLine,
   RiEqualizerLine,
   RiMoreLine,
   RiSearchLine,
 } from "@remixicon/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type {
   I484AccentId,
   I484AccentValue,
@@ -37,6 +38,7 @@ import {
   Field,
   FileDropzone,
   FilterChip,
+  getRelativeLuminance,
   I484_PALETTE,
   I484_THEMES,
   I484Provider,
@@ -163,6 +165,151 @@ const INITIAL_CHIPS: Array<{
   { id: "book", label: "建築書", accent: "oudo", count: 6 },
 ];
 
+const HEX_COLOR_RE = /^#[\da-fA-F]{6}$/u;
+
+function isThemeId(value: string | null): value is I484ThemeId {
+  return value === "light" || value === "paper" || value === "dark";
+}
+
+function isTintStrength(value: string | null): value is I484TintStrength {
+  return value === "minimal" || value === "standard" || value === "deep";
+}
+
+function readInitialQueryParams(): {
+  accent: I484AccentValue;
+  theme: I484ThemeId;
+  tint: I484TintStrength;
+} {
+  if (typeof window === "undefined") {
+    return { theme: "light", accent: "ai", tint: "standard" };
+  }
+  const params = new URLSearchParams(window.location.search);
+  const rawTheme = params.get("theme");
+  const rawAccent = params.get("accent");
+  const rawTint = params.get("tint");
+
+  let accent: I484AccentValue = "ai";
+  if (rawAccent && isI484AccentId(rawAccent)) {
+    accent = rawAccent;
+  } else if (rawAccent && HEX_COLOR_RE.test(rawAccent)) {
+    accent = rawAccent as `#${string}`;
+  }
+
+  return {
+    theme: isThemeId(rawTheme) ? rawTheme : "light",
+    accent,
+    tint: isTintStrength(rawTint) ? rawTint : "standard",
+  };
+}
+
+function resolveAccentMeta(accent: I484AccentValue) {
+  const isPreset = isI484AccentId(accent);
+  const def = isPreset
+    ? (I484_PALETTE.find((item) => item.id === accent) ?? I484_PALETTE[0])
+    : null;
+  const hex = def ? def.hex : accent;
+  const label = def ? def.name : `カスタム (${accent.toUpperCase()})`;
+  const luminance = getRelativeLuminance(hex);
+  const isHighLightness = luminance >= 0.55;
+  const computedInk = luminance >= 0.197 ? "#161616" : "#FFFFFF";
+  return {
+    computedInk,
+    def,
+    hex,
+    isHighLightness,
+    isPreset,
+    label,
+    luminance,
+  };
+}
+
+interface ThemeExportDrawerProps {
+  accent: I484AccentValue;
+  onNotify: (msg: string) => void;
+  onOpenChange: (open: boolean) => void;
+  open: boolean;
+  theme: I484ThemeId;
+  tint: I484TintStrength;
+}
+
+function ThemeExportDrawer({
+  accent,
+  onNotify,
+  onOpenChange,
+  open,
+  theme,
+  tint,
+}: ThemeExportDrawerProps) {
+  const meta = resolveAccentMeta(accent);
+  const themeDef = I484_THEMES.find((item) => item.id === theme);
+  const htmlSnippet = meta.isPreset
+    ? `<html data-i484-theme="${theme}" data-i484-accent="${accent}" data-i484-tint="${tint}">`
+    : `<html data-i484-theme="${theme}" data-i484-tint="${tint}" style="--i484-accent: ${meta.hex}; --i484-accent-ink: ${meta.computedInk};">`;
+  const reactSnippet = `<I484Provider theme="${theme}" accent="${accent}" tint="${tint}">\n  {children}\n</I484Provider>`;
+  const cssSnippet = `:root {\n  /* theme: ${theme} / tint: ${tint} / luminance: ${meta.luminance.toFixed(3)} */\n  --i484-accent: ${meta.hex};\n  --i484-accent-ink: ${meta.computedInk};\n}`;
+
+  return (
+    <Drawer
+      accent={isI484AccentId(accent) ? accent : undefined}
+      bandCode="EXP"
+      onOpenChange={onOpenChange}
+      open={open}
+      title="テーマ書き出し（HTML / React / CSS）"
+    >
+      <div className={styles.stack}>
+        <div className={styles.luminanceBar}>
+          <span className={styles.monoMetric}>
+            {themeDef?.name ?? theme} / {meta.label} ({meta.hex.toUpperCase()})
+          </span>
+          <span className={styles.monoMetric}>
+            L = {meta.luminance.toFixed(3)}
+          </span>
+          <Badge tone={meta.isHighLightness ? "warning" : "success"}>
+            {meta.isHighLightness ? "高明度・自動抑制 ON" : "標準コントラスト"}
+          </Badge>
+          <Badge tone="neutral">INK: {meta.computedInk}</Badge>
+        </div>
+
+        <div className={styles.stack}>
+          <div className={styles.codeHeader}>
+            <span className={styles.codeLabel}>HTML data-i484-* 属性</span>
+            <CopyButton
+              label="HTMLをコピー"
+              onCopied={() => onNotify("HTML属性をコピーしました")}
+              value={htmlSnippet}
+            />
+          </div>
+          <pre className={styles.codeBlock}>{htmlSnippet}</pre>
+        </div>
+
+        <div className={styles.stack}>
+          <div className={styles.codeHeader}>
+            <span className={styles.codeLabel}>React &lt;I484Provider&gt;</span>
+            <CopyButton
+              label="JSXをコピー"
+              onCopied={() => onNotify("Reactスニペットをコピーしました")}
+              value={reactSnippet}
+            />
+          </div>
+          <pre className={styles.codeBlock}>{reactSnippet}</pre>
+        </div>
+
+        <div className={styles.stack}>
+          <div className={styles.codeHeader}>
+            <span className={styles.codeLabel}>CSS カスタムプロパティ</span>
+            <CopyButton
+              label="CSSをコピー"
+              onCopied={() => onNotify("CSS変数をコピーしました")}
+              value={cssSnippet}
+            />
+          </div>
+          <pre className={styles.codeBlock}>{cssSnippet}</pre>
+        </div>
+      </div>
+    </Drawer>
+  );
+}
+
 export function PlaygroundApp() {
   return (
     <ToastProvider>
@@ -173,12 +320,14 @@ export function PlaygroundApp() {
 
 function PlaygroundContent() {
   const { toast: pushToast } = useToast();
-  const [theme, setTheme] = useState<I484ThemeId>("light");
-  const [accent, setAccent] = useState<I484AccentValue>("ai");
+  const [initialQuery] = useState(readInitialQueryParams);
+  const [theme, setTheme] = useState<I484ThemeId>(initialQuery.theme);
+  const [accent, setAccent] = useState<I484AccentValue>(initialQuery.accent);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [selectedCard, setSelectedCard] = useState<string>("03");
   const [deckDrawerOpen, setDeckDrawerOpen] = useState(false);
-  const [tint, setTint] = useState<I484TintStrength>("standard");
+  const [exportDrawerOpen, setExportDrawerOpen] = useState(false);
+  const [tint, setTint] = useState<I484TintStrength>(initialQuery.tint);
   const [status, setStatus] = useState<StatusButtonState>("idle");
   const [sliderVal, setSliderVal] = useState(64);
   const [selectVal, setSelectVal] = useState("light");
@@ -195,6 +344,21 @@ function PlaygroundContent() {
   ]);
   const [gridGap, setGridGap] = useState<number | null>(16);
   const [droppedFiles, setDroppedFiles] = useState<File[]>([]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.set("theme", theme);
+    url.searchParams.set("accent", accent);
+    url.searchParams.set("tint", tint);
+    const nextRelativeUrl = `${url.pathname}${url.search}${url.hash}`;
+    const currentRelativeUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (nextRelativeUrl !== currentRelativeUrl) {
+      window.history.replaceState(null, "", nextRelativeUrl);
+    }
+  }, [theme, accent, tint]);
 
   function notify(msg: string) {
     setToast(msg);
@@ -215,8 +379,10 @@ function PlaygroundContent() {
     }, 900);
   }
 
-  const activeAccentDef =
-    I484_PALETTE.find((item) => item.id === accent) ?? I484_PALETTE[0];
+  const accentMeta = resolveAccentMeta(accent);
+  const activeAccentDef = accentMeta.def;
+  const activeAccentHex = accentMeta.hex;
+  const activeAccentLabel = accentMeta.label;
   const activeThemeDef =
     I484_THEMES.find((item) => item.id === theme) ?? I484_THEMES[0];
   const selectedDeckIdx = Math.max(
@@ -254,7 +420,7 @@ function PlaygroundContent() {
               <h1 className={styles.brandTitle}>i484-ui</h1>
               <p className={styles.brandSub}>
                 同じ構造に、色で違う顔を — {activeThemeDef?.name} ×{" "}
-                {activeAccentDef?.name}（{activeAccentDef?.hex}）× 角丸 2px
+                {activeAccentLabel}（{activeAccentHex}）× 角丸 2px
               </p>
             </div>
             <div className={styles.badges}>
@@ -262,9 +428,14 @@ function PlaygroundContent() {
               <Badge dot tone="soft">
                 P3 パッケージ仕様 (2px)
               </Badge>
-              <Badge dot tone="soft">
-                15% 色紙 × 5% 下端
-              </Badge>
+              <Button
+                onClick={() => setExportDrawerOpen(true)}
+                size="sm"
+                variant="secondary"
+              >
+                <RiCodeSSlashLine aria-hidden="true" size={14} />
+                テーマ書き出し
+              </Button>
             </div>
           </div>
 
@@ -1169,6 +1340,15 @@ function PlaygroundContent() {
           </div>
         ) : null}
       </Drawer>
+
+      <ThemeExportDrawer
+        accent={accent}
+        onNotify={notify}
+        onOpenChange={setExportDrawerOpen}
+        open={exportDrawerOpen}
+        theme={theme}
+        tint={tint}
+      />
 
       <ToastBanner message={toast} />
     </I484Provider>

@@ -4,8 +4,9 @@
  * - スポンっ (Pop): crisp snap-in for confirmations, badges, stamps, tooltips
  * - 2拍子 (Glide -> Pop): container glides in, then accent pops 60ms later
  */
-export const I484_EASE = [0.2, 0.9, 0.3, 1] as const;
+export const I484_EASE_GLIDE = [0.2, 0.9, 0.3, 1] as const;
 export const I484_EASE_POP = [0.22, 1.24, 0.36, 1] as const;
+export const I484_EASE = I484_EASE_GLIDE;
 
 export const I484_DURATION = {
   fade: 0.08,
@@ -15,6 +16,7 @@ export const I484_DURATION = {
   popModal: 0.17,
   base: 0.22,
   panel: 0.26,
+  camera: 0.42,
   comboDelay: 0.06,
 } as const;
 
@@ -35,33 +37,60 @@ export const I484_SPRING_POP = {
   bounce: 0.22,
 } as const;
 
+export const I484_REORDER_LAYOUT = {
+  type: "spring",
+  visualDuration: 0.24,
+  bounce: 0,
+} as const;
+
+export const I484_REORDER_DROP = {
+  type: "spring",
+  stiffness: 520,
+  damping: 26,
+  mass: 0.7,
+} as const;
+
+export const I484_PAGE_TRANSITION = {
+  initial: { opacity: 0, y: 10 },
+  animate: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.22, ease: I484_EASE_GLIDE },
+  },
+  exit: {
+    opacity: 0,
+    y: -6,
+    transition: { duration: 0.11, ease: I484_EASE_GLIDE },
+  },
+} as const;
+
 export const I484_TRANSITION_FAST = {
   duration: I484_DURATION.fast,
-  ease: I484_EASE,
+  ease: I484_EASE_GLIDE,
 } as const;
 
 export const I484_TRANSITION_BASE = {
   duration: I484_DURATION.base,
-  ease: I484_EASE,
+  ease: I484_EASE_GLIDE,
 } as const;
 
 export const I484_TRANSITION_PANEL = {
   duration: I484_DURATION.panel,
-  ease: I484_EASE,
+  ease: I484_EASE_GLIDE,
 } as const;
 
 export const I484_TRANSITION_EXIT = {
   duration: I484_DURATION.exit,
-  ease: I484_EASE,
+  ease: I484_EASE_GLIDE,
 } as const;
 
 /** Shared Motion variants for Glide & Pop vocabularies */
 export const I484_VARIANTS = {
   /** Tab/page horizontal glide shift (すーっ) */
   glideShift: {
-    initial: { opacity: 0, x: 10 },
+    initial: { opacity: 0, x: 8 },
     animate: { opacity: 1, x: 0 },
-    exit: { opacity: 0, x: -10 },
+    exit: { opacity: 0, x: -8 },
   },
   /** Checkmark, badge, stamp crisp snap-in (スポンっ) */
   popSnap: {

@@ -1,11 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
-import type {
-  CSSProperties,
-  HTMLAttributes,
-  KeyboardEvent,
-  ReactNode,
-} from "react";
-import { useMemo, useRef } from "react";
+import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
+import { Children, isValidElement, useMemo, useRef } from "react";
 import {
   I484_SPRING_GLIDE,
   I484_TRANSITION_EXIT,
@@ -14,7 +9,12 @@ import {
 import type { I484AccentId } from "../tokens/palette.ts";
 import { I484_PALETTE } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+import { useDeckNavigation } from "../utils/use-deck-navigation.ts";
 import styles from "./card-deck.module.css";
+
+export type CardDeckRhythm = "uniform" | "lead-wide" | "editorial";
+export type CardDeckDensity = "airy" | "compact";
+export type CardDeckPacking = "row" | "dense";
 
 export interface CardDeckItemBase {
   accent?: I484AccentId;
@@ -28,30 +28,52 @@ export interface CardDeckRenderContext {
   selected: boolean;
 }
 
+interface CardDeckLayoutProps {
+  /** Align Band / Media / Body / Footer rows across sibling cards using CSS subgrid */
+  alignRows?: boolean;
+  /** Enable Glide layout position animations when items reorder/filter */
+  animateLayout?: boolean;
+  /** Fixed responsive column count (2 | 3 | 4); alias of maxColumns */
+  columns?: 2 | 3 | 4;
+  /** Grid gap density: airy (16px) or compact (12px) */
+  density?: CardDeckDensity;
+  /** Enable 2D geometry arrow-key navigation (↑↓←→, Space, Enter) */
+  keyboardNavigation?: boolean;
+  /** Maximum responsive column count (2 | 3 | 4) */
+  maxColumns?: 2 | 3 | 4;
+  /** Minimum width of each card column in px (default: 280) */
+  minCardWidth?: number;
+  /** Grid auto-flow packing strategy (default: "row") */
+  packing?: CardDeckPacking;
+  /** Visual span rhythm across cards (default: "uniform") */
+  rhythm?: CardDeckRhythm;
+}
+
 export interface CardDeckDataProps<T extends CardDeckItemBase>
-  extends Omit<HTMLAttributes<HTMLDivElement>, "onSelect"> {
+  extends Omit<HTMLAttributes<HTMLDivElement>, "onSelect">,
+    CardDeckLayoutProps {
   /** Auto-assign 12 Japanese pigments cyclically by category */
   autoAccentByCategory?: boolean;
   children?: never;
-  /** Fixed responsive column count (2 | 3 | 4) */
-  columns?: 2 | 3 | 4;
   items: readonly T[];
-  /** Enable arrow-key navigation + Enter/Space selection (default: true) */
+  /** Backwards-compatible alias for keyboardNavigation (default: true in data mode) */
   keyboardNav?: boolean;
-  minCardWidth?: number;
+  /** Called when Enter is pressed on a focused card (falls back to onSelect when omitted) */
+  onOpen?: (id: string) => void;
+  /** Called when Space toggles selection (or Enter when onOpen is omitted) */
   onSelect?: (id: string) => void;
   renderCard: (item: T, ctx: CardDeckRenderContext) => ReactNode;
   selectedId?: string | null;
 }
 
-export interface CardDeckChildrenProps extends HTMLAttributes<HTMLDivElement> {
+export interface CardDeckChildrenProps
+  extends HTMLAttributes<HTMLDivElement>,
+    CardDeckLayoutProps {
   autoAccentByCategory?: never;
   children: ReactNode;
-  columns?: 2 | 3 | 4;
   items?: never;
   keyboardNav?: never;
-  /** Minimum width of each card column in px (default: 280) */
-  minCardWidth?: number;
+  onOpen?: never;
   onSelect?: never;
   renderCard?: never;
   selectedId?: never;
@@ -73,62 +95,143 @@ function getColumnClass(columns?: 2 | 3 | 4) {
   }
 }
 
-function getEffectiveColumns(
-  container: HTMLElement | null,
-  fallback?: 2 | 3 | 4
-): number {
-  if (!container || typeof window === "undefined") {
-    return fallback ?? 3;
+function getRhythmClass(rhythm?: CardDeckRhythm) {
+  if (rhythm === "lead-wide") {
+    return styles.rhythmLeadWide;
   }
-  const tpl = window.getComputedStyle(container).gridTemplateColumns;
-  if (!tpl) {
-    return fallback ?? 3;
-  }
-  const cols = tpl.split(" ").filter(Boolean).length;
-  return Math.max(1, cols);
-}
-
-function computeNextDeckIndex(
-  key: string,
-  index: number,
-  length: number,
-  cols: number
-): number | null {
-  switch (key) {
-    case "ArrowRight":
-      return Math.min(length - 1, index + 1);
-    case "ArrowLeft":
-      return Math.max(0, index - 1);
-    case "ArrowDown":
-      return Math.min(length - 1, index + cols);
-    case "ArrowUp":
-      return Math.max(0, index - cols);
-    case "Home":
-      return 0;
-    case "End":
-      return length - 1;
-    default:
-      return null;
+  if (rhythm === "editorial") {
+    return styles.rhythmEditorial;
   }
 }
 
-export function CardDeck<T extends CardDeckItemBase = CardDeckItemBase>(
-  props: CardDeckProps<T>
-) {
+function buildDeckClassName({
+  columns,
+  maxColumns,
+  density,
+  packing,
+  rhythm,
+  alignRows,
+  className,
+}: CardDeckLayoutProps & { className?: string }) {
+  return cn(
+    styles.deck,
+    getColumnClass(maxColumns ?? columns),
+    density === "compact" && styles.densityCompact,
+    packing === "dense" && styles.packingDense,
+    getRhythmClass(rhythm),
+    alignRows && styles.alignRows,
+    className
+  );
+}
+
+function CardDeckChildren({
+  minCardWidth = 280,
+  columns,
+  maxColumns,
+  density = "airy",
+  packing = "row",
+  rhythm = "uniform",
+  alignRows = false,
+  animateLayout = false,
+  keyboardNavigation = false,
+  className,
+  style,
+  children,
+  ...rest
+}: CardDeckChildrenProps) {
   const deckRef = useRef<HTMLDivElement | null>(null);
-  const slotRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const { isKeyboardNav } = useDeckNavigation({
+    containerRef: deckRef,
+    enabled: keyboardNavigation,
+  });
 
-  const isDataMode = Array.isArray(props.items);
-  const dataItems = isDataMode ? props.items : undefined;
-  const autoAccent = isDataMode ? (props.autoAccentByCategory ?? false) : false;
+  const deckStyle: CSSProperties = {
+    ...style,
+    ["--i484-deck-min" as string]: `${minCardWidth}px`,
+  };
+
+  const content = animateLayout
+    ? Children.map(children, (child, idx) => {
+        if (!isValidElement(child)) {
+          return child;
+        }
+        return (
+          <motion.div
+            className={styles.deckSlot}
+            data-i484-deck-item="true"
+            key={child.key ?? idx}
+            layout="position"
+            transition={{ layout: I484_SPRING_GLIDE }}
+          >
+            {child}
+          </motion.div>
+        );
+      })
+    : children;
+
+  return (
+    <div
+      className={buildDeckClassName({
+        columns,
+        maxColumns,
+        density,
+        packing,
+        rhythm,
+        alignRows,
+        className,
+      })}
+      data-kb-nav={isKeyboardNav ? "true" : undefined}
+      ref={deckRef}
+      style={deckStyle}
+      {...rest}
+    >
+      {content}
+    </div>
+  );
+}
+
+function CardDeckData<T extends CardDeckItemBase>({
+  items,
+  renderCard,
+  selectedId = null,
+  onSelect,
+  onOpen,
+  columns,
+  maxColumns,
+  density = "airy",
+  packing = "row",
+  rhythm = "uniform",
+  alignRows = false,
+  animateLayout = true,
+  autoAccentByCategory = false,
+  keyboardNav,
+  keyboardNavigation,
+  minCardWidth = 280,
+  className,
+  style,
+  ...rest
+}: CardDeckDataProps<T>) {
+  const deckRef = useRef<HTMLDivElement | null>(null);
+  const kbEnabled = keyboardNavigation ?? keyboardNav ?? true;
+
+  const { isKeyboardNav } = useDeckNavigation({
+    containerRef: deckRef,
+    enabled: kbEnabled,
+    onToggleSelect: (id) => {
+      onSelect?.(id);
+    },
+    onOpen: (id) => {
+      (onOpen ?? onSelect)?.(id);
+    },
+  });
 
   const categoryAccentMap = useMemo(() => {
     const map = new Map<string, I484AccentId>();
-    if (!(dataItems && autoAccent)) {
+    if (!autoAccentByCategory) {
       return map;
     }
     let idx = 0;
-    for (const item of dataItems) {
+    for (const item of items) {
       const cat = item.category;
       if (cat && !map.has(cat)) {
         const swatch = I484_PALETTE[idx % I484_PALETTE.length];
@@ -139,83 +242,25 @@ export function CardDeck<T extends CardDeckItemBase = CardDeckItemBase>(
       }
     }
     return map;
-  }, [dataItems, autoAccent]);
-
-  if (!isDataMode) {
-    const {
-      minCardWidth = 280,
-      columns,
-      className,
-      style,
-      children,
-      ...rest
-    } = props as CardDeckChildrenProps;
-    const deckStyle: CSSProperties = {
-      ...style,
-      ["--i484-deck-min" as string]: `${minCardWidth}px`,
-    };
-    return (
-      <div
-        className={cn(styles.deck, getColumnClass(columns), className)}
-        style={deckStyle}
-        {...rest}
-      >
-        {children}
-      </div>
-    );
-  }
-
-  const {
-    items,
-    renderCard,
-    selectedId = null,
-    onSelect,
-    columns,
-    autoAccentByCategory: _autoAccent,
-    keyboardNav = true,
-    minCardWidth = 280,
-    className,
-    style,
-    ...rest
-  } = props as CardDeckDataProps<T>;
+  }, [items, autoAccentByCategory]);
 
   const deckStyle: CSSProperties = {
     ...style,
     ["--i484-deck-min" as string]: `${minCardWidth}px`,
   };
 
-  function handleSlotKeyDown(
-    index: number,
-    itemId: string,
-    event: KeyboardEvent<HTMLDivElement>
-  ) {
-    if (!keyboardNav) {
-      return;
-    }
-    if (
-      (event.key === "Enter" || event.key === " ") &&
-      event.target === event.currentTarget
-    ) {
-      event.preventDefault();
-      onSelect?.(itemId);
-      return;
-    }
-    const cols = getEffectiveColumns(deckRef.current, columns);
-    const targetIdx = computeNextDeckIndex(
-      event.key,
-      index,
-      items.length,
-      cols
-    );
-    if (targetIdx !== null && targetIdx !== index) {
-      event.preventDefault();
-      slotRefs.current[targetIdx]?.focus();
-    }
-  }
-
   return (
     <div
-      className={cn(styles.deck, getColumnClass(columns), className)}
+      className={buildDeckClassName({
+        columns,
+        maxColumns,
+        density,
+        packing,
+        rhythm,
+        alignRows,
+        className,
+      })}
+      data-kb-nav={isKeyboardNav ? "true" : undefined}
       ref={deckRef}
       style={deckStyle}
       {...rest}
@@ -236,16 +281,13 @@ export function CardDeck<T extends CardDeckItemBase = CardDeckItemBase>(
               animate="animate"
               className={styles.deckSlot}
               data-i484-accent={resolvedAccent}
+              data-i484-deck-id={item.id}
               data-i484-deck-item="true"
               exit="exit"
               initial="initial"
               key={item.id}
-              layout
-              onKeyDown={(e) => handleSlotKeyDown(index, item.id, e)}
-              ref={(el) => {
-                slotRefs.current[index] = el;
-              }}
-              tabIndex={keyboardNav ? 0 : undefined}
+              layout={animateLayout ? "position" : false}
+              tabIndex={kbEnabled ? 0 : undefined}
               transition={{
                 layout: I484_SPRING_GLIDE,
                 opacity: I484_TRANSITION_EXIT,
@@ -265,4 +307,13 @@ export function CardDeck<T extends CardDeckItemBase = CardDeckItemBase>(
       </AnimatePresence>
     </div>
   );
+}
+
+export function CardDeck<T extends CardDeckItemBase = CardDeckItemBase>(
+  props: CardDeckProps<T>
+) {
+  if (Array.isArray(props.items)) {
+    return <CardDeckData {...(props as CardDeckDataProps<T>)} />;
+  }
+  return <CardDeckChildren {...(props as CardDeckChildrenProps)} />;
 }

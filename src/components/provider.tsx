@@ -5,9 +5,12 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
+import { flushSync } from "react-dom";
 import type {
   I484AccentId,
   I484ThemeId,
@@ -16,7 +19,16 @@ import type {
 import { getRelativeLuminance, isI484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 export type I484AccentValue = I484AccentId | `#${string}`;
+export type I484TransitionKind = "pigment" | "base" | "tint";
+
+export interface I484TransitionOrigin {
+  clientX: number;
+  clientY: number;
+}
 
 export interface I484ThemeContextValue {
   accent: I484AccentValue;
@@ -25,6 +37,11 @@ export interface I484ThemeContextValue {
   setReducedMotion: (reduced: boolean) => void;
   setTheme: (theme: I484ThemeId) => void;
   setTint: (tint: I484TintStrength) => void;
+  startTransition: (
+    kind: I484TransitionKind,
+    updater: () => void,
+    origin?: I484TransitionOrigin
+  ) => void;
   theme: I484ThemeId;
   tint: I484TintStrength;
 }
@@ -58,6 +75,8 @@ export interface I484ProviderProps {
   onReducedMotionChange?: (reduced: boolean) => void;
   onThemeChange?: (theme: I484ThemeId) => void;
   onTintChange?: (tint: I484TintStrength) => void;
+  /** Optional print mode ("paper-safe" forces light theme during printing) */
+  printMode?: "default" | "paper-safe";
   /** Force reduced motion across CSS tokens & Motion components (default: false -> respects OS preference) */
   reducedMotion?: boolean;
   style?: CSSProperties;
@@ -81,6 +100,7 @@ export function I484Provider({
   onAccentChange,
   onTintChange,
   onReducedMotionChange,
+  printMode = "default",
   syncDocument = true,
   className,
   style,
@@ -92,6 +112,7 @@ export function I484Provider({
   const [internalTint, setInternalTint] =
     useState<I484TintStrength>(defaultTint);
   const [internalReducedMotion, setInternalReducedMotion] = useState(false);
+  const soakTimerRef = useRef<number | null>(null);
 
   const theme = controlledTheme ?? internalTheme;
   const accent = controlledAccent ?? internalAccent;
@@ -138,6 +159,66 @@ export function I484Provider({
     [controlledReducedMotion, onReducedMotionChange]
   );
 
+  const startTransition = useCallback(
+    (
+      kind: I484TransitionKind,
+      updater: () => void,
+      origin?: I484TransitionOrigin
+    ) => {
+      if (typeof document === "undefined" || typeof window === "undefined") {
+        updater();
+        return;
+      }
+      const root = document.documentElement;
+      const prefersReduced =
+        reducedMotion ||
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ||
+        root.dataset.i484ReducedMotion === "true";
+
+      if (prefersReduced) {
+        updater();
+        return;
+      }
+
+      // 4-stage Pigment Soak (400ms temporary attribute, zero hover latency)
+      root.dataset.i484Soaking = "true";
+      if (soakTimerRef.current !== null) {
+        window.clearTimeout(soakTimerRef.current);
+      }
+      soakTimerRef.current = window.setTimeout(() => {
+        delete root.dataset.i484Soaking;
+        soakTimerRef.current = null;
+      }, 400);
+
+      const docWithVT = document as Document & {
+        startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+      };
+      if (typeof docWithVT.startViewTransition !== "function") {
+        updater();
+        return;
+      }
+
+      const vx = origin ? origin.clientX : window.innerWidth / 2;
+      const vy = origin ? origin.clientY : window.innerHeight / 2;
+      const maxR = Math.hypot(
+        Math.max(vx, window.innerWidth - vx),
+        Math.max(vy, window.innerHeight - vy)
+      );
+      root.style.setProperty("--i484-vt-x", `${Math.round(vx)}px`);
+      root.style.setProperty("--i484-vt-y", `${Math.round(vy)}px`);
+      root.style.setProperty("--i484-vt-r", `${Math.ceil(maxR)}px`);
+      root.dataset.i484Transition = kind;
+
+      const transition = docWithVT.startViewTransition(() => {
+        flushSync(updater);
+      });
+      transition?.finished.finally(() => {
+        delete root.dataset.i484Transition;
+      });
+    },
+    [reducedMotion]
+  );
+
   const isPreset = isI484AccentId(accent);
   const customStyle: CSSProperties = { ...style };
   let highLightness = false;
@@ -146,18 +227,23 @@ export function I484Provider({
   if (!isPreset && accent.startsWith("#")) {
     const lum = getRelativeLuminance(accent);
     highLightness = lum >= 0.55;
-    customInk = lum >= 0.42 ? "#161616" : "#FFFFFF";
+    customInk = lum >= 0.197 ? "#161616" : "#FFFFFF";
     (customStyle as Record<string, string>)["--i484-accent"] = accent;
     (customStyle as Record<string, string>)["--i484-accent-ink"] = customInk;
   }
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!syncDocument || typeof document === "undefined") {
       return;
     }
     const root = document.documentElement;
     root.dataset.i484Theme = theme;
     root.dataset.i484Tint = tint;
+    if (printMode === "paper-safe") {
+      root.dataset.i484Print = "paper-safe";
+    } else {
+      delete root.dataset.i484Print;
+    }
     if (reducedMotion) {
       root.dataset.i484ReducedMotion = "true";
     } else {
@@ -185,6 +271,7 @@ export function I484Provider({
     theme,
     accent,
     tint,
+    printMode,
     reducedMotion,
     isPreset,
     highLightness,
@@ -201,6 +288,7 @@ export function I484Provider({
       setAccent,
       setTint,
       setReducedMotion,
+      startTransition,
     }),
     [
       theme,
@@ -211,6 +299,7 @@ export function I484Provider({
       setAccent,
       setTint,
       setReducedMotion,
+      startTransition,
     ]
   );
 
@@ -221,6 +310,9 @@ export function I484Provider({
           className={cn("i484-root", className)}
           data-i484-accent={isPreset ? accent : undefined}
           data-i484-high-lightness={highLightness ? "true" : undefined}
+          data-i484-print={
+            printMode === "paper-safe" ? "paper-safe" : undefined
+          }
           data-i484-reduced-motion={reducedMotion ? "true" : undefined}
           data-i484-theme={theme}
           data-i484-tint={tint}

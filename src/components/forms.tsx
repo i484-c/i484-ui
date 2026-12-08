@@ -8,6 +8,7 @@ import { Switch as BaseSwitch } from "@base-ui/react/switch";
 import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
 import { RiArrowDownSLine, RiCheckLine } from "@remixicon/react";
+import { AnimatePresence, motion } from "motion/react";
 import type {
   CSSProperties,
   InputHTMLAttributes,
@@ -15,34 +16,130 @@ import type {
   TextareaHTMLAttributes,
 } from "react";
 import { useId } from "react";
+import {
+  I484_EASE_GLIDE,
+  I484_SPRING_POP,
+  I484_TRANSITION_FAST,
+} from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
 import styles from "./forms.module.css";
 
-/* --- Field (Base UI) --- */
+/* --- Field (Base UI + Status Micro-Shake / Valid Pop / Counter) --- */
+export type FieldStatus = "idle" | "valid" | "error";
+
+export interface FieldCounter {
+  current: number;
+  max: number;
+}
+
 export interface FieldProps {
   children: ReactNode;
+  counter?: FieldCounter;
   description?: string;
   error?: string;
   label?: string;
+  status?: FieldStatus;
 }
 
-export function Field({ label, description, error, children }: FieldProps) {
+export function Field({
+  label,
+  description,
+  error,
+  status,
+  counter,
+  children,
+}: FieldProps) {
+  const resolvedStatus: FieldStatus = error ? "error" : (status ?? "idle");
+  const isError = resolvedStatus === "error";
+  const isValid = resolvedStatus === "valid";
+  const isOverMax = counter !== undefined && counter.current > counter.max;
+
   return (
-    <BaseField.Root className={styles.field} invalid={Boolean(error)}>
-      {label ? (
-        <BaseField.Label className={styles.fieldLabel}>{label}</BaseField.Label>
+    <BaseField.Root
+      className={styles.field}
+      data-field-status={resolvedStatus}
+      invalid={isError}
+    >
+      {label || counter ? (
+        <div className={styles.fieldHeader}>
+          {label ? (
+            <BaseField.Label className={styles.fieldLabel}>
+              {label}
+            </BaseField.Label>
+          ) : (
+            <span />
+          )}
+          {counter ? (
+            <span
+              className={cn(
+                styles.fieldCounter,
+                isOverMax && styles.fieldCounterOver
+              )}
+            >
+              {counter.current} / {counter.max}
+            </span>
+          ) : null}
+        </div>
       ) : null}
-      {children}
+      <motion.div
+        animate={isError ? { x: [0, -5, 5, -3, 2, 0] } : { x: 0 }}
+        className={styles.fieldControlWrap}
+        transition={{ duration: 0.24, ease: I484_EASE_GLIDE }}
+      >
+        {children}
+        <AnimatePresence initial={false}>
+          {isValid ? (
+            <motion.span
+              animate={{ opacity: 1, scale: 1 }}
+              aria-hidden="true"
+              className={styles.fieldValidMark}
+              exit={{ opacity: 0, scale: 0.6 }}
+              initial={{ opacity: 0, scale: 0.6 }}
+              key="valid"
+              transition={I484_SPRING_POP}
+            >
+              <svg
+                aria-hidden="true"
+                fill="none"
+                height="13"
+                viewBox="0 0 14 14"
+                width="13"
+              >
+                <motion.path
+                  animate={{ pathLength: 1 }}
+                  d="M2.5 7.3L5.6 10.4L11.5 3.8"
+                  initial={{ pathLength: 0 }}
+                  stroke="currentColor"
+                  strokeLinecap="square"
+                  strokeWidth="2"
+                  transition={{ duration: 0.16, ease: I484_EASE_GLIDE }}
+                />
+              </svg>
+            </motion.span>
+          ) : null}
+        </AnimatePresence>
+      </motion.div>
       {description && !error ? (
         <BaseField.Description className={styles.fieldDesc}>
           {description}
         </BaseField.Description>
       ) : null}
-      {error ? (
-        <BaseField.Error className={styles.fieldError} match>
-          {error}
-        </BaseField.Error>
-      ) : null}
+      <AnimatePresence initial={false}>
+        {error ? (
+          <motion.div
+            animate={{ height: "auto", opacity: 1 }}
+            className={styles.fieldErrorBand}
+            exit={{ height: 0, opacity: 0 }}
+            initial={{ height: 0, opacity: 0 }}
+            key="error-band"
+            transition={I484_TRANSITION_FAST}
+          >
+            <BaseField.Error className={styles.fieldError} match>
+              {error}
+            </BaseField.Error>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </BaseField.Root>
   );
 }
@@ -80,6 +177,7 @@ export interface CheckboxProps {
   checked?: boolean;
   defaultChecked?: boolean;
   disabled?: boolean;
+  indeterminate?: boolean;
   label?: ReactNode;
   onCheckedChange?: (checked: boolean) => void;
 }
@@ -88,6 +186,7 @@ export function Checkbox({
   checked,
   defaultChecked,
   disabled,
+  indeterminate,
   label,
   onCheckedChange,
 }: CheckboxProps) {
@@ -103,6 +202,7 @@ export function Checkbox({
         defaultChecked={defaultChecked}
         disabled={disabled}
         id={id}
+        indeterminate={indeterminate}
         onCheckedChange={onCheckedChange}
       >
         <BaseCheckbox.Indicator
@@ -119,7 +219,7 @@ export function Checkbox({
           >
             <path
               className={styles.checkDrawPath}
-              d="M2 6.3L4.8 9.1L10.2 3.1"
+              d={indeterminate ? "M2.5 6H9.5" : "M2 6.3L4.8 9.1L10.2 3.1"}
               stroke="currentColor"
               strokeLinecap="square"
               strokeWidth="2"

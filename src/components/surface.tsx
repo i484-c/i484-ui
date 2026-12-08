@@ -23,6 +23,8 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   /** Column span inside CardDeck (2 = 2:1 wide featured plate) */
   span?: 1 | 2;
   tone?: "surface" | "bg" | "tinted";
+  /** Optional View Transitions pull-out identifier (sets view-transition-name: i484-card-${id}) */
+  transitionId?: string;
   /** "package" = P3 Two-Tone Tinted Stock (15% stock + 2-tier 1px diagram lines + 5% footer); "plain" = neutral surface */
   variant?: "plain" | "package";
 }
@@ -32,12 +34,23 @@ export function Card({
   variant = "plain",
   tone = "surface",
   accentEdge = false,
+  elevated = false,
   interactive = false,
   selected = false,
   span = 1,
+  transitionId,
   className,
+  style,
   ...props
 }: CardProps) {
+  const cardStyle: CSSProperties | undefined = transitionId
+    ? ({
+        ...style,
+        viewTransitionName: `i484-card-${transitionId}`,
+        viewTransitionClass: "i484-plate",
+      } as CSSProperties)
+    : style;
+
   return (
     <div
       className={cn(
@@ -46,6 +59,7 @@ export function Card({
         variant === "plain" && tone === "bg" && styles.cardBg,
         variant === "plain" && tone === "tinted" && styles.cardTinted,
         variant === "plain" && accentEdge && styles.cardAccentEdge,
+        elevated && styles.cardElevated,
         interactive && styles.cardInteractive,
         selected && styles.cardSelected,
         span === 2 && styles.cardSpan2,
@@ -53,6 +67,7 @@ export function Card({
       )}
       data-i484-accent={accent}
       data-selected={selected ? "true" : undefined}
+      style={cardStyle}
       {...props}
     />
   );

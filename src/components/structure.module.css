@@ -203,7 +203,7 @@
 }
 
 .toastCell_warning {
-  color: var(--i484-status-ink);
+  color: var(--i484-warning-ink);
   background-color: var(--i484-warning);
 }
 
@@ -314,7 +314,7 @@
 
 .railBtn:focus-visible {
   z-index: 2;
-  outline: 2px solid var(--i484-accent);
+  outline: 2px solid var(--i484-accent-ui);
   outline-offset: -2px;
 }
 
@@ -368,7 +368,7 @@
 }
 
 .accentBtn:focus-visible {
-  outline: 2px solid var(--i484-accent);
+  outline: 2px solid var(--i484-accent-ui);
   outline-offset: 2px;
 }
 

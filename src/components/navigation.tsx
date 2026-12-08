@@ -35,9 +35,15 @@ export function Tabs({
   const [internal, setInternal] = useState(
     defaultValue ?? items[0]?.value ?? ""
   );
+  const [direction, setDirection] = useState<1 | -1>(1);
   const active = value ?? internal;
 
   function handleChange(next: string) {
+    const prevIdx = items.findIndex((item) => item.value === active);
+    const nextIdx = items.findIndex((item) => item.value === next);
+    if (prevIdx !== -1 && nextIdx !== -1 && prevIdx !== nextIdx) {
+      setDirection(nextIdx > prevIdx ? 1 : -1);
+    }
     if (value === undefined) {
       setInternal(next);
     }
@@ -80,7 +86,7 @@ export function Tabs({
         >
           <motion.div
             animate={{ opacity: 1, x: 0 }}
-            initial={{ opacity: 0, x: 8 }}
+            initial={{ opacity: 0, x: direction * 8 }}
             key={active}
             transition={I484_TRANSITION_FAST}
           >

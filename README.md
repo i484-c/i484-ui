@@ -13,7 +13,7 @@
   - **P3 パッケージカード（`Card variant="package"`）**：`44px` 天帯分割（`48px` 左連番セル | ジャンル・メタ）＋ `15%` OKLCH 色紙本文＋同色相 `1px` 図面罫線＋ `5%` 明度抜き 2 段面フッター（`CardSpecFooter`）
   - **対角線ルール＆インク幕引き**：ホバーで右下 `OPEN →` セルが `clip-path` インク幕引き反転、選択中（`selected`）は左上連番セルが黒塗り反転。写真枠（`CardMedia`）は無彩色マット抜き・ホバー無ズームで情報ファーストを徹底。
   - **P3 統一骨格**：`CardSkeleton` / `EmptyState` / `Alert`（左 `36px` 顔料セル）/ `Table`（天塗りヘッダー＋内罫線）/ `Dialog` & `AlertDialog`（天帯分割＋色紙本文＋2段面フッター）まで一本の文法で統一。
-  - 色寄せ：`none` / `subtle` / `strong`（`color-mix(in oklch, ...)`）
+  - 色寄せ：`minimal` / `standard` / `deep`（`color-mix(in oklch, ...)`）
 - **骨格・書体・アイコン**
   - 密度：ゆったり（標準高さ `40px` / 小 `32px` / 大 `46px`、カード余白 `20px`）
   - 角丸：微角丸（外側 `2px` / 内側 `1px`）

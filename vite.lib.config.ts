@@ -13,9 +13,12 @@ export default defineConfig({
   ],
   build: {
     lib: {
-      entry: path.resolve(__dirname, "src/index.ts"),
+      entry: {
+        index: path.resolve(__dirname, "src/index.ts"),
+        tokens: path.resolve(__dirname, "src/tokens/palette.ts"),
+        motion: path.resolve(__dirname, "src/tokens/motion.ts"),
+      },
       formats: ["es"],
-      fileName: "index",
       cssFileName: "i484-ui",
     },
     rollupOptions: {

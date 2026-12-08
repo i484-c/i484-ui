@@ -4,8 +4,16 @@ export {
   I484Art,
   type I484ArtMood,
   type I484ArtProps,
+  type I484ArtVariant,
   prepareI484ArtSvg,
 } from "./components/art.tsx";
+export {
+  ArtFrame,
+  type ArtFrameFocus,
+  type ArtFrameMat,
+  type ArtFrameProps,
+  type ArtFrameRatio,
+} from "./components/art-frame.tsx";
 export {
   Button,
   type ButtonProps,
@@ -21,15 +29,24 @@ export {
   CardDeck,
   type CardDeckChildrenProps,
   type CardDeckDataProps,
+  type CardDeckDensity,
   type CardDeckItemBase,
+  type CardDeckPacking,
   type CardDeckProps,
   type CardDeckRenderContext,
+  type CardDeckRhythm,
 } from "./components/card-deck.tsx";
+export {
+  CardDetailSheet,
+  type CardDetailSheetProps,
+} from "./components/card-detail-sheet.tsx";
 export {
   Checkbox,
   type CheckboxProps,
   Field,
+  type FieldCounter,
   type FieldProps,
+  type FieldStatus,
   Input,
   type InputProps,
   RadioGroup,
@@ -94,6 +111,8 @@ export {
   I484Provider,
   type I484ProviderProps,
   type I484ThemeContextValue,
+  type I484TransitionKind,
+  type I484TransitionOrigin,
   useI484Theme,
   useOptionalI484Theme,
 } from "./components/provider.tsx";
@@ -102,13 +121,36 @@ export {
   type ScaleProgressProps,
 } from "./components/scale-progress.tsx";
 export {
+  SegmentedControl,
+  type SegmentedControlOption,
+  type SegmentedControlProps,
+} from "./components/segmented-control.tsx";
+export {
+  CameraStage,
+  type CameraStageProps,
+  type CameraStageRatio,
+  type CameraStop,
+  SlideEmbed,
+  type SlideEmbedProps,
+  type SlideEmbedRatio,
+} from "./components/slide-stage.tsx";
+export {
   RollingValue,
   type RollingValueProps,
   SpecGrid,
+  type SpecGridDelta,
+  type SpecGridDeltaTone,
+  type SpecGridItem,
   type SpecGridProps,
   SpecRow,
   type SpecRowProps,
 } from "./components/spec-grid.tsx";
+export {
+  SplitHero,
+  type SplitHeroBleedTone,
+  type SplitHeroProps,
+  type SplitHeroRatio,
+} from "./components/split-hero.tsx";
 export {
   Stamp,
   type StampProps,
@@ -160,6 +202,10 @@ export {
   Table,
 } from "./components/surface.tsx";
 export {
+  SwatchStrip,
+  type SwatchStripProps,
+} from "./components/swatch-strip.tsx";
+export {
   PigmentPicker,
   type PigmentPickerProps,
   ThemeBar,
@@ -186,8 +232,12 @@ export {
 export {
   I484_DURATION,
   I484_EASE,
+  I484_EASE_GLIDE,
   I484_EASE_POP,
   I484_MOTION,
+  I484_PAGE_TRANSITION,
+  I484_REORDER_DROP,
+  I484_REORDER_LAYOUT,
   I484_SPRING,
   I484_SPRING_GLIDE,
   I484_SPRING_POP,
@@ -208,3 +258,9 @@ export {
   type I484TintStrength,
   isI484AccentId,
 } from "./tokens/palette.ts";
+export {
+  type DeckNavDirection,
+  type UseDeckNavigationOptions,
+  type UseDeckNavigationResult,
+  useDeckNavigation,
+} from "./utils/use-deck-navigation.ts";

@@ -50,7 +50,7 @@
 
 .item:focus-visible {
   z-index: 2;
-  outline: 2px solid var(--i484-accent);
+  outline: 2px solid var(--i484-accent-ui);
   outline-offset: -2px;
 }
 
@@ -115,5 +115,24 @@
   .item:hover:not(.itemActive) {
     color: var(--i484-stock-ink);
     background-color: var(--i484-foot-act-bg);
+  }
+}
+
+@media (max-width: 600px) {
+  .rail {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .rail:not(.railVertical) .item {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .rail:not(.railVertical) .item + .item {
+    border-top: 1px solid var(--i484-stock-line-sub);
+    border-left: 0;
   }
 }

@@ -55,7 +55,10 @@ export interface PigmentPickerProps {
   className?: string;
   /** Display as horizontal row or 2x6 grid (default: "row") */
   layout?: "row" | "grid";
-  onChange?: (accent: I484AccentValue) => void;
+  onChange?: (
+    accent: I484AccentValue,
+    origin?: { clientX: number; clientY: number }
+  ) => void;
   value?: I484AccentValue;
 }
 
@@ -98,7 +101,18 @@ export function PigmentPicker({
             aria-pressed={active}
             className={styles.pigmentChip}
             key={swatch.id}
-            onClick={() => handleSelect?.(swatch.id)}
+            onClick={(e) => {
+              const origin = { clientX: e.clientX, clientY: e.clientY };
+              if (onChange) {
+                onChange(swatch.id, origin);
+              } else if (ctx) {
+                ctx.startTransition(
+                  "pigment",
+                  () => ctx.setAccent(swatch.id),
+                  origin
+                );
+              }
+            }}
             style={chipStyle}
             title={`${swatch.name} ${swatch.hex}`}
             type="button"
@@ -207,22 +221,40 @@ export function ThemeBar({
   const currentAccent = accent ?? ctx?.accent ?? "ai";
   const currentTint = tint ?? ctx?.tint ?? "standard";
 
-  const applyTheme = (next: I484ThemeId) => {
-    runWithViewTransition(useViewTransition, () => {
-      (onThemeChange ?? ctx?.setTheme)?.(next);
-    });
+  const applyTheme = (
+    next: I484ThemeId,
+    origin?: { clientX: number; clientY: number }
+  ) => {
+    const update = () => (onThemeChange ?? ctx?.setTheme)?.(next);
+    if (useViewTransition && ctx) {
+      ctx.startTransition("base", update, origin);
+      return;
+    }
+    runWithViewTransition(useViewTransition, update);
   };
 
-  const applyAccent = (next: I484AccentValue) => {
-    runWithViewTransition(useViewTransition, () => {
-      (onAccentChange ?? ctx?.setAccent)?.(next);
-    });
+  const applyAccent = (
+    next: I484AccentValue,
+    origin?: { clientX: number; clientY: number }
+  ) => {
+    const update = () => (onAccentChange ?? ctx?.setAccent)?.(next);
+    if (useViewTransition && ctx) {
+      ctx.startTransition("pigment", update, origin);
+      return;
+    }
+    runWithViewTransition(useViewTransition, update);
   };
 
-  const applyTint = (next: I484TintStrength) => {
-    runWithViewTransition(useViewTransition, () => {
-      (onTintChange ?? ctx?.setTint)?.(next);
-    });
+  const applyTint = (
+    next: I484TintStrength,
+    origin?: { clientX: number; clientY: number }
+  ) => {
+    const update = () => (onTintChange ?? ctx?.setTint)?.(next);
+    if (useViewTransition && ctx) {
+      ctx.startTransition("tint", update, origin);
+      return;
+    }
+    runWithViewTransition(useViewTransition, update);
   };
 
   return (
@@ -243,7 +275,12 @@ export function ThemeBar({
                   active && styles.segmentBtnActive
                 )}
                 key={item.id}
-                onClick={() => applyTheme(item.id)}
+                onClick={(e) =>
+                  applyTheme(item.id, {
+                    clientX: e.clientX,
+                    clientY: e.clientY,
+                  })
+                }
                 type="button"
               >
                 {active ? (
@@ -288,7 +325,12 @@ export function ThemeBar({
                       active && styles.segmentBtnActive
                     )}
                     key={preset.id}
-                    onClick={() => applyTint(preset.id)}
+                    onClick={(e) =>
+                      applyTint(preset.id, {
+                        clientX: e.clientX,
+                        clientY: e.clientY,
+                      })
+                    }
                     type="button"
                   >
                     {active ? (

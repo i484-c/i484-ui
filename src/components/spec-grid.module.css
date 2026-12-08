@@ -21,12 +21,21 @@
   border-radius: inherit;
 }
 
+.gridItems {
+  gap: 1px;
+  background-color: var(--i484-stock-line-sub);
+}
+
 .gridCols2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .gridCols3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gridCols4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .row {
@@ -40,7 +49,8 @@
 }
 
 .gridCols2 .row,
-.gridCols3 .row {
+.gridCols3 .row,
+.gridCols4 .row {
   border-right: 1px solid var(--i484-stock-line-sub);
 }
 
@@ -69,32 +79,135 @@
   color: var(--i484-stock-muted);
 }
 
-/* --- RollingValue (Glide-Out Up / Pop-In Up, Zero Width Jitter) --- */
-.rollingWrap {
-  position: relative;
-  display: inline-grid;
+/* --- Items Shorthand Cells (Zero-Gap 1px Lattice) --- */
+.itemCell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 14px;
+  background-color: var(--i484-stock-bg);
+}
+
+.itemHeader {
+  display: flex;
+  gap: 6px;
   align-items: center;
-  justify-items: end;
+  min-width: 0;
+}
+
+.itemCode {
+  flex-shrink: 0;
+  padding: 1px 4px;
+  font-family: var(--i484-font-mono);
+  font-size: 10px;
+  font-weight: var(--i484-weight-bold);
+  line-height: 1.2;
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  border-radius: 1px;
+}
+
+.itemLabel {
   overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-medium);
+  color: var(--i484-stock-muted);
+  white-space: nowrap;
+}
+
+.itemValueRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.itemValue {
+  font-size: var(--i484-text-lg);
+  font-weight: var(--i484-weight-bold);
+  line-height: 1.25;
+  color: var(--i484-stock-ink);
+}
+
+.itemValueMono .itemValue {
+  font-family: var(--i484-font-mono);
+  font-feature-settings: "zero" 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.itemDelta {
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
+  font-weight: var(--i484-weight-bold);
+  font-feature-settings: "zero" 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.delta_neutral {
+  color: var(--i484-stock-muted);
+}
+
+.delta_positive {
+  color: var(--i484-success);
+}
+
+.delta_negative {
+  color: var(--i484-danger);
+}
+
+.delta_accent {
+  color: var(--i484-accent-ui);
+}
+
+/* --- RollingValue (Per-Digit Vertical Glide Roll, Zero Width Jitter) --- */
+.rollingWrap {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
   font-family: var(--i484-font-mono);
   font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   vertical-align: bottom;
 }
 
-.rollingItem {
+.rollingAffix {
+  white-space: pre;
+}
+
+.rollingDigits {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.rollingSlot {
+  position: relative;
+  display: inline-grid;
+  align-items: center;
+  justify-items: center;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+.rollingChar {
   grid-area: 1 / 1;
-  white-space: nowrap;
+  white-space: pre;
 }
 
 @media (max-width: 640px) {
   .gridCols2,
-  .gridCols3 {
+  .gridCols3,
+  .gridCols4 {
     grid-template-columns: 1fr;
   }
 
   .gridCols2 .row,
-  .gridCols3 .row {
+  .gridCols3 .row,
+  .gridCols4 .row {
     border-right: 0;
   }
 }

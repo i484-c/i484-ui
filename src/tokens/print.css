@@ -1,0 +1,59 @@
+/* ============================================================================
+ * i484-ui / print.css (Standalone Print-Ready Utility Layer)
+ * Usage: @import "@ishibashi/i484-ui/print.css";
+ * ============================================================================ */
+
+@media print {
+  :root,
+  [data-i484-theme],
+  .i484-root {
+    --i484-overlay-shadow: none;
+    --i484-dur-fast: 0ms;
+    --i484-dur-base: 0ms;
+    --i484-dur-panel: 0ms;
+    --i484-dur-pop: 0ms;
+    --i484-dur-pop-modal: 0ms;
+    --i484-dur-exit: 0ms;
+    --i484-dur-fade: 0ms;
+    --i484-press-y: 0px;
+    -webkit-print-color-adjust: exact;
+  }
+
+  @supports (print-color-adjust: exact) {
+    :root,
+    [data-i484-theme],
+    .i484-root {
+      print-color-adjust: exact;
+    }
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .i484-print-hide,
+  .i484-screen-only,
+  .art-grain {
+    display: none !important;
+  }
+
+  .i484-print-avoid-break {
+    break-inside: avoid;
+  }
+
+  [data-i484-print="paper-safe"] {
+    --i484-base-bg: #ffffff;
+    --i484-base-surface: #ffffff;
+    --i484-base-border: #d4d4d0;
+    --i484-base-border-strong: #121212;
+    --i484-base-muted: #4a4a48;
+    --i484-base-ink: #121212;
+    --i484-stock-ink-base: #121212;
+    --i484-stock-muted-base: #4a4a48;
+    color-scheme: light;
+  }
+}

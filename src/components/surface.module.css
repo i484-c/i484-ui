@@ -10,7 +10,12 @@
   border-radius: var(--i484-radius-outer);
   transition:
     border-color var(--i484-dur-fast) ease,
-    background-color var(--i484-dur-fast) ease;
+    background-color var(--i484-dur-fast) ease,
+    transform var(--i484-dur-fast) var(--i484-ease);
+}
+
+.cardElevated {
+  box-shadow: var(--i484-overlay-shadow);
 }
 
 .cardBg {
@@ -23,7 +28,7 @@
 }
 
 .cardAccentEdge {
-  border-left-color: var(--i484-accent);
+  border-left-color: var(--i484-accent-ui);
   border-left-width: 3px;
 }
 
@@ -64,6 +69,11 @@
   cursor: pointer;
 }
 
+.cardInteractive:active {
+  transform: translateY(var(--i484-press-y));
+  transition-duration: 70ms;
+}
+
 .cardInteractive:focus-visible {
   outline: none;
   background-color: var(--i484-accent-tint);
@@ -72,7 +82,7 @@
 
 .cardPackage.cardInteractive:focus-visible {
   --_card-border: var(--i484-stock-line-strong);
-  outline: 2px solid var(--i484-accent);
+  outline: 2px solid var(--i484-accent-ui);
   outline-offset: 2px;
   background-color: var(--i484-stock-hover);
 }
@@ -93,7 +103,7 @@
   grid-column: span 2;
 }
 
-@media (max-width: 720px) {
+@container i484-deck (max-width: 600px) {
   .cardSpan2 {
     grid-column: span 1;
   }
@@ -197,7 +207,7 @@
   border-left: 1px solid var(--i484-stock-line-sub);
 }
 
-@media (max-width: 720px) {
+@container i484-deck (max-width: 600px) {
   .cardSplit {
     grid-template-columns: 1fr;
   }
@@ -222,10 +232,10 @@
   border-bottom: 0;
 }
 
-/* --- P3 Spec Footer (5% Plane + 92px Fixed-Width 9% Standby Action Cell + Ink-Wipe) --- */
+/* --- P3 Spec Footer (5% Plane + Min-92px Flexible 9% Standby Action Cell + Ink-Wipe) --- */
 .cardSpecFooter {
   display: grid;
-  grid-template-columns: 1fr 92px;
+  grid-template-columns: 1fr minmax(92px, auto);
   min-height: var(--i484-foot-h);
   margin-top: auto;
   font-family: var(--i484-font-mono);
@@ -253,7 +263,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 92px;
+  min-width: 92px;
   overflow: hidden;
   font-weight: var(--i484-weight-medium);
   color: var(--i484-stock-ink);
@@ -287,6 +297,10 @@
   clip-path: inset(0 0 0 0);
 }
 
+[data-kb-nav="true"] .cardInteractive:focus-visible .cardSpecActionWipe {
+  transition-duration: 0ms;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .cardInteractive:hover .cardSpecActionWipe {
     clip-path: inset(0 0 0 0);
@@ -301,6 +315,8 @@
     );
   gap: var(--i484-space-4);
   align-items: stretch;
+  container-name: i484-deck;
+  container-type: inline-size;
 }
 
 .cardHeader {
@@ -445,7 +461,7 @@
 }
 
 .badge_warning {
-  color: var(--i484-status-ink);
+  color: var(--i484-warning-ink);
   background-color: var(--i484-warning);
   border-color: var(--i484-warning);
 }

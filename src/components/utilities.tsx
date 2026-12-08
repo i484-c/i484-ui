@@ -11,8 +11,10 @@ import {
   RiInformationLine,
   RiSearchLine,
 } from "@remixicon/react";
+import { AnimatePresence, motion } from "motion/react";
 import type { HTMLAttributes, KeyboardEvent, ReactNode } from "react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { I484_SPRING_GLIDE, I484_TRANSITION_EXIT } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
 import type { ButtonSize } from "./button.tsx";
 import { Button } from "./button.tsx";
@@ -133,6 +135,16 @@ export function CopyButton({
   onCopied,
 }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(
+    () => () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+    },
+    []
+  );
 
   async function handleCopy() {
     try {
@@ -140,9 +152,15 @@ export function CopyButton({
     } catch {
       // Fallback silently if clipboard API is unavailable
     }
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+    }
     setCopied(true);
     onCopied?.(value);
-    window.setTimeout(() => setCopied(false), 1500);
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
+      setCopied(false);
+    }, 1500);
   }
 
   const buttonText = copied ? copiedLabel : label;
@@ -163,39 +181,84 @@ export function CopyButton({
           <RiFileCopyLine size={14} />
           <span>{copiedLabel}</span>
         </span>
-        <span className={styles.copyActive}>
-          {copied ? (
-            <svg
-              aria-hidden="true"
-              className={styles.copyCheckSvg}
-              fill="none"
-              height="13"
-              viewBox="0 0 14 14"
-              width="13"
-            >
-              <path
-                className={styles.copyCheckPath}
-                d="M2.5 7.3L5.6 10.4L11.5 3.8"
-                stroke="currentColor"
-                strokeLinecap="square"
-                strokeWidth="2"
-              />
-            </svg>
-          ) : (
-            <RiFileCopyLine aria-hidden="true" size={14} />
-          )}
-          <span>{buttonText}</span>
-        </span>
+        <AnimatePresence initial={false} mode="popLayout">
+          <motion.span
+            animate={{ opacity: 1, y: 0 }}
+            className={styles.copyActive}
+            exit={{ opacity: 0, y: -8, transition: I484_TRANSITION_EXIT }}
+            initial={{ opacity: 0, y: 8 }}
+            key={copied ? "copied" : "idle"}
+            transition={I484_SPRING_GLIDE}
+          >
+            {copied ? (
+              <svg
+                aria-hidden="true"
+                className={styles.copyCheckSvg}
+                fill="none"
+                height="13"
+                viewBox="0 0 14 14"
+                width="13"
+              >
+                <path
+                  className={styles.copyCheckPath}
+                  d="M2.5 7.3L5.6 10.4L11.5 3.8"
+                  stroke="currentColor"
+                  strokeLinecap="square"
+                  strokeWidth="2"
+                />
+              </svg>
+            ) : (
+              <RiFileCopyLine aria-hidden="true" size={14} />
+            )}
+            <span>{buttonText}</span>
+          </motion.span>
+        </AnimatePresence>
       </span>
     </Button>
   );
 }
 
-/* --- Pagination (Square tabular-nums buttons) --- */
+/* --- Pagination (Square tabular-nums buttons + Ellipsis + Glide Active Cell) --- */
 export interface PaginationProps {
   onPageChange: (page: number) => void;
   page: number;
   totalPages: number;
+}
+
+type PaginationToken = number | "ellipsis-left" | "ellipsis-right";
+
+function buildPaginationTokens(
+  page: number,
+  totalPages: number
+): PaginationToken[] {
+  const safeTotal = Math.max(1, totalPages);
+  if (safeTotal <= 7) {
+    return Array.from({ length: safeTotal }, (_, i) => i + 1);
+  }
+  const safePage = Math.max(1, Math.min(safeTotal, page));
+  if (safePage <= 4) {
+    return [1, 2, 3, 4, 5, "ellipsis-right", safeTotal];
+  }
+  if (safePage >= safeTotal - 3) {
+    return [
+      1,
+      "ellipsis-left",
+      safeTotal - 4,
+      safeTotal - 3,
+      safeTotal - 2,
+      safeTotal - 1,
+      safeTotal,
+    ];
+  }
+  return [
+    1,
+    "ellipsis-left",
+    safePage - 1,
+    safePage,
+    safePage + 1,
+    "ellipsis-right",
+    safeTotal,
+  ];
 }
 
 export function Pagination({
@@ -203,14 +266,11 @@ export function Pagination({
   totalPages,
   onPageChange,
 }: PaginationProps) {
-  const pages = useMemo(() => {
-    const list: number[] = [];
-    const safeTotal = Math.max(1, totalPages);
-    for (let i = 1; i <= safeTotal; i += 1) {
-      list.push(i);
-    }
-    return list;
-  }, [totalPages]);
+  const navId = useId();
+  const tokens = useMemo(
+    () => buildPaginationTokens(page, totalPages),
+    [page, totalPages]
+  );
 
   return (
     <nav aria-label="ページネーション" className={styles.pagination}>
@@ -223,17 +283,39 @@ export function Pagination({
       >
         <RiArrowLeftSLine aria-hidden="true" size={16} />
       </button>
-      {pages.map((num) => (
-        <button
-          aria-current={num === page ? "page" : undefined}
-          className={cn(styles.pageBtn, num === page && styles.pageBtnActive)}
-          key={num}
-          onClick={() => onPageChange(num)}
-          type="button"
-        >
-          {num === page ? <RollingValue value={num} /> : <span>{num}</span>}
-        </button>
-      ))}
+      {tokens.map((token) => {
+        if (typeof token !== "number") {
+          return (
+            <span
+              aria-hidden="true"
+              className={styles.pageEllipsis}
+              key={token}
+            >
+              …
+            </span>
+          );
+        }
+        const isActive = token === page;
+        return (
+          <button
+            aria-current={isActive ? "page" : undefined}
+            className={cn(styles.pageBtn, isActive && styles.pageBtnActive)}
+            key={token}
+            onClick={() => onPageChange(token)}
+            type="button"
+          >
+            {isActive ? (
+              <motion.span
+                aria-hidden="true"
+                className={styles.pageActiveBg}
+                layoutId={`i484-page-${navId}`}
+                transition={I484_SPRING_GLIDE}
+              />
+            ) : null}
+            <span className={styles.pageLabel}>{token}</span>
+          </button>
+        );
+      })}
       <button
         aria-label="次のページ"
         className={styles.pageBtn}
@@ -321,7 +403,9 @@ export function Combobox({
 
 /* --- CommandPalette (0ms keyboard-instant ⌘K palette) --- */
 export interface CommandItem {
+  description?: string;
   group?: string;
+  icon?: ReactNode;
   id: string;
   keywords?: string;
   label: string;
@@ -336,6 +420,117 @@ export interface CommandPaletteProps {
   onOpenChange: (open: boolean) => void;
   open: boolean;
   placeholder?: string;
+  /** Optional list of recently used command IDs shown first when query is empty */
+  recentIds?: readonly string[];
+  /** Show bottom keyboard guide & hit counter footer (default: true) */
+  showFooter?: boolean;
+}
+
+interface CommandGroupBucket {
+  entries: { flatIndex: number; item: CommandItem }[];
+  heading: string;
+}
+
+function renderHighlightedText(text: string, query: string): ReactNode {
+  const q = query.trim();
+  if (!q) {
+    return text;
+  }
+  const lowerText = text.toLowerCase();
+  const lowerQuery = q.toLowerCase();
+  const parts: ReactNode[] = [];
+  let cursor = 0;
+  let matchIdx = lowerText.indexOf(lowerQuery, cursor);
+
+  while (matchIdx !== -1) {
+    if (matchIdx > cursor) {
+      parts.push(text.slice(cursor, matchIdx));
+    }
+    const end = matchIdx + q.length;
+    parts.push(
+      <mark className={styles.cmdMark} key={`m-${matchIdx}`}>
+        {text.slice(matchIdx, end)}
+      </mark>
+    );
+    cursor = end;
+    matchIdx = lowerText.indexOf(lowerQuery, cursor);
+  }
+
+  if (cursor < text.length) {
+    parts.push(text.slice(cursor));
+  }
+  return parts.length > 0 ? parts : text;
+}
+
+function collectRecentItems(
+  items: CommandItem[],
+  recentIds: readonly string[] | undefined
+): { recentList: CommandItem[]; recentSet: Set<string> } {
+  const recentSet = new Set<string>();
+  const recentList: CommandItem[] = [];
+  if (!recentIds || recentIds.length === 0) {
+    return { recentList, recentSet };
+  }
+  const itemById = new Map(items.map((item) => [item.id, item]));
+  for (const id of recentIds) {
+    const found = itemById.get(id);
+    if (found && !recentSet.has(id)) {
+      recentSet.add(id);
+      recentList.push(found);
+    }
+  }
+  return { recentList, recentSet };
+}
+
+function buildCommandGroups(
+  items: CommandItem[],
+  query: string,
+  recentIds: readonly string[] | undefined
+): { flatItems: CommandItem[]; groups: CommandGroupBucket[] } {
+  const q = query.trim().toLowerCase();
+  const matched = q
+    ? items.filter((item) => {
+        const hay =
+          `${item.label} ${item.description ?? ""} ${item.group ?? ""} ${item.keywords ?? ""}`.toLowerCase();
+        return hay.includes(q);
+      })
+    : items;
+
+  const bucketMap = new Map<string, CommandItem[]>();
+  const { recentList, recentSet } = q
+    ? { recentList: [] as CommandItem[], recentSet: new Set<string>() }
+    : collectRecentItems(matched, recentIds);
+
+  if (recentList.length > 0) {
+    bucketMap.set("最近使用", recentList);
+  }
+
+  for (const item of matched) {
+    if (recentSet.has(item.id)) {
+      continue;
+    }
+    const heading = item.group ?? "";
+    const existing = bucketMap.get(heading);
+    if (existing) {
+      existing.push(item);
+    } else {
+      bucketMap.set(heading, [item]);
+    }
+  }
+
+  const flatItems: CommandItem[] = [];
+  const groups: CommandGroupBucket[] = [];
+
+  for (const [heading, list] of bucketMap.entries()) {
+    const entries = list.map((item) => {
+      const flatIndex = flatItems.length;
+      flatItems.push(item);
+      return { flatIndex, item };
+    });
+    groups.push({ entries, heading });
+  }
+
+  return { flatItems, groups };
 }
 
 export function CommandPalette({
@@ -344,9 +539,13 @@ export function CommandPalette({
   items,
   placeholder = "コマンドを検索...",
   enableShortcut = true,
+  recentIds,
+  showFooter = true,
 }: CommandPaletteProps) {
+  const paletteId = useId();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
+  const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
     if (!enableShortcut) {
@@ -369,34 +568,37 @@ export function CommandPalette({
     }
   }, [open]);
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) {
-      return items;
-    }
-    return items.filter((item) => {
-      const hay =
-        `${item.label} ${item.group ?? ""} ${item.keywords ?? ""}`.toLowerCase();
-      return hay.includes(q);
-    });
-  }, [items, query]);
+  const { flatItems, groups } = useMemo(
+    () => buildCommandGroups(items, query, recentIds),
+    [items, query, recentIds]
+  );
 
   const safeIndex =
-    filtered.length > 0 ? Math.min(activeIndex, filtered.length - 1) : 0;
+    flatItems.length > 0 ? Math.min(activeIndex, flatItems.length - 1) : 0;
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    const targetEl = itemRefs.current[safeIndex];
+    targetEl?.scrollIntoView({ block: "nearest" });
+  }, [open, safeIndex]);
 
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    if (filtered.length === 0) {
+    if (flatItems.length === 0) {
       return;
     }
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      setActiveIndex((prev) => (prev + 1) % filtered.length);
+      setActiveIndex((prev) => (prev + 1) % flatItems.length);
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
-      setActiveIndex((prev) => (prev - 1 + filtered.length) % filtered.length);
+      setActiveIndex(
+        (prev) => (prev - 1 + flatItems.length) % flatItems.length
+      );
     } else if (event.key === "Enter") {
       event.preventDefault();
-      const target = filtered[safeIndex];
+      const target = flatItems[safeIndex];
       if (target) {
         target.onSelect();
         onOpenChange(false);
@@ -433,36 +635,100 @@ export function CommandPalette({
             <Kbd>ESC</Kbd>
           </div>
           <div className={styles.cmdList} role="listbox">
-            {filtered.length === 0 ? (
+            {flatItems.length === 0 ? (
               <p className={styles.cmdEmpty}>一致するコマンドがありません</p>
             ) : (
-              filtered.map((item, idx) => (
-                <button
-                  aria-selected={idx === safeIndex}
-                  className={cn(
-                    styles.cmdItem,
-                    idx === safeIndex && styles.cmdItemActive
-                  )}
-                  key={item.id}
-                  onClick={() => {
-                    item.onSelect();
-                    onOpenChange(false);
-                  }}
-                  onMouseEnter={() => setActiveIndex(idx)}
-                  role="option"
-                  type="button"
+              groups.map((bucket) => (
+                <div
+                  className={styles.cmdGroupSection}
+                  key={bucket.heading || "__ungrouped"}
                 >
-                  <span className={styles.cmdItemMain}>
-                    {item.group ? (
-                      <span className={styles.cmdGroup}>{item.group}</span>
-                    ) : null}
-                    <span>{item.label}</span>
-                  </span>
-                  {item.shortcut ? <Kbd>{item.shortcut}</Kbd> : null}
-                </button>
+                  {bucket.heading ? (
+                    <div className={styles.cmdGroupBand}>{bucket.heading}</div>
+                  ) : null}
+                  {bucket.entries.map(({ item, flatIndex }) => {
+                    const isActive = flatIndex === safeIndex;
+                    return (
+                      <button
+                        aria-selected={isActive}
+                        className={cn(
+                          styles.cmdItem,
+                          isActive && styles.cmdItemActive
+                        )}
+                        key={item.id}
+                        onClick={() => {
+                          item.onSelect();
+                          onOpenChange(false);
+                        }}
+                        onMouseEnter={() => setActiveIndex(flatIndex)}
+                        ref={(el) => {
+                          itemRefs.current[flatIndex] = el;
+                        }}
+                        role="option"
+                        type="button"
+                      >
+                        {isActive ? (
+                          <motion.span
+                            aria-hidden="true"
+                            className={styles.cmdActiveBg}
+                            layoutId={`i484-cmd-active-${paletteId}`}
+                            transition={I484_SPRING_GLIDE}
+                          />
+                        ) : null}
+                        <span className={styles.cmdItemMain}>
+                          {item.icon ? (
+                            <span
+                              aria-hidden="true"
+                              className={styles.cmdItemIcon}
+                            >
+                              {item.icon}
+                            </span>
+                          ) : null}
+                          <span className={styles.cmdItemText}>
+                            <span className={styles.cmdItemLabel}>
+                              {renderHighlightedText(item.label, query)}
+                            </span>
+                            {item.description ? (
+                              <span className={styles.cmdItemDesc}>
+                                {renderHighlightedText(item.description, query)}
+                              </span>
+                            ) : null}
+                          </span>
+                        </span>
+                        {item.shortcut ? (
+                          <span className={styles.cmdItemShortcut}>
+                            <Kbd>{item.shortcut}</Kbd>
+                          </span>
+                        ) : null}
+                      </button>
+                    );
+                  })}
+                </div>
               ))
             )}
           </div>
+          {showFooter ? (
+            <div className={styles.cmdFooter}>
+              <div className={styles.cmdFooterHints}>
+                <span className={styles.cmdHint}>
+                  <Kbd>↑↓</Kbd>
+                  <span>移動</span>
+                </span>
+                <span className={styles.cmdHint}>
+                  <Kbd>↵</Kbd>
+                  <span>実行</span>
+                </span>
+                <span className={styles.cmdHint}>
+                  <Kbd>ESC</Kbd>
+                  <span>閉じる</span>
+                </span>
+              </div>
+              <span className={styles.cmdFooterCount}>
+                <RollingValue value={flatItems.length} />
+                <span>件</span>
+              </span>
+            </div>
+          ) : null}
         </BaseDialog.Popup>
       </BaseDialog.Portal>
     </BaseDialog.Root>

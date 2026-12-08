@@ -13,14 +13,14 @@
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-outer);
   transition:
-    transform var(--i484-dur-fast) var(--i484-ease),
+    transform calc(180ms * var(--i484-dur-scale)) var(--i484-ease-pop),
     background-color var(--i484-dur-fast) ease,
     border-color var(--i484-dur-fast) ease,
     color var(--i484-dur-fast) ease;
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--i484-accent);
+  outline: 2px solid var(--i484-accent-ui);
   outline-offset: 2px;
 }
 
@@ -30,7 +30,9 @@
 }
 
 .btn:active:not(:disabled) {
-  transform: translateY(var(--i484-press-y));
+  transform: translateY(1.5px) scale(var(--i484-press-scale));
+  transition-timing-function: var(--i484-ease);
+  transition-duration: calc(70ms * var(--i484-dur-scale));
 }
 
 /* Sizes (Airy default: md = 40px) */
@@ -225,5 +227,11 @@
 @keyframes i484-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
   }
 }

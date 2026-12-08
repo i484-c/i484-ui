@@ -12,21 +12,26 @@ import { AnimatePresence, motion } from "motion/react";
 import type { ReactElement, ReactNode } from "react";
 import { useEffect, useId, useState } from "react";
 import {
+  I484_MOTION,
   I484_SPRING_GLIDE,
   I484_SPRING_POP,
   I484_TRANSITION_EXIT,
-  I484_VARIANTS,
 } from "../tokens/motion.ts";
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 import { Button } from "./button.tsx";
 import styles from "./overlays.module.css";
+import { RollingValue } from "./spec-grid.tsx";
 
 /* --- Dialog (Base UI + P3 Two-Tone Package Header & Stock Body) --- */
 export interface DialogProps {
   /** Optional 2-char left index cell code in the 44px top band (default: "DL") */
   bandCode?: string;
   children: ReactNode;
+  /** Direction of deck navigation (-1 prev / 1 next) for directional slide */
+  deckDirection?: -1 | 1;
+  /** Unique key of current deck card to animate slide transitions */
+  deckKey?: string | number;
   description?: string;
   footer?: ReactNode;
   onOpenChange?: (open: boolean) => void;
@@ -154,6 +159,10 @@ export interface DrawerProps {
   /** Optional 2-char left index cell code in the 44px top band (default: "DR") */
   bandCode?: string;
   children: ReactNode;
+  /** Direction of deck navigation (-1 prev / 1 next) for directional slide */
+  deckDirection?: -1 | 1;
+  /** Unique key of current deck card to animate slide transitions */
+  deckKey?: string | number;
   /** Optional deck position counter shown in the top band (e.g. "03 / 06") */
   deckPosition?: string;
   footer?: ReactNode;
@@ -174,6 +183,8 @@ export function Drawer({
   accent,
   bandCode = "DR",
   deckPosition,
+  deckKey,
+  deckDirection = 1,
   onPrev,
   onNext,
   title,
@@ -234,7 +245,7 @@ export function Drawer({
                   <div className={styles.drawerDeckNav}>
                     {deckPosition ? (
                       <span className={styles.drawerDeckPos}>
-                        {deckPosition}
+                        <RollingValue value={deckPosition} />
                       </span>
                     ) : null}
                     <button
@@ -271,7 +282,20 @@ export function Drawer({
               </div>
             </div>
           </div>
-          <div className={styles.drawerBody}>{children}</div>
+          <div className={styles.drawerBody}>
+            {deckKey === undefined ? (
+              children
+            ) : (
+              <motion.div
+                animate={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, x: deckDirection * 16 }}
+                key={deckKey}
+                transition={I484_SPRING_GLIDE}
+              >
+                {children}
+              </motion.div>
+            )}
+          </div>
           {footer ? <div className={styles.dialogFooter}>{footer}</div> : null}
         </BaseDialog.Popup>
       </BaseDialog.Portal>
@@ -414,23 +438,28 @@ export function ToastBanner({ accent, code = "✓", message }: ToastBannerProps)
     <AnimatePresence>
       {message ? (
         <motion.output
-          animate="animate"
+          animate={{ opacity: 1, y: 0, scale: 1 }}
           aria-live="polite"
           className={styles.toast}
           data-i484-accent={accent}
           exit={{
             opacity: 0,
-            y: 3,
-            scale: 0.97,
+            y: 8,
+            scale: 0.96,
             transition: I484_TRANSITION_EXIT,
           }}
-          initial="initial"
+          initial={{ opacity: 0, y: 14, scale: 0.94 }}
           key={message}
           transition={I484_SPRING_POP}
-          variants={I484_VARIANTS.popFloat}
         >
           <span aria-hidden="true" className={styles.toastCell}>
-            {code}
+            <motion.span
+              animate={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, scale: 0.5 }}
+              transition={I484_MOTION.combo.accent(0.05)}
+            >
+              {code}
+            </motion.span>
           </span>
           <span className={styles.toastBody}>{message}</span>
         </motion.output>

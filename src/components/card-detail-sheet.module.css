@@ -1,0 +1,184 @@
+/* --- CardDetailSheet (View Transition Pull-Out + Glide Slide Fallback) --- */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: color-mix(
+    in oklch,
+    var(--i484-backdrop) 88%,
+    var(--i484-accent) 12%
+  );
+  transition:
+    opacity var(--i484-dur-pop) var(--i484-ease),
+    background-color var(--i484-dur-base) var(--i484-ease);
+}
+
+.backdrop[data-starting-style],
+.backdrop[data-ending-style] {
+  opacity: 0;
+}
+
+.sheet {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100vw);
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--i484-font-sans);
+  font-weight: var(--i484-weight-body);
+  -webkit-font-smoothing: antialiased;
+  color: var(--i484-stock-ink);
+  background-color: var(--i484-stock-bg);
+  border-left-color: var(--i484-stock-line-strong);
+  border-left-style: solid;
+  border-left-width: var(--i484-border-width);
+  box-shadow: var(--i484-overlay-shadow);
+  transform: translateX(0);
+  transition:
+    transform var(--i484-dur-panel) var(--i484-ease),
+    background-color var(--i484-dur-fast) var(--i484-ease),
+    border-color var(--i484-dur-fast) var(--i484-ease);
+}
+
+.sheet[data-starting-style],
+.sheet[data-ending-style] {
+  transform: translateX(100%);
+}
+
+.band {
+  display: grid;
+  flex-shrink: 0;
+  grid-template-columns: var(--i484-cell-w) 1fr;
+  height: var(--i484-band-h);
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+}
+
+.bandNoCell {
+  grid-template-columns: 1fr;
+}
+
+.bandCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--i484-font-mono);
+  font-size: 11.5px;
+  font-weight: var(--i484-weight-medium);
+  font-feature-settings: "zero" 1;
+  font-variant-numeric: tabular-nums;
+  background-color: var(--i484-cell-bg);
+  border-right: 1px solid var(--i484-band-div);
+}
+
+.bandMain {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 0 12px 0 16px;
+}
+
+.bandLabel {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--i484-font-heading);
+  font-size: var(--i484-text-md);
+  font-weight: var(--i484-weight-bold);
+  color: inherit;
+  white-space: nowrap;
+}
+
+.bandControls {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 6px;
+  align-items: center;
+}
+
+.bandMeta {
+  padding-right: 4px;
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
+  font-feature-settings: "zero" 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--i484-tracking-wide);
+  white-space: nowrap;
+  opacity: 0.9;
+}
+
+.navGroup {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+  padding-right: 6px;
+  border-right: 1px solid var(--i484-band-div);
+}
+
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--i484-radius-inner);
+  opacity: 0.86;
+  transition: opacity var(--i484-dur-fast) var(--i484-ease);
+}
+
+.iconBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.iconBtn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .iconBtn:hover:not(:disabled) {
+    opacity: 1;
+  }
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--i484-space-4);
+  padding: var(--i484-space-5);
+  overflow-y: auto;
+}
+
+@supports (scrollbar-color: auto) and (scrollbar-width: thin) {
+  .body {
+    scrollbar-color: var(--i484-scrollbar-thumb) var(--i484-scrollbar-track);
+    scrollbar-width: thin;
+  }
+}
+
+.footer {
+  display: flex;
+  gap: var(--i484-space-2);
+  align-items: center;
+  justify-content: flex-end;
+  padding: 12px 20px;
+  background-color: var(--i484-foot-bg);
+  border-top: 1px solid var(--i484-stock-line);
+}

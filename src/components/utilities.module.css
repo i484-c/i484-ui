@@ -46,7 +46,7 @@
 }
 
 .alertStamp_warning {
-  color: var(--i484-status-ink);
+  color: var(--i484-warning-ink);
   background-color: var(--i484-warning);
 }
 
@@ -159,8 +159,10 @@
 }
 
 .copySlot {
+  position: relative;
   display: grid;
   place-items: center;
+  overflow: hidden;
 }
 
 .copySizer,
@@ -254,13 +256,26 @@
     color var(--i484-dur-fast) ease;
 }
 
-.pageBtn + .pageBtn {
+.pageEllipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--i484-ctrl-h-sm);
+  height: var(--i484-ctrl-h-sm);
+  font-family: var(--i484-font-mono);
+  font-size: var(--i484-text-xs);
+  color: var(--i484-stock-muted);
+}
+
+.pageBtn + .pageBtn,
+.pageBtn + .pageEllipsis,
+.pageEllipsis + .pageBtn {
   border-left: 1px solid var(--i484-stock-line-sub);
 }
 
 .pageBtn:focus-visible {
   z-index: 2;
-  outline: 2px solid var(--i484-accent);
+  outline: 2px solid var(--i484-accent-ui);
   outline-offset: -2px;
 }
 
@@ -278,7 +293,19 @@
 
 .pageBtnActive {
   color: var(--i484-accent-ink);
+}
+
+.pageActiveBg {
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
   background-color: var(--i484-accent);
+  border-radius: 0;
+}
+
+.pageLabel {
+  position: relative;
+  z-index: 1;
 }
 
 /* --- Combobox --- */
@@ -303,7 +330,9 @@
   border-style: solid;
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-outer);
-  transition: border-color var(--i484-dur-fast) ease;
+  transition:
+    border-color var(--i484-dur-fast) ease,
+    box-shadow var(--i484-dur-pop) var(--i484-ease-pop);
 }
 
 .comboInput:focus {
@@ -484,13 +513,35 @@
   }
 }
 
+.cmdGroupSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.cmdGroupSection + .cmdGroupSection {
+  margin-top: 4px;
+}
+
+.cmdGroupBand {
+  padding: 5px 10px 4px;
+  font-family: var(--i484-font-mono);
+  font-size: 10px;
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-stock-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background-color: var(--i484-foot-bg);
+  border-bottom: 1px solid var(--i484-stock-line-sub);
+}
+
 .cmdItem {
+  position: relative;
   display: flex;
   gap: 12px;
   align-items: center;
   justify-content: space-between;
-  height: 40px;
-  padding: 0 10px;
+  min-height: 40px;
+  padding: 6px 10px;
   font-family: inherit;
   font-size: var(--i484-text-sm);
   font-weight: var(--i484-weight-body);
@@ -502,27 +553,67 @@
   border-radius: var(--i484-radius-inner);
 }
 
-.cmdGroup {
-  font-size: var(--i484-text-xs);
-  font-weight: var(--i484-weight-medium);
-  color: var(--i484-muted);
-}
-
 .cmdItemActive {
   color: var(--i484-stock-ink);
-  background-color: var(--i484-stock-hover);
 }
 
-.cmdItemActive .cmdGroup {
-  color: var(--i484-stock-muted);
-  opacity: 1;
+.cmdActiveBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--i484-stock-hover);
+  border-radius: var(--i484-radius-inner);
 }
 
 .cmdItemMain {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
-  gap: 8px;
+  gap: 10px;
   align-items: center;
   min-width: 0;
+}
+
+.cmdItemIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--i484-stock-muted);
+}
+
+.cmdItemText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.cmdItemLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cmdItemDesc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--i484-text-xs);
+  color: var(--i484-stock-muted);
+  white-space: nowrap;
+}
+
+.cmdItemShortcut {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.cmdMark {
+  padding: 0 1px;
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  border-radius: 1px;
 }
 
 .cmdEmpty {
@@ -531,4 +622,40 @@
   font-size: var(--i484-text-sm);
   color: var(--i484-muted);
   text-align: center;
+}
+
+.cmdFooter {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  font-size: var(--i484-text-xs);
+  color: var(--i484-stock-muted);
+  background-color: var(--i484-stock-bg);
+  border-top: 1px solid var(--i484-stock-line-sub);
+}
+
+.cmdFooterHints {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.cmdHint {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.cmdFooterCount {
+  display: inline-flex;
+  gap: 3px;
+  align-items: baseline;
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
+  font-feature-settings: "zero" 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--i484-stock-ink);
 }

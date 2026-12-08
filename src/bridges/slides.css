@@ -1,0 +1,28 @@
+/* ============================================================================
+ * i484-ui / bridges/slides.css (i484-slides Token Bridge)
+ * Usage: @import "@ishibashi/i484-ui/bridges/slides.css";
+ * ============================================================================ */
+
+:root,
+[data-i484-theme],
+[data-i484-accent] {
+  --slide-bg: var(--i484-bg);
+  --slide-surface: var(--i484-surface);
+  --slide-surface-subtle: var(--i484-foot-bg);
+  --slide-fg: var(--i484-ink);
+  --slide-fg-muted: var(--i484-muted);
+  --slide-accent: var(--i484-accent);
+  --slide-accent-soft: var(--i484-accent-soft);
+  --slide-accent-contrast: var(--i484-accent-ink);
+  --slide-border: var(--i484-stock-line);
+  --slide-border-strong: var(--i484-stock-line-strong);
+  --slide-success: var(--i484-success);
+  --slide-warning: var(--i484-warning);
+  --slide-danger: var(--i484-danger);
+  --slide-font-sans: var(--i484-font-sans);
+  --slide-font-display: var(--i484-font-heading);
+  --slide-font-mono: var(--i484-font-mono);
+  --slide-radius: var(--i484-radius-outer);
+  --slide-radius-sm: var(--i484-radius-inner);
+  --slide-ease: var(--i484-ease);
+}

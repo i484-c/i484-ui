@@ -1,0 +1,119 @@
+/* --- SwatchStrip (0px-Gap 12-Pigment Strip + 2px Hover Lift + Glide Active Ring) --- */
+
+.wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.strip {
+  display: inline-flex;
+  gap: 0;
+  align-items: stretch;
+  min-inline-size: 0;
+  padding: 2px 0 0;
+  margin: 0;
+  border: 0;
+}
+
+.swatch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  border: 0;
+  border-radius: 0;
+  transition: transform var(--i484-dur-fast) var(--i484-ease);
+}
+
+.sizeSm .swatch {
+  width: 24px;
+  height: 24px;
+}
+
+.sizeMd .swatch {
+  width: 30px;
+  height: 30px;
+}
+
+.swatch:first-child {
+  border-top-left-radius: var(--i484-radius-outer);
+  border-bottom-left-radius: var(--i484-radius-outer);
+}
+
+.swatch:last-child {
+  border-top-right-radius: var(--i484-radius-outer);
+  border-bottom-right-radius: var(--i484-radius-outer);
+}
+
+.swatch:focus-visible {
+  z-index: 3;
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .swatch:hover {
+    z-index: 2;
+    transform: translateY(-2px);
+  }
+}
+
+.swatchActive {
+  z-index: 2;
+}
+
+.activeRing {
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  pointer-events: none;
+  border: 2px solid var(--i484-surface);
+  border-radius: var(--i484-radius-inner);
+  box-shadow: 0 0 0 1.5px var(--i484-ink);
+}
+
+.infoCell {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 0 10px;
+  background-color: var(--i484-foot-bg);
+  border: 1px solid var(--i484-stock-line);
+  border-radius: var(--i484-radius-outer);
+}
+
+.sizeSm .infoCell {
+  height: 26px;
+}
+
+.sizeMd .infoCell {
+  height: 32px;
+}
+
+.infoChip {
+  width: 10px;
+  height: 10px;
+  border-radius: 1px;
+}
+
+.infoName {
+  font-family: var(--i484-font-heading);
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-stock-ink);
+  white-space: nowrap;
+}
+
+.infoHex {
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
+  font-weight: var(--i484-weight-medium);
+  font-feature-settings: "zero" 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--i484-stock-muted);
+  white-space: nowrap;
+}

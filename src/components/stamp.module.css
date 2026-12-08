@@ -1,12 +1,11 @@
-/* --- Stamp (Standalone 1-4 Char Square Micro-Radius Status Stamp) --- */
+/* --- Stamp (Crisp Double-Bordered Editorial / Hanko Stamp + 1.35 -> 1 Pop Landing) --- */
 
 .stamp {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 28px;
-  height: 24px;
-  padding: 0 6px;
+  padding: 2px;
   font-family: var(--i484-font-mono);
   font-size: 11px;
   font-weight: var(--i484-weight-bold);
@@ -15,31 +14,91 @@
   line-height: 1;
   letter-spacing: 0.04em;
   white-space: nowrap;
+  border-style: solid;
+  border-width: 1.5px;
   border-radius: var(--i484-radius-inner);
+}
+
+.inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 18px;
+  border-style: solid;
+  border-width: 1px;
+  border-radius: 1px;
+}
+
+.code {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 5px;
+  border-right: 1px solid currentColor;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
 }
 
 .tone_accent {
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
+  border-color: var(--i484-accent);
+}
+
+.tone_accent .inner {
+  border-color: color-mix(in oklch, var(--i484-accent-ink) 45%, transparent);
 }
 
 .tone_neutral {
   color: var(--i484-stock-ink);
   background-color: var(--i484-foot-bg);
-  border: 1px solid var(--i484-stock-line);
+  border-color: var(--i484-stock-line-strong);
+}
+
+.tone_neutral .inner {
+  border-color: var(--i484-stock-line);
 }
 
 .tone_success {
   color: var(--i484-status-ink);
   background-color: var(--i484-success);
+  border-color: var(--i484-success);
+}
+
+.tone_success .inner {
+  border-color: color-mix(in oklch, var(--i484-status-ink) 45%, transparent);
 }
 
 .tone_warning {
-  color: #161616;
+  color: var(--i484-warning-ink);
   background-color: var(--i484-warning);
+  border-color: var(--i484-warning);
+}
+
+.tone_warning .inner {
+  border-color: color-mix(in oklch, var(--i484-warning-ink) 38%, transparent);
 }
 
 .tone_danger {
   color: var(--i484-status-ink);
   background-color: var(--i484-danger);
+  border-color: var(--i484-danger);
+}
+
+.tone_danger .inner {
+  border-color: color-mix(in oklch, var(--i484-status-ink) 45%, transparent);
+}
+
+.tone_ink {
+  color: var(--i484-bg);
+  background-color: var(--i484-ink);
+  border-color: var(--i484-ink);
+}
+
+.tone_ink .inner {
+  border-color: color-mix(in oklch, var(--i484-bg) 42%, transparent);
 }

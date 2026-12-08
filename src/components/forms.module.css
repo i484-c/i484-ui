@@ -4,16 +4,57 @@
   gap: 6px;
 }
 
+.fieldHeader {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
 .fieldLabel {
   font-size: var(--i484-text-xs);
   font-weight: var(--i484-weight-medium);
   color: var(--i484-muted);
 }
 
+.fieldCounter {
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
+  font-weight: var(--i484-weight-medium);
+  font-feature-settings: "zero" 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--i484-stock-muted);
+}
+
+.fieldCounterOver {
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-danger);
+}
+
+.fieldControlWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.fieldValidMark {
+  position: absolute;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--i484-success);
+  pointer-events: none;
+}
+
 .fieldDesc {
   margin: 0;
   font-size: var(--i484-text-xs);
   color: var(--i484-muted);
+}
+
+.fieldErrorBand {
+  overflow: hidden;
 }
 
 .fieldError {
@@ -38,7 +79,7 @@
   transition:
     border-color var(--i484-dur-fast) ease,
     background-color var(--i484-dur-fast) ease,
-    box-shadow var(--i484-dur-fast) ease;
+    box-shadow var(--i484-dur-pop) var(--i484-ease-pop);
 }
 
 .textarea {
@@ -76,6 +117,16 @@
   height: var(--i484-ctrl-h-lg);
   padding: 0 16px;
   font-size: var(--i484-text-lg);
+}
+
+.field[data-field-status="error"] .input,
+.field[data-field-status="error"] .textarea {
+  border-color: var(--i484-danger);
+}
+
+.field[data-field-status="valid"] .input {
+  padding-right: 32px;
+  border-color: var(--i484-success);
 }
 
 /* Checkbox + One-Stroke SVG Draw */
@@ -118,13 +169,28 @@
 }
 
 .checkboxRoot:focus-visible {
-  outline: 2px solid var(--i484-accent);
+  outline: 2px solid var(--i484-accent-ui);
   outline-offset: 2px;
 }
 
-.checkboxRoot[data-checked] {
+.checkboxRoot[data-checked],
+.checkboxRoot[data-indeterminate] {
   background-color: var(--i484-accent);
   border-color: var(--i484-accent);
+  animation: i484-check-pop calc(160ms * var(--i484-dur-scale))
+    var(--i484-ease-pop);
+}
+
+@keyframes i484-check-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(0.88);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .checkboxIndicator {
@@ -135,7 +201,8 @@
   transition: transform var(--i484-dur-pop) var(--i484-ease-pop);
 }
 
-.checkboxRoot[data-checked] .checkboxIndicator {
+.checkboxRoot[data-checked] .checkboxIndicator,
+.checkboxRoot[data-indeterminate] .checkboxIndicator {
   transform: scale(1);
 }
 
@@ -146,10 +213,11 @@
 .checkDrawPath {
   stroke-dasharray: 16;
   stroke-dashoffset: 16;
-  transition: stroke-dashoffset var(--i484-dur-fast) var(--i484-ease);
+  transition: stroke-dashoffset var(--i484-dur-fast) var(--i484-ease) 30ms;
 }
 
-.checkboxRoot[data-checked] .checkDrawPath {
+.checkboxRoot[data-checked] .checkDrawPath,
+.checkboxRoot[data-indeterminate] .checkDrawPath {
   stroke-dashoffset: 0;
 }
 
@@ -173,7 +241,7 @@
 }
 
 .switchRoot:focus-visible {
-  outline: 2px solid var(--i484-accent);
+  outline: 2px solid var(--i484-accent-ui);
   outline-offset: 2px;
 }
 
@@ -188,13 +256,23 @@
   background-color: var(--i484-ink);
   border-radius: var(--i484-radius-inner);
   transition:
-    transform var(--i484-dur-base) var(--i484-ease),
+    transform calc(200ms * var(--i484-dur-scale)) var(--i484-ease-pop),
+    width var(--i484-dur-fast) var(--i484-ease),
     background-color var(--i484-dur-fast) ease;
 }
 
 .switchRoot[data-checked] .switchThumb {
   background-color: var(--i484-accent-ink);
   transform: translateX(20px);
+}
+
+.switchRoot:active:not([data-disabled]) .switchThumb {
+  width: 21px;
+}
+
+.switchRoot[data-checked]:active:not([data-disabled]) .switchThumb {
+  width: 21px;
+  transform: translateX(15px);
 }
 
 /* RadioGroup */
@@ -227,7 +305,7 @@
 }
 
 .radioRoot:focus-visible {
-  outline: 2px solid var(--i484-accent);
+  outline: 2px solid var(--i484-accent-ui);
   outline-offset: 2px;
 }
 
@@ -299,7 +377,7 @@
 }
 
 .sliderThumb:focus-visible {
-  outline: 2px solid var(--i484-accent);
+  outline: 2px solid var(--i484-accent-ui);
   outline-offset: 2px;
 }
 
@@ -354,7 +432,7 @@
 
 .toggleItem:focus-visible {
   z-index: 2;
-  outline: 2px solid var(--i484-accent);
+  outline: 2px solid var(--i484-accent-ui);
   outline-offset: -2px;
 }
 
@@ -397,7 +475,7 @@
 }
 
 .selectTrigger:focus-visible {
-  outline: 2px solid var(--i484-accent);
+  outline: 2px solid var(--i484-accent-ui);
   outline-offset: 2px;
 }
 
@@ -410,6 +488,11 @@
 .selectIcon {
   display: inline-flex;
   color: var(--i484-muted);
+  transition: transform var(--i484-dur-pop) var(--i484-ease-pop);
+}
+
+.selectTrigger[data-popup-open] .selectIcon {
+  transform: rotate(180deg);
 }
 
 .selectPositioner {

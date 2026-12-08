@@ -5,7 +5,7 @@
   background-color: var(--i484-backdrop);
   transition:
     opacity var(--i484-dur-pop) ease,
-    background-color 180ms ease;
+    background-color var(--i484-dur-base) var(--i484-ease);
 }
 
 .drawerBackdrop {
@@ -414,8 +414,8 @@
   border-radius: var(--i484-radius-outer);
   box-shadow: var(--i484-overlay-shadow);
   transition:
-    opacity var(--i484-dur-fast) ease,
-    transform var(--i484-dur-fast) var(--i484-ease);
+    opacity var(--i484-dur-pop) var(--i484-ease-pop),
+    transform var(--i484-dur-pop) var(--i484-ease-pop);
 }
 
 .tooltipShortcut {

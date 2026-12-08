@@ -61,12 +61,21 @@
   --i484-dur-pop-modal: 170ms;
   --i484-dur-exit: 110ms;
   --i484-dur-fade: 80ms;
+  --i484-dur-camera: 420ms;
+  --i484-dur-scale: 1;
   --i484-press-y: 1px;
+  --i484-press-scale: 0.985;
+
+  /* --- Spatial Layout Scale --- */
+  --i484-container-max: 1120px;
+  --i484-section-gap: clamp(48px, 6vw, 80px);
+  --i484-gutter: clamp(16px, 3vw, 32px);
 
   /* --- Semantic status colors (from Clarified 12 Matte Pigments) --- */
   --i484-success: #22734e;
   --i484-warning: #d6941e;
-  --i484-danger: #d64937;
+  --i484-warning-ink: #161616;
+  --i484-danger: #c23b2b;
   --i484-status-ink: #ffffff;
 }
 
@@ -95,7 +104,45 @@
   --i484-tint-muted: 16%;
   --i484-tint-ink: 14%;
 
-  /* --- Computed Surface & Ink Tokens via OKLCH color-mix --- */
+  /* --- P3 Stock & 2-Tier Diagram Line Parameters (Light / Paper) --- */
+  --i484-stock-pct: 15%;
+  --i484-stock-hover-pct: 22%;
+  --i484-foot-pct: 5%;
+  --i484-foot-act-pct: 9%;
+  --i484-stock-line-pct: 28%;
+  --i484-stock-line-sub-pct: 14%;
+  --i484-stock-ink-mix: 32%;
+  --i484-stock-ink-base: var(--i484-base-ink);
+  --i484-stock-muted-base: var(--i484-base-muted);
+  --i484-stock-strong-mix: 56%;
+  --i484-stock-strong-target: var(--i484-base-ink);
+  --i484-cell-mix: 82%;
+
+  --i484-accent-tint-pct: 7%;
+  --i484-accent-soft-pct: 15%;
+  --i484-accent-mid-pct: 36%;
+  --i484-accent-deep-mix: 32%;
+  --i484-accent-deep-target: var(--i484-base-ink);
+  --i484-surface-sheen: none;
+}
+
+/* Compute surface, ink, P3 stock, 2-tier diagram lines & 5-step accent scale from pure base tokens so local [data-i484-accent] never cross-contaminates hues */
+:root,
+[data-i484-theme],
+[data-i484-accent],
+[data-i484-tint] {
+  --i484-stock-tint-source: var(--i484-accent);
+  --i484-accent-ui: color-mix(
+    in oklch,
+    var(--i484-accent) 88%,
+    var(--i484-base-ink)
+  );
+  --i484-accent-companion: color-mix(
+    in oklch,
+    var(--i484-accent) 82%,
+    var(--i484-base-surface)
+  );
+
   --i484-bg: color-mix(
     in oklch,
     var(--i484-base-bg),
@@ -127,51 +174,25 @@
     var(--i484-accent) var(--i484-tint-ink)
   );
 
-  /* --- P3 Stock & 2-Tier Diagram Line Parameters (Light / Paper) --- */
-  --i484-stock-pct: 15%;
-  --i484-stock-hover-pct: 22%;
-  --i484-foot-pct: 5%;
-  --i484-foot-act-pct: 9%;
-  --i484-stock-line-pct: 28%;
-  --i484-stock-line-sub-pct: 14%;
-  --i484-stock-ink-mix: 32%;
-  --i484-stock-ink-base: var(--i484-base-ink);
-  --i484-stock-muted-base: var(--i484-base-muted);
-  --i484-stock-strong-mix: 56%;
-  --i484-stock-strong-target: var(--i484-base-ink);
-  --i484-cell-mix: 82%;
-
-  --i484-accent-tint-pct: 7%;
-  --i484-accent-soft-pct: 15%;
-  --i484-accent-mid-pct: 36%;
-  --i484-accent-deep-mix: 32%;
-  --i484-accent-deep-target: var(--i484-base-ink);
-}
-
-/* Compute P3 stock, 2-tier diagram lines & 5-step accent scale from pure base tokens so local [data-i484-accent] never cross-contaminates hues */
-:root,
-[data-i484-theme],
-[data-i484-accent],
-[data-i484-tint] {
   --i484-stock-bg: color-mix(
     in oklch,
     var(--i484-base-surface),
-    var(--i484-accent) var(--i484-stock-pct)
+    var(--i484-stock-tint-source) var(--i484-stock-pct)
   );
   --i484-stock-hover: color-mix(
     in oklch,
     var(--i484-base-surface),
-    var(--i484-accent) var(--i484-stock-hover-pct)
+    var(--i484-stock-tint-source) var(--i484-stock-hover-pct)
   );
   --i484-foot-bg: color-mix(
     in oklch,
     var(--i484-base-surface),
-    var(--i484-accent) var(--i484-foot-pct)
+    var(--i484-stock-tint-source) var(--i484-foot-pct)
   );
   --i484-foot-act-bg: color-mix(
     in oklch,
     var(--i484-base-surface),
-    var(--i484-accent) var(--i484-foot-act-pct)
+    var(--i484-stock-tint-source) var(--i484-foot-act-pct)
   );
   --i484-stock-ink: color-mix(
     in oklch,
@@ -269,6 +290,7 @@
   --i484-tint-border: 6%;
   --i484-tint-muted: 8%;
   --i484-tint-ink: 6%;
+  --i484-surface-sheen: inset 0 1px 0 oklch(1 0 0 / 0.55);
   color-scheme: light;
 }
 
@@ -303,11 +325,15 @@
   --i484-accent-mid-pct: 48%;
   --i484-accent-deep-mix: 44%;
   --i484-accent-deep-target: #ffffff;
+  --i484-accent-ui: color-mix(in oklch, var(--i484-accent) 72%, #ffffff);
+  --i484-surface-sheen: inset 0 1px 0
+    color-mix(in oklch, var(--i484-accent-ui) 24%, rgba(255, 255, 255, 0.08));
   color-scheme: dark;
 }
 
 /* Ensure dark-theme local [data-i484-accent] scopes inherit dark P3 stock math */
 [data-i484-theme="dark"] [data-i484-accent] {
+  --i484-accent-ui: color-mix(in oklch, var(--i484-accent) 72%, #ffffff);
   --i484-stock-pct: 21%;
   --i484-stock-hover-pct: 28%;
   --i484-foot-pct: 10%;
@@ -406,6 +432,20 @@
   --art-seed: color-mix(in oklch, var(--i484-accent) 78%, var(--i484-base-ink));
 }
 
+/* Prevent light-mode kihada suppression from leaking onto dark-theme descendants */
+[data-i484-theme="dark"] [data-i484-accent="kihada"],
+[data-i484-theme="dark"] [data-i484-high-lightness="true"] {
+  --i484-tint-border: 20%;
+  --i484-tint-muted: 14%;
+  --i484-tint-ink: 5%;
+  --i484-stock-ink-mix: 18%;
+  --i484-cell-mix: 76%;
+  --i484-accent-tint-pct: 12%;
+  --i484-accent-soft-pct: 22%;
+  --i484-accent-deep-mix: 44%;
+  --art-seed: var(--i484-accent);
+}
+
 /* Paper theme asymmetric boost for cool pigments (prevent warm paper from dulling blues/teals) */
 [data-i484-theme="paper"][data-i484-accent="seiji"],
 [data-i484-theme="paper"][data-i484-accent="asagi"],
@@ -483,6 +523,9 @@
 [data-i484-theme="paper"][data-i484-tint="deep"] {
   --i484-tint-bg: 2.5%;
   --i484-tint-surface: 0%;
+  --i484-tint-border: 14%;
+  --i484-tint-muted: 12%;
+  --i484-tint-ink: 10%;
 }
 
 [data-i484-theme="dark"][data-i484-tint="minimal"],
@@ -501,7 +544,7 @@
 [data-i484-theme="dark"][data-i484-tint="deep"],
 [data-i484-theme="dark"][data-i484-tint="deep"] [data-i484-accent] {
   --i484-tint-bg: 6.5%;
-  --i484-tint-surface: 0%;
+  --i484-tint-surface: 10%;
   --i484-tint-border: 32%;
   --i484-tint-muted: 22%;
   --i484-tint-ink: 8%;
@@ -550,11 +593,58 @@
 .i484-theme-transition,
 .i484-theme-transition * {
   transition:
-    background-color var(--i484-dur-base) var(--i484-ease),
-    color var(--i484-dur-base) var(--i484-ease),
-    border-color var(--i484-dur-base) var(--i484-ease),
-    fill var(--i484-dur-base) var(--i484-ease),
-    stroke var(--i484-dur-base) var(--i484-ease);
+    background-color calc(var(--i484-dur-base) * var(--i484-dur-scale))
+    var(--i484-ease),
+    color calc(var(--i484-dur-base) * var(--i484-dur-scale)) var(--i484-ease),
+    border-color calc(var(--i484-dur-base) * var(--i484-dur-scale))
+    var(--i484-ease),
+    fill calc(var(--i484-dur-base) * var(--i484-dur-scale)) var(--i484-ease),
+    stroke calc(var(--i484-dur-base) * var(--i484-dur-scale)) var(--i484-ease);
+}
+
+/* 4-Stage Pigment Soak (active for 400ms only during theme switches) */
+[data-i484-soaking="true"] .i484-root {
+  transition:
+    background-color calc(var(--i484-dur-base) * var(--i484-dur-scale))
+    var(--i484-ease) 135ms,
+    color calc(var(--i484-dur-base) * var(--i484-dur-scale)) var(--i484-ease)
+    45ms;
+}
+
+/* Click-origin circular ink ripple & base theme print-wipe View Transitions */
+@keyframes i484-vt-circle {
+  from {
+    clip-path: circle(0px at var(--i484-vt-x, 50%) var(--i484-vt-y, 50%));
+  }
+  to {
+    clip-path: circle(
+      var(--i484-vt-r, 150vmax) at var(--i484-vt-x, 50%) var(--i484-vt-y, 50%)
+    );
+  }
+}
+
+@keyframes i484-vt-wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+[data-i484-transition="pigment"]::view-transition-old(root),
+[data-i484-transition="base"]::view-transition-old(root) {
+  animation: none;
+}
+
+[data-i484-transition="pigment"]::view-transition-new(root) {
+  animation: i484-vt-circle calc(420ms * var(--i484-dur-scale)) var(--i484-ease)
+    both;
+}
+
+[data-i484-transition="base"]::view-transition-new(root) {
+  animation: i484-vt-wipe calc(320ms * var(--i484-dur-scale)) var(--i484-ease)
+    both;
 }
 
 @media (prefers-contrast: more) {
@@ -674,11 +764,64 @@
     }
   }
 
-  .i484-print-hide {
+  .i484-print-hide,
+  .i484-screen-only,
+  .art-grain {
     display: none !important;
   }
 
   .i484-print-avoid-break {
     break-inside: avoid;
+  }
+
+  [data-i484-print="paper-safe"] {
+    --i484-base-bg: #ffffff;
+    --i484-base-surface: #ffffff;
+    --i484-base-border: #d4d4d0;
+    --i484-base-border-strong: #121212;
+    --i484-base-muted: #4a4a48;
+    --i484-base-ink: #121212;
+    --i484-stock-ink-base: #121212;
+    --i484-stock-muted-base: #4a4a48;
+    color-scheme: light;
+  }
+}
+
+/* ============================================================================
+ * Progressive OKLCH Relative Color & Display-P3 Gamut Enhancement
+ * ============================================================================ */
+
+@supports (color: oklch(from red l c h)) {
+  :root,
+  [data-i484-theme],
+  [data-i484-accent],
+  [data-i484-tint] {
+    --i484-accent-ui: oklch(from var(--i484-accent) min(l, 0.56) c h);
+    --i484-accent-companion: oklch(
+      from var(--i484-accent) l calc(c * 0.88) calc(h + 22)
+    );
+  }
+
+  [data-i484-theme="dark"],
+  [data-i484-theme="dark"] [data-i484-accent] {
+    --i484-accent-ui: oklch(
+      from var(--i484-accent) clamp(0.7, calc(l + 0.18), 0.86)
+        clamp(0.05, calc(c * 1.15), 0.2) h
+    );
+  }
+
+  [data-i484-theme="dark"][data-i484-accent="kihada"],
+  [data-i484-theme="dark"] [data-i484-accent="kihada"] {
+    --i484-stock-tint-source: oklch(
+      from var(--i484-accent) l calc(c * 0.72) calc(h - 18)
+    );
+  }
+
+  @media (color-gamut: p3) {
+    [data-i484-accent] {
+      --i484-accent-p3: oklch(
+        from var(--i484-accent) l min(calc(c * 1.08), 0.22) h
+      );
+    }
   }
 }
