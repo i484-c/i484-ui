@@ -27,7 +27,8 @@
     "./bridges/slides.css": "./dist/bridges/slides.css"
   },
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "src/index.ts"
   ],
   "files": [
     "dist"
