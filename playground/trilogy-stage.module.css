@@ -333,15 +333,71 @@
   font-variant-numeric: tabular-nums;
 }
 
+.slideStepBtn {
+  min-width: 32px;
+  min-height: 28px;
+}
+
+.laserControl {
+  display: inline-flex;
+}
+
+@media (hover: none) {
+  .laserControl {
+    display: none;
+  }
+}
+
 /* ============================================================================
  * D1. Split Curtain Compare
  * ============================================================================ */
+
+.curtainControls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.curtainSwatchGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+}
+
+.curtainSwatchBtn {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 26px;
+  padding: 0 4px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--i484-ink);
+  white-space: nowrap;
+  cursor: pointer;
+  background-color: var(--i484-surface);
+  border: 1px solid var(--i484-border);
+  border-radius: var(--i484-radius-inner);
+  transition:
+    border-color var(--i484-dur-fast) ease,
+    background-color var(--i484-dur-fast) ease;
+}
+
+.curtainSwatchBtnActive {
+  color: var(--i484-accent-deep);
+  background-color: var(--i484-accent-soft);
+  border-color: var(--i484-accent);
+}
 
 .curtainStage {
   position: relative;
   width: 100%;
   overflow: hidden;
-  touch-action: pan-y;
+  touch-action: none;
   border: 1px solid var(--i484-stock-line);
   border-radius: var(--i484-radius-outer);
 }
@@ -380,8 +436,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   font-family: var(--i484-font-mono);
   font-size: 12px;
   font-weight: 700;
@@ -392,6 +448,12 @@
   transform: translate(-50%, -50%);
 }
 
+.curtainKnob::before {
+  position: absolute;
+  inset: -8px;
+  content: "";
+}
+
 .curtainRange {
   position: absolute;
   inset: 0;
@@ -399,16 +461,24 @@
   width: 100%;
   height: 100%;
   margin: 0;
+  touch-action: none;
   cursor: ew-resize;
   opacity: 0;
 }
 
-.curtainTagRow {
+.curtainCornerRow {
   display: flex;
   gap: 8px;
   align-items: center;
-  justify-content: space-between;
   margin-bottom: 10px;
+}
+
+.curtainCornerLeft {
+  justify-content: flex-start;
+}
+
+.curtainCornerRight {
+  justify-content: flex-end;
 }
 
 /* ============================================================================
@@ -487,8 +557,17 @@
 
   .slideNavBtn {
     flex-shrink: 0;
-    height: 30px;
+    height: 34px;
     padding: 0 10px;
+  }
+
+  .slideStepBtn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .curtainSwatchGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .curtainLayer,
@@ -497,7 +576,7 @@
   }
 
   .curtainKnob {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
   }
 }

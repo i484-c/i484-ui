@@ -307,6 +307,51 @@
   }
 }
 
+@media (max-width: 600px) {
+  .cardBand {
+    grid-template-columns: 32px 1fr;
+  }
+
+  .cardBandMeta {
+    gap: 4px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .cardBandSub {
+    font-size: 10px;
+  }
+
+  .cardSpecFooter {
+    grid-template-columns: 1fr 36px;
+  }
+
+  .cardSpecMeta {
+    padding: 0 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+
+  .cardSpecAction {
+    width: 36px;
+    min-width: 36px;
+  }
+
+  .cardSpecActionBase,
+  .cardSpecActionWipe {
+    padding: 0;
+    font-size: 0;
+  }
+
+  .cardSpecActionBase::after,
+  .cardSpecActionWipe::after {
+    font-size: 13px;
+    content: "→";
+  }
+}
+
 .cardDeck {
   display: grid;
   grid-template-columns: repeat(

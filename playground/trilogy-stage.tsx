@@ -338,30 +338,69 @@ export function PersistentSlideStage({
     };
   }, [laserOn]);
 
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el) {
+      return;
+    }
+    let startX = 0;
+    let startY = 0;
+    function onTouchStart(e: TouchEvent) {
+      const [touch] = e.touches;
+      if (!touch) {
+        return;
+      }
+      startX = touch.clientX;
+      startY = touch.clientY;
+    }
+    function onTouchEnd(e: TouchEvent) {
+      const [touch] = e.changedTouches;
+      if (!touch) {
+        return;
+      }
+      const dx = touch.clientX - startX;
+      const dy = touch.clientY - startY;
+      if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy)) {
+        const delta = dx < 0 ? 1 : -1;
+        setSlideIndex(
+          (prev) => (prev + delta + SLIDE_TABS.length) % SLIDE_TABS.length
+        );
+      }
+    }
+    el.addEventListener("touchstart", onTouchStart, { passive: true });
+    el.addEventListener("touchend", onTouchEnd, { passive: true });
+    return () => {
+      el.removeEventListener("touchstart", onTouchStart);
+      el.removeEventListener("touchend", onTouchEnd);
+    };
+  }, []);
+
   return (
     <div className={styles.stageSection}>
       <div className={styles.stageToolbar}>
         <div>
           <h3 className={appStyles.sectionTitle}>
-            常設ステージ：i484-slides × i484-svg-art 連携（全 5 枚）
+            02. 常設ステージ：i484-slides × i484-svg-art 連携（全 5 枚）
           </h3>
           <span className={appStyles.sectionNote}>
-            カード選択で SVG が即座に差し替わり、ThemeBar
-            でスライド全体が同時変身します
+            カード選択で SVG が即座に差し替わり、左右スワイプやボタンで 5
+            枚を巡回できます
           </span>
         </div>
         <div className={appStyles.flexRow}>
-          <Button
-            onClick={() => {
-              setLaserOn((prev) => !prev);
-              setLaserPos(null);
-            }}
-            size="sm"
-            variant={laserOn ? "primary" : "secondary"}
-          >
-            <RiFocus3Line aria-hidden="true" size={14} />
-            レーザー: {laserOn ? "ON" : "OFF"}
-          </Button>
+          <span className={styles.laserControl}>
+            <Button
+              onClick={() => {
+                setLaserOn((prev) => !prev);
+                setLaserPos(null);
+              }}
+              size="sm"
+              variant={laserOn ? "primary" : "secondary"}
+            >
+              <RiFocus3Line aria-hidden="true" size={14} />
+              レーザー: {laserOn ? "ON" : "OFF"}
+            </Button>
+          </span>
           <Button
             onClick={() => onPrintSimChange(!printSim)}
             size="sm"
@@ -425,19 +464,21 @@ export function PersistentSlideStage({
             </span>
             <Button
               aria-label="前のスライド"
+              className={styles.slideStepBtn}
               onClick={() => stepSlide(-1)}
               size="sm"
               variant="secondary"
             >
-              <RiArrowLeftSLine aria-hidden="true" size={14} />
+              <RiArrowLeftSLine aria-hidden="true" size={16} />
             </Button>
             <Button
               aria-label="次のスライド"
+              className={styles.slideStepBtn}
               onClick={() => stepSlide(1)}
               size="sm"
               variant="secondary"
             >
-              <RiArrowRightSLine aria-hidden="true" size={14} />
+              <RiArrowRightSLine aria-hidden="true" size={16} />
             </Button>
           </div>
         </div>
@@ -465,8 +506,10 @@ function CurtainCardSurface({
   themeId,
   accentId,
   artMood,
+  align,
 }: {
   accentId: string;
+  align: "left" | "right";
   artMood: I484ArtMood;
   artwork: SlideArtworkInput;
   label: string;
@@ -474,15 +517,17 @@ function CurtainCardSurface({
 }) {
   return (
     <div>
-      <div className={styles.curtainTagRow}>
+      <div
+        className={`${styles.curtainCornerRow} ${align === "right" ? styles.curtainCornerRight : styles.curtainCornerLeft}`}
+      >
         <Stamp code={themeId.toUpperCase()} label={label} tone="accent" />
         <Badge tone="soft">{accentId}</Badge>
       </div>
       <Card variant="package">
         <CardBand
-          index={artwork.code}
-          label={`${label} — ${artwork.title}`}
-          meta={themeId}
+          index={align === "left" ? "L" : "R"}
+          label={align === "left" ? artwork.title : ""}
+          meta={align === "right" ? artwork.title : ""}
         />
         <div className="i484-art-slot" style={{ width: "100%" }}>
           <ArtFrame bleed focus={artwork.focus} mat="none" ratio="16/10">
@@ -512,35 +557,39 @@ export function SplitCurtainCompare({
   return (
     <Card variant="package">
       <CardBand
-        index="G1"
+        index="03"
         label="テーマ比較カーテン（Split Curtain Compare）"
         meta={`${splitPct}%`}
       />
       <CardBody>
-        <div className={styles.stageToolbar}>
-          <span className={appStyles.sectionNote}>
-            左右ドラッグで現在テーマ（左）と比較テーマ（右）をリアルタイム比較
-          </span>
-          <div className={appStyles.flexRow}>
-            {I484_THEMES.map((t) => (
-              <Button
-                key={t.id}
-                onClick={() => setCompareTheme(t.id)}
-                size="sm"
-                variant={
-                  resolvedCompareTheme === t.id ? "primary" : "secondary"
-                }
-              >
-                右:{t.name}
-              </Button>
-            ))}
+        <div className={styles.curtainControls}>
+          <div className={styles.stageToolbar}>
+            <span className={appStyles.sectionNote}>
+              左右ドラッグで左（現在）と右（比較）をリアルタイム比較
+            </span>
+            <div className={appStyles.flexRow}>
+              {I484_THEMES.map((t) => (
+                <Button
+                  key={t.id}
+                  onClick={() => setCompareTheme(t.id)}
+                  size="sm"
+                  variant={
+                    resolvedCompareTheme === t.id ? "primary" : "secondary"
+                  }
+                >
+                  右:{t.name}
+                </Button>
+              ))}
+            </div>
+          </div>
+          <div className={styles.curtainSwatchGrid}>
             {COMPARE_ACCENT_OPTIONS.map((id) => {
               const def = I484_PALETTE.find((p) => p.id === id);
               return (
                 <button
                   aria-label={`比較和顔料: ${def?.name ?? id}`}
                   aria-pressed={compareAccent === id}
-                  className={`${appStyles.swatchBtn} ${compareAccent === id ? appStyles.swatchBtnActive : ""}`}
+                  className={`${styles.curtainSwatchBtn} ${compareAccent === id ? styles.curtainSwatchBtnActive : ""}`}
                   key={id}
                   onClick={() => setCompareAccent(id)}
                   type="button"
@@ -567,6 +616,7 @@ export function SplitCurtainCompare({
           >
             <CurtainCardSurface
               accentId={accent}
+              align="left"
               artMood={artMood}
               artwork={artwork}
               label={`現在: ${theme}`}
@@ -585,6 +635,7 @@ export function SplitCurtainCompare({
           >
             <CurtainCardSurface
               accentId={compareAccent}
+              align="right"
               artMood={artMood}
               artwork={artwork}
               label={`比較: ${resolvedCompareTheme}`}
@@ -672,7 +723,7 @@ export function AmbientTimeWidget({ artwork }: { artwork: SlideArtworkInput }) {
   return (
     <Card variant="package">
       <CardBand
-        index="G3"
+        index="04"
         label="時間帯スライダー（Ambient Time: 06:00 → 23:00）"
         meta={period.label}
       />

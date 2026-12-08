@@ -62,11 +62,13 @@ export interface ArtDeckItem {
   category: "建築" | "風景" | "幾何学";
   code: string;
   desc: string;
+  fileName: string;
   focus: ArtFrameFocus;
   id: string;
   ratio: ArtFrameRatio;
   svg: string;
   title: string;
+  variationOffset?: number;
 }
 
 export const ART_DECK_SEED: ArtDeckItem[] = [
@@ -77,8 +79,9 @@ export const ART_DECK_SEED: ArtDeckItem[] = [
     accent: "shu",
     focus: "center",
     ratio: "16/10",
-    title: "宮島・大鳥居（02-miyajima-torii）",
-    desc: "i484-svg-art 実作品。カードのローカル和顔料を .i484-art-slot 経由で 108 通り自動同期。",
+    title: "宮島・大鳥居",
+    fileName: "02-miyajima-torii.svg",
+    desc: "i484-svg-art 実作品。和顔料を .i484-art-slot 経由で 108 通り自動同期。",
     svg: miyajimaSvg,
   },
   {
@@ -88,8 +91,9 @@ export const ART_DECK_SEED: ArtDeckItem[] = [
     accent: "ai",
     focus: "top",
     ratio: "16/10",
-    title: "エッフェル塔（04-eiffel-tower）",
-    desc: "縦長シルエットを ArtFrame ratio='16/10' + focus='top' で隣接カードと完全に高さを揃えて切り出し。",
+    title: "エッフェル塔",
+    fileName: "04-eiffel-tower.svg",
+    desc: "縦長シルエットを ArtFrame ratio='16/10' + focus='top' で均一高さに収容。",
     svg: eiffelSvg,
   },
   {
@@ -99,8 +103,9 @@ export const ART_DECK_SEED: ArtDeckItem[] = [
     accent: "fukamidori",
     focus: "center",
     ratio: "16/10",
-    title: "マッターホルン湖（03-matterhorn-lake）",
-    desc: "水面反射と山脈の 2 トーン陰影。暗背景でも --art-5 / --art-shade-ink の明度逆転なし。",
+    title: "マッターホルン湖",
+    fileName: "03-matterhorn-lake.svg",
+    desc: "水面反射と山脈の 2 トーン陰影。暗背景でも明度逆転なし。",
     svg: matterhornSvg,
   },
   {
@@ -110,7 +115,8 @@ export const ART_DECK_SEED: ArtDeckItem[] = [
     accent: "seiji",
     focus: "bottom",
     ratio: "16/10",
-    title: "モン・サン＝ミッシェル（06-mont-saint-michel）",
+    title: "モン・サン＝ミッシェル",
+    fileName: "06-mont-saint-michel.svg",
     desc: "海面と尖塔のシルエットを 3 土台×12 顔料×3 濃度でリアルタイム変身。",
     svg: msmSvg,
   },
@@ -121,9 +127,11 @@ export const ART_DECK_SEED: ArtDeckItem[] = [
     accent: "oudo",
     focus: "center",
     ratio: "16/10",
-    title: "宮島・黄土バリエーション（ID 名前空間検証）",
-    desc: "同一 SVG を複数カードに並べても useId() 自動名前空間化で clipPath/ID 衝突ゼロ。",
+    title: "宮島・隣接色バリエーション",
+    fileName: "02-miyajima-torii.svg（ID 名前空間検証）",
+    desc: "同一 SVG でも useId() 名前空間化＋隣接色相＆deep でニュアンス差別化。",
     svg: miyajimaSvg,
+    variationOffset: 1,
   },
   {
     id: "art-matterhorn-enji",
@@ -132,9 +140,11 @@ export const ART_DECK_SEED: ArtDeckItem[] = [
     accent: "enji",
     focus: "center",
     ratio: "16/10",
-    title: "マッターホルン・臙脂バリエーション",
-    desc: "同じ SVG テンプレートがローカル [data-i484-accent] だけで別作品の表情に変化。",
+    title: "マッターホルン・深色バリエーション",
+    fileName: "03-matterhorn-lake.svg（ID 名前空間検証）",
+    desc: "隣接色相＋deep 濃度を自動適用し、全体同期時でも奥行きある配色を確認。",
     svg: matterhornSvg,
+    variationOffset: 2,
   },
 ];
 
@@ -632,6 +642,48 @@ function resolveCompanionAccent(
   return next?.id;
 }
 
+function resolveDeckCardTone(
+  item: ArtDeckItem,
+  idx: number,
+  siteWideSync: boolean,
+  companionMix: boolean,
+  accent: string,
+  activeAccentLabel: string
+): {
+  cardAccent: I484AccentId | undefined;
+  cardTint: I484TintStrength | undefined;
+  footerMeta: string;
+} {
+  if (!siteWideSync) {
+    return {
+      cardAccent: item.accent,
+      cardTint: undefined,
+      footerMeta: item.accent,
+    };
+  }
+  if (item.variationOffset !== undefined) {
+    const comp = resolveCompanionAccent(accent, item.variationOffset);
+    return {
+      cardAccent: comp,
+      cardTint: "deep",
+      footerMeta: comp ? `${comp} · deep` : "deep",
+    };
+  }
+  if (companionMix && (idx === 1 || idx === 2)) {
+    const comp = resolveCompanionAccent(accent, idx);
+    return {
+      cardAccent: comp,
+      cardTint: undefined,
+      footerMeta: comp ?? activeAccentLabel,
+    };
+  }
+  return {
+    cardAccent: undefined,
+    cardTint: undefined,
+    footerMeta: activeAccentLabel,
+  };
+}
+
 function TrilogyArtDeckGrid({
   items,
   selectedArtId,
@@ -650,7 +702,7 @@ function TrilogyArtDeckGrid({
   items: ArtDeckItem[];
   onOpenDetail: (id: string) => void;
   onResetCategory: () => void;
-  selectedArtId: string;
+  selectedArtId: string | null;
   siteWideSync: boolean;
 }) {
   if (items.length === 0) {
@@ -673,17 +725,19 @@ function TrilogyArtDeckGrid({
     <CardDeck alignRows columns={3} keyboardNavigation>
       {items.map((item, idx) => {
         const isSelected = selectedArtId === item.id;
-        let cardAccent: I484AccentId | undefined;
-        if (!siteWideSync) {
-          cardAccent = item.accent;
-        } else if (companionMix && (idx === 1 || idx === 2)) {
-          cardAccent = resolveCompanionAccent(accent, idx);
-        }
-        const cardBandMeta = cardAccent ?? activeAccentLabel;
+        const { cardAccent, cardTint, footerMeta } = resolveDeckCardTone(
+          item,
+          idx,
+          siteWideSync,
+          companionMix,
+          accent,
+          activeAccentLabel
+        );
 
         return (
           <Card
             accent={cardAccent}
+            data-i484-tint={cardTint}
             interactive
             key={item.id}
             onClick={() => onOpenDetail(item.id)}
@@ -700,17 +754,11 @@ function TrilogyArtDeckGrid({
           >
             <CardBand
               index={String(idx + 1).padStart(2, "0")}
-              label={`${item.category} / ${item.code}`}
-              meta={cardBandMeta}
+              label={item.category}
+              meta={item.code}
             />
             <div className={`i484-art-slot ${styles.artSlotFrame}`}>
-              <ArtFrame
-                caption={item.title}
-                focus={item.focus}
-                mat="none"
-                plateCode={item.code}
-                ratio="16/10"
-              >
+              <ArtFrame bleed focus={item.focus} mat="none" ratio="16/10">
                 <I484Art
                   aspectRatio="16 / 10"
                   mood={artMood}
@@ -724,8 +772,8 @@ function TrilogyArtDeckGrid({
               <p className={styles.deckDesc}>{item.desc}</p>
             </CardBody>
             <CardSpecFooter
-              action={isSelected ? "スライド連携中 ↗" : "詳細・スライド反映 →"}
-              meta={item.code}
+              action={isSelected ? "連携中 →" : "詳細 →"}
+              meta={footerMeta}
             />
           </Card>
         );
@@ -797,7 +845,7 @@ function TrilogyDetailSheet({
             data-i484-accent={sheetAccent}
           >
             <ArtFrame
-              caption={item.title}
+              caption={`${item.title}（${item.fileName}）`}
               focus={item.focus}
               mat="thin"
               plateCode={item.code}
@@ -820,12 +868,48 @@ function TrilogyDetailSheet({
 
 export interface TrilogyShowcaseProps {
   onPrintSimChange?: (next: boolean) => void;
-  onSelectedArtIdChange?: (id: string) => void;
-  onShuffleVibe?: () => void;
+  onSelectedArtIdChange?: (id: string | null) => void;
   onSiteWideSyncChange?: (next: boolean) => void;
   printSim?: boolean;
-  selectedArtId?: string;
+  selectedArtId?: string | null;
   siteWideSync?: boolean;
+}
+
+function findArtById(
+  items: ArtDeckItem[],
+  id: string
+): ArtDeckItem | undefined {
+  return items.find((item) => item.id === id) ?? items[0];
+}
+
+function filterArtByCategory(
+  items: ArtDeckItem[],
+  category: string
+): ArtDeckItem[] {
+  if (category === "すべて") {
+    return items;
+  }
+  if (category === "空状態") {
+    return [];
+  }
+  return items.filter((item) => item.category === category);
+}
+
+function resolveShowcaseArtworks(
+  items: ArtDeckItem[],
+  selectedArtId: string | null
+) {
+  const selected = selectedArtId
+    ? findArtById(items, selectedArtId)
+    : undefined;
+  const heroArt = selected ?? findArtById(items, "art-miyajima");
+  return {
+    heroArt,
+    slideArt: selected ?? findArtById(items, "art-eiffel"),
+    curtainArt: selected ?? findArtById(items, "art-msm"),
+    ambientArt: selected ?? findArtById(items, "art-matterhorn"),
+    detailArt: selected ?? heroArt,
+  };
 }
 
 export function TrilogyShowcaseSection({
@@ -835,13 +919,12 @@ export function TrilogyShowcaseSection({
   onSelectedArtIdChange,
   printSim: controlledPrintSim,
   onPrintSimChange,
-  onShuffleVibe,
 }: TrilogyShowcaseProps = {}) {
   const { accent, theme, tint } = useI484Theme();
   const [artCategory, setArtCategory] = useState<string>("すべて");
   const [artMood, setArtMood] = useState<I484ArtMood>("day");
   const [artItems, setArtItems] = useState<ArtDeckItem[]>(ART_DECK_SEED);
-  const [internalArtId, setInternalArtId] = useState<string>("art-miyajima");
+  const [internalArtId, setInternalArtId] = useState<string | null>(null);
   const [internalSync, setInternalSync] = useState<boolean>(true);
   const [companionMix, setCompanionMix] = useState<boolean>(false);
   const [internalPrintSim, setInternalPrintSim] = useState<boolean>(false);
@@ -850,33 +933,24 @@ export function TrilogyShowcaseSection({
 
   const siteWideSync = controlledSync ?? internalSync;
   const setSiteWideSync = onSiteWideSyncChange ?? setInternalSync;
-  const selectedArtId = controlledArtId ?? internalArtId;
+  const selectedArtId =
+    controlledArtId === undefined ? internalArtId : controlledArtId;
   const setSelectedArtId = onSelectedArtIdChange ?? setInternalArtId;
   const printSim = controlledPrintSim ?? internalPrintSim;
   const setPrintSim = onPrintSimChange ?? setInternalPrintSim;
 
   const activeAccentHex = resolveActiveHex(accent);
   const activeAccentLabel = isI484AccentId(accent)
-    ? (I484_PALETTE.find((p) => p.id === accent)?.id ?? accent)
+    ? accent
     : activeAccentHex.toUpperCase();
 
-  let filteredArtItems: ArtDeckItem[];
-  if (artCategory === "すべて") {
-    filteredArtItems = artItems;
-  } else if (artCategory === "空状態") {
-    filteredArtItems = [];
-  } else {
-    filteredArtItems = artItems.filter((item) => item.category === artCategory);
-  }
-
+  const filteredArtItems = filterArtByCategory(artItems, artCategory);
   const activeArtIdx = Math.max(
     0,
     filteredArtItems.findIndex((item) => item.id === selectedArtId)
   );
-  const activeArtItem =
-    filteredArtItems[activeArtIdx] ??
-    artItems.find((item) => item.id === selectedArtId) ??
-    artItems[0];
+  const { ambientArt, curtainArt, detailArt, heroArt, slideArt } =
+    resolveShowcaseArtworks(artItems, selectedArtId);
 
   function openArtDetail(id: string) {
     setSelectedArtId(id);
@@ -913,16 +987,11 @@ export function TrilogyShowcaseSection({
     <section className={styles.section}>
       <div className={styles.sectionHead}>
         <h2 className={styles.sectionTitle}>
-          09. 3部作ライブショーケース（i484-ui × i484-svg-art × i484-slides）
+          01. 3部作ライブショーケース（i484-ui × i484-svg-art × i484-slides）
         </h2>
         <div className={styles.flexRow}>
-          {onShuffleVibe ? (
-            <Button onClick={onShuffleVibe} size="sm" variant="primary">
-              <RiShuffleLine aria-hidden="true" size={14} />
-              Shuffle Vibe (R)
-            </Button>
-          ) : null}
           <Button onClick={shuffleArtItems} size="sm" variant="secondary">
+            <RiShuffleLine aria-hidden="true" size={14} />
             並び替え（すーっ）
           </Button>
           <Button
@@ -963,8 +1032,8 @@ export function TrilogyShowcaseSection({
             <div className={styles.flexRow}>
               <Button
                 onClick={() => {
-                  if (activeArtItem) {
-                    openArtDetail(activeArtItem.id);
+                  if (heroArt) {
+                    openArtDetail(heroArt.id);
                   }
                 }}
                 size="sm"
@@ -989,7 +1058,7 @@ export function TrilogyShowcaseSection({
           >
             <ArtFrame
               caption={`ACTIVE BRIDGE: ${theme} × ${tint} × ${activeAccentHex.toUpperCase()}`}
-              focus={activeArtItem?.focus ?? "center"}
+              focus={heroArt?.focus ?? "center"}
               mat="gallery"
               plateCode="TRI-00"
               ratio="16/10"
@@ -998,7 +1067,7 @@ export function TrilogyShowcaseSection({
                 aspectRatio="16 / 10"
                 mood={artMood}
                 reveal
-                svg={activeArtItem?.svg ?? miyajimaSvg}
+                svg={heroArt?.svg ?? miyajimaSvg}
               />
             </ArtFrame>
           </div>
@@ -1006,6 +1075,11 @@ export function TrilogyShowcaseSection({
         ratio="5-7"
         ruled
       />
+
+      <p className={styles.guideStrip}>
+        ① 上バーで色・土台を変更 → ② カードで作品を切替 → ③
+        スライド・比較・時間帯で挙動を確認
+      </p>
 
       {/* B. Site-Wide Sync vs Multi-Pigment Deck Toolbar */}
       <div className={styles.sectionHead}>
@@ -1053,21 +1127,21 @@ export function TrilogyShowcaseSection({
         siteWideSync={siteWideSync}
       />
 
-      {/* C. Persistent 5-Slide Interactive Stage */}
-      {activeArtItem ? (
+      {/* 02. Persistent 5-Slide Interactive Stage */}
+      {slideArt ? (
         <PersistentSlideStage
           artMood={artMood}
-          artwork={activeArtItem}
+          artwork={slideArt}
           onPrintSimChange={setPrintSim}
           printSim={printSim}
         />
       ) : null}
 
-      {/* D1 & D3. Split Curtain Compare + Ambient Time Slider */}
-      {activeArtItem ? (
+      {/* 03 & 04. Split Curtain Compare + Ambient Time Slider */}
+      {curtainArt && ambientArt ? (
         <div className={styles.twoCol}>
-          <SplitCurtainCompare artMood={artMood} artwork={activeArtItem} />
-          <AmbientTimeWidget artwork={activeArtItem} />
+          <SplitCurtainCompare artMood={artMood} artwork={curtainArt} />
+          <AmbientTimeWidget artwork={ambientArt} />
         </div>
       ) : null}
 
@@ -1075,7 +1149,7 @@ export function TrilogyShowcaseSection({
         artMood={artMood}
         cameraIndex={cameraIndex}
         index={activeArtIdx}
-        item={activeArtItem}
+        item={detailArt}
         onCameraIndexChange={setCameraIndex}
         onOpenChange={setDetailOpen}
         onStep={stepArtDetail}

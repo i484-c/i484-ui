@@ -460,17 +460,19 @@ function PlaygroundHeader({
                   {themeName} × {accentLabel}（{accentHex}）× 角丸 2px
                 </span>
                 <div className={styles.flexRow}>
-                  <Button
-                    aria-label="コマンドパレットを開く"
-                    onClick={() => {
-                      setMobileOpen(false);
-                      onOpenCmd();
-                    }}
-                    size="sm"
-                    variant="secondary"
-                  >
-                    <Kbd>⌘K</Kbd>
-                  </Button>
+                  <span className={styles.touchHide}>
+                    <Button
+                      aria-label="コマンドパレットを開く"
+                      onClick={() => {
+                        setMobileOpen(false);
+                        onOpenCmd();
+                      }}
+                      size="sm"
+                      variant="secondary"
+                    >
+                      <Kbd>⌘K</Kbd>
+                    </Button>
+                  </span>
                   <Button
                     onClick={() => {
                       setMobileOpen(false);
@@ -499,9 +501,11 @@ function PlaygroundHeader({
             variant="secondary"
           >
             <RiShuffleLine aria-hidden="true" size={14} />
-            <Kbd>R</Kbd>
+            <span className={styles.touchHide}>
+              <Kbd>R</Kbd>
+            </span>
           </Button>
-          <span className={styles.desktopOnlyAction}>
+          <span className={`${styles.desktopOnlyAction} ${styles.touchHide}`}>
             <Button
               aria-label="コマンドパレットを開く"
               onClick={onOpenCmd}
@@ -669,7 +673,7 @@ function PlaygroundContent() {
   const [accent, setAccent] = useState<I484AccentValue>(initialQuery.accent);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [selectedCard, setSelectedCard] = useState<string>("03");
-  const [selectedArtId, setSelectedArtId] = useState<string>("art-miyajima");
+  const [selectedArtId, setSelectedArtId] = useState<string | null>(null);
   const [siteWideSync, setSiteWideSync] = useState<boolean>(true);
   const [printSim, setPrintSim] = useState<boolean>(false);
   const [paperSafeSim, setPaperSafeSim] = useState<boolean>(true);
@@ -823,7 +827,6 @@ function PlaygroundContent() {
           <TrilogyShowcaseSection
             onPrintSimChange={setPrintSim}
             onSelectedArtIdChange={setSelectedArtId}
-            onShuffleVibe={() => triggerShuffleVibe()}
             onSiteWideSyncChange={setSiteWideSync}
             printSim={printSim}
             selectedArtId={selectedArtId}

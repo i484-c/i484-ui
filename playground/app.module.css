@@ -510,6 +510,27 @@
   width: 100%;
 }
 
+.guideStrip {
+  padding: 8px 12px;
+  margin: 0;
+  font-size: var(--i484-text-xs);
+  line-height: 1.5;
+  color: var(--i484-stock-muted);
+  background-color: var(--i484-foot-bg);
+  border: 1px solid var(--i484-stock-line-sub);
+  border-radius: var(--i484-radius-inner);
+}
+
+.touchHide {
+  display: inline-flex;
+}
+
+@media (hover: none) {
+  .touchHide {
+    display: none;
+  }
+}
+
 @media (max-width: 820px) {
   .header {
     position: sticky;
@@ -619,12 +640,11 @@
 
 @media (max-width: 600px) {
   .deckTitle {
-    font-size: 12.5px;
+    font-size: 12px;
     line-height: 1.35;
   }
 
   .deckDesc {
-    font-size: 11px;
-    line-height: 1.45;
+    display: none;
   }
 }
