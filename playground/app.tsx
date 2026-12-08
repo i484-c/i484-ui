@@ -1,5 +1,6 @@
 import {
   RiAddLine,
+  RiArrowDownSLine,
   RiCodeSSlashLine,
   RiEqualizerLine,
   RiMoreLine,
@@ -404,16 +405,24 @@ function pickRandomItem<T>(list: readonly T[]): T | undefined {
 function PlaygroundHeader({
   themeName,
   accentLabel,
+  accentHex,
+  activeTab,
+  onSelectTab,
   onOpenCmd,
   onOpenExport,
   onShuffleVibe,
 }: {
+  accentHex: string;
   accentLabel: string;
+  activeTab: PlaygroundTab;
   onOpenCmd: () => void;
   onOpenExport: () => void;
+  onSelectTab: (tab: PlaygroundTab) => void;
   onShuffleVibe: (origin?: { clientX: number; clientY: number }) => void;
   themeName: string;
 }) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   return (
     <header className={`${styles.header} i484-print-hide`}>
       <div className={styles.headerOneRow}>
@@ -426,11 +435,58 @@ function PlaygroundHeader({
           </span>
         </div>
 
-        <ThemeBar
-          allowCustomAccent
-          className={styles.headerThemeBar}
-          useViewTransition
-        />
+        <div
+          className={`${styles.mobileAccordionBody} ${mobileOpen ? styles.mobileAccordionBodyOpen : ""}`}
+        >
+          <div className={styles.mobileAccordionInner}>
+            <ThemeBar
+              allowCustomAccent
+              className={styles.headerThemeBar}
+              useViewTransition
+            />
+
+            <div className={styles.mobileNavSlot}>
+              <IndexRail
+                ariaLabel="Playground ビュー切替（モバイル）"
+                items={PLAYGROUND_TABS}
+                onChange={(next) => {
+                  onSelectTab(next as PlaygroundTab);
+                  setMobileOpen(false);
+                }}
+                value={activeTab}
+              />
+              <div className={styles.mobileSubActions}>
+                <span className={styles.brandSub}>
+                  {themeName} × {accentLabel}（{accentHex}）× 角丸 2px
+                </span>
+                <div className={styles.flexRow}>
+                  <Button
+                    aria-label="コマンドパレットを開く"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      onOpenCmd();
+                    }}
+                    size="sm"
+                    variant="secondary"
+                  >
+                    <Kbd>⌘K</Kbd>
+                  </Button>
+                  <Button
+                    onClick={() => {
+                      setMobileOpen(false);
+                      onOpenExport();
+                    }}
+                    size="sm"
+                    variant="secondary"
+                  >
+                    <RiCodeSSlashLine aria-hidden="true" size={14} />
+                    書き出し
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <div className={styles.headerActions}>
           <Button
@@ -445,17 +501,36 @@ function PlaygroundHeader({
             <RiShuffleLine aria-hidden="true" size={14} />
             <Kbd>R</Kbd>
           </Button>
+          <span className={styles.desktopOnlyAction}>
+            <Button
+              aria-label="コマンドパレットを開く"
+              onClick={onOpenCmd}
+              size="sm"
+              variant="secondary"
+            >
+              <Kbd>⌘K</Kbd>
+            </Button>
+          </span>
+          <span className={styles.desktopOnlyAction}>
+            <Button onClick={onOpenExport} size="sm" variant="secondary">
+              <RiCodeSSlashLine aria-hidden="true" size={14} />
+              書き出し
+            </Button>
+          </span>
           <Button
-            aria-label="コマンドパレットを開く"
-            onClick={onOpenCmd}
+            aria-expanded={mobileOpen}
+            aria-label="テーマ・メニューを開閉"
+            className={styles.mobileAccordionBtn}
+            onClick={() => setMobileOpen((prev) => !prev)}
             size="sm"
-            variant="secondary"
+            variant={mobileOpen ? "primary" : "secondary"}
           >
-            <Kbd>⌘K</Kbd>
-          </Button>
-          <Button onClick={onOpenExport} size="sm" variant="secondary">
-            <RiCodeSSlashLine aria-hidden="true" size={14} />
-            書き出し
+            <span>{mobileOpen ? "閉じる" : "テーマ・目次"}</span>
+            <RiArrowDownSLine
+              aria-hidden="true"
+              className={`${styles.mobileAccordionIcon} ${mobileOpen ? styles.mobileAccordionIconOpen : ""}`}
+              size={14}
+            />
           </Button>
         </div>
       </div>
@@ -720,15 +795,18 @@ function PlaygroundContent() {
       />
 
       <PlaygroundHeader
+        accentHex={activeAccentHex}
         accentLabel={activeAccentLabel}
+        activeTab={activeTab}
         onOpenCmd={() => setCmdOpen(true)}
         onOpenExport={() => setExportDrawerOpen(true)}
+        onSelectTab={setActiveTab}
         onShuffleVibe={triggerShuffleVibe}
         themeName={activeThemeDef?.name ?? "ライト"}
       />
 
       <main className={styles.main}>
-        <div className={`${styles.navBarRow} i484-print-hide`}>
+        <div className={`${styles.desktopNavRow} i484-print-hide`}>
           <IndexRail
             ariaLabel="Playground ビュー切替"
             items={PLAYGROUND_TABS}
