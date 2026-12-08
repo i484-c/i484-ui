@@ -1,0 +1,47 @@
+/* ============================================================================
+ * Playground Web Font: MOBO (モボ) — Subsetted WOFF2 (SIL OFL 1.1)
+ * Base: Source Han Sans (Copyright 2014 Adobe Systems Incorporated)
+ * Derivative: FLOP DESIGN (MOBO)
+ * ============================================================================ */
+
+@font-face {
+  font-family: "MOBO";
+  src:
+    local("MOBO-Regular"),
+    local("モボ-Regular"),
+    url("./fonts/MOBO-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MOBO";
+  src:
+    local("MOBO-SemiBold"),
+    local("モボ-SemiBold"),
+    url("./fonts/MOBO-SemiBold.woff2") format("woff2");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MOBO";
+  src:
+    local("MOBO-Bold"),
+    local("モボ-Bold"),
+    url("./fonts/MOBO-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root,
+[data-i484-theme],
+.i484-root {
+  --i484-font-sans:
+    "MOBO", "M PLUS Rounded 1c", "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+    sans-serif;
+  --i484-font-heading: var(--i484-font-sans);
+}
