@@ -1,0 +1,119 @@
+/* --- IndexRail (Pigment-Coded Navigation Rail with Glide Band + Pop Index) --- */
+
+.rail {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background-color: var(--i484-foot-bg);
+  background-clip: padding-box;
+  border: 0;
+  border-radius: var(--i484-radius-outer);
+}
+
+.rail::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  content: "";
+  border: 1px solid var(--i484-stock-line);
+  border-radius: inherit;
+}
+
+.railVertical {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.item {
+  position: relative;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  font-family: var(--i484-font-heading);
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-medium);
+  color: var(--i484-stock-muted);
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  transition: color var(--i484-dur-fast) var(--i484-ease);
+}
+
+.item:focus-visible {
+  z-index: 2;
+  outline: 2px solid var(--i484-accent);
+  outline-offset: -2px;
+}
+
+.railVertical .item {
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.railVertical .item + .item {
+  border-top: 1px solid var(--i484-stock-line-sub);
+}
+
+.rail:not(.railVertical) .item + .item {
+  border-left: 1px solid var(--i484-stock-line-sub);
+}
+
+.itemActive {
+  color: var(--i484-accent-ink);
+}
+
+.activeBand {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--i484-accent);
+}
+
+.itemCode {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 18px;
+  padding: 0 4px;
+  font-family: var(--i484-font-mono);
+  font-size: 10.5px;
+  font-weight: var(--i484-weight-bold);
+  font-feature-settings: "zero" 1;
+  font-variant-numeric: tabular-nums;
+  background-color: var(--i484-stock-bg);
+  border-radius: var(--i484-radius-inner);
+}
+
+.itemActive .itemCode {
+  color: var(--i484-accent-ink);
+  background-color: color-mix(
+    in oklch,
+    var(--i484-accent) 78%,
+    var(--i484-base-ink)
+  );
+}
+
+.itemLabel {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .item:hover:not(.itemActive) {
+    color: var(--i484-stock-ink);
+    background-color: var(--i484-foot-act-bg);
+  }
+}

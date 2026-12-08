@@ -5,7 +5,7 @@ import { RiArrowDownSLine } from "@remixicon/react";
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import { useId, useState } from "react";
-import { I484_SPRING } from "../tokens/motion.ts";
+import { I484_SPRING_GLIDE, I484_TRANSITION_FAST } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
 import styles from "./navigation.module.css";
 
@@ -64,7 +64,7 @@ export function Tabs({
                   aria-hidden="true"
                   className={styles.tabActiveBg}
                   layoutId={`i484-tab-bg-${layoutGroupId}`}
-                  transition={I484_SPRING}
+                  transition={I484_SPRING_GLIDE}
                 />
               ) : null}
               <span className={styles.tabLabel}>{item.label}</span>
@@ -78,7 +78,14 @@ export function Tabs({
           key={item.value}
           value={item.value}
         >
-          {item.content}
+          <motion.div
+            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, x: 8 }}
+            key={active}
+            transition={I484_TRANSITION_FAST}
+          >
+            {item.content}
+          </motion.div>
         </BaseTabs.Panel>
       ))}
     </BaseTabs.Root>

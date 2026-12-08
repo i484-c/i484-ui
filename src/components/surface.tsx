@@ -346,6 +346,8 @@ export function CardSkeleton({
 export interface EmptyStateProps {
   accent?: I484AccentId;
   action?: ReactNode;
+  /** Optional SVG art slot (e.g. <I484Art />) */
+  art?: ReactNode;
   bandLabel?: string;
   description?: string;
   title: string;
@@ -353,6 +355,7 @@ export interface EmptyStateProps {
 
 export function EmptyState({
   accent,
+  art,
   bandLabel = "EMPTY / 00",
   title,
   description,
@@ -365,6 +368,7 @@ export function EmptyState({
         <span className={styles.emptyBandLabel}>{bandLabel}</span>
       </div>
       <div className={styles.emptyBody}>
+        {art ? <div className={styles.emptyArt}>{art}</div> : null}
         <p className={styles.emptyTitle}>{title}</p>
         {description ? <p className={styles.emptyDesc}>{description}</p> : null}
         {action ? <div className={styles.emptyAction}>{action}</div> : null}

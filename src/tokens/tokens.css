@@ -232,6 +232,12 @@
   );
   --i484-scrollbar-thumb-hover: var(--i484-accent);
   --i484-scrollbar-track: transparent;
+
+  /* i484-svg-art Native Bridge (3 Base Themes × 12 Pigments × 3 Tint Modes) */
+  --art-bg: var(--i484-bg);
+  --art-light: var(--i484-surface);
+  --art-seed: var(--i484-accent);
+  --art-chroma-scale: 1;
 }
 
 /* ============================================================================
@@ -397,6 +403,7 @@
     var(--i484-accent) 68%,
     var(--i484-base-muted) 32%
   );
+  --art-seed: color-mix(in oklch, var(--i484-accent) 78%, var(--i484-base-ink));
 }
 
 /* Paper theme asymmetric boost for cool pigments (prevent warm paper from dulling blues/teals) */
@@ -432,6 +439,7 @@
   --i484-stock-line-pct: 18%;
   --i484-stock-line-sub-pct: 10%;
   --i484-stock-ink-mix: 8%;
+  --art-chroma-scale: 0.35;
 }
 
 [data-i484-tint="deep"] {
@@ -447,6 +455,7 @@
   --i484-stock-line-pct: 42%;
   --i484-stock-line-sub-pct: 22%;
   --i484-stock-ink-mix: 40%;
+  --art-chroma-scale: 1.25;
 }
 
 [data-i484-tint="minimal"] [data-i484-accent] {
@@ -457,6 +466,7 @@
   --i484-stock-line-pct: 18%;
   --i484-stock-line-sub-pct: 10%;
   --i484-stock-ink-mix: 8%;
+  --art-chroma-scale: 0.35;
 }
 
 [data-i484-tint="deep"] [data-i484-accent] {
@@ -467,6 +477,7 @@
   --i484-stock-line-pct: 42%;
   --i484-stock-line-sub-pct: 22%;
   --i484-stock-ink-mix: 40%;
+  --art-chroma-scale: 1.25;
 }
 
 [data-i484-theme="paper"][data-i484-tint="deep"] {
@@ -535,6 +546,17 @@
   background-color: var(--i484-bg);
 }
 
+/* Smooth Glide (すーっ) opt-in theme/color surface transition */
+.i484-theme-transition,
+.i484-theme-transition * {
+  transition:
+    background-color var(--i484-dur-base) var(--i484-ease),
+    color var(--i484-dur-base) var(--i484-ease),
+    border-color var(--i484-dur-base) var(--i484-ease),
+    fill var(--i484-dur-base) var(--i484-ease),
+    stroke var(--i484-dur-base) var(--i484-ease);
+}
+
 @media (prefers-contrast: more) {
   :root,
   [data-i484-theme],
@@ -576,6 +598,24 @@
   }
 }
 
+[data-i484-reduced-motion="true"] {
+  --i484-dur-fast: 0ms;
+  --i484-dur-base: 0ms;
+  --i484-dur-panel: 0ms;
+  --i484-dur-pop: 0ms;
+  --i484-dur-pop-modal: 0ms;
+  --i484-dur-exit: 0ms;
+  --i484-dur-fade: 0ms;
+  --i484-press-y: 0px;
+}
+
+[data-i484-reduced-motion="true"] *,
+[data-i484-reduced-motion="true"] *::before,
+[data-i484-reduced-motion="true"] *::after {
+  transition-duration: 0ms !important;
+  animation-duration: 0ms !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root,
   [data-i484-theme] {
@@ -587,5 +627,58 @@
     --i484-dur-exit: 0ms;
     --i484-dur-fade: 0ms;
     --i484-press-y: 0px;
+  }
+}
+
+/* ============================================================================
+ * Print-Ready Foundation (@media print)
+ * ============================================================================ */
+
+@media print {
+  :root,
+  [data-i484-theme],
+  .i484-root {
+    --i484-overlay-shadow: none;
+    --i484-dur-fast: 0ms;
+    --i484-dur-base: 0ms;
+    --i484-dur-panel: 0ms;
+    --i484-dur-pop: 0ms;
+    --i484-dur-pop-modal: 0ms;
+    --i484-dur-exit: 0ms;
+    --i484-dur-fade: 0ms;
+    --i484-press-y: 0px;
+    -webkit-print-color-adjust: exact;
+  }
+
+  @supports (print-color-adjust: exact) {
+    :root,
+    [data-i484-theme],
+    .i484-root {
+      print-color-adjust: exact;
+    }
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  @supports (scrollbar-width: none) {
+    *,
+    *::before,
+    *::after {
+      scrollbar-width: none !important;
+    }
+  }
+
+  .i484-print-hide {
+    display: none !important;
+  }
+
+  .i484-print-avoid-break {
+    break-inside: avoid;
   }
 }

@@ -1,0 +1,44 @@
+/* --- I484Art (Theme-Reactive Inline SVG Art Container — Zero Hover Zoom) --- */
+
+.artFrame {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--art-bg, var(--i484-bg));
+  border-radius: var(--i484-radius-inner);
+}
+
+.artFrame svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition:
+    fill var(--i484-dur-base) var(--i484-ease),
+    stroke var(--i484-dur-base) var(--i484-ease);
+}
+
+.fitCover svg {
+  object-fit: cover;
+}
+
+.fitContain svg {
+  object-fit: contain;
+}
+
+/* Night-only SVG layer pop-in */
+.artFrame :global(.art-mood-night-only) {
+  opacity: 0;
+  transform: scale(0.92);
+  transform-origin: center;
+  transform-box: fill-box;
+  transition:
+    opacity var(--i484-dur-pop) var(--i484-ease-pop),
+    transform var(--i484-dur-pop) var(--i484-ease-pop);
+}
+
+.artFrame[data-art-mood="night"] :global(.art-mood-night-only),
+[data-i484-theme="dark"] .artFrame :global(.art-mood-night-only) {
+  opacity: 1;
+  transform: scale(1);
+}

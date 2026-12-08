@@ -1,0 +1,225 @@
+/* --- PigmentPicker & ThemeBar (P3 Official Theme Controls with Glide -> Pop 2-Beat Motion) --- */
+
+.pigmentPicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.pigmentPickerGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 26px);
+  gap: 6px;
+  width: fit-content;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.pigmentChip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  cursor: pointer;
+  background-color: var(--chip-hex);
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  border-radius: var(--i484-radius-inner);
+  transition: transform var(--i484-dur-fast) var(--i484-ease);
+}
+
+.pigmentChip:active {
+  transform: translateY(var(--i484-press-y));
+}
+
+.pigmentChip:focus-visible {
+  outline: 2px solid var(--i484-accent);
+  outline-offset: 2px;
+}
+
+.pigmentRing {
+  position: absolute;
+  inset: -3px;
+  pointer-events: none;
+  border: 2px solid var(--i484-ink);
+  border-radius: var(--i484-radius-outer);
+}
+
+.pigmentCheck {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  color: var(--chip-ink);
+  pointer-events: none;
+}
+
+.customChip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: var(--i484-surface);
+  border: 1px dashed var(--i484-stock-line-strong);
+  border-radius: var(--i484-radius-inner);
+}
+
+.customInput {
+  position: absolute;
+  inset: -4px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  opacity: 0;
+}
+
+.customDot {
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: var(--i484-radius-inner);
+}
+
+/* --- ThemeBar --- */
+.themeBar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  padding: 10px 14px;
+  background-color: var(--i484-stock-bg);
+  background-clip: padding-box;
+  border: 0;
+  border-radius: var(--i484-radius-outer);
+}
+
+.themeBar::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  content: "";
+  border: 1px solid var(--i484-stock-line);
+  border-radius: inherit;
+}
+
+.barGroup {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.barLabel {
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-stock-muted);
+  white-space: nowrap;
+}
+
+.barDivider {
+  width: 1px;
+  height: 20px;
+  background-color: var(--i484-stock-line-sub);
+}
+
+.segmentRail {
+  position: relative;
+  display: inline-flex;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--i484-foot-bg);
+  background-clip: padding-box;
+  border: 0;
+  border-radius: var(--i484-radius-outer);
+}
+
+.segmentRail::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  content: "";
+  border: 1px solid var(--i484-stock-line);
+  border-radius: inherit;
+}
+
+.segmentBtn {
+  position: relative;
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-medium);
+  color: var(--i484-stock-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  transition: color var(--i484-dur-fast) var(--i484-ease);
+}
+
+.segmentBtn + .segmentBtn {
+  border-left: 1px solid var(--i484-stock-line-sub);
+}
+
+.segmentBtn:focus-visible {
+  z-index: 2;
+  outline: 2px solid var(--i484-accent);
+  outline-offset: -2px;
+}
+
+.segmentBtnActive {
+  color: var(--i484-accent-ink);
+}
+
+.segmentBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--i484-accent);
+}
+
+.segmentLabel {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .segmentBtn:hover:not(.segmentBtnActive) {
+    color: var(--i484-stock-ink);
+    background-color: var(--i484-foot-act-bg);
+  }
+}
+
+@media (max-width: 760px) {
+  .barDivider {
+    display: none;
+  }
+}
+
+@media print {
+  .themeBar {
+    display: none !important;
+  }
+}

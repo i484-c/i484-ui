@@ -131,6 +131,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transform: scale(0.86);
+  transition: transform var(--i484-dur-pop) var(--i484-ease-pop);
+}
+
+.checkboxRoot[data-checked] .checkboxIndicator {
+  transform: scale(1);
 }
 
 .checkDrawSvg {

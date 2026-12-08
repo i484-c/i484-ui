@@ -30,6 +30,7 @@
 /* --- P3 Package Card (15% OKLCH Stock + Same-Hue 1px Diagram Lines) --- */
 .cardPackage {
   --_card-border: var(--i484-stock-line);
+  --art-bg: var(--i484-stock-bg);
   position: relative;
   padding: 0;
   overflow: hidden;
@@ -37,6 +38,13 @@
   background-color: var(--i484-stock-bg);
   background-clip: padding-box;
   border: 0;
+}
+
+@media print {
+  .card,
+  .cardPackage {
+    break-inside: avoid;
+  }
 }
 
 .cardPackage::after {
@@ -521,6 +529,11 @@
   gap: var(--i484-space-2);
   align-items: flex-start;
   padding: var(--i484-space-5);
+}
+
+.emptyArt {
+  width: min(240px, 100%);
+  margin-bottom: var(--i484-space-2);
 }
 
 .emptyTitle {

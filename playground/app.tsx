@@ -7,6 +7,7 @@ import {
 import { useState } from "react";
 import type {
   I484AccentId,
+  I484AccentValue,
   I484ThemeId,
   I484TintStrength,
   StatusButtonState,
@@ -41,6 +42,7 @@ import {
   I484Provider,
   IconButton,
   Input,
+  isI484AccentId,
   Kbd,
   Menu,
   NumberInput,
@@ -69,6 +71,7 @@ import {
   useToast,
 } from "../src/index.ts";
 import styles from "./app.module.css";
+import { ExpansionSections } from "./expansion-sections.tsx";
 
 const TINT_OPTIONS: Array<{ id: I484TintStrength; label: string }> = [
   { id: "minimal", label: "ミニマル" },
@@ -171,7 +174,8 @@ export function PlaygroundApp() {
 function PlaygroundContent() {
   const { toast: pushToast } = useToast();
   const [theme, setTheme] = useState<I484ThemeId>("light");
-  const [accent, setAccent] = useState<I484AccentId>("ai");
+  const [accent, setAccent] = useState<I484AccentValue>("ai");
+  const [reducedMotion, setReducedMotion] = useState(false);
   const [selectedCard, setSelectedCard] = useState<string>("03");
   const [deckDrawerOpen, setDeckDrawerOpen] = useState(false);
   const [tint, setTint] = useState<I484TintStrength>("standard");
@@ -235,10 +239,15 @@ function PlaygroundContent() {
     <I484Provider
       accent={accent}
       className={styles.page}
+      onAccentChange={setAccent}
+      onReducedMotionChange={setReducedMotion}
+      onThemeChange={setTheme}
+      onTintChange={setTint}
+      reducedMotion={reducedMotion}
       theme={theme}
       tint={tint}
     >
-      <header className={styles.header}>
+      <header className={`${styles.header} i484-print-hide`}>
         <div className={styles.headerInner}>
           <div className={styles.brandRow}>
             <div>
@@ -681,9 +690,9 @@ function PlaygroundContent() {
             04. テーブル・P3 スケルトン・空状態
           </h2>
           <CardDeck minCardWidth={300}>
-            <CardSkeleton accent={accent} />
+            <CardSkeleton accent={isI484AccentId(accent) ? accent : "ai"} />
             <EmptyState
-              accent={accent}
+              accent={isI484AccentId(accent) ? accent : "ai"}
               action={
                 <Button
                   onClick={() => notify("新規リファレンス追加")}
@@ -1071,7 +1080,7 @@ function PlaygroundContent() {
 
                 <Field label="ThemeControls（3土台×和顔料12色スイッチャー部品）">
                   <ThemeControls
-                    accent={accent}
+                    accent={isI484AccentId(accent) ? accent : "ai"}
                     onAccentChange={(next) => {
                       setAccent(next);
                       setComboVal(next);
@@ -1086,6 +1095,8 @@ function PlaygroundContent() {
             </Card>
           </div>
         </section>
+
+        <ExpansionSections />
       </main>
 
       <CommandPalette

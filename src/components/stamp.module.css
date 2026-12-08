@@ -1,0 +1,45 @@
+/* --- Stamp (Standalone 1-4 Char Square Micro-Radius Status Stamp) --- */
+
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 6px;
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
+  font-weight: var(--i484-weight-bold);
+  font-feature-settings: "zero" 1;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  border-radius: var(--i484-radius-inner);
+}
+
+.tone_accent {
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+}
+
+.tone_neutral {
+  color: var(--i484-stock-ink);
+  background-color: var(--i484-foot-bg);
+  border: 1px solid var(--i484-stock-line);
+}
+
+.tone_success {
+  color: var(--i484-status-ink);
+  background-color: var(--i484-success);
+}
+
+.tone_warning {
+  color: #161616;
+  background-color: var(--i484-warning);
+}
+
+.tone_danger {
+  color: var(--i484-status-ink);
+  background-color: var(--i484-danger);
+}

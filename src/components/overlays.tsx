@@ -8,10 +8,15 @@ import {
   RiArrowRightSLine,
   RiCloseLine,
 } from "@remixicon/react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import type { ReactElement, ReactNode } from "react";
 import { useEffect, useId, useState } from "react";
-import { I484_SPRING } from "../tokens/motion.ts";
+import {
+  I484_SPRING_GLIDE,
+  I484_SPRING_POP,
+  I484_TRANSITION_EXIT,
+  I484_VARIANTS,
+} from "../tokens/motion.ts";
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 import { Button } from "./button.tsx";
@@ -351,7 +356,7 @@ export function Menu({ trigger, items }: MenuProps) {
                     aria-hidden="true"
                     className={styles.menuFloatBg}
                     layoutId={`i484-menu-hl-${menuId}`}
-                    transition={I484_SPRING}
+                    transition={I484_SPRING_GLIDE}
                   />
                 ) : null}
                 <span className={styles.menuItemLabel}>{item.label}</span>
@@ -405,19 +410,31 @@ export interface ToastBannerProps {
 }
 
 export function ToastBanner({ accent, code = "✓", message }: ToastBannerProps) {
-  if (!message) {
-    return null;
-  }
   return (
-    <output
-      aria-live="polite"
-      className={styles.toast}
-      data-i484-accent={accent}
-    >
-      <span aria-hidden="true" className={styles.toastCell}>
-        {code}
-      </span>
-      <span className={styles.toastBody}>{message}</span>
-    </output>
+    <AnimatePresence>
+      {message ? (
+        <motion.output
+          animate="animate"
+          aria-live="polite"
+          className={styles.toast}
+          data-i484-accent={accent}
+          exit={{
+            opacity: 0,
+            y: 3,
+            scale: 0.97,
+            transition: I484_TRANSITION_EXIT,
+          }}
+          initial="initial"
+          key={message}
+          transition={I484_SPRING_POP}
+          variants={I484_VARIANTS.popFloat}
+        >
+          <span aria-hidden="true" className={styles.toastCell}>
+            {code}
+          </span>
+          <span className={styles.toastBody}>{message}</span>
+        </motion.output>
+      ) : null}
+    </AnimatePresence>
   );
 }

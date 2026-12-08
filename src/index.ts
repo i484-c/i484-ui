@@ -1,6 +1,12 @@
 import "./tokens/tokens.css";
 
 export {
+  I484Art,
+  type I484ArtMood,
+  type I484ArtProps,
+  prepareI484ArtSvg,
+} from "./components/art.tsx";
+export {
   Button,
   type ButtonProps,
   type ButtonSize,
@@ -11,6 +17,14 @@ export {
   type StatusButtonProps,
   type StatusButtonState,
 } from "./components/button.tsx";
+export {
+  CardDeck,
+  type CardDeckChildrenProps,
+  type CardDeckDataProps,
+  type CardDeckItemBase,
+  type CardDeckProps,
+  type CardDeckRenderContext,
+} from "./components/card-deck.tsx";
 export {
   Checkbox,
   type CheckboxProps,
@@ -33,6 +47,11 @@ export {
   type ToggleGroupOption,
   type ToggleGroupProps,
 } from "./components/forms.tsx";
+export {
+  IndexRail,
+  type IndexRailItem,
+  type IndexRailProps,
+} from "./components/index-rail.tsx";
 export {
   FileDropzone,
   type FileDropzoneProps,
@@ -71,9 +90,30 @@ export {
   type TooltipProps,
 } from "./components/overlays.tsx";
 export {
+  type I484AccentValue,
   I484Provider,
   type I484ProviderProps,
+  type I484ThemeContextValue,
+  useI484Theme,
+  useOptionalI484Theme,
 } from "./components/provider.tsx";
+export {
+  ScaleProgress,
+  type ScaleProgressProps,
+} from "./components/scale-progress.tsx";
+export {
+  RollingValue,
+  type RollingValueProps,
+  SpecGrid,
+  type SpecGridProps,
+  SpecRow,
+  type SpecRowProps,
+} from "./components/spec-grid.tsx";
+export {
+  Stamp,
+  type StampProps,
+  type StampTone,
+} from "./components/stamp.tsx";
 export {
   AccentPicker,
   type AccentPickerProps,
@@ -100,8 +140,6 @@ export {
   CardBand,
   type CardBandProps,
   CardBody,
-  CardDeck,
-  type CardDeckProps,
   CardFooter,
   CardHeader,
   CardMedia,
@@ -121,6 +159,12 @@ export {
   type SkeletonProps,
   Table,
 } from "./components/surface.tsx";
+export {
+  PigmentPicker,
+  type PigmentPickerProps,
+  ThemeBar,
+  type ThemeBarProps,
+} from "./components/theme-controls.tsx";
 export {
   Alert,
   type AlertProps,
@@ -142,10 +186,16 @@ export {
 export {
   I484_DURATION,
   I484_EASE,
+  I484_EASE_POP,
+  I484_MOTION,
   I484_SPRING,
+  I484_SPRING_GLIDE,
+  I484_SPRING_POP,
   I484_TRANSITION_BASE,
+  I484_TRANSITION_EXIT,
   I484_TRANSITION_FAST,
   I484_TRANSITION_PANEL,
+  I484_VARIANTS,
 } from "./tokens/motion.ts";
 export {
   getRelativeLuminance,

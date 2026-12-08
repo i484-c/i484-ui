@@ -1,0 +1,106 @@
+/* --- SpecGrid / SpecRow / RollingValue (P3 1px Diagram-Line Spec Grid) --- */
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+  background-color: var(--i484-stock-bg);
+  background-clip: padding-box;
+  border: 0;
+  border-radius: var(--i484-radius-outer);
+}
+
+.grid::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  content: "";
+  border: 1px solid var(--i484-stock-line);
+  border-radius: inherit;
+}
+
+.gridCols2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gridCols3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--i484-stock-line-sub);
+}
+
+.gridCols2 .row,
+.gridCols3 .row {
+  border-right: 1px solid var(--i484-stock-line-sub);
+}
+
+.rowLabel {
+  flex-shrink: 0;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-medium);
+  color: var(--i484-stock-muted);
+}
+
+.rowValue {
+  min-width: 0;
+  font-family: var(--i484-font-mono);
+  font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-bold);
+  font-feature-settings: "zero" 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--i484-stock-ink);
+  text-align: right;
+}
+
+.rowUnit {
+  margin-left: 3px;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-body);
+  color: var(--i484-stock-muted);
+}
+
+/* --- RollingValue (Glide-Out Up / Pop-In Up, Zero Width Jitter) --- */
+.rollingWrap {
+  position: relative;
+  display: inline-grid;
+  align-items: center;
+  justify-items: end;
+  overflow: hidden;
+  font-family: var(--i484-font-mono);
+  font-feature-settings: "zero" 1;
+  font-variant-numeric: tabular-nums;
+  vertical-align: bottom;
+}
+
+.rollingItem {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .gridCols2,
+  .gridCols3 {
+    grid-template-columns: 1fr;
+  }
+
+  .gridCols2 .row,
+  .gridCols3 .row {
+    border-right: 0;
+  }
+}
+
+@media print {
+  .grid {
+    break-inside: avoid;
+  }
+}

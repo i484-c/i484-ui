@@ -16,6 +16,7 @@ import { useEffect, useMemo, useState } from "react";
 import { cn } from "../utils/cn.ts";
 import type { ButtonSize } from "./button.tsx";
 import { Button } from "./button.tsx";
+import { RollingValue } from "./spec-grid.tsx";
 import styles from "./utilities.module.css";
 
 /* --- Alert / Callout --- */
@@ -230,7 +231,7 @@ export function Pagination({
           onClick={() => onPageChange(num)}
           type="button"
         >
-          {num}
+          {num === page ? <RollingValue value={num} /> : <span>{num}</span>}
         </button>
       ))}
       <button
