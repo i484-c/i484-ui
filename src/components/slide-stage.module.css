@@ -6,10 +6,11 @@
   flex-direction: column;
   width: 100%;
   overflow: hidden;
-  color: var(--i484-stock-ink);
-  background-color: var(--i484-stock-bg);
+  color: var(--i484-ink);
+  background-color: var(--i484-grain);
   background-clip: padding-box;
-  border-radius: var(--i484-radius-outer);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-grain-shadow);
 }
 
 .embed::after {
@@ -25,32 +26,39 @@
 }
 
 .embedBand {
-  display: grid;
-  grid-template-columns: var(--i484-cell-w-slim) 1fr;
-  height: var(--i484-band-h-slim);
-  color: var(--i484-accent-ink);
-  background-color: var(--i484-accent);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 14px;
+  color: var(--i484-ink);
+  background-color: var(--i484-well);
 }
 
 .embedBandCell {
-  display: flex;
+  display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
   font-family: var(--i484-font-mono);
   font-size: 11px;
-  font-weight: var(--i484-weight-medium);
+  font-weight: var(--i484-weight-bold);
   font-variant-numeric: tabular-nums;
-  background-color: var(--i484-cell-bg);
-  border-right: 1px solid var(--i484-band-div);
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
 }
 
 .embedBandMain {
   display: flex;
+  flex: 1;
   gap: 10px;
   align-items: center;
   justify-content: space-between;
   min-width: 0;
-  padding: 0 14px;
 }
 
 .embedTitle {

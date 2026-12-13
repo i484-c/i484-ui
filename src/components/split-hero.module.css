@@ -20,7 +20,7 @@
 .fullBleed {
   border-right-width: 0;
   border-left-width: 0;
-  border-radius: 0;
+  border-radius: var(--i484-radius-card);
 }
 
 .grid {

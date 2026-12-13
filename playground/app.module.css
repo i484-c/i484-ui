@@ -268,7 +268,7 @@
   width: 11px;
   height: 11px;
   border: 1px solid rgba(0, 0, 0, 0.2);
-  border-radius: 2px;
+  border-radius: var(--i484-radius-sm);
 }
 
 .main {

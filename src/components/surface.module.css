@@ -485,10 +485,10 @@
 .emptyState {
   position: relative;
   overflow: hidden;
-  background-color: var(--i484-foot-bg);
+  background-color: var(--i484-well);
   background-clip: padding-box;
   border: 0;
-  border-radius: var(--i484-radius-outer);
+  border-radius: var(--i484-radius-card);
 }
 
 .emptyState::after {

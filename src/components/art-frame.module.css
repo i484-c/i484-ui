@@ -17,7 +17,7 @@
 
 .bleed {
   border-width: 0;
-  border-radius: 0;
+  border-radius: var(--i484-radius-control);
 }
 
 .matStage {
