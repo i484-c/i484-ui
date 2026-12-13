@@ -53,11 +53,7 @@ import matterhornSvg from "./assets/03-matterhorn-lake.svg?raw";
 import eiffelSvg from "./assets/04-eiffel-tower.svg?raw";
 import neuschwansteinSvg from "./assets/05-neuschwanstein.svg?raw";
 import msmSvg from "./assets/06-mont-saint-michel.svg?raw";
-import {
-  AmbientTimeWidget,
-  PersistentSlideStage,
-  SplitCurtainCompare,
-} from "./trilogy-stage.tsx";
+import { PersistentSlideStage, SplitCurtainCompare } from "./trilogy-stage.tsx";
 
 export interface ArtDeckItem {
   accent: I484AccentId;
@@ -897,7 +893,6 @@ function resolveShowcaseArtworks(
     heroArt,
     slideArt: selected ?? findArtById(items, "art-eiffel"),
     curtainArt: selected ?? findArtById(items, "art-msm"),
-    ambientArt: selected ?? findArtById(items, "art-matterhorn"),
     detailArt: selected ?? heroArt,
   };
 }
@@ -939,8 +934,10 @@ export function TrilogyShowcaseSection({
     0,
     filteredArtItems.findIndex((item) => item.id === selectedArtId)
   );
-  const { ambientArt, curtainArt, detailArt, heroArt, slideArt } =
-    resolveShowcaseArtworks(artItems, selectedArtId);
+  const { curtainArt, detailArt, heroArt, slideArt } = resolveShowcaseArtworks(
+    artItems,
+    selectedArtId
+  );
 
   function openArtDetail(id: string) {
     setSelectedArtId(id);
@@ -1068,7 +1065,7 @@ export function TrilogyShowcaseSection({
 
       <p className={styles.guideStrip}>
         ① 上バーで色・土台を変更 → ② カードで作品を切替 → ③
-        スライド・比較・時間帯で挙動を確認
+        スライド（全画面プレゼン対応）・比較で挙動を確認
       </p>
 
       {/* B. Site-Wide Sync vs Multi-Pigment Deck Toolbar */}
@@ -1127,12 +1124,9 @@ export function TrilogyShowcaseSection({
         />
       ) : null}
 
-      {/* 03 & 04. Split Curtain Compare + Ambient Time Slider */}
-      {curtainArt && ambientArt ? (
-        <div className={styles.twoCol}>
-          <SplitCurtainCompare artMood={artMood} artwork={curtainArt} />
-          <AmbientTimeWidget artwork={ambientArt} />
-        </div>
+      {/* 03. Split Curtain Compare */}
+      {curtainArt ? (
+        <SplitCurtainCompare artMood={artMood} artwork={curtainArt} />
       ) : null}
 
       <TrilogyDetailSheet
