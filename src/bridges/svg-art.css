@@ -55,8 +55,7 @@
     );
   }
 
-  [data-i484-theme="dark"] [data-i484-theme="light"] .i484-art-slot,
-  [data-i484-theme="dark"] [data-i484-theme="paper"] .i484-art-slot {
+  [data-i484-theme="dark"] [data-i484-theme="light"] .i484-art-slot {
     --art-5: oklch(
       from var(--i484-accent) max(0.3, calc(l - 0.16)) calc(c * 0.75)
         calc(h + 175)
@@ -67,7 +66,7 @@
   }
 }
 
-/* 3 Base Themes × 3 Tint Densities = 9-Cell Haze & Grain Matrix */
+/* 2 Base Themes × 3 Tint Densities = 6-Cell Haze & Grain Matrix */
 
 [data-i484-theme="light"][data-i484-tint="minimal"] .i484-art-slot {
   --art-haze-opacity: 0.12;
@@ -79,18 +78,6 @@
 
 [data-i484-theme="light"][data-i484-tint="deep"] .i484-art-slot {
   --art-haze-opacity: 0.24;
-}
-
-[data-i484-theme="paper"][data-i484-tint="minimal"] .i484-art-slot {
-  --art-haze-opacity: 0.16;
-}
-
-[data-i484-theme="paper"][data-i484-tint="standard"] .i484-art-slot {
-  --art-haze-opacity: 0.24;
-}
-
-[data-i484-theme="paper"][data-i484-tint="deep"] .i484-art-slot {
-  --art-haze-opacity: 0.3;
 }
 
 [data-i484-theme="dark"][data-i484-tint="minimal"] .i484-art-slot {

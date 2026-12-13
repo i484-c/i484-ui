@@ -1,16 +1,16 @@
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import {
-  RiAlertLine,
-  RiArrowDownSLine,
-  RiArrowLeftSLine,
-  RiArrowRightSLine,
-  RiCheckLine,
-  RiCloseLine,
-  RiFileCopyLine,
-  RiInformationLine,
-  RiSearchLine,
-} from "@remixicon/react";
+  CaretDown,
+  CaretLeft,
+  CaretRight,
+  Check,
+  Copy,
+  Info,
+  MagnifyingGlass,
+  Warning,
+  X,
+} from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 import type { HTMLAttributes, KeyboardEvent, ReactNode } from "react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -35,13 +35,13 @@ export interface AlertProps
 function renderAlertIcon(tone: AlertTone) {
   switch (tone) {
     case "success":
-      return <RiCheckLine aria-hidden="true" size={14} />;
+      return <Check aria-hidden="true" size={14} weight="bold" />;
     case "warning":
-      return <RiAlertLine aria-hidden="true" size={14} />;
+      return <Warning aria-hidden="true" size={14} weight="bold" />;
     case "danger":
-      return <RiCloseLine aria-hidden="true" size={14} />;
+      return <X aria-hidden="true" size={14} weight="bold" />;
     default:
-      return <RiInformationLine aria-hidden="true" size={14} />;
+      return <Info aria-hidden="true" size={14} weight="bold" />;
   }
 }
 
@@ -174,11 +174,11 @@ export function CopyButton({
     >
       <span className={styles.copySlot}>
         <span aria-hidden="true" className={styles.copySizer}>
-          <RiFileCopyLine size={14} />
+          <Copy size={14} weight="bold" />
           <span>{label}</span>
         </span>
         <span aria-hidden="true" className={styles.copySizer}>
-          <RiFileCopyLine size={14} />
+          <Copy size={14} weight="bold" />
           <span>{copiedLabel}</span>
         </span>
         <AnimatePresence initial={false} mode="popLayout">
@@ -208,7 +208,7 @@ export function CopyButton({
                 />
               </svg>
             ) : (
-              <RiFileCopyLine aria-hidden="true" size={14} />
+              <Copy aria-hidden="true" size={14} weight="bold" />
             )}
             <span>{buttonText}</span>
           </motion.span>
@@ -281,7 +281,7 @@ export function Pagination({
         onClick={() => onPageChange(Math.max(1, page - 1))}
         type="button"
       >
-        <RiArrowLeftSLine aria-hidden="true" size={16} />
+        <CaretLeft aria-hidden="true" size={16} weight="bold" />
       </button>
       {tokens.map((token) => {
         if (typeof token !== "number") {
@@ -323,7 +323,7 @@ export function Pagination({
         onClick={() => onPageChange(Math.min(totalPages, page + 1))}
         type="button"
       >
-        <RiArrowRightSLine aria-hidden="true" size={16} />
+        <CaretRight aria-hidden="true" size={16} weight="bold" />
       </button>
     </nav>
   );
@@ -368,7 +368,7 @@ export function Combobox({
           aria-label="候補を開く"
           className={styles.comboTrigger}
         >
-          <RiArrowDownSLine aria-hidden="true" size={16} />
+          <CaretDown aria-hidden="true" size={16} weight="bold" />
         </BaseCombobox.Trigger>
       </div>
       <BaseCombobox.Portal>
@@ -389,7 +389,7 @@ export function Combobox({
                 >
                   <span>{item.label}</span>
                   <BaseCombobox.ItemIndicator className={styles.comboCheck}>
-                    <RiCheckLine aria-hidden="true" size={15} />
+                    <Check aria-hidden="true" size={15} weight="bold" />
                   </BaseCombobox.ItemIndicator>
                 </BaseCombobox.Item>
               )}
@@ -615,10 +615,11 @@ export function CommandPalette({
           className={styles.cmdPopup}
         >
           <div className={styles.cmdSearchRow}>
-            <RiSearchLine
+            <MagnifyingGlass
               aria-hidden="true"
               className={styles.cmdSearchIcon}
               size={16}
+              weight="bold"
             />
             <input
               autoFocus

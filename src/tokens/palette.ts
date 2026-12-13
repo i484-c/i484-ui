@@ -1,4 +1,4 @@
-export type I484ThemeId = "light" | "paper" | "dark";
+export type I484ThemeId = "light" | "dark";
 export type I484TintStrength = "minimal" | "standard" | "deep";
 
 export type I484AccentId =
@@ -31,7 +31,6 @@ export interface I484ThemeDef {
 
 export const I484_THEMES: readonly I484ThemeDef[] = [
   { id: "light", name: "ライト", mode: "light" },
-  { id: "paper", name: "ペーパー", mode: "light" },
   { id: "dark", name: "ダーク", mode: "dark" },
 ] as const;
 

@@ -66,7 +66,6 @@
   font-family: var(--i484-font-mono);
   font-size: var(--i484-text-sm);
   font-weight: var(--i484-weight-bold);
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   color: var(--i484-stock-ink);
   text-align: right;
@@ -105,7 +104,7 @@
   line-height: 1.2;
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
-  border-radius: 1px;
+  border-radius: 4px;
 }
 
 .itemLabel {
@@ -135,7 +134,6 @@
 
 .itemValueMono .itemValue {
   font-family: var(--i484-font-mono);
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
 }
 
@@ -143,7 +141,6 @@
   font-family: var(--i484-font-mono);
   font-size: 11px;
   font-weight: var(--i484-weight-bold);
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -170,7 +167,6 @@
   align-items: baseline;
   justify-content: flex-end;
   font-family: var(--i484-font-mono);
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   vertical-align: bottom;
 }

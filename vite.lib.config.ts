@@ -28,7 +28,7 @@ export default defineConfig({
         "react/jsx-runtime",
         "@base-ui/react",
         /^@base-ui\/react\/.*/,
-        "@remixicon/react",
+        "@phosphor-icons/react",
         "motion",
         /^motion\/.*/,
       ],

@@ -1,12 +1,14 @@
 import {
-  RiAddLine,
-  RiArrowDownSLine,
-  RiCodeSSlashLine,
-  RiEqualizerLine,
-  RiMoreLine,
-  RiSearchLine,
-  RiShuffleLine,
-} from "@remixicon/react";
+  ArrowLeft,
+  ArrowRight,
+  CaretDown,
+  Code,
+  DotsThree,
+  MagnifyingGlass,
+  Plus,
+  Shuffle,
+  SlidersHorizontal,
+} from "@phosphor-icons/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type {
   I484AccentId,
@@ -85,40 +87,53 @@ import {
   ThemeBarSection,
   TrilogyShowcaseSection,
 } from "./expansion-sections.tsx";
+import { MotionCatalogSection } from "./motion-catalog.tsx";
 
-type PlaygroundTab = "showcase" | "motion" | "components" | "tokens";
+type PlaygroundTab =
+  | "components"
+  | "motion-catalog"
+  | "showcase"
+  | "motion"
+  | "tokens";
 
 const PLAYGROUND_TABS = [
-  { id: "showcase", code: "01", label: "Showcase", accent: "ai" as const },
-  { id: "motion", code: "02", label: "Motion Lab", accent: "shu" as const },
   {
     id: "components",
-    code: "03",
+    code: "01",
     label: "Components",
     accent: "fukamidori" as const,
   },
   {
+    id: "motion-catalog",
+    code: "02",
+    label: "モーション辞典",
+    accent: "enji" as const,
+  },
+  { id: "showcase", code: "03", label: "Showcase", accent: "ai" as const },
+  { id: "motion", code: "04", label: "Motion Lab", accent: "shu" as const },
+  {
     id: "tokens",
-    code: "04",
+    code: "05",
     label: "Print & Tokens",
-    accent: "seiji" as const,
+    accent: "kaki" as const,
   },
 ] as const;
 
 function readInitialTab(): PlaygroundTab {
   if (typeof window === "undefined") {
-    return "showcase";
+    return "components";
   }
   const param = new URLSearchParams(window.location.search).get("tab");
   if (
+    param === "components" ||
+    param === "motion-catalog" ||
     param === "showcase" ||
     param === "motion" ||
-    param === "components" ||
     param === "tokens"
   ) {
     return param;
   }
-  return "showcase";
+  return "components";
 }
 
 const DECK_ITEMS: Array<{
@@ -208,7 +223,7 @@ const INITIAL_CHIPS: Array<{
 const HEX_COLOR_RE = /^#[\da-fA-F]{6}$/u;
 
 function isThemeId(value: string | null): value is I484ThemeId {
-  return value === "light" || value === "paper" || value === "dark";
+  return value === "light" || value === "dark";
 }
 
 function isTintStrength(value: string | null): value is I484TintStrength {
@@ -481,7 +496,7 @@ function PlaygroundHeader({
                     size="sm"
                     variant="secondary"
                   >
-                    <RiCodeSSlashLine aria-hidden="true" size={14} />
+                    <Code aria-hidden="true" size={14} weight="bold" />
                     書き出し
                   </Button>
                 </div>
@@ -500,7 +515,7 @@ function PlaygroundHeader({
             title="ランダム・バイブ抽選 (R)"
             variant="secondary"
           >
-            <RiShuffleLine aria-hidden="true" size={14} />
+            <Shuffle aria-hidden="true" size={14} weight="bold" />
             <span className={styles.touchHide}>
               <Kbd>R</Kbd>
             </span>
@@ -517,7 +532,7 @@ function PlaygroundHeader({
           </span>
           <span className={styles.desktopOnlyAction}>
             <Button onClick={onOpenExport} size="sm" variant="secondary">
-              <RiCodeSSlashLine aria-hidden="true" size={14} />
+              <Code aria-hidden="true" size={14} weight="bold" />
               書き出し
             </Button>
           </span>
@@ -530,10 +545,11 @@ function PlaygroundHeader({
             variant={mobileOpen ? "primary" : "secondary"}
           >
             <span>{mobileOpen ? "閉じる" : "テーマ・目次"}</span>
-            <RiArrowDownSLine
+            <CaretDown
               aria-hidden="true"
               className={`${styles.mobileAccordionIcon} ${mobileOpen ? styles.mobileAccordionIconOpen : ""}`}
               size={14}
+              weight="bold"
             />
           </Button>
         </div>
@@ -664,6 +680,58 @@ function buildCommandPaletteItems(opts: {
       onSelect: () => opts.onSelectAccent(swatch.id, swatch.name),
     })),
   ];
+}
+
+function PlaygroundTabContent({
+  activeTab,
+  onOpenExport,
+  onPaperSafeSimChange,
+  onPrintSimChange,
+  onSelectedArtIdChange,
+  onSiteWideSyncChange,
+  paperSafeSim,
+  printSim,
+  selectedArtId,
+  siteWideSync,
+}: {
+  activeTab: PlaygroundTab;
+  onOpenExport: () => void;
+  onPaperSafeSimChange: (v: boolean) => void;
+  onPrintSimChange: (v: boolean) => void;
+  onSelectedArtIdChange: (id: string | null) => void;
+  onSiteWideSyncChange: (v: boolean) => void;
+  paperSafeSim: boolean;
+  printSim: boolean;
+  selectedArtId: string | null;
+  siteWideSync: boolean;
+}) {
+  switch (activeTab) {
+    case "motion-catalog":
+      return <MotionCatalogSection />;
+    case "showcase":
+      return (
+        <TrilogyShowcaseSection
+          onPrintSimChange={onPrintSimChange}
+          onSelectedArtIdChange={onSelectedArtIdChange}
+          onSiteWideSyncChange={onSiteWideSyncChange}
+          printSim={printSim}
+          selectedArtId={selectedArtId}
+          siteWideSync={siteWideSync}
+        />
+      );
+    case "motion":
+      return <MotionLabSection />;
+    case "tokens":
+      return (
+        <PrintTokensView
+          onOpenExport={onOpenExport}
+          onPaperSafeSimChange={onPaperSafeSimChange}
+          paperSafeSim={paperSafeSim}
+        />
+      );
+    default:
+      return null;
+  }
 }
 
 function PlaygroundContent() {
@@ -819,28 +887,22 @@ function PlaygroundContent() {
           />
           <span className={styles.brandSub}>
             {activeThemeDef?.name} × {activeAccentLabel}（{activeAccentHex}）×
-            角丸 2px
+            粒立ち 14/10/6px
           </span>
         </div>
 
-        {activeTab === "showcase" && (
-          <TrilogyShowcaseSection
-            onPrintSimChange={setPrintSim}
-            onSelectedArtIdChange={setSelectedArtId}
-            onSiteWideSyncChange={setSiteWideSync}
-            printSim={printSim}
-            selectedArtId={selectedArtId}
-            siteWideSync={siteWideSync}
-          />
-        )}
-        {activeTab === "motion" && <MotionLabSection />}
-        {activeTab === "tokens" && (
-          <PrintTokensView
-            onOpenExport={() => setExportDrawerOpen(true)}
-            onPaperSafeSimChange={setPaperSafeSim}
-            paperSafeSim={paperSafeSim}
-          />
-        )}
+        <PlaygroundTabContent
+          activeTab={activeTab}
+          onOpenExport={() => setExportDrawerOpen(true)}
+          onPaperSafeSimChange={setPaperSafeSim}
+          onPrintSimChange={setPrintSim}
+          onSelectedArtIdChange={setSelectedArtId}
+          onSiteWideSyncChange={setSiteWideSync}
+          paperSafeSim={paperSafeSim}
+          printSim={printSim}
+          selectedArtId={selectedArtId}
+          siteWideSync={siteWideSync}
+        />
 
         {isComponentsView && (
           <>
@@ -949,7 +1011,7 @@ function PlaygroundContent() {
                         onClick={() => notify("新規作成をクリック")}
                         variant="secondary"
                       >
-                        <RiAddLine aria-hidden="true" size={16} />
+                        <Plus aria-hidden="true" size={16} weight="bold" />
                       </IconButton>
                     </Tooltip>
                   </div>
@@ -990,9 +1052,8 @@ function PlaygroundContent() {
                       <Select
                         onValueChange={setSelectVal}
                         options={[
-                          { value: "light", label: "ライト（無彩色）" },
-                          { value: "paper", label: "ペーパー（生成り）" },
-                          { value: "dark", label: "ダーク（墨）" },
+                          { value: "light", label: "ライト（乳白シロップ）" },
+                          { value: "dark", label: "ダーク（濃いシロップ）" },
                         ]}
                         value={selectVal}
                       />
@@ -1138,7 +1199,11 @@ function PlaygroundContent() {
                         ]}
                         trigger={
                           <Button variant="secondary">
-                            <RiMoreLine aria-hidden="true" size={16} />
+                            <DotsThree
+                              aria-hidden="true"
+                              size={16}
+                              weight="bold"
+                            />
                             滑るメニュー
                           </Button>
                         }
@@ -1148,7 +1213,11 @@ function PlaygroundContent() {
                         title="フィルタ設定"
                         trigger={
                           <Button variant="secondary">
-                            <RiEqualizerLine aria-hidden="true" size={16} />
+                            <SlidersHorizontal
+                              aria-hidden="true"
+                              size={16}
+                              weight="bold"
+                            />
                             ポップオーバー
                           </Button>
                         }
@@ -1282,7 +1351,7 @@ function PlaygroundContent() {
                       <Skeleton height={14} width="72%" />
                     </CardBody>
                   </Card>
-                  <ScrollArea maxHeight={110}>
+                  <ScrollArea maxHeight={180}>
                     <div className={styles.scrollInner}>
                       <EmptyState
                         action={
@@ -1290,7 +1359,11 @@ function PlaygroundContent() {
                             onClick={() => notify("検索をリセット")}
                             size="sm"
                           >
-                            <RiSearchLine aria-hidden="true" size={15} />
+                            <MagnifyingGlass
+                              aria-hidden="true"
+                              size={15}
+                              weight="bold"
+                            />
                             条件をリセット
                           </Button>
                         }
@@ -1682,10 +1755,12 @@ function PlaygroundContent() {
         footer={
           <>
             <Button onClick={() => stepDeck(-1)} size="sm" variant="secondary">
-              ← 前のカード
+              <ArrowLeft aria-hidden="true" size={14} weight="bold" />
+              前のカード
             </Button>
             <Button onClick={() => stepDeck(1)} size="sm" variant="primary">
-              次のカード →
+              次のカード
+              <ArrowRight aria-hidden="true" size={14} weight="bold" />
             </Button>
           </>
         }

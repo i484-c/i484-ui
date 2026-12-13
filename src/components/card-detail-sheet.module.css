@@ -1,4 +1,4 @@
-/* --- CardDetailSheet (View Transition Pull-Out + Glide Slide Fallback) --- */
+/* --- CardDetailSheet (Floating Grain Drawer — 14px radius, 1px outline, Glide slide) --- */
 
 .backdrop {
   position: fixed;
@@ -10,8 +10,8 @@
     var(--i484-accent) 12%
   );
   transition:
-    opacity var(--i484-dur-pop) var(--i484-ease),
-    background-color var(--i484-dur-base) var(--i484-ease);
+    opacity var(--i484-dur-pop) var(--i484-ease-glide),
+    background-color var(--i484-dur-base) var(--i484-ease-glide);
 }
 
 .backdrop[data-starting-style],
@@ -21,69 +21,94 @@
 
 .sheet {
   position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
   z-index: 60;
   display: flex;
   flex-direction: column;
-  width: min(560px, 100vw);
+  width: min(560px, calc(100vw - 24px));
   padding: 0;
   overflow: hidden;
   font-family: var(--i484-font-sans);
   font-weight: var(--i484-weight-body);
   -webkit-font-smoothing: antialiased;
-  color: var(--i484-stock-ink);
-  background-color: var(--i484-stock-bg);
-  border-left-color: var(--i484-stock-line-strong);
-  border-left-style: solid;
-  border-left-width: var(--i484-border-width);
-  box-shadow: var(--i484-overlay-shadow);
+  color: var(--i484-ink);
+  background-color: var(--i484-float);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-float-shadow);
   transform: translateX(0);
   transition:
-    transform var(--i484-dur-panel) var(--i484-ease),
-    background-color var(--i484-dur-fast) var(--i484-ease),
-    border-color var(--i484-dur-fast) var(--i484-ease);
+    transform var(--i484-dur-panel) var(--i484-ease-glide),
+    opacity var(--i484-dur-fast) var(--i484-ease-glide),
+    background-color var(--i484-dur-fast) var(--i484-ease-glide);
+}
+
+@supports (corner-shape: squircle) {
+  .sheet {
+    corner-shape: squircle;
+  }
 }
 
 .sheet[data-starting-style],
 .sheet[data-ending-style] {
-  transform: translateX(100%);
+  opacity: 0;
+  transform: translateX(calc(100% + 24px));
+}
+
+.sheet[data-ending-style] {
+  transition-duration: var(--i484-dur-exit);
+}
+
+@media (max-width: 600px) {
+  .sheet {
+    top: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: calc(100vw - 16px);
+  }
 }
 
 .band {
-  display: grid;
+  display: flex;
   flex-shrink: 0;
-  grid-template-columns: var(--i484-cell-w) 1fr;
-  height: var(--i484-band-h);
-  color: var(--i484-accent-ink);
-  background-color: var(--i484-accent);
+  gap: 10px;
+  align-items: center;
+  padding: 16px 16px 12px 20px;
+  color: var(--i484-ink);
+  background-color: transparent;
 }
 
 .bandNoCell {
-  grid-template-columns: 1fr;
+  gap: 0;
 }
 
 .bandCell {
-  display: flex;
+  display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 7px;
   font-family: var(--i484-font-mono);
-  font-size: 11.5px;
-  font-weight: var(--i484-weight-medium);
-  font-feature-settings: "zero" 1;
+  font-size: 11px;
+  font-weight: var(--i484-weight-bold);
   font-variant-numeric: tabular-nums;
-  background-color: var(--i484-cell-bg);
-  border-right: 1px solid var(--i484-band-div);
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
 }
 
 .bandMain {
   display: flex;
+  flex: 1;
   gap: 12px;
   align-items: center;
   justify-content: space-between;
   min-width: 0;
-  padding: 0 12px 0 16px;
 }
 
 .bandLabel {
@@ -94,7 +119,7 @@
   font-family: var(--i484-font-heading);
   font-size: var(--i484-text-md);
   font-weight: var(--i484-weight-bold);
-  color: inherit;
+  color: var(--i484-ink);
   white-space: nowrap;
 }
 
@@ -106,54 +131,59 @@
 }
 
 .bandMeta {
-  padding-right: 4px;
+  padding: 3px 8px;
   font-family: var(--i484-font-mono);
   font-size: 11px;
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
+  color: var(--i484-muted);
   letter-spacing: var(--i484-tracking-wide);
   white-space: nowrap;
-  opacity: 0.9;
+  background-color: var(--i484-well);
+  border-radius: var(--i484-radius-sm);
 }
 
 .navGroup {
   display: inline-flex;
-  gap: 2px;
+  gap: 4px;
   align-items: center;
-  padding-right: 6px;
-  border-right: 1px solid var(--i484-band-div);
 }
 
 .iconBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   padding: 0;
-  color: inherit;
+  color: var(--i484-ink);
   cursor: pointer;
-  background: transparent;
+  background-color: var(--i484-well);
   border: 0;
-  border-radius: var(--i484-radius-inner);
-  opacity: 0.86;
-  transition: opacity var(--i484-dur-fast) var(--i484-ease);
+  border-radius: var(--i484-radius-sm);
+  transition:
+    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale))
+    var(--i484-ease-purun),
+    background-color var(--i484-dur-fast) var(--i484-ease-glide);
 }
 
 .iconBtn:disabled {
   cursor: not-allowed;
-  opacity: 0.35;
+  opacity: 0.38;
 }
 
 .iconBtn:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: -2px;
-  opacity: 1;
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
+}
+
+.iconBtn:active:not(:disabled) {
+  transform: scale(var(--i484-press-scale));
+  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
 @media (hover: hover) and (pointer: fine) {
   .iconBtn:hover:not(:disabled) {
-    opacity: 1;
+    background-color: var(--i484-well-hover);
   }
 }
 
@@ -162,7 +192,7 @@
   flex: 1;
   flex-direction: column;
   gap: var(--i484-space-4);
-  padding: var(--i484-space-5);
+  padding: 4px var(--i484-space-5) var(--i484-space-5);
   overflow-y: auto;
 }
 
@@ -178,7 +208,6 @@
   gap: var(--i484-space-2);
   align-items: center;
   justify-content: flex-end;
-  padding: 12px 20px;
-  background-color: var(--i484-foot-bg);
-  border-top: 1px solid var(--i484-stock-line);
+  padding: 12px 20px 18px;
+  background-color: transparent;
 }

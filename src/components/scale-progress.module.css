@@ -96,7 +96,6 @@
   font-family: var(--i484-font-mono);
   font-size: var(--i484-text-xs);
   font-weight: var(--i484-weight-bold);
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   color: var(--i484-stock-ink);
   white-space: nowrap;

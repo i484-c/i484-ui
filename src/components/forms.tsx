@@ -7,7 +7,7 @@ import { Slider as BaseSlider } from "@base-ui/react/slider";
 import { Switch as BaseSwitch } from "@base-ui/react/switch";
 import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
-import { RiArrowDownSLine, RiCheckLine } from "@remixicon/react";
+import { CaretDown, Check } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 import type {
   CSSProperties,
@@ -110,7 +110,8 @@ export function Field({
                   d="M2.5 7.3L5.6 10.4L11.5 3.8"
                   initial={{ pathLength: 0 }}
                   stroke="currentColor"
-                  strokeLinecap="square"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                   strokeWidth="2"
                   transition={{ duration: 0.16, ease: I484_EASE_GLIDE }}
                 />
@@ -221,7 +222,8 @@ export function Checkbox({
               className={styles.checkDrawPath}
               d={indeterminate ? "M2.5 6H9.5" : "M2 6.3L4.8 9.1L10.2 3.1"}
               stroke="currentColor"
-              strokeLinecap="square"
+              strokeLinecap="round"
+              strokeLinejoin="round"
               strokeWidth="2"
             />
           </svg>
@@ -457,7 +459,7 @@ export function Select({
           {activeOption?.label ?? placeholder}
         </BaseSelect.Value>
         <BaseSelect.Icon className={styles.selectIcon}>
-          <RiArrowDownSLine aria-hidden="true" size={16} />
+          <CaretDown aria-hidden="true" size={16} weight="bold" />
         </BaseSelect.Icon>
       </BaseSelect.Trigger>
       <BaseSelect.Portal>
@@ -476,7 +478,7 @@ export function Select({
               >
                 <BaseSelect.ItemText>{opt.label}</BaseSelect.ItemText>
                 <BaseSelect.ItemIndicator className={styles.selectCheck}>
-                  <RiCheckLine aria-hidden="true" size={15} />
+                  <Check aria-hidden="true" size={15} weight="bold" />
                 </BaseSelect.ItemIndicator>
               </BaseSelect.Item>
             ))}

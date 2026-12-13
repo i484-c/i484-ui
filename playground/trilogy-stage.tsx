@@ -1,12 +1,11 @@
 import {
-  RiArrowLeftSLine,
-  RiArrowRightSLine,
-  RiFocus3Line,
-  RiMoonClearLine,
-  RiPrinterLine,
-  RiSunLine,
-} from "@remixicon/react";
-import type { CSSProperties } from "react";
+  CaretLeft,
+  CaretRight,
+  CornersIn,
+  CornersOut,
+  Crosshair,
+  Printer,
+} from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import type {
   ArtFrameFocus,
@@ -300,7 +299,9 @@ export function PersistentSlideStage({
   const [laserPos, setLaserPos] = useState<{ x: number; y: number } | null>(
     null
   );
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const viewportRef = useRef<HTMLDivElement | null>(null);
+  const fsViewportRef = useRef<HTMLDivElement | null>(null);
 
   const themeName = I484_THEMES.find((t) => t.id === theme)?.name ?? theme;
   const accentLabel =
@@ -313,7 +314,28 @@ export function PersistentSlideStage({
   }
 
   useEffect(() => {
-    const el = viewportRef.current;
+    if (!isFullscreen) {
+      return;
+    }
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setIsFullscreen(false);
+      } else if (e.key === "ArrowRight" || e.key === " ") {
+        e.preventDefault();
+        setSlideIndex((prev) => (prev + 1) % SLIDE_TABS.length);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setSlideIndex(
+          (prev) => (prev - 1 + SLIDE_TABS.length) % SLIDE_TABS.length
+        );
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isFullscreen]);
+
+  useEffect(() => {
+    const el = isFullscreen ? fsViewportRef.current : viewportRef.current;
     if (!(el && laserOn)) {
       return;
     }
@@ -336,7 +358,7 @@ export function PersistentSlideStage({
       el.removeEventListener("mousemove", onMove);
       el.removeEventListener("mouseleave", onLeave);
     };
-  }, [laserOn]);
+  }, [laserOn, isFullscreen]);
 
   useEffect(() => {
     const el = viewportRef.current;
@@ -397,7 +419,7 @@ export function PersistentSlideStage({
               size="sm"
               variant={laserOn ? "primary" : "secondary"}
             >
-              <RiFocus3Line aria-hidden="true" size={14} />
+              <Crosshair aria-hidden="true" size={14} weight="bold" />
               レーザー: {laserOn ? "ON" : "OFF"}
             </Button>
           </span>
@@ -406,8 +428,16 @@ export function PersistentSlideStage({
             size="sm"
             variant={printSim ? "primary" : "secondary"}
           >
-            <RiPrinterLine aria-hidden="true" size={14} />
+            <Printer aria-hidden="true" size={14} weight="bold" />
             @media print 模擬: {printSim ? "ON" : "OFF"}
+          </Button>
+          <Button
+            onClick={() => setIsFullscreen(true)}
+            size="sm"
+            variant="primary"
+          >
+            <CornersOut aria-hidden="true" size={14} weight="bold" />
+            全画面プレゼン
           </Button>
         </div>
       </div>
@@ -469,7 +499,7 @@ export function PersistentSlideStage({
               size="sm"
               variant="secondary"
             >
-              <RiArrowLeftSLine aria-hidden="true" size={16} />
+              <CaretLeft aria-hidden="true" size={16} weight="bold" />
             </Button>
             <Button
               aria-label="次のスライド"
@@ -478,11 +508,104 @@ export function PersistentSlideStage({
               size="sm"
               variant="secondary"
             >
-              <RiArrowRightSLine aria-hidden="true" size={16} />
+              <CaretRight aria-hidden="true" size={16} weight="bold" />
             </Button>
           </div>
         </div>
       </section>
+
+      {isFullscreen ? (
+        <div
+          aria-label="全画面プレゼンモード"
+          aria-modal="true"
+          className={styles.fsBackdrop}
+          role="dialog"
+        >
+          <div className={styles.fsStageFrame}>
+            <div
+              className={`${styles.slideViewport} ${laserOn ? styles.slideViewportLaser : ""} ${printSim ? styles.slideViewportPrint : ""}`}
+              ref={fsViewportRef}
+            >
+              <SlideBodyContent
+                accentLabel={accentLabel}
+                artMood={artMood}
+                artwork={artwork}
+                cameraStopIdx={cameraStopIdx}
+                focusIdx={focusIdx}
+                onCameraStopChange={setCameraStopIdx}
+                onFocusChange={setFocusIdx}
+                printSim={printSim}
+                slideIndex={slideIndex}
+                themeName={themeName}
+              />
+              {laserOn && laserPos ? (
+                <span
+                  aria-hidden="true"
+                  className={styles.laserDot}
+                  style={{ left: `${laserPos.x}px`, top: `${laserPos.y}px` }}
+                />
+              ) : null}
+            </div>
+          </div>
+
+          <div className={styles.fsControls}>
+            <div className={styles.slideMiniNav}>
+              {SLIDE_TABS.map((tab, idx) => (
+                <button
+                  aria-pressed={slideIndex === idx}
+                  className={`${styles.slideNavBtn} ${slideIndex === idx ? styles.slideNavBtnActive : ""}`}
+                  key={tab.code}
+                  onClick={() => setSlideIndex(idx)}
+                  type="button"
+                >
+                  <span className={styles.slideNavCode}>{tab.code}</span>
+                  <span>{tab.label}</span>
+                </button>
+              ))}
+            </div>
+            <div className={appStyles.flexRow}>
+              <span className={appStyles.deckMeta}>
+                {String(slideIndex + 1).padStart(2, "0")} / 05 · ←/→ · ESC
+              </span>
+              <Button
+                aria-label="前のスライド"
+                onClick={() => stepSlide(-1)}
+                size="sm"
+                variant="secondary"
+              >
+                <CaretLeft aria-hidden="true" size={14} weight="bold" />
+              </Button>
+              <Button
+                aria-label="次のスライド"
+                onClick={() => stepSlide(1)}
+                size="sm"
+                variant="secondary"
+              >
+                <CaretRight aria-hidden="true" size={14} weight="bold" />
+              </Button>
+              <Button
+                onClick={() => {
+                  setLaserOn((prev) => !prev);
+                  setLaserPos(null);
+                }}
+                size="sm"
+                variant={laserOn ? "primary" : "secondary"}
+              >
+                <Crosshair aria-hidden="true" size={14} weight="bold" />
+                レーザー
+              </Button>
+              <Button
+                onClick={() => setIsFullscreen(false)}
+                size="sm"
+                variant="primary"
+              >
+                <CornersIn aria-hidden="true" size={14} weight="bold" />
+                終了
+              </Button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -660,126 +783,6 @@ export function SplitCurtainCompare({
             type="range"
             value={splitPct}
           />
-        </div>
-      </CardBody>
-    </Card>
-  );
-}
-
-/* ============================================================================
- * D3. Ambient Time Slider (06:00 -> 23:00)
- * ============================================================================ */
-
-function resolveAmbientPeriod(hour: number): {
-  haze: number;
-  label: string;
-  mood: I484ArtMood;
-  skyMix: string;
-} {
-  if (hour < 10) {
-    return {
-      label: "朝 (morning)",
-      mood: "day",
-      haze: 0.28,
-      skyMix: "color-mix(in oklch, var(--i484-accent) 18%, #f8e9d6)",
-    };
-  }
-  if (hour < 16) {
-    return {
-      label: "昼 (day)",
-      mood: "day",
-      haze: 0.14,
-      skyMix:
-        "color-mix(in oklch, var(--i484-accent) 12%, var(--i484-surface))",
-    };
-  }
-  if (hour < 19) {
-    return {
-      label: "夕暮れ (dusk)",
-      mood: "day",
-      haze: 0.34,
-      skyMix: "color-mix(in oklch, #d96b38 34%, var(--i484-accent))",
-    };
-  }
-  return {
-    label: "夜 (night)",
-    mood: "night",
-    haze: 0.09,
-    skyMix: "color-mix(in oklch, #0b1020 82%, var(--i484-accent))",
-  };
-}
-
-export function AmbientTimeWidget({ artwork }: { artwork: SlideArtworkInput }) {
-  const [hour, setHour] = useState(14);
-  const period = resolveAmbientPeriod(hour);
-  const isNight = hour >= 19;
-  const formattedTime = `${String(Math.floor(hour)).padStart(2, "0")}:${hour % 1 === 0 ? "00" : "30"}`;
-
-  const slotStyle: CSSProperties = {
-    ["--art-haze-opacity" as string]: String(period.haze),
-    ["--art-bg" as string]: period.skyMix,
-  };
-
-  return (
-    <Card variant="package">
-      <CardBand
-        index="04"
-        label="時間帯スライダー（Ambient Time: 06:00 → 23:00）"
-        meta={period.label}
-      />
-      <CardBody>
-        <div className={styles.ambientSliderRow}>
-          <RiSunLine aria-hidden="true" size={16} />
-          <input
-            aria-label="時間帯スライダー（6時から23時）"
-            className={styles.ambientRange}
-            max={23}
-            min={6}
-            onChange={(e) => setHour(Number(e.target.value))}
-            step={0.5}
-            type="range"
-            value={hour}
-          />
-          <RiMoonClearLine aria-hidden="true" size={16} />
-          <span className={styles.timeReadout}>{formattedTime}</span>
-          <Badge tone={isNight ? "warning" : "soft"}>
-            {isNight ? ".art-mood-night-only 点灯" : `haze: ${period.haze}`}
-          </Badge>
-        </div>
-
-        <div
-          className={`i484-art-slot ${styles.ambientPreview}`}
-          data-i484-theme={isNight ? "dark" : undefined}
-          style={slotStyle}
-        >
-          <ArtFrame
-            bleed
-            caption={`${formattedTime} · ${period.label} · --art-haze-opacity: ${period.haze}`}
-            focus={artwork.focus}
-            mat="none"
-            plateCode="TIME"
-            ratio="16/10"
-          >
-            <I484Art
-              aspectRatio="16 / 10"
-              mood={period.mood}
-              svg={artwork.svg}
-            />
-          </ArtFrame>
-          <svg
-            aria-hidden="true"
-            className={`art-mood-night-only ${styles.ambientNightGlow}`}
-            style={{ opacity: isNight ? 1 : 0 }}
-            viewBox="0 0 400 250"
-          >
-            <circle cx="338" cy="44" fill="#f6e7a8" opacity="0.88" r="14" />
-            <circle cx="338" cy="44" fill="#f6e7a8" opacity="0.22" r="28" />
-            <circle cx="88" cy="42" fill="#fff7d6" opacity="0.7" r="1.6" />
-            <circle cx="148" cy="28" fill="#fff7d6" opacity="0.55" r="1.4" />
-            <circle cx="242" cy="36" fill="#fff7d6" opacity="0.65" r="1.8" />
-            <circle cx="196" cy="182" fill="#ffd97d" opacity="0.75" r="4" />
-            <circle cx="204" cy="182" fill="#ffd97d" opacity="0.75" r="4" />
-          </svg>
         </div>
       </CardBody>
     </Card>

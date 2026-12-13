@@ -21,7 +21,6 @@
   font-family: var(--i484-font-mono);
   font-size: 11px;
   font-weight: var(--i484-weight-medium);
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   color: var(--i484-stock-muted);
 }
@@ -71,11 +70,12 @@
   font-weight: var(--i484-weight-body);
   color: var(--i484-ink);
   outline: none;
-  background-color: var(--i484-surface);
-  border-color: var(--i484-stock-line);
+  background-color: var(--i484-grain);
+  border-color: var(--i484-grain-outline);
   border-style: solid;
   border-width: var(--i484-border-width);
-  border-radius: var(--i484-radius-outer);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
   transition:
     border-color var(--i484-dur-fast) ease,
     background-color var(--i484-dur-fast) ease,
@@ -164,6 +164,7 @@
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-inner);
   transition:
+    transform var(--i484-dur-kyupon) var(--i484-ease-kyupon),
     background-color var(--i484-dur-fast) ease,
     border-color var(--i484-dur-fast) ease;
 }
@@ -177,20 +178,11 @@
 .checkboxRoot[data-indeterminate] {
   background-color: var(--i484-accent);
   border-color: var(--i484-accent);
-  animation: i484-check-pop calc(160ms * var(--i484-dur-scale))
-    var(--i484-ease-pop);
 }
 
-@keyframes i484-check-pop {
-  0% {
-    transform: scale(1);
-  }
-  40% {
-    transform: scale(0.88);
-  }
-  100% {
-    transform: scale(1);
-  }
+.checkboxRoot:active:not([data-disabled]) {
+  transform: scale(0.92);
+  transition: transform 80ms ease-out;
 }
 
 .checkboxIndicator {
@@ -256,7 +248,7 @@
   background-color: var(--i484-ink);
   border-radius: var(--i484-radius-inner);
   transition:
-    transform calc(200ms * var(--i484-dur-scale)) var(--i484-ease-pop),
+    transform var(--i484-dur-purun) var(--i484-ease-purun),
     width var(--i484-dur-fast) var(--i484-ease),
     background-color var(--i484-dur-fast) ease;
 }
@@ -317,7 +309,7 @@
   width: 10px;
   height: 10px;
   background-color: var(--i484-accent);
-  border-radius: 1px;
+  border-radius: 3px;
   animation: i484-radio-pop var(--i484-dur-pop) var(--i484-ease-pop);
 }
 
@@ -386,23 +378,11 @@
   position: relative;
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 0;
-  padding: 0;
-  overflow: hidden;
-  background-color: var(--i484-foot-bg);
-  background-clip: padding-box;
+  gap: 3px;
+  padding: 4px;
+  background-color: var(--i484-well);
   border: 0;
-  border-radius: var(--i484-radius-outer);
-}
-
-.toggleGroup::after {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  content: "";
-  border: 1px solid var(--i484-stock-line);
-  border-radius: inherit;
+  border-radius: var(--i484-radius-control);
 }
 
 .toggleItem {
@@ -411,41 +391,40 @@
   gap: 6px;
   align-items: center;
   justify-content: center;
-  height: var(--i484-ctrl-h-sm);
-  padding: 0 14px;
+  height: calc(var(--i484-ctrl-h-sm) - 6px);
+  padding: 0 12px;
   font-family: inherit;
   font-size: var(--i484-text-xs);
-  font-weight: var(--i484-weight-medium);
-  color: var(--i484-stock-muted);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-muted);
   cursor: pointer;
   background: transparent;
-  border: 0;
-  border-radius: 0;
+  border: 1px solid transparent;
+  border-radius: var(--i484-radius-sm);
   transition:
-    background-color var(--i484-dur-fast) ease,
-    color var(--i484-dur-fast) ease;
-}
-
-.toggleItem + .toggleItem {
-  border-left: 1px solid var(--i484-stock-line-sub);
+    background-color var(--i484-dur-fast) var(--i484-ease-glide),
+    border-color var(--i484-dur-fast) var(--i484-ease-glide),
+    color var(--i484-dur-fast) var(--i484-ease-glide);
 }
 
 .toggleItem:focus-visible {
   z-index: 2;
   outline: 2px solid var(--i484-accent-ui);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .toggleItem:hover:not([data-pressed]) {
-    color: var(--i484-stock-ink);
-    background-color: var(--i484-foot-act-bg);
+    color: var(--i484-ink);
+    background-color: var(--i484-well-hover);
   }
 }
 
 .toggleItem[data-pressed] {
-  color: var(--i484-accent-ink);
-  background-color: var(--i484-accent);
+  color: var(--i484-ink);
+  background-color: var(--i484-grain);
+  border-color: var(--i484-grain-outline);
+  box-shadow: var(--i484-control-shadow);
 }
 
 /* Select */
@@ -462,11 +441,12 @@
   font-weight: var(--i484-weight-body);
   color: var(--i484-ink);
   cursor: pointer;
-  background-color: var(--i484-surface);
-  border-color: var(--i484-stock-line);
+  background-color: var(--i484-grain);
+  border-color: var(--i484-grain-outline);
   border-style: solid;
   border-width: var(--i484-border-width);
-  border-radius: var(--i484-radius-outer);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
   transition: border-color var(--i484-dur-fast) ease;
 }
 
@@ -506,14 +486,10 @@
   font-family: var(--i484-font-sans);
   font-weight: var(--i484-weight-body);
   -webkit-font-smoothing: antialiased;
-  background-color: var(--i484-foot-bg);
-  border-color: var(--i484-stock-line-strong);
-  border-style: solid;
-  border-width: var(--i484-border-width);
-  border-top-color: var(--i484-accent);
-  border-top-width: 3px;
-  border-radius: var(--i484-radius-outer);
-  box-shadow: var(--i484-overlay-shadow);
+  background-color: var(--i484-float);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-float-shadow);
   transform: translateY(0) scale(1);
   transform-origin: var(--transform-origin);
   transition:

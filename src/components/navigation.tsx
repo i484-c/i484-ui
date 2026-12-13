@@ -1,7 +1,7 @@
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import { Progress as BaseProgress } from "@base-ui/react/progress";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
-import { RiArrowDownSLine } from "@remixicon/react";
+import { CaretDown } from "@phosphor-icons/react";
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import { useId, useState } from "react";
@@ -137,7 +137,11 @@ export function Accordion({
               </span>
               <span className={styles.accTitle}>{item.title}</span>
               <span aria-hidden="true" className={styles.accChevronCell}>
-                <RiArrowDownSLine className={styles.accChevron} size={16} />
+                <CaretDown
+                  className={styles.accChevron}
+                  size={16}
+                  weight="bold"
+                />
               </span>
             </BaseAccordion.Trigger>
           </BaseAccordion.Header>

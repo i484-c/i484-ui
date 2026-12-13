@@ -1,28 +1,22 @@
-/* --- SegmentedControl (P3 Flush Rail + Glide Pill + Active-Cell Border Cutout) --- */
+/* --- SegmentedControl (Recessed Well Track + Purun Active Grain, Zero Lines) --- */
 
 .root {
   position: relative;
   display: inline-flex;
-  gap: 0;
+  gap: 3px;
   align-items: stretch;
   min-inline-size: 0;
-  padding: 0;
+  padding: 4px;
   margin: 0;
-  overflow: hidden;
-  background-color: var(--i484-foot-bg);
-  background-clip: padding-box;
+  background-color: var(--i484-well);
   border: 0;
-  border-radius: var(--i484-radius-outer);
+  border-radius: var(--i484-radius-control);
 }
 
-.root::after {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  content: "";
-  border: 1px solid var(--i484-stock-line);
-  border-radius: inherit;
+@supports (corner-shape: squircle) {
+  .root {
+    corner-shape: squircle;
+  }
 }
 
 .fullWidth {
@@ -36,50 +30,40 @@
   align-items: center;
   justify-content: center;
   min-width: 0;
-  padding: 0 14px;
+  padding: 0 13px;
   font-family: inherit;
   font-size: var(--i484-text-xs);
-  font-weight: var(--i484-weight-medium);
-  color: var(--i484-stock-muted);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-muted);
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--i484-radius-sm);
   transition:
-    color var(--i484-dur-fast) var(--i484-ease),
-    background-color var(--i484-dur-fast) var(--i484-ease);
+    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale))
+    var(--i484-ease-purun),
+    color var(--i484-dur-fast) var(--i484-ease-glide),
+    background-color var(--i484-dur-fast) var(--i484-ease-glide);
+}
+
+@supports (corner-shape: squircle) {
+  .option {
+    corner-shape: squircle;
+  }
 }
 
 .sizeSm .option {
-  height: var(--i484-ctrl-h-sm);
+  height: calc(var(--i484-ctrl-h-sm) - 6px);
 }
 
 .sizeMd .option {
-  height: var(--i484-ctrl-h-md);
+  height: calc(var(--i484-ctrl-h-md) - 8px);
   padding: 0 16px;
   font-size: var(--i484-text-sm);
 }
 
 .fullWidth .option {
   flex: 1;
-}
-
-.option::before {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 1;
-  width: 1px;
-  pointer-events: none;
-  content: "";
-  background-color: var(--i484-stock-line-sub);
-  opacity: 1;
-  transition: opacity var(--i484-dur-fast) var(--i484-ease);
-}
-
-.noLeftDivider::before {
-  opacity: 0;
 }
 
 .option:disabled {
@@ -90,26 +74,40 @@
 .option:focus-visible {
   z-index: 2;
   outline: 2px solid var(--i484-accent-ui);
-  outline-offset: -2px;
+  outline-offset: 2px;
+}
+
+.option:active:not(:disabled) {
+  transform: scale(var(--i484-press-scale));
+  transition-timing-function: var(--i484-ease-glide);
+  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
 @media (hover: hover) and (pointer: fine) {
   .option:hover:not(:disabled):not(.optionActive) {
-    color: var(--i484-stock-ink);
-    background-color: var(--i484-foot-act-bg);
+    color: var(--i484-ink);
+    background-color: var(--i484-well-hover);
   }
 }
 
 .optionActive {
-  color: var(--i484-accent-ink);
+  color: var(--i484-ink);
 }
 
-.activePill {
+.activeGrain {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-color: var(--i484-accent);
-  border-radius: 0;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+  box-shadow: var(--i484-control-shadow);
+}
+
+@supports (corner-shape: squircle) {
+  .activeGrain {
+    corner-shape: squircle;
+  }
 }
 
 .content {
@@ -141,23 +139,18 @@
   justify-content: center;
   min-width: 18px;
   height: 16px;
-  padding: 0 4px;
+  padding: 0 5px;
   font-family: var(--i484-font-mono);
   font-size: 10px;
   font-weight: var(--i484-weight-bold);
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  color: var(--i484-stock-ink);
-  background-color: var(--i484-foot-act-bg);
-  border-radius: var(--i484-radius-inner);
+  color: var(--i484-muted);
+  background-color: var(--i484-well-hover);
+  border-radius: var(--i484-radius-sm);
 }
 
 .optionActive .badge {
   color: var(--i484-accent-ink);
-  background-color: color-mix(
-    in oklch,
-    var(--i484-accent-ink) 18%,
-    transparent
-  );
+  background-color: var(--i484-accent);
 }

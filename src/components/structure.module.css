@@ -17,11 +17,12 @@
 .secMark {
   display: inline-block;
   flex-shrink: 0;
-  width: 8px;
-  height: 8px;
+  width: 12px;
+  height: 12px;
   background-color: var(--i484-accent);
-  border-radius: var(--i484-radius-inner);
-  transform: translateY(-1px);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: 4px;
+  transform: translateY(1px);
 }
 
 .secText {
@@ -46,7 +47,6 @@
 
 .secCode {
   font-family: var(--i484-font-mono);
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
 }
 
@@ -119,7 +119,6 @@
 .specValueMono {
   font-family: var(--i484-font-mono);
   font-size: var(--i484-text-xs);
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
 }
 
@@ -139,7 +138,7 @@
   }
 }
 
-/* --- ToastProvider Viewport & Stacked P3 Mini-Band Items --- */
+/* --- ToastProvider Viewport & Stacked Floating Grains --- */
 .toastViewport {
   position: fixed;
   right: 20px;
@@ -147,7 +146,7 @@
   z-index: 85;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   align-items: flex-end;
   max-width: min(400px, calc(100vw - 32px));
   pointer-events: none;
@@ -155,41 +154,40 @@
 
 .toastItem {
   position: relative;
-  display: inline-grid;
-  grid-template-columns: 36px 1fr 32px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
   width: 100%;
-  overflow: hidden;
+  padding: 10px 10px 10px 12px;
   font-family: var(--i484-font-sans);
   font-size: var(--i484-text-sm);
-  font-weight: var(--i484-weight-medium);
+  font-weight: var(--i484-weight-semibold);
   -webkit-font-smoothing: antialiased;
-  color: var(--i484-stock-ink);
+  color: var(--i484-ink);
   pointer-events: auto;
-  background-color: var(--i484-stock-bg);
-  background-clip: padding-box;
-  border: 0;
-  border-radius: var(--i484-radius-outer);
-  box-shadow: var(--i484-overlay-shadow);
+  background-color: var(--i484-float);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-float-shadow);
 }
 
-.toastItem::after {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  content: "";
-  border: 1px solid var(--i484-stock-line-strong);
-  border-radius: inherit;
+@supports (corner-shape: squircle) {
+  .toastItem {
+    corner-shape: squircle;
+  }
 }
 
 .toastCell {
-  display: flex;
+  display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  min-height: 38px;
+  width: 28px;
+  height: 28px;
   font-family: var(--i484-font-mono);
   font-size: 12px;
   font-weight: var(--i484-weight-bold);
+  border-radius: var(--i484-radius-sm);
 }
 
 .toastCell_accent {
@@ -213,33 +211,46 @@
 }
 
 .toastBody {
-  display: flex;
-  align-items: center;
+  flex: 1;
   min-width: 0;
-  padding: 8px 12px;
   line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
 .toastCloseBtn {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 32px;
+  width: 28px;
+  height: 28px;
   padding: 0;
-  color: var(--i484-stock-muted);
+  color: var(--i484-muted);
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-left: 1px solid var(--i484-stock-line-sub);
+  border-radius: var(--i484-radius-sm);
   transition:
-    background-color var(--i484-dur-fast) ease,
-    color var(--i484-dur-fast) ease;
+    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale))
+    var(--i484-ease-purun),
+    background-color var(--i484-dur-fast) var(--i484-ease-glide),
+    color var(--i484-dur-fast) var(--i484-ease-glide);
+}
+
+.toastCloseBtn:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
+}
+
+.toastCloseBtn:active {
+  transform: scale(var(--i484-press-scale));
+  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
 @media (hover: hover) and (pointer: fine) {
   .toastCloseBtn:hover {
-    color: var(--i484-stock-ink);
-    background-color: var(--i484-foot-act-bg);
+    color: var(--i484-ink);
+    background-color: var(--i484-well);
   }
 }
 
@@ -400,6 +411,5 @@
   font-family: var(--i484-font-mono);
   font-size: 10.5px;
   font-weight: var(--i484-weight-body);
-  font-feature-settings: "zero" 1;
   color: var(--i484-stock-muted);
 }

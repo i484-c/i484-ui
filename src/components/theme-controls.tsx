@@ -1,4 +1,4 @@
-import { RiCheckLine } from "@remixicon/react";
+import { Check } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 import type { CSSProperties } from "react";
 import { useId } from "react";
@@ -137,7 +137,7 @@ export function PigmentPicker({
                   transition={I484_MOTION.combo.accent()}
                   variants={I484_VARIANTS.popSnap}
                 >
-                  <RiCheckLine size={12} />
+                  <Check size={12} weight="bold" />
                 </motion.span>
               ) : null}
             </AnimatePresence>

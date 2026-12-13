@@ -1,12 +1,14 @@
+import { Check } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
-import { I484_TRANSITION_FAST } from "../tokens/motion.ts";
+import { I484_SPRING_KYUPON, I484_TRANSITION_FAST } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
 import styles from "./button.module.css";
 
 export type ButtonVariant =
   | "primary"
   | "secondary"
+  | "soft"
   | "ghost"
   | "danger"
   | "ink-wipe";
@@ -25,24 +27,16 @@ export function Button({
   children,
   ...props
 }: ButtonProps) {
-  if (variant === "ink-wipe") {
-    return (
-      <button
-        className={cn(styles.btn, styles.inkWipe, styles[size], className)}
-        type={type}
-        {...props}
-      >
-        <span className={styles.inkWipeBase}>{children}</span>
-        <span aria-hidden="true" className={styles.inkWipeOverlay}>
-          {children}
-        </span>
-      </button>
-    );
-  }
+  const resolvedVariant = variant === "ink-wipe" ? "primary" : variant;
 
   return (
     <button
-      className={cn(styles.btn, styles[variant], styles[size], className)}
+      className={cn(
+        styles.btn,
+        styles[resolvedVariant],
+        styles[size],
+        className
+      )}
       type={type}
       {...props}
     >
@@ -93,9 +87,8 @@ export interface StatusButtonProps
 }
 
 /**
- * Rigid-frame Status Button:
- * Frame width stays strictly fixed (never squishes/morphs); only the interior
- * flips linearly like a mechanical split-flap counter with a crisp curtain fill on done.
+ * Fixed-width Status Button:
+ * Width stays locked to the widest label; state flips cleanly with dense elasticity on done.
  */
 export function StatusButton({
   status,
@@ -120,24 +113,15 @@ export function StatusButton({
   } else if (status === "done") {
     activeContent = (
       <span className={styles.statusInner}>
-        <svg
+        <motion.span
+          animate={{ opacity: 1, scale: 1 }}
           aria-hidden="true"
-          className={styles.checkSvg}
-          fill="none"
-          height="14"
-          viewBox="0 0 14 14"
-          width="14"
+          className={styles.checkWrap}
+          initial={{ opacity: 0, scale: 0.64 }}
+          transition={I484_SPRING_KYUPON}
         >
-          <motion.path
-            animate={{ pathLength: 1 }}
-            d="M2.5 7.3L5.6 10.4L11.5 3.8"
-            initial={{ pathLength: 0 }}
-            stroke="currentColor"
-            strokeLinecap="square"
-            strokeWidth="2"
-            transition={I484_TRANSITION_FAST}
-          />
-        </svg>
+          <Check size={14} weight="bold" />
+        </motion.span>
         {doneLabel}
       </span>
     );
@@ -157,7 +141,6 @@ export function StatusButton({
       type={type}
       {...props}
     >
-      <span aria-hidden="true" className={styles.statusDoneCurtain} />
       <span className={styles.statusSlot}>
         <span aria-hidden="true" className={styles.statusSizer}>
           {idleLabel}
@@ -174,14 +157,16 @@ export function StatusButton({
             {doneLabel}
           </span>
         </span>
-        <AnimatePresence initial={false} mode="wait">
+        <AnimatePresence initial={false} mode="popLayout">
           <motion.span
             animate={{ opacity: 1, y: 0 }}
             className={styles.statusLabel}
-            exit={{ opacity: 0, y: -10 }}
-            initial={{ opacity: 0, y: 10 }}
+            exit={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: 8 }}
             key={status}
-            transition={I484_TRANSITION_FAST}
+            transition={
+              status === "done" ? I484_SPRING_KYUPON : I484_TRANSITION_FAST
+            }
           >
             {activeContent}
           </motion.span>

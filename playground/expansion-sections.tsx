@@ -1,4 +1,10 @@
-import { RiPrinterLine, RiRefreshLine, RiShuffleLine } from "@remixicon/react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowsClockwise,
+  Printer,
+  Shuffle,
+} from "@phosphor-icons/react";
 import type { CSSProperties } from "react";
 import { useState } from "react";
 import "../src/bridges/svg-art.css";
@@ -53,11 +59,7 @@ import matterhornSvg from "./assets/03-matterhorn-lake.svg?raw";
 import eiffelSvg from "./assets/04-eiffel-tower.svg?raw";
 import neuschwansteinSvg from "./assets/05-neuschwanstein.svg?raw";
 import msmSvg from "./assets/06-mont-saint-michel.svg?raw";
-import {
-  AmbientTimeWidget,
-  PersistentSlideStage,
-  SplitCurtainCompare,
-} from "./trilogy-stage.tsx";
+import { PersistentSlideStage, SplitCurtainCompare } from "./trilogy-stage.tsx";
 
 export interface ArtDeckItem {
   accent: I484AccentId;
@@ -574,7 +576,11 @@ export function MotionLabSection() {
                     size="sm"
                     variant="secondary"
                   >
-                    <RiRefreshLine aria-hidden="true" size={14} />
+                    <ArrowsClockwise
+                      aria-hidden="true"
+                      size={14}
+                      weight="bold"
+                    />
                     数値をロール更新
                   </Button>
                 </div>
@@ -803,10 +809,12 @@ function TrilogyDetailSheet({
       footer={
         <div className={styles.flexRow}>
           <Button onClick={() => onStep(-1)} size="sm" variant="secondary">
-            ← 前のカード
+            <ArrowLeft aria-hidden="true" size={14} weight="bold" />
+            前のカード
           </Button>
           <Button onClick={() => onStep(1)} size="sm" variant="primary">
-            次のカード →
+            次のカード
+            <ArrowRight aria-hidden="true" size={14} weight="bold" />
           </Button>
         </div>
       }
@@ -893,7 +901,6 @@ function resolveShowcaseArtworks(
     heroArt,
     slideArt: selected ?? findArtById(items, "art-eiffel"),
     curtainArt: selected ?? findArtById(items, "art-msm"),
-    ambientArt: selected ?? findArtById(items, "art-matterhorn"),
     detailArt: selected ?? heroArt,
   };
 }
@@ -935,8 +942,10 @@ export function TrilogyShowcaseSection({
     0,
     filteredArtItems.findIndex((item) => item.id === selectedArtId)
   );
-  const { ambientArt, curtainArt, detailArt, heroArt, slideArt } =
-    resolveShowcaseArtworks(artItems, selectedArtId);
+  const { curtainArt, detailArt, heroArt, slideArt } = resolveShowcaseArtworks(
+    artItems,
+    selectedArtId
+  );
 
   function openArtDetail(id: string) {
     setSelectedArtId(id);
@@ -977,7 +986,7 @@ export function TrilogyShowcaseSection({
         </h2>
         <div className={styles.flexRow}>
           <Button onClick={shuffleArtItems} size="sm" variant="secondary">
-            <RiShuffleLine aria-hidden="true" size={14} />
+            <Shuffle aria-hidden="true" size={14} weight="bold" />
             並び替え（すーっ）
           </Button>
           <Button
@@ -988,7 +997,7 @@ export function TrilogyShowcaseSection({
             ムード: {artMood === "day" ? "昼 (day)" : "夜 (night)"}
           </Button>
           <Button onClick={() => window.print()} size="sm" variant="secondary">
-            <RiPrinterLine aria-hidden="true" size={14} />
+            <Printer aria-hidden="true" size={14} weight="bold" />
             印刷プレビュー
           </Button>
         </div>
@@ -1064,7 +1073,7 @@ export function TrilogyShowcaseSection({
 
       <p className={styles.guideStrip}>
         ① 上バーで色・土台を変更 → ② カードで作品を切替 → ③
-        スライド・比較・時間帯で挙動を確認
+        スライド（全画面プレゼン対応）・比較で挙動を確認
       </p>
 
       {/* B. Site-Wide Sync vs Multi-Pigment Deck Toolbar */}
@@ -1123,12 +1132,9 @@ export function TrilogyShowcaseSection({
         />
       ) : null}
 
-      {/* 03 & 04. Split Curtain Compare + Ambient Time Slider */}
-      {curtainArt && ambientArt ? (
-        <div className={styles.twoCol}>
-          <SplitCurtainCompare artMood={artMood} artwork={curtainArt} />
-          <AmbientTimeWidget artwork={ambientArt} />
-        </div>
+      {/* 03. Split Curtain Compare */}
+      {curtainArt ? (
+        <SplitCurtainCompare artMood={artMood} artwork={curtainArt} />
       ) : null}
 
       <TrilogyDetailSheet
@@ -1194,7 +1200,7 @@ export function PrintTokensView({
             onCheckedChange={setPaperSafeSim}
           />
           <Button onClick={() => window.print()} size="sm" variant="secondary">
-            <RiPrinterLine aria-hidden="true" size={14} />
+            <Printer aria-hidden="true" size={14} weight="bold" />
             実印刷プレビュー
           </Button>
           {onOpenExport ? (
