@@ -1,4 +1,6 @@
 import {
+  ArrowLeft,
+  ArrowRight,
   CaretDown,
   Code,
   DotsThree,
@@ -1764,10 +1766,12 @@ function PlaygroundContent() {
         footer={
           <>
             <Button onClick={() => stepDeck(-1)} size="sm" variant="secondary">
-              ← 前のカード
+              <ArrowLeft aria-hidden="true" size={14} weight="bold" />
+              前のカード
             </Button>
             <Button onClick={() => stepDeck(1)} size="sm" variant="primary">
-              次のカード →
+              次のカード
+              <ArrowRight aria-hidden="true" size={14} weight="bold" />
             </Button>
           </>
         }
