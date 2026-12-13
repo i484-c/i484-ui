@@ -439,14 +439,15 @@
   font-size: var(--i484-text-xs);
   font-weight: var(--i484-weight-medium);
   -webkit-font-smoothing: antialiased;
-  color: var(--i484-stock-ink);
-  background-color: var(--i484-surface);
-  border: 1px solid var(--i484-stock-line-strong);
-  border-radius: var(--i484-radius-outer);
-  box-shadow: var(--i484-overlay-shadow);
+  color: var(--i484-ink);
+  background-color: var(--i484-float);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-float-shadow);
+  transform-origin: var(--transform-origin);
   transition:
-    opacity var(--i484-dur-pop) var(--i484-ease-pop),
-    transform var(--i484-dur-pop) var(--i484-ease-pop);
+    opacity var(--i484-dur-fast) var(--i484-ease),
+    transform var(--i484-dur-fast) var(--i484-ease);
 }
 
 .tooltipShortcut {
@@ -454,16 +455,22 @@
   font-family: var(--i484-font-mono);
   font-size: 10.5px;
   font-variant-numeric: tabular-nums;
-  color: var(--i484-stock-muted);
-  background-color: var(--i484-foot-bg);
-  border: 1px solid var(--i484-stock-line-sub);
-  border-radius: var(--i484-radius-inner);
+  color: var(--i484-muted);
+  background-color: var(--i484-well);
+  border-radius: var(--i484-radius-sm);
 }
 
-.tooltipPopup[data-starting-style],
+.tooltipPopup[data-starting-style] {
+  opacity: 0;
+  transform: translateY(3px) scale(0.95);
+}
+
 .tooltipPopup[data-ending-style] {
   opacity: 0;
-  transform: translateY(3px);
+  transform: translateY(2px) scale(0.97);
+  transition:
+    opacity var(--i484-dur-exit) ease-out,
+    transform var(--i484-dur-exit) ease-out;
 }
 
 .toast {

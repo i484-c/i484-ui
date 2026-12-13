@@ -88,37 +88,29 @@ import {
   TrilogyShowcaseSection,
 } from "./expansion-sections.tsx";
 import { MotionCatalogSection } from "./motion-catalog.tsx";
-import { PrototypeSection } from "./prototype-section.tsx";
 
 type PlaygroundTab =
-  | "prototype"
+  | "components"
   | "motion-catalog"
   | "showcase"
   | "motion"
-  | "components"
   | "tokens";
 
 const PLAYGROUND_TABS = [
   {
-    id: "prototype",
-    code: "00",
-    label: "粒立ち試作",
-    accent: "seiji" as const,
-  },
-  {
-    id: "motion-catalog",
-    code: "01",
-    label: "モーション辞典",
-    accent: "enji" as const,
-  },
-  { id: "showcase", code: "02", label: "Showcase", accent: "ai" as const },
-  { id: "motion", code: "03", label: "Motion Lab", accent: "shu" as const },
-  {
     id: "components",
-    code: "04",
+    code: "01",
     label: "Components",
     accent: "fukamidori" as const,
   },
+  {
+    id: "motion-catalog",
+    code: "02",
+    label: "モーション辞典",
+    accent: "enji" as const,
+  },
+  { id: "showcase", code: "03", label: "Showcase", accent: "ai" as const },
+  { id: "motion", code: "04", label: "Motion Lab", accent: "shu" as const },
   {
     id: "tokens",
     code: "05",
@@ -129,20 +121,19 @@ const PLAYGROUND_TABS = [
 
 function readInitialTab(): PlaygroundTab {
   if (typeof window === "undefined") {
-    return "prototype";
+    return "components";
   }
   const param = new URLSearchParams(window.location.search).get("tab");
   if (
-    param === "prototype" ||
+    param === "components" ||
     param === "motion-catalog" ||
     param === "showcase" ||
     param === "motion" ||
-    param === "components" ||
     param === "tokens"
   ) {
     return param;
   }
-  return "prototype";
+  return "components";
 }
 
 const DECK_ITEMS: Array<{
@@ -715,8 +706,6 @@ function PlaygroundTabContent({
   siteWideSync: boolean;
 }) {
   switch (activeTab) {
-    case "prototype":
-      return <PrototypeSection />;
     case "motion-catalog":
       return <MotionCatalogSection />;
     case "showcase":

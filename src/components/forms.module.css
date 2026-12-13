@@ -164,6 +164,7 @@
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-inner);
   transition:
+    transform var(--i484-dur-kyupon) var(--i484-ease-kyupon),
     background-color var(--i484-dur-fast) ease,
     border-color var(--i484-dur-fast) ease;
 }
@@ -177,20 +178,11 @@
 .checkboxRoot[data-indeterminate] {
   background-color: var(--i484-accent);
   border-color: var(--i484-accent);
-  animation: i484-check-pop calc(160ms * var(--i484-dur-scale))
-    var(--i484-ease-pop);
 }
 
-@keyframes i484-check-pop {
-  0% {
-    transform: scale(1);
-  }
-  40% {
-    transform: scale(0.88);
-  }
-  100% {
-    transform: scale(1);
-  }
+.checkboxRoot:active:not([data-disabled]) {
+  transform: scale(0.92);
+  transition: transform 80ms ease-out;
 }
 
 .checkboxIndicator {
@@ -256,7 +248,7 @@
   background-color: var(--i484-ink);
   border-radius: var(--i484-radius-inner);
   transition:
-    transform calc(200ms * var(--i484-dur-scale)) var(--i484-ease-pop),
+    transform var(--i484-dur-purun) var(--i484-ease-purun),
     width var(--i484-dur-fast) var(--i484-ease),
     background-color var(--i484-dur-fast) ease;
 }

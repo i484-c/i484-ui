@@ -110,7 +110,8 @@ export function Field({
                   d="M2.5 7.3L5.6 10.4L11.5 3.8"
                   initial={{ pathLength: 0 }}
                   stroke="currentColor"
-                  strokeLinecap="square"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                   strokeWidth="2"
                   transition={{ duration: 0.16, ease: I484_EASE_GLIDE }}
                 />
@@ -221,7 +222,8 @@ export function Checkbox({
               className={styles.checkDrawPath}
               d={indeterminate ? "M2.5 6H9.5" : "M2 6.3L4.8 9.1L10.2 3.1"}
               stroke="currentColor"
-              strokeLinecap="square"
+              strokeLinecap="round"
+              strokeLinejoin="round"
               strokeWidth="2"
             />
           </svg>

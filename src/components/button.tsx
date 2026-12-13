@@ -1,7 +1,7 @@
 import { Check } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
-import { I484_SPRING_PURUN, I484_TRANSITION_FAST } from "../tokens/motion.ts";
+import { I484_SPRING_KYUPON, I484_TRANSITION_FAST } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
 import styles from "./button.module.css";
 
@@ -117,8 +117,8 @@ export function StatusButton({
           animate={{ opacity: 1, scale: 1 }}
           aria-hidden="true"
           className={styles.checkWrap}
-          initial={{ opacity: 0, scale: 0.72 }}
-          transition={I484_SPRING_PURUN}
+          initial={{ opacity: 0, scale: 0.64 }}
+          transition={I484_SPRING_KYUPON}
         >
           <Check size={14} weight="bold" />
         </motion.span>
@@ -157,14 +157,16 @@ export function StatusButton({
             {doneLabel}
           </span>
         </span>
-        <AnimatePresence initial={false} mode="wait">
+        <AnimatePresence initial={false} mode="popLayout">
           <motion.span
             animate={{ opacity: 1, y: 0 }}
             className={styles.statusLabel}
-            exit={{ opacity: 0, y: -6 }}
-            initial={{ opacity: 0, y: 6 }}
+            exit={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: 8 }}
             key={status}
-            transition={I484_TRANSITION_FAST}
+            transition={
+              status === "done" ? I484_SPRING_KYUPON : I484_TRANSITION_FAST
+            }
           >
             {activeContent}
           </motion.span>
