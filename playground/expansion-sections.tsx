@@ -1,4 +1,4 @@
-import { RiPrinterLine, RiRefreshLine, RiShuffleLine } from "@remixicon/react";
+import { ArrowsClockwise, Printer, Shuffle } from "@phosphor-icons/react";
 import type { CSSProperties } from "react";
 import { useState } from "react";
 import "../src/bridges/svg-art.css";
@@ -574,7 +574,11 @@ export function MotionLabSection() {
                     size="sm"
                     variant="secondary"
                   >
-                    <RiRefreshLine aria-hidden="true" size={14} />
+                    <ArrowsClockwise
+                      aria-hidden="true"
+                      size={14}
+                      weight="bold"
+                    />
                     数値をロール更新
                   </Button>
                 </div>
@@ -977,7 +981,7 @@ export function TrilogyShowcaseSection({
         </h2>
         <div className={styles.flexRow}>
           <Button onClick={shuffleArtItems} size="sm" variant="secondary">
-            <RiShuffleLine aria-hidden="true" size={14} />
+            <Shuffle aria-hidden="true" size={14} weight="bold" />
             並び替え（すーっ）
           </Button>
           <Button
@@ -988,7 +992,7 @@ export function TrilogyShowcaseSection({
             ムード: {artMood === "day" ? "昼 (day)" : "夜 (night)"}
           </Button>
           <Button onClick={() => window.print()} size="sm" variant="secondary">
-            <RiPrinterLine aria-hidden="true" size={14} />
+            <Printer aria-hidden="true" size={14} weight="bold" />
             印刷プレビュー
           </Button>
         </div>
@@ -1194,7 +1198,7 @@ export function PrintTokensView({
             onCheckedChange={setPaperSafeSim}
           />
           <Button onClick={() => window.print()} size="sm" variant="secondary">
-            <RiPrinterLine aria-hidden="true" size={14} />
+            <Printer aria-hidden="true" size={14} weight="bold" />
             実印刷プレビュー
           </Button>
           {onOpenExport ? (

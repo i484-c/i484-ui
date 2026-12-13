@@ -1,0 +1,1709 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.heroGrain {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-grain-shadow);
+}
+
+@supports (corner-shape: squircle) {
+  .heroGrain {
+    corner-shape: squircle;
+  }
+}
+
+.heroTop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.heroLead {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: min(100%, 300px);
+}
+
+.eyebrow {
+  font-family: var(--i484-font-mono);
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-accent-ui);
+  letter-spacing: var(--i484-tracking-wide);
+}
+
+.heroTitle {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  font-weight: var(--i484-weight-semibold);
+  line-height: 1.35;
+  color: var(--i484-ink);
+  letter-spacing: var(--i484-tracking-tight);
+}
+
+.heroSub {
+  max-width: 70ch;
+  margin: 0;
+  font-size: var(--i484-text-sm);
+  line-height: 1.65;
+  color: var(--i484-muted);
+}
+
+.heroTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.filterBar {
+  display: flex;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.filterBar > * {
+  flex-shrink: 0;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.sectionTitle {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+  font-size: var(--i484-text-lg);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+}
+
+.titleDot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: 4px;
+}
+
+.sectionNote {
+  font-size: var(--i484-text-xs);
+  color: var(--i484-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--i484-grain-gap);
+  align-items: stretch;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-grain-shadow);
+}
+
+@supports (corner-shape: squircle) {
+  .card {
+    corner-shape: squircle;
+  }
+}
+
+.cardHead {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.cardTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cardMetaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.cardId {
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-accent-ui);
+}
+
+.refTag,
+.recipeTag {
+  padding: 2px 7px;
+  font-family: var(--i484-font-mono);
+  font-size: 10px;
+  color: var(--i484-muted);
+  background-color: var(--i484-well);
+  border-radius: var(--i484-radius-sm);
+}
+
+.tapShell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pickBadge {
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  border-radius: var(--i484-radius-sm);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--i484-text-md);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 116px;
+  padding: 16px;
+  background-color: var(--i484-well);
+  border-radius: var(--i484-radius-control);
+}
+
+@supports (corner-shape: squircle) {
+  .stage {
+    corner-shape: squircle;
+  }
+}
+
+.cardDesc {
+  margin: 0;
+  font-size: var(--i484-text-xs);
+  line-height: 1.6;
+  color: var(--i484-muted);
+}
+
+/* --- Demo 01: Submit Success Morph --- */
+.morphBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 42px;
+  padding: 0 18px;
+  overflow: hidden;
+  font-family: inherit;
+  font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-accent-ink);
+  cursor: pointer;
+  background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.morphBtnDone {
+  color: var(--i484-status-ink);
+  background-color: var(--i484-success);
+}
+
+.morphInner {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.morphDotWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+}
+
+.ringSpinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2.2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: catalog-spin 0.65s linear infinite;
+}
+
+@keyframes catalog-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.checkSvg {
+  display: block;
+}
+
+/* --- Demo 02: One Shape, Never Cut --- */
+.oneShape {
+  overflow: hidden;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.oneShapeSaved {
+  background-color: var(--i484-grain-selected);
+}
+
+.oneShapeBtn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px;
+  font-family: inherit;
+  color: var(--i484-ink);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+.oneShapeTop {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.oneShapeDot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  border-radius: var(--i484-radius-sm);
+}
+
+.oneShapeDotDone {
+  color: var(--i484-status-ink);
+  background-color: var(--i484-success);
+}
+
+.oneShapeLabel {
+  font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-semibold);
+  white-space: nowrap;
+}
+
+.oneShapeBar {
+  display: block;
+  width: 100%;
+  height: 4px;
+  background-color: var(--i484-accent);
+  border-radius: 3px;
+  transform-origin: left center;
+}
+
+/* --- Demo 03: Hold to Confirm --- */
+.holdBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 18px;
+  overflow: hidden;
+  font-family: inherit;
+  font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.holdBtnConfirmed {
+  color: var(--i484-accent-ink);
+}
+
+.holdFill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--i484-accent);
+  opacity: 0.24;
+  transform-origin: left center;
+}
+
+.holdBtnConfirmed .holdFill {
+  opacity: 1;
+}
+
+.holdText {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* --- Demo 04: Border Draw --- */
+.borderDrawBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 44px;
+  font-family: inherit;
+  font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.borderDrawSvg {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  pointer-events: none;
+}
+
+.borderDrawLabel {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* --- Demo 05: Optimistic Update --- */
+.optimisticRow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 12px;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.optimisticItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.optimisticTitle {
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+}
+
+.optChip {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 2px 7px;
+  font-family: var(--i484-font-mono);
+  font-size: 10px;
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-muted);
+  background-color: var(--i484-well);
+  border-radius: var(--i484-radius-sm);
+}
+
+.optChipPending {
+  color: var(--i484-accent-ui);
+  background-color: var(--i484-grain-selected);
+}
+
+.optChipDone {
+  color: var(--i484-status-ink);
+  background-color: var(--i484-success);
+}
+
+/* --- Demo 06: Split-Edge Pill --- */
+.splitTrack {
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  background-color: var(--i484-syrup);
+  border-radius: var(--i484-radius-control);
+}
+
+.splitTab {
+  position: relative;
+  padding: 6px 11px;
+  font-family: inherit;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-muted);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--i484-radius-sm);
+}
+
+.splitTabActive {
+  color: var(--i484-ink);
+}
+
+.splitPill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.splitTabText {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Demo 07: Springy Switch --- */
+.switchTrack {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 54px;
+  height: 30px;
+  padding: 4px;
+  cursor: pointer;
+  background-color: var(--i484-syrup);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  transition: background-color var(--i484-dur-fast) var(--i484-ease-glide);
+}
+
+.switchTrackOn {
+  justify-content: flex-end;
+  background-color: var(--i484-accent);
+}
+
+.switchThumb {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+}
+
+/* --- Demo 08: Checkbox Stroke --- */
+.checkRow {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.checkBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-well);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+  transition: background-color var(--i484-dur-fast) var(--i484-ease-glide);
+}
+
+.checkBoxChecked {
+  background-color: var(--i484-accent);
+}
+
+.checkLabel {
+  white-space: nowrap;
+}
+
+/* --- Demo 09: Icon Swap --- */
+.iconSwapRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.iconSwapBtn {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.iconSwapGlyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: var(--i484-accent-ui);
+}
+
+/* --- Demo 10 & 11: Hover Lift & Spotlight --- */
+.liftGrain,
+.spotlightGrain {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 14px 16px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-grain-shadow);
+}
+
+.liftTitle {
+  font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+}
+
+.liftSub {
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
+  color: var(--i484-muted);
+}
+
+/* --- Demo 12: Intrinsic Expand --- */
+.expandBox {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.expandTrigger {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+.expandPlus {
+  display: inline-flex;
+  color: var(--i484-accent-ui);
+}
+
+.expandBodyWrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition-timing-function: var(--i484-ease-glide);
+  transition-property: grid-template-rows;
+}
+
+.expandBodyOpen {
+  grid-template-rows: 1fr;
+}
+
+.expandBodyInner {
+  overflow: hidden;
+}
+
+.expandCopy {
+  padding: 0 14px 12px;
+  margin: 0;
+  font-size: var(--i484-text-xs);
+  line-height: 1.55;
+  color: var(--i484-muted);
+}
+
+/* --- Demo 13: Filter Reflow --- */
+.reflowWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+}
+
+.reflowGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.reflowChip {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.reflowDot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--i484-accent);
+  border-radius: 3px;
+}
+
+/* --- Demo 14: Dynamic Island --- */
+.islandPill {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  max-width: 100%;
+  height: 38px;
+  padding: 0 14px;
+  overflow: hidden;
+  font-family: inherit;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-float-shadow);
+}
+
+.islandDot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  background-color: var(--i484-accent);
+  border-radius: 3px;
+}
+
+.islandLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- Demo 15: Number Ticker --- */
+.tickerWrap {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.tickerDisplay {
+  display: inline-flex;
+  gap: 2px;
+  padding: 6px 12px;
+  font-family: var(--i484-font-mono);
+  font-size: 1.35rem;
+  font-weight: var(--i484-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--i484-ink);
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.tickerSlot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.72em;
+  height: 1.25em;
+  overflow: hidden;
+}
+
+.tickerDigit {
+  display: inline-block;
+  line-height: 1;
+}
+
+/* --- Demo 16: Error Shake & Badge Pop --- */
+.emphasisRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+}
+
+.shakeBtn,
+.badgeHostBtn {
+  position: relative;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.shakeBtnError {
+  color: var(--i484-danger);
+  border-color: var(--i484-danger);
+}
+
+.popBadge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+}
+
+.footerNote {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  align-self: flex-start;
+  padding: 10px 14px;
+  font-size: var(--i484-text-xs);
+  color: var(--i484-muted);
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+}
+
+/* --- Shared Grain Button inside Demos --- */
+.grainBtn {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+  white-space: nowrap;
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+}
+
+/* --- M-04: Two-Step Confirm --- */
+.splitConfirmWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.splitConfirmPair {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.dangerMiniBtn {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-status-ink);
+  cursor: pointer;
+  background-color: var(--i484-danger);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.cancelMiniBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  color: var(--i484-ink);
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+}
+
+/* --- M-05: Stamp Landing --- */
+.stampCard {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  color: var(--i484-ink);
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.stampLabel {
+  font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-semibold);
+}
+
+.stampHint {
+  font-size: 11px;
+  color: var(--i484-muted);
+}
+
+.stampSeal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+}
+
+/* --- M-06: Two-Beat Save --- */
+.twoBeatBox {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 14px;
+  font-family: inherit;
+  color: var(--i484-ink);
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+  transition: background-color var(--i484-dur-fast) var(--i484-ease-glide);
+}
+
+.twoBeatBoxDone {
+  background-color: var(--i484-grain-selected);
+}
+
+.twoBeatText {
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-semibold);
+}
+
+.twoBeatBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--i484-muted);
+  background-color: var(--i484-well);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+}
+
+.twoBeatBadgeDone {
+  color: var(--i484-status-ink);
+  background-color: var(--i484-success);
+}
+
+/* --- M-11: Multi-Chip --- */
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.tagChip {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  height: 34px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.tagChipActive {
+  background-color: var(--i484-grain-selected);
+}
+
+.tagChipIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--i484-accent-ui);
+}
+
+/* --- M-12: Stepper Grain --- */
+.stepperBox {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px;
+  background-color: var(--i484-syrup);
+  border-radius: var(--i484-radius-control);
+}
+
+.stepperBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: var(--i484-ink);
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.stepperVal {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 32px;
+  overflow: hidden;
+  font-family: var(--i484-font-mono);
+  font-size: var(--i484-text-md);
+  font-weight: var(--i484-weight-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--i484-ink);
+}
+
+/* --- M-13: Focus Grain Input --- */
+.focusInputWrap {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.focusInputWrapActive {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
+}
+
+.focusDot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  background-color: var(--i484-accent);
+  border-radius: 3px;
+}
+
+.focusInput {
+  flex: 1;
+  min-width: 0;
+  font-family: inherit;
+  font-size: var(--i484-text-sm);
+  color: var(--i484-ink);
+  outline: none;
+  background: transparent;
+  border: 0;
+}
+
+.focusClearBtn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  color: var(--i484-muted);
+  cursor: pointer;
+  background-color: var(--i484-well);
+  border: 0;
+  border-radius: var(--i484-radius-sm);
+}
+
+/* --- M-18: Add & Remove --- */
+.addRemoveWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+}
+
+.addRemoveRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  min-height: 32px;
+}
+
+.addRemovePill {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  height: 30px;
+  padding: 0 6px 0 10px;
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.addRemoveX {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  color: var(--i484-muted);
+  cursor: pointer;
+  background-color: var(--i484-well);
+  border: 0;
+  border-radius: 4px;
+}
+
+/* --- M-19: Shared Detail Morph --- */
+.detailMorphCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: auto;
+  min-width: 190px;
+  padding: 10px 14px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.detailMorphExpanded {
+  width: 100%;
+  box-shadow: var(--i484-grain-shadow);
+}
+
+.detailMorphTop {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--i484-ink);
+}
+
+.detailMorphBadge {
+  padding: 2px 6px;
+  font-family: var(--i484-font-mono);
+  font-size: 10px;
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  border-radius: 4px;
+}
+
+.detailMorphTitle {
+  flex: 1;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-semibold);
+}
+
+.detailMorphDesc {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--i484-muted);
+}
+
+/* --- M-20: Stacked Deck --- */
+.deckStageBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 76px;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+.deckStack {
+  position: relative;
+  width: 210px;
+  height: 46px;
+}
+
+.deckCard {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+}
+
+/* --- M-21..26: Overlays & Menus --- */
+.popoverAnchor,
+.tooltipAnchor,
+.cascadeWrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.miniPopover {
+  position: absolute;
+  top: calc(100% + 6px);
+  z-index: 4;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+  white-space: nowrap;
+  background-color: var(--i484-float);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+  box-shadow: var(--i484-float-shadow);
+  transform-origin: top center;
+}
+
+.radialWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 76px;
+  padding-top: 26px;
+}
+
+.radialTrigger {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  color: var(--i484-accent-ink);
+  cursor: pointer;
+  background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.radialNode {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: var(--i484-ink);
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.miniTooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  z-index: 4;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-accent-ink);
+  white-space: nowrap;
+  background-color: var(--i484-ink);
+  border-radius: var(--i484-radius-sm);
+  box-shadow: var(--i484-float-shadow);
+}
+
+.cascadeMenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 156px;
+  padding: 4px;
+  background-color: var(--i484-float);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-float-shadow);
+}
+
+.cascadeRow {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 6px 9px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--i484-radius-sm);
+}
+
+.cascadeRow:hover {
+  background-color: var(--i484-well);
+}
+
+.sheetViewport {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 82px;
+  overflow: hidden;
+  border-radius: var(--i484-radius-sm);
+}
+
+.miniSheet {
+  position: absolute;
+  right: 4px;
+  bottom: 0;
+  left: 4px;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background-color: var(--i484-float);
+  border: 1px solid var(--i484-grain-outline);
+  border-bottom: 0;
+  border-radius: var(--i484-radius-control) var(--i484-radius-control) 0 0;
+  box-shadow: var(--i484-float-shadow);
+}
+
+.miniSheetTitle {
+  font-size: 11px;
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+}
+
+.crumbWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.crumbTrail {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.crumbItem {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--i484-muted);
+}
+
+.crumbPill {
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+}
+
+.crumbStepBtn {
+  padding: 5px 10px;
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-accent-ink);
+  cursor: pointer;
+  background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+}
+
+/* --- M-30..32: Feedback Demos --- */
+.miniToastWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+}
+
+.miniToastList {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  min-height: 46px;
+}
+
+.miniToastItem {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+  background-color: var(--i484-float);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.miniToastCheck {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--i484-status-ink);
+  background-color: var(--i484-success);
+  border-radius: 4px;
+}
+
+.stepWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.stepDots {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.stepDot {
+  height: 12px;
+  padding: 0;
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: 5px;
+}
+
+.stepDotActive {
+  background-color: var(--i484-accent);
+}
+
+.resolveBtn {
+  width: 100%;
+  padding: 0;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+.resolveLoaded,
+.resolveSkeleton {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  height: 58px;
+  padding: 0 12px;
+  border-radius: var(--i484-radius-control);
+}
+
+.resolveLoaded {
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.resolveIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  border-radius: var(--i484-radius-sm);
+}
+
+.resolveText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.resolveSkeleton {
+  background-color: var(--i484-syrup);
+}
+
+.skelAvatar {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  background-color: var(--i484-well-hover);
+  border-radius: var(--i484-radius-sm);
+  animation: catalog-pulse 1.2s ease-in-out infinite;
+}
+
+.skelLines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.skelLineLong,
+.skelLineShort {
+  display: block;
+  height: 9px;
+  background-color: var(--i484-well-hover);
+  border-radius: 4px;
+  animation: catalog-pulse 1.2s ease-in-out infinite;
+}
+
+.skelLineLong {
+  width: 72%;
+}
+
+.skelLineShort {
+  width: 44%;
+}
+
+@keyframes catalog-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+/* --- M-33..36: Kyupon Demos --- */
+.kyuponStage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kyuponBtn {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  font-family: inherit;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.kyuponBtnActive {
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+}
+
+.kyuponSpark {
+  position: absolute;
+  z-index: 1;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+  background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: 3px;
+}
+
+.kyuponSaveBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 144px;
+  height: 42px;
+  padding: 0 18px;
+  font-family: inherit;
+  font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-accent-ink);
+  cursor: pointer;
+  background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.kyuponSaveBtnDone {
+  color: var(--i484-status-ink);
+  background-color: var(--i484-success);
+}

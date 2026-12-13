@@ -140,6 +140,14 @@ export function CardMedia({
   return <div className={cn(styles.cardMedia, className)} {...props} />;
 }
 
+/* --- CardWell (Recessed inner well for distinct media/data inside a grain card) --- */
+export function CardWell({
+  className,
+  ...props
+}: HTMLAttributes<HTMLDivElement>) {
+  return <div className={cn(styles.cardWell, className)} {...props} />;
+}
+
 /* --- CardSpecFooter (P3 5% Lightness-Step Footer + Ink-Wipe Action Cell) --- */
 export interface CardSpecFooterProps extends HTMLAttributes<HTMLDivElement> {
   /** Right action label (e.g. "OPEN →", "VIEW →"); receives ink-wipe on interactive Card hover */

@@ -1,4 +1,4 @@
-import { RiCloseLine } from "@remixicon/react";
+import { Check, Info, Warning, X, XCircle } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 import type { CSSProperties, ReactNode } from "react";
 import {
@@ -10,7 +10,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { I484_EASE } from "../tokens/motion.ts";
+import { I484_SPRING_PURUN, I484_TRANSITION_EXIT } from "../tokens/motion.ts";
 import type {
   I484AccentId,
   I484ThemeId,
@@ -123,12 +123,18 @@ interface ToastContextValue {
 
 const ToastContext = createContext<ToastContextValue | null>(null);
 
-const TONE_DEFAULT_CODE: Record<ToastTone, string> = {
-  accent: "i",
-  success: "✓",
-  warning: "!",
-  danger: "×",
-};
+function renderToneIcon(tone: ToastTone): ReactNode {
+  switch (tone) {
+    case "success":
+      return <Check aria-hidden="true" size={14} weight="bold" />;
+    case "warning":
+      return <Warning aria-hidden="true" size={14} weight="bold" />;
+    case "danger":
+      return <XCircle aria-hidden="true" size={14} weight="bold" />;
+    default:
+      return <Info aria-hidden="true" size={14} weight="bold" />;
+  }
+}
 
 export interface ToastProviderProps {
   children: ReactNode;
@@ -225,14 +231,19 @@ export function ToastProvider({
         <AnimatePresence initial={false}>
           {items.map((item) => (
             <motion.output
-              animate={{ opacity: 1, y: 0 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
               className={styles.toastItem}
               data-i484-accent={item.accent}
-              exit={{ opacity: 0, y: 6 }}
-              initial={{ opacity: 0, y: 10 }}
+              exit={{
+                opacity: 0,
+                y: 6,
+                scale: 0.97,
+                transition: I484_TRANSITION_EXIT,
+              }}
+              initial={{ opacity: 0, y: 12, scale: 0.96 }}
               key={item.id}
               layout
-              transition={{ duration: 0.17, ease: I484_EASE }}
+              transition={I484_SPRING_PURUN}
             >
               <span
                 aria-hidden="true"
@@ -241,7 +252,7 @@ export function ToastProvider({
                   styles[`toastCell_${item.tone}`]
                 )}
               >
-                {item.code ?? TONE_DEFAULT_CODE[item.tone]}
+                {item.code ?? renderToneIcon(item.tone)}
               </span>
               <span className={styles.toastBody}>{item.message}</span>
               <button
@@ -250,7 +261,7 @@ export function ToastProvider({
                 onClick={() => dismiss(item.id)}
                 type="button"
               >
-                <RiCloseLine aria-hidden="true" size={14} />
+                <X aria-hidden="true" size={14} weight="bold" />
               </button>
             </motion.output>
           ))}

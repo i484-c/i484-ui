@@ -35,12 +35,12 @@
   font-family: var(--i484-font-sans);
   font-weight: var(--i484-weight-body);
   -webkit-font-smoothing: antialiased;
-  color: var(--i484-stock-ink);
-  background-color: var(--i484-stock-bg);
+  color: var(--i484-ink);
+  background-color: var(--i484-float);
   background-clip: padding-box;
   border: 0;
-  border-radius: var(--i484-radius-outer);
-  box-shadow: var(--i484-overlay-shadow);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-float-shadow);
   transform: translate(-50%, -50%) scale(1);
   transition:
     transform var(--i484-dur-pop-modal) var(--i484-ease-pop-modal),
@@ -86,12 +86,10 @@
   font-family: var(--i484-font-sans);
   font-weight: var(--i484-weight-body);
   -webkit-font-smoothing: antialiased;
-  color: var(--i484-stock-ink);
-  background-color: var(--i484-stock-bg);
-  border-left-color: var(--i484-stock-line-strong);
-  border-left-style: solid;
-  border-left-width: var(--i484-border-width);
-  box-shadow: var(--i484-overlay-shadow);
+  color: var(--i484-ink);
+  background-color: var(--i484-float);
+  border-left: 1px solid var(--i484-grain-outline);
+  box-shadow: var(--i484-float-shadow);
   transform: translateX(0);
   transition:
     transform var(--i484-dur-panel) var(--i484-ease),
@@ -153,7 +151,6 @@
   padding-right: 4px;
   font-family: var(--i484-font-mono);
   font-size: 11px;
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   opacity: 0.85;
@@ -265,12 +262,12 @@
   font-family: var(--i484-font-sans);
   font-weight: var(--i484-weight-body);
   -webkit-font-smoothing: antialiased;
-  color: var(--i484-stock-ink);
-  background-color: var(--i484-stock-bg);
+  color: var(--i484-ink);
+  background-color: var(--i484-float);
   background-clip: padding-box;
   border: 0;
-  border-radius: var(--i484-radius-outer);
-  box-shadow: var(--i484-overlay-shadow);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-float-shadow);
   transform: translateY(0) scale(1);
   transform-origin: var(--transform-origin);
   transition:
@@ -331,15 +328,11 @@
   font-family: var(--i484-font-sans);
   font-weight: var(--i484-weight-body);
   -webkit-font-smoothing: antialiased;
-  color: var(--i484-stock-ink);
-  background-color: var(--i484-foot-bg);
-  border-color: var(--i484-stock-line-strong);
-  border-style: solid;
-  border-width: var(--i484-border-width);
-  border-top-color: var(--i484-accent);
-  border-top-width: 3px;
-  border-radius: var(--i484-radius-outer);
-  box-shadow: var(--i484-overlay-shadow);
+  color: var(--i484-ink);
+  background-color: var(--i484-float);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-float-shadow);
   transform: translateY(0) scale(1);
   transform-origin: var(--transform-origin);
   transition:
@@ -422,7 +415,6 @@
   padding: 1px 5px;
   font-family: var(--i484-font-mono);
   font-size: 10.5px;
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   color: var(--i484-stock-muted);
   background-color: var(--i484-foot-bg);
@@ -441,46 +433,48 @@
   bottom: 24px;
   left: 50%;
   z-index: 80;
-  display: inline-grid;
-  grid-template-columns: 36px 1fr;
-  overflow: hidden;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  max-width: min(400px, calc(100vw - 32px));
+  padding: 10px 14px 10px 10px;
   font-family: var(--i484-font-sans);
   font-size: var(--i484-text-sm);
-  font-weight: var(--i484-weight-medium);
+  font-weight: var(--i484-weight-semibold);
   -webkit-font-smoothing: antialiased;
-  color: var(--i484-stock-ink);
-  background-color: var(--i484-stock-bg);
-  background-clip: padding-box;
-  border: 0;
-  border-radius: var(--i484-radius-outer);
-  box-shadow: var(--i484-overlay-shadow);
+  color: var(--i484-ink);
+  background-color: var(--i484-float);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-float-shadow);
   transform: translateX(-50%);
 }
 
-.toast::after {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  content: "";
-  border: 1px solid var(--i484-stock-line-strong);
-  border-radius: inherit;
+@supports (corner-shape: squircle) {
+  .toast {
+    corner-shape: squircle;
+  }
 }
 
 .toastCell {
-  display: flex;
+  display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  min-height: 36px;
+  width: 28px;
+  height: 28px;
   font-family: var(--i484-font-mono);
   font-size: 12px;
   font-weight: var(--i484-weight-bold);
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
+  border-radius: var(--i484-radius-sm);
 }
 
 .toastBody {
   display: flex;
   align-items: center;
-  padding: 8px 16px;
+  min-width: 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }

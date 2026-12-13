@@ -4,24 +4,14 @@
   position: relative;
   display: inline-flex;
   flex-wrap: nowrap;
-  gap: 0;
+  gap: 3px;
   max-width: 100%;
+  padding: 4px;
   overflow-x: auto;
   overflow-y: hidden;
-  background-color: var(--i484-foot-bg);
-  background-clip: padding-box;
+  background-color: var(--i484-well);
   border: 0;
-  border-radius: var(--i484-radius-outer);
-}
-
-.rail::after {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  content: "";
-  border: 1px solid var(--i484-stock-line);
-  border-radius: inherit;
+  border-radius: var(--i484-radius-control);
 }
 
 .railVertical {
@@ -35,36 +25,29 @@
   display: inline-flex;
   gap: 8px;
   align-items: center;
-  height: 36px;
-  padding: 0 14px;
+  height: 32px;
+  padding: 0 13px;
   font-family: var(--i484-font-heading);
   font-size: var(--i484-text-xs);
-  font-weight: var(--i484-weight-medium);
-  color: var(--i484-stock-muted);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-muted);
   text-align: left;
   cursor: pointer;
   background: transparent;
   border: 0;
-  transition: color var(--i484-dur-fast) var(--i484-ease);
+  border-radius: var(--i484-radius-sm);
+  transition: color var(--i484-dur-fast) var(--i484-ease-glide);
 }
 
 .item:focus-visible {
   z-index: 2;
   outline: 2px solid var(--i484-accent-ui);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
 .railVertical .item {
   justify-content: flex-start;
   width: 100%;
-}
-
-.railVertical .item + .item {
-  border-top: 1px solid var(--i484-stock-line-sub);
-}
-
-.rail:not(.railVertical) .item + .item {
-  border-left: 1px solid var(--i484-stock-line-sub);
 }
 
 .itemActive {
@@ -76,6 +59,9 @@
   inset: 0;
   z-index: 0;
   background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+  box-shadow: var(--i484-control-shadow);
 }
 
 .itemCode {
@@ -90,7 +76,6 @@
   font-family: var(--i484-font-mono);
   font-size: 10.5px;
   font-weight: var(--i484-weight-bold);
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   background-color: var(--i484-stock-bg);
   border-radius: var(--i484-radius-inner);

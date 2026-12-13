@@ -8,24 +8,12 @@
   position: relative;
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 0;
+  gap: 3px;
   align-self: flex-start;
-  padding: 0;
-  overflow: hidden;
-  background-color: var(--i484-foot-bg);
-  background-clip: padding-box;
+  padding: 4px;
+  background-color: var(--i484-well);
   border: 0;
-  border-radius: var(--i484-radius-outer);
-}
-
-.tabsList::after {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  content: "";
-  border: 1px solid var(--i484-stock-line);
-  border-radius: inherit;
+  border-radius: var(--i484-radius-control);
 }
 
 .tabBtn {
@@ -33,48 +21,46 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: var(--i484-ctrl-h-sm);
-  padding: 0 16px;
+  height: calc(var(--i484-ctrl-h-sm) - 2px);
+  padding: 0 14px;
   font-family: inherit;
   font-size: var(--i484-text-sm);
-  font-weight: var(--i484-weight-medium);
-  color: var(--i484-stock-muted);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-muted);
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--i484-radius-sm);
   transition:
-    color var(--i484-dur-fast) ease,
-    background-color var(--i484-dur-fast) ease;
-}
-
-.tabBtn + .tabBtn {
-  border-left: 1px solid var(--i484-stock-line-sub);
+    color var(--i484-dur-fast) var(--i484-ease-glide),
+    background-color var(--i484-dur-fast) var(--i484-ease-glide);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .tabBtn:hover:not([data-active]) {
-    color: var(--i484-stock-ink);
-    background-color: var(--i484-foot-act-bg);
+    color: var(--i484-ink);
+    background-color: var(--i484-well-hover);
   }
 }
 
 .tabBtn[data-active] {
-  color: var(--i484-accent-ink);
+  color: var(--i484-ink);
 }
 
 .tabBtn:focus-visible {
   z-index: 2;
   outline: 2px solid var(--i484-accent-ui);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
 .tabActiveBg {
   position: absolute;
-  inset: -1px;
+  inset: 0;
   z-index: 0;
-  background-color: var(--i484-accent);
-  border-radius: 0;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+  box-shadow: var(--i484-control-shadow);
 }
 
 .tabLabel {
@@ -88,16 +74,17 @@
   color: var(--i484-stock-ink);
 }
 
-/* Accordion (P3 Indexed Spec-List) */
+/* Accordion (Grain Stack) */
 .accRoot {
   position: relative;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background-color: var(--i484-foot-bg);
+  background-color: var(--i484-grain);
   background-clip: padding-box;
   border: 0;
-  border-radius: var(--i484-radius-outer);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-grain-shadow);
 }
 
 .accRoot::after {
@@ -154,7 +141,6 @@
   font-family: var(--i484-font-mono);
   font-size: 11px;
   font-weight: var(--i484-weight-medium);
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   color: var(--i484-stock-strong);
   background-color: var(--i484-foot-act-bg);
@@ -240,7 +226,6 @@
 
 .progressValue {
   font-family: var(--i484-font-mono);
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   color: var(--i484-stock-muted);
 }

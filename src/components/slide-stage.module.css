@@ -39,7 +39,6 @@
   font-family: var(--i484-font-mono);
   font-size: 11px;
   font-weight: var(--i484-weight-medium);
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   background-color: var(--i484-cell-bg);
   border-right: 1px solid var(--i484-band-div);
@@ -67,7 +66,6 @@
   flex-shrink: 0;
   font-family: var(--i484-font-mono);
   font-size: 11px;
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   letter-spacing: var(--i484-tracking-wide);
   opacity: 0.92;
@@ -100,7 +98,6 @@
   min-height: var(--i484-foot-h);
   font-family: var(--i484-font-mono);
   font-size: 11px;
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   color: var(--i484-stock-muted);
   background-color: var(--i484-foot-bg);
@@ -233,7 +230,6 @@
   height: 100%;
   padding: 0 8px;
   font-weight: var(--i484-weight-medium);
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);

@@ -1,0 +1,15 @@
+MOBO (モボ) Font — License Notice
+==================================
+
+Font Name: MOBO (モボ) — Regular / SemiBold / Bold (subsetted WOFF2 for Playground)
+Derivative Author: FLOP DESIGN (フロップデザイン)
+Base Font: Source Han Sans (源ノ角ゴシック)
+Copyright (c) 2014 Adobe Systems Incorporated. All Rights Reserved.
+
+Licensed under the SIL Open Font License, Version 1.1 (OFL-1.1).
+Full license text: https://openfontlicense.org/open-font-license-official-text/
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the Font Software, to use, study, copy, merge, embed, modify, redistribute,
+and sell modified and unmodified copies of the Font Software, subject to the
+conditions of the SIL Open Font License 1.1.

@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import type { KeyboardEvent, ReactNode } from "react";
 import { useId, useRef } from "react";
-import { I484_SPRING_GLIDE } from "../tokens/motion.ts";
+import { I484_SPRING_PURUN } from "../tokens/motion.ts";
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 import styles from "./segmented-control.module.css";
@@ -80,18 +80,11 @@ export function SegmentedControl<T extends string = string>({
     >
       {options.map((opt, idx) => {
         const isActive = opt.value === value;
-        const prevOpt = idx > 0 ? options[idx - 1] : undefined;
-        const prevIsActive = prevOpt !== undefined && prevOpt.value === value;
-        const hideLeftDivider = idx === 0 || isActive || prevIsActive;
 
         return (
           <button
             aria-pressed={isActive}
-            className={cn(
-              styles.option,
-              isActive && styles.optionActive,
-              hideLeftDivider && styles.noLeftDivider
-            )}
+            className={cn(styles.option, isActive && styles.optionActive)}
             disabled={opt.disabled}
             key={opt.value}
             onClick={() => {
@@ -109,9 +102,9 @@ export function SegmentedControl<T extends string = string>({
             {isActive ? (
               <motion.span
                 aria-hidden="true"
-                className={styles.activePill}
+                className={styles.activeGrain}
                 layoutId={`i484-seg-${groupId}`}
-                transition={I484_SPRING_GLIDE}
+                transition={I484_SPRING_PURUN}
               />
             ) : null}
             <span className={styles.content}>

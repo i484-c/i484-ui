@@ -1,48 +1,63 @@
+/* --- Card (Grain / 一粒: zero border lines, separated by lightness & gap) --- */
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
   padding: var(--i484-card-pad);
-  background-color: var(--i484-surface);
-  border-color: var(--i484-border);
-  border-style: solid;
-  border-width: var(--i484-border-width);
-  border-radius: var(--i484-radius-outer);
+  color: var(--i484-ink);
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-grain-shadow);
   transition:
-    border-color var(--i484-dur-fast) ease,
-    background-color var(--i484-dur-fast) ease,
-    transform var(--i484-dur-fast) var(--i484-ease);
+    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale))
+    var(--i484-ease-purun),
+    background-color var(--i484-dur-fast) var(--i484-ease-glide),
+    box-shadow var(--i484-dur-fast) var(--i484-ease-glide);
+}
+
+@supports (corner-shape: squircle) {
+  .card {
+    corner-shape: squircle;
+  }
+}
+
+/* Card-tuned dense single-overshoot spring (subtler bounce ~0.08) */
+@supports (transition-timing-function: linear(0, 1)) {
+  .card {
+    transition-timing-function:
+      linear(0, 0.42 16%, 0.82 32%, 1.018 52%, 1.012 64%, 1.003 78%, 1),
+      var(--i484-ease-glide), var(--i484-ease-glide);
+  }
 }
 
 .cardElevated {
-  box-shadow: var(--i484-overlay-shadow);
+  background-color: var(--i484-float);
+  box-shadow: var(--i484-float-shadow);
 }
 
 .cardBg {
-  background-color: var(--i484-bg);
+  background-color: var(--i484-well);
+  box-shadow: none;
 }
 
 .cardTinted {
-  background-color: var(--i484-accent-tint);
-  border-color: var(--i484-accent-mid);
+  background-color: var(--i484-grain-selected);
 }
 
 .cardAccentEdge {
-  border-left-color: var(--i484-accent-ui);
-  border-left-width: 3px;
+  background-color: var(--i484-grain-selected);
 }
 
-/* --- P3 Package Card (15% OKLCH Stock + Same-Hue 1px Diagram Lines) --- */
+/* Legacy package variant mapped cleanly onto borderless grain geometry */
 .cardPackage {
-  --_card-border: var(--i484-stock-line);
-  --art-bg: var(--i484-stock-bg);
-  position: relative;
+  --art-bg: var(--i484-well);
   padding: 0;
   overflow: hidden;
-  color: var(--i484-stock-ink);
-  background-color: var(--i484-stock-bg);
-  background-clip: padding-box;
-  border: 0;
+  color: var(--i484-ink);
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
 }
 
 @media print {
@@ -52,50 +67,28 @@
   }
 }
 
-.cardPackage::after {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  content: "";
-  border-color: var(--_card-border);
-  border-style: solid;
-  border-width: var(--i484-border-width);
-  border-radius: inherit;
-  transition: border-color var(--i484-dur-fast) ease;
-}
-
 .cardInteractive {
   cursor: pointer;
 }
 
+/* むにっ: uniform 0.98x press */
 .cardInteractive:active {
-  transform: translateY(var(--i484-press-y));
-  transition-duration: 70ms;
+  box-shadow: 0 1px 1px rgba(16, 18, 22, 0.05);
+  transform: scale(var(--i484-press-scale));
+  transition-timing-function: var(--i484-ease-glide);
+  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
+/* Keyboard focus ring: explicit 2px line exception for accessibility */
 .cardInteractive:focus-visible {
-  outline: none;
-  background-color: var(--i484-accent-tint);
-  border-color: var(--i484-accent-mid);
-}
-
-.cardPackage.cardInteractive:focus-visible {
-  --_card-border: var(--i484-stock-line-strong);
   outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
-  background-color: var(--i484-stock-hover);
+  outline-offset: 3px;
 }
 
+/* Hover: subtle surface brightening only (no movement) */
 @media (hover: hover) and (pointer: fine) {
   .cardInteractive:hover {
-    background-color: var(--i484-accent-tint);
-    border-color: var(--i484-accent-mid);
-  }
-
-  .cardPackage.cardInteractive:hover {
-    --_card-border: var(--i484-stock-line-strong);
-    background-color: var(--i484-stock-hover);
+    background-color: var(--i484-grain-hover);
   }
 }
 
@@ -109,42 +102,95 @@
   }
 }
 
-/* Diagonal Rule — Selected State: border tightens */
+/* Selected state: soft pigment soak + subtle purun swell */
 .cardSelected {
-  --_card-border: var(--i484-stock-line-strong);
+  background-color: var(--i484-grain-selected);
+  box-shadow: var(--i484-grain-shadow-selected);
+  transform: scale(1.012);
 }
 
-/* --- P3 Split Top Band --- */
-.cardBand {
-  display: grid;
-  grid-template-columns: var(--i484-cell-w) 1fr;
-  height: var(--i484-band-h);
-  color: var(--i484-accent-ink);
-  background-color: var(--i484-accent);
+.cardSelected.cardInteractive:active {
+  transform: scale(0.986);
 }
 
-.cardBandSlim {
-  grid-template-columns: var(--i484-cell-w-slim) 1fr;
-  height: var(--i484-band-h-slim);
+@media (hover: hover) and (pointer: fine) {
+  .cardSelected.cardInteractive:hover {
+    background-color: color-mix(
+      in oklch,
+      var(--i484-grain-selected),
+      var(--i484-hover-lift-target) 24%
+    );
+  }
 }
 
-.cardBandNoCell {
-  grid-template-columns: 1fr;
+/* --- CardWell (Recessed inner plane for data, media, specs — zero lines) --- */
+.cardWell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--i484-space-2);
+  padding: 14px 16px;
+  color: var(--i484-ink);
+  background-color: var(--i484-well);
+  border-radius: var(--i484-radius-control);
 }
 
-.cardBandCell {
-  position: relative;
+@supports (corner-shape: squircle) {
+  .cardWell {
+    corner-shape: squircle;
+  }
+}
+
+/* --- CardMedia (Recessed inner media well; zero border lines) --- */
+.cardMedia {
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  background-color: var(--i484-well);
+  border-radius: var(--i484-radius-control);
+}
+
+.cardPackage > .cardMedia {
+  margin: 12px 12px 0;
+}
+
+/* --- Legacy CardBand (borderless flat header strip for existing catalog views) --- */
+.cardBand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: var(--i484-band-h);
+  padding: 10px 16px;
+  color: var(--i484-ink);
+  background-color: var(--i484-well);
+}
+
+.cardBandSlim {
+  min-height: var(--i484-band-h-slim);
+  padding: 8px 14px;
+}
+
+.cardBandNoCell {
+  gap: 0;
+}
+
+.cardBandCell {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 7px;
+  overflow: hidden;
   font-family: var(--i484-font-mono);
-  font-size: calc(var(--i484-text-md) - 2.5px);
-  font-weight: var(--i484-weight-medium);
-  font-feature-settings: "zero" 1;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-bold);
   font-variant-numeric: tabular-nums;
-  background-color: var(--i484-cell-bg);
-  border-right: 1px solid var(--i484-band-div);
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  border-radius: var(--i484-radius-sm);
 }
 
 .cardBandCellBase {
@@ -155,28 +201,31 @@
 
 .cardBandCellWipe {
   position: absolute;
-  inset: -1px;
+  inset: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--i484-bg);
+  color: var(--i484-accent-ink);
   pointer-events: none;
-  background-color: var(--i484-ink);
-  clip-path: inset(0 0 101% 0);
-  transition: clip-path var(--i484-dur-exit) var(--i484-ease);
+  background-color: var(--i484-accent);
+  opacity: 0;
+  transition: opacity var(--i484-dur-fast) var(--i484-ease-glide);
+}
+
+.cardSelected .cardBandCellWipe {
+  opacity: 1;
 }
 
 .cardBandMeta {
   display: flex;
+  flex: 1;
   gap: 10px;
   align-items: center;
   justify-content: space-between;
   min-width: 0;
-  padding: 0 14px;
   font-family: var(--i484-font-heading);
-  font-size: calc(var(--i484-text-md) - 2px);
-  font-weight: var(--i484-weight-medium);
-  letter-spacing: 0.01em;
+  font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-semibold);
 }
 
 .cardBandLabel {
@@ -188,177 +237,83 @@
 .cardBandSub {
   flex-shrink: 0;
   font-family: var(--i484-font-mono);
-  font-size: calc(var(--i484-text-md) - 2.5px);
+  font-size: var(--i484-text-xs);
   font-weight: var(--i484-weight-body);
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
-  letter-spacing: var(--i484-tracking-wide);
-  opacity: 0.96;
+  color: var(--i484-muted);
 }
 
-/* --- P3 2:1 Wide Split Slot (1px auxiliary vertical hairline) --- */
+/* --- CardSplit (2-column internal split separated by gap, zero lines) --- */
 .cardSplit {
   display: grid;
   flex: 1;
   grid-template-columns: 1fr 1fr;
-}
-
-.cardSplit > * + * {
-  border-left: 1px solid var(--i484-stock-line-sub);
+  gap: var(--i484-space-4);
 }
 
 @container i484-deck (max-width: 600px) {
   .cardSplit {
     grid-template-columns: 1fr;
   }
-
-  .cardSplit > * + * {
-    border-top: 1px solid var(--i484-stock-line-sub);
-    border-left: 0;
-  }
 }
 
-/* --- P3 Media Slot (Pure achromatic mat; zero hover zoom) --- */
-.cardMedia {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background-color: var(--i484-surface);
-  border-bottom: 1px solid var(--i484-stock-line-sub);
-}
-
-.cardSplit > .cardMedia {
-  border-bottom: 0;
-}
-
-/* --- P3 Spec Footer (5% Plane + Min-92px Flexible 9% Standby Action Cell + Ink-Wipe) --- */
+/* --- Legacy CardSpecFooter (gap-separated recessed footer, zero lines/wipes) --- */
 .cardSpecFooter {
-  display: grid;
-  grid-template-columns: 1fr minmax(92px, auto);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
   min-height: var(--i484-foot-h);
+  padding: 10px 16px;
   margin-top: auto;
   font-family: var(--i484-font-mono);
-  font-size: 11px;
-  font-feature-settings: "zero" 1;
+  font-size: var(--i484-text-xs);
   font-variant-numeric: tabular-nums;
-  color: var(--i484-stock-muted);
-  background-color: var(--i484-foot-bg);
-  border-top: 1px solid var(--i484-stock-line);
+  color: var(--i484-muted);
 }
 
 .cardSpecFooterSingle {
-  grid-template-columns: 1fr;
+  justify-content: flex-start;
 }
 
 .cardSpecMeta {
-  display: flex;
-  align-items: center;
   min-width: 0;
-  padding: 0 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .cardSpecAction {
   position: relative;
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  min-width: 92px;
-  overflow: hidden;
-  font-weight: var(--i484-weight-medium);
-  color: var(--i484-stock-ink);
+  padding: 5px 10px;
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
   white-space: nowrap;
-  background-color: var(--i484-foot-act-bg);
-  border-left: 1px solid var(--i484-stock-line-sub);
+  background-color: var(--i484-well);
+  border-radius: var(--i484-radius-sm);
 }
 
 .cardSpecActionBase {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 0 10px;
 }
 
 .cardSpecActionWipe {
-  position: absolute;
-  inset: -1px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 10px;
-  color: var(--i484-bg);
-  pointer-events: none;
-  background-color: var(--i484-ink);
-  clip-path: inset(101% 0 0 0);
-  transition: clip-path var(--i484-dur-base) var(--i484-ease);
+  display: none;
 }
 
-.cardInteractive:focus-visible .cardSpecActionWipe {
-  clip-path: inset(0 0 0 0);
-}
-
-[data-kb-nav="true"] .cardInteractive:focus-visible .cardSpecActionWipe {
-  transition-duration: 0ms;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .cardInteractive:hover .cardSpecActionWipe {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@media (max-width: 600px) {
-  .cardBand {
-    grid-template-columns: 32px 1fr;
-  }
-
-  .cardBandMeta {
-    gap: 4px;
-    padding: 0 8px;
-    font-size: 11px;
-  }
-
-  .cardBandSub {
-    font-size: 10px;
-  }
-
-  .cardSpecFooter {
-    grid-template-columns: 1fr 36px;
-  }
-
-  .cardSpecMeta {
-    padding: 0 8px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: 10.5px;
-    white-space: nowrap;
-  }
-
-  .cardSpecAction {
-    width: 36px;
-    min-width: 36px;
-  }
-
-  .cardSpecActionBase,
-  .cardSpecActionWipe {
-    padding: 0;
-    font-size: 0;
-  }
-
-  .cardSpecActionBase::after,
-  .cardSpecActionWipe::after {
-    font-size: 13px;
-    content: "→";
-  }
-}
-
+/* --- CardDeck (minimum 12px+ grain gap) --- */
 .cardDeck {
   display: grid;
   grid-template-columns: repeat(
       auto-fill,
       minmax(min(100%, var(--i484-deck-min, 280px)), 1fr)
     );
-  gap: var(--i484-space-4);
+  gap: var(--i484-grain-gap);
   align-items: stretch;
   container-name: i484-deck;
   container-type: inline-size;
@@ -367,7 +322,7 @@
 .cardHeader {
   display: flex;
   gap: var(--i484-space-3);
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   margin-bottom: var(--i484-space-3);
 }
@@ -379,20 +334,19 @@
   gap: var(--i484-space-3);
 }
 
+/* CardFooter: separated purely by whitespace (zero border-top) */
 .cardFooter {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--i484-space-2);
   align-items: center;
   justify-content: flex-end;
   padding-top: var(--i484-space-4);
   margin-top: auto;
-  border-top-color: var(--i484-border);
-  border-top-style: solid;
-  border-top-width: var(--i484-border-width);
 }
 
 .cardBody + .cardFooter {
-  margin-top: var(--i484-space-4);
+  margin-top: var(--i484-space-3);
 }
 
 .cardPackage .cardHeader {
@@ -401,19 +355,12 @@
 }
 
 .cardPackage .cardBody {
-  padding: 18px 20px 16px;
+  padding: 16px 20px;
 }
 
 .cardPackage .cardFooter {
-  padding: 12px 20px;
+  padding: 0 20px 18px;
   margin-top: auto;
-  background-color: var(--i484-foot-bg);
-  border-top-color: var(--i484-stock-line);
-}
-
-.cardSelected .cardBandCellWipe {
-  clip-path: inset(0 0 0 0);
-  transition: clip-path var(--i484-dur-fast) var(--i484-ease);
 }
 
 /* --- P3 CardSkeleton --- */
@@ -701,7 +648,6 @@
 .table {
   width: 100%;
   font-size: var(--i484-text-sm);
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   border-collapse: collapse;
 }

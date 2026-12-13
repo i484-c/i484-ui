@@ -88,7 +88,6 @@
 .chipCount {
   font-family: var(--i484-font-mono);
   font-size: 11px;
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   opacity: 0.72;
 }
@@ -246,7 +245,6 @@
   font-family: var(--i484-font-mono);
   font-size: 11px;
   font-weight: var(--i484-weight-medium);
-  font-feature-settings: "zero" 1;
   color: var(--i484-stock-muted);
   background-color: var(--i484-foot-bg);
   border: 1px solid var(--i484-stock-line-sub);
@@ -296,7 +294,6 @@
   font-family: var(--i484-font-mono);
   font-size: 11px;
   font-weight: var(--i484-weight-medium);
-  font-feature-settings: "zero" 1;
   color: var(--i484-stock-muted);
   background-color: var(--i484-stock-bg);
   border-bottom: 1px dashed var(--i484-stock-line);
@@ -440,7 +437,6 @@
 
 .dropFileSize {
   font-family: var(--i484-font-mono);
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   color: var(--i484-stock-muted);
 }
@@ -544,7 +540,6 @@
   font-family: var(--i484-font-mono);
   font-size: var(--i484-text-sm);
   font-weight: var(--i484-weight-medium);
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   color: var(--i484-stock-ink);
   text-align: center;

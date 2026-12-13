@@ -1,12 +1,12 @@
 import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
 import {
-  RiAddLine,
-  RiCloseLine,
-  RiFileTextLine,
-  RiSearchLine,
-  RiSubtractLine,
-  RiUploadCloud2Line,
-} from "@remixicon/react";
+  CloudArrowUp,
+  FileText,
+  MagnifyingGlass,
+  Minus,
+  Plus,
+  X,
+} from "@phosphor-icons/react";
 import type { ChangeEvent, DragEvent, ReactNode } from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import type { I484AccentId } from "../tokens/palette.ts";
@@ -82,7 +82,7 @@ export function FilterChip({
           onClick={onRemove}
           type="button"
         >
-          <RiCloseLine aria-hidden="true" size={13} />
+          <X aria-hidden="true" size={13} weight="bold" />
         </button>
       ) : null}
     </span>
@@ -167,7 +167,7 @@ export function SearchInput({
         }}
         type="button"
       >
-        <RiCloseLine aria-hidden="true" size={14} />
+        <X aria-hidden="true" size={14} weight="bold" />
       </button>
     );
   } else if (shortcut) {
@@ -188,7 +188,7 @@ export function SearchInput({
       )}
     >
       <span aria-hidden="true" className={styles.searchIcon}>
-        <RiSearchLine size={15} />
+        <MagnifyingGlass size={15} weight="bold" />
       </span>
       <input
         aria-label={ariaLabel}
@@ -317,7 +317,7 @@ export function FileDropzone({
         type="button"
       >
         <span aria-hidden="true" className={styles.dropIcon}>
-          <RiUploadCloud2Line size={20} />
+          <CloudArrowUp size={20} weight="bold" />
         </span>
         <span className={styles.dropText}>
           <span className={styles.dropTitle}>{title}</span>
@@ -334,7 +334,7 @@ export function FileDropzone({
               key={`${file.name}-${file.size}-${file.lastModified}`}
             >
               <span className={styles.dropFileMain}>
-                <RiFileTextLine aria-hidden="true" size={14} />
+                <FileText aria-hidden="true" size={14} weight="bold" />
                 <span className={styles.dropFileName}>{file.name}</span>
               </span>
               <span className={styles.dropFileMeta}>
@@ -348,7 +348,7 @@ export function FileDropzone({
                     onClick={() => onRemoveFile(idx)}
                     type="button"
                   >
-                    <RiCloseLine aria-hidden="true" size={14} />
+                    <X aria-hidden="true" size={14} weight="bold" />
                   </button>
                 ) : null}
               </span>
@@ -402,7 +402,7 @@ export function NumberInput({
           aria-label="減らす"
           className={styles.numBtn}
         >
-          <RiSubtractLine aria-hidden="true" size={14} />
+          <Minus aria-hidden="true" size={14} weight="bold" />
         </BaseNumberField.Decrement>
         <div className={styles.numFieldWrap}>
           <BaseNumberField.Input
@@ -415,7 +415,7 @@ export function NumberInput({
           aria-label="増やす"
           className={styles.numBtn}
         >
-          <RiAddLine aria-hidden="true" size={14} />
+          <Plus aria-hidden="true" size={14} weight="bold" />
         </BaseNumberField.Increment>
       </BaseNumberField.Group>
     </BaseNumberField.Root>

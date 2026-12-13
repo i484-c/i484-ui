@@ -1,11 +1,11 @@
 import {
-  RiArrowLeftSLine,
-  RiArrowRightSLine,
-  RiFocus3Line,
-  RiMoonClearLine,
-  RiPrinterLine,
-  RiSunLine,
-} from "@remixicon/react";
+  CaretLeft,
+  CaretRight,
+  Crosshair,
+  Moon,
+  Printer,
+  Sun,
+} from "@phosphor-icons/react";
 import type { CSSProperties } from "react";
 import { useEffect, useRef, useState } from "react";
 import type {
@@ -397,7 +397,7 @@ export function PersistentSlideStage({
               size="sm"
               variant={laserOn ? "primary" : "secondary"}
             >
-              <RiFocus3Line aria-hidden="true" size={14} />
+              <Crosshair aria-hidden="true" size={14} weight="bold" />
               レーザー: {laserOn ? "ON" : "OFF"}
             </Button>
           </span>
@@ -406,7 +406,7 @@ export function PersistentSlideStage({
             size="sm"
             variant={printSim ? "primary" : "secondary"}
           >
-            <RiPrinterLine aria-hidden="true" size={14} />
+            <Printer aria-hidden="true" size={14} weight="bold" />
             @media print 模擬: {printSim ? "ON" : "OFF"}
           </Button>
         </div>
@@ -469,7 +469,7 @@ export function PersistentSlideStage({
               size="sm"
               variant="secondary"
             >
-              <RiArrowLeftSLine aria-hidden="true" size={16} />
+              <CaretLeft aria-hidden="true" size={16} weight="bold" />
             </Button>
             <Button
               aria-label="次のスライド"
@@ -478,7 +478,7 @@ export function PersistentSlideStage({
               size="sm"
               variant="secondary"
             >
-              <RiArrowRightSLine aria-hidden="true" size={16} />
+              <CaretRight aria-hidden="true" size={16} weight="bold" />
             </Button>
           </div>
         </div>
@@ -729,7 +729,7 @@ export function AmbientTimeWidget({ artwork }: { artwork: SlideArtworkInput }) {
       />
       <CardBody>
         <div className={styles.ambientSliderRow}>
-          <RiSunLine aria-hidden="true" size={16} />
+          <Sun aria-hidden="true" size={16} weight="bold" />
           <input
             aria-label="時間帯スライダー（6時から23時）"
             className={styles.ambientRange}
@@ -740,7 +740,7 @@ export function AmbientTimeWidget({ artwork }: { artwork: SlideArtworkInput }) {
             type="range"
             value={hour}
           />
-          <RiMoonClearLine aria-hidden="true" size={16} />
+          <Moon aria-hidden="true" size={16} weight="bold" />
           <span className={styles.timeReadout}>{formattedTime}</span>
           <Badge tone={isNight ? "warning" : "soft"}>
             {isNight ? ".art-mood-night-only 点灯" : `haze: ${period.haze}`}

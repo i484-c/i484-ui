@@ -1,9 +1,5 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
-import {
-  RiArrowLeftSLine,
-  RiArrowRightSLine,
-  RiCloseLine,
-} from "@remixicon/react";
+import { CaretLeft, CaretRight, X } from "@phosphor-icons/react";
 import type { CSSProperties, ReactNode } from "react";
 import { useEffect, useRef } from "react";
 import type { I484AccentId } from "../tokens/palette.ts";
@@ -141,7 +137,7 @@ export function CardDetailSheet({
                       onClick={onPrev}
                       type="button"
                     >
-                      <RiArrowLeftSLine aria-hidden="true" size={16} />
+                      <CaretLeft aria-hidden="true" size={16} weight="bold" />
                     </button>
                     <button
                       aria-label="次のカード (→)"
@@ -150,7 +146,7 @@ export function CardDetailSheet({
                       onClick={onNext}
                       type="button"
                     >
-                      <RiArrowRightSLine aria-hidden="true" size={16} />
+                      <CaretRight aria-hidden="true" size={16} weight="bold" />
                     </button>
                   </div>
                 ) : null}
@@ -161,7 +157,7 @@ export function CardDetailSheet({
                       className={styles.iconBtn}
                       type="button"
                     >
-                      <RiCloseLine aria-hidden="true" size={16} />
+                      <X aria-hidden="true" size={16} weight="bold" />
                     </button>
                   }
                 />

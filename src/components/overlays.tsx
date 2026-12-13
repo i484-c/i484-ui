@@ -3,11 +3,7 @@ import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { Menu as BaseMenu } from "@base-ui/react/menu";
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
-import {
-  RiArrowLeftSLine,
-  RiArrowRightSLine,
-  RiCloseLine,
-} from "@remixicon/react";
+import { CaretLeft, CaretRight, X } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 import type { ReactElement, ReactNode } from "react";
 import { useEffect, useId, useState } from "react";
@@ -71,7 +67,7 @@ export function Dialog({
                     className={styles.dialogCloseBtn}
                     type="button"
                   >
-                    <RiCloseLine aria-hidden="true" size={16} />
+                    <X aria-hidden="true" size={16} weight="bold" />
                   </button>
                 }
               />
@@ -255,7 +251,7 @@ export function Drawer({
                       onClick={onPrev}
                       type="button"
                     >
-                      <RiArrowLeftSLine aria-hidden="true" size={16} />
+                      <CaretLeft aria-hidden="true" size={16} weight="bold" />
                     </button>
                     <button
                       aria-label="次のカード (→)"
@@ -264,7 +260,7 @@ export function Drawer({
                       onClick={onNext}
                       type="button"
                     >
-                      <RiArrowRightSLine aria-hidden="true" size={16} />
+                      <CaretRight aria-hidden="true" size={16} weight="bold" />
                     </button>
                   </div>
                 ) : null}
@@ -275,7 +271,7 @@ export function Drawer({
                       className={styles.dialogCloseBtn}
                       type="button"
                     >
-                      <RiCloseLine aria-hidden="true" size={16} />
+                      <X aria-hidden="true" size={16} weight="bold" />
                     </button>
                   }
                 />

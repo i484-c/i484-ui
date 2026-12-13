@@ -119,7 +119,6 @@
   font-family: var(--i484-font-mono);
   font-size: 10.5px;
   font-weight: var(--i484-weight-medium);
-  font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums;
   color: var(--i484-stock-ink);
   letter-spacing: var(--i484-tracking-wide);

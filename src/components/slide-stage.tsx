@@ -1,4 +1,4 @@
-import { RiArrowLeftSLine, RiArrowRightSLine } from "@remixicon/react";
+import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { I484AccentId } from "../tokens/palette.ts";
@@ -279,7 +279,7 @@ export function CameraStage({
               onClick={() => selectIndex(currentIndex - 1)}
               type="button"
             >
-              <RiArrowLeftSLine aria-hidden="true" size={14} />
+              <CaretLeft aria-hidden="true" size={14} weight="bold" />
             </button>
             <button
               aria-label="次の視点 (→)"
@@ -288,7 +288,7 @@ export function CameraStage({
               onClick={() => selectIndex(currentIndex + 1)}
               type="button"
             >
-              <RiArrowRightSLine aria-hidden="true" size={14} />
+              <CaretRight aria-hidden="true" size={14} weight="bold" />
             </button>
           </div>
         </div>
