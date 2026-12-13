@@ -4,12 +4,12 @@
 Personal UI component library and framework-agnostic design tokens (`@ishibashi/i484-ui`) implementing the `i484デザイン` system:
 - Concept: 「粒立ちで分ける」— clear pastel syrup (`--i484-syrup`) × pure white grains (`--i484-grain`, `1px` crisp outer outline `--i484-grain-outline`, grounded contact shadow, `20px` gap) × recessed borderless wells (`--i484-well`) × floating overlays (`--i484-float`, `--i484-float-shadow`)
 - Themes & Color: 2 base themes (`light`, `dark`) × 12 Japanese matte pigments (`shu`..`haicha`) × 3 OKLCH tint densities (`minimal`, `standard`, `deep`)
-- Shape & Typography: Rounded cube geometry (`14px` card / `10px` control / `6px` small, progressive `corner-shape: squircle`, no pill buttons), `@phosphor-icons/react` (`weight="bold"`), `MOBO` (200/400/600/700 unicode-range chunked WOFF2) + `i484 Mono` (Recursive instanced `MONO=1, CASL=0.4`)
+- Shape & Typography: Rounded cube geometry (`14px` card / `10px` control / `6px` small, progressive `corner-shape: squircle`, no pill buttons), `@phosphor-icons/react` (`weight="bold"`), `MOBO by i484-c` (200/400/600/700 unicode-range chunked WOFF2, modified from MOBO) + `i484 Mono` (Recursive instanced `MONO=1, CASL=0.4`)
 - Motion: 4-vocabulary dense elasticity — むにっ (`0.98x` uniform press, zero squash/stretch) / ぷるん (single-overshoot spring: `bounce: 0.15` controls, `0.08` cards) / すーっ (`bounce: 0` glide for large dialogs, drawers, pages) / きゅぽんっ (brief `0.86x` tuck -> crisp `1.07x` cork-pop release, `bounce: 0.28`) + `0ms` keyboard-initiated actions (`CommandPalette`)
 
 ## Architecture
 - **Layer 1 (`src/tokens/tokens.css` -> `i484-ui/tokens.css`)**: Pure CSS custom properties usable in any stack (React, Astro, plain HTML, etc.).
-- **Optional Fonts (`src/fonts/fonts.css` -> `i484-ui/fonts.css`)**: Self-hosted `MOBO` + `i484 Mono` WOFF2 assets (generated via `scripts/build-fonts.py`).
+- **Optional Fonts (`src/fonts/fonts.css` -> `i484-ui/fonts.css`)**: Self-hosted `MOBO by i484-c` + `i484 Mono` WOFF2 assets (generated via `scripts/build-fonts.py`).
 - **Layer 2 (`src/components/*` -> `i484-ui` + `i484-ui/styles.css`)**: React 19 + TypeScript + CSS Modules wrapping `@base-ui/react`, `motion`, and `@phosphor-icons/react`.
 - **Playground (`playground/`)**: Interactive catalog app (`pnpm dev`, port `4320`) to inspect all components across 2 themes × 12 accents × 3 tint strengths.
 
