@@ -1,4 +1,10 @@
-import { ArrowsClockwise, Printer, Shuffle } from "@phosphor-icons/react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowsClockwise,
+  Printer,
+  Shuffle,
+} from "@phosphor-icons/react";
 import type { CSSProperties } from "react";
 import { useState } from "react";
 import "../src/bridges/svg-art.css";
@@ -803,10 +809,12 @@ function TrilogyDetailSheet({
       footer={
         <div className={styles.flexRow}>
           <Button onClick={() => onStep(-1)} size="sm" variant="secondary">
-            ← 前のカード
+            <ArrowLeft aria-hidden="true" size={14} weight="bold" />
+            前のカード
           </Button>
           <Button onClick={() => onStep(1)} size="sm" variant="primary">
-            次のカード →
+            次のカード
+            <ArrowRight aria-hidden="true" size={14} weight="bold" />
           </Button>
         </div>
       }
