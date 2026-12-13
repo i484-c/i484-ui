@@ -18,6 +18,9 @@ import sys
 from pathlib import Path
 
 from fontTools import subset
+from fontTools.pens.reverseContourPen import ReverseContourPen
+from fontTools.pens.t2CharStringPen import T2CharStringPen
+from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
@@ -55,7 +58,29 @@ def parse_ranges(text: str) -> list[int]:
     return codepoints
 
 
-def subset_chunk(src: Path, out: Path, codepoints: list[int]) -> None:
+def fix_left_arrow(font: TTFont) -> None:
+    """Fix MOBO ExtraLight/Regular/SemiBold where U+2190 (cid00737) erroneously contains ↓."""
+    cmap = font.getBestCmap()
+    left_g = cmap.get(0x2190)
+    right_g = cmap.get(0x2192)
+    if not (left_g and right_g and "CFF " in font):
+        return
+    gs = font.getGlyphSet()
+    width = font["hmtx"][right_g][0]
+    pen = T2CharStringPen(width, gs)
+    rev_pen = ReverseContourPen(pen)
+    tpen = TransformPen(rev_pen, (-1, 0, 0, 1, width, 0))
+    gs[right_g].draw(tpen)
+    cs = pen.getCharString()
+    cff_top = font["CFF "].cff.topDictIndex[0]
+    cs.private = cff_top.CharStrings[left_g].private
+    cff_top.CharStrings[left_g] = cs
+    font["hmtx"][left_g] = font["hmtx"][right_g]
+
+
+def subset_chunk(
+    src: Path, out: Path, codepoints: list[int], patch_arrow: bool = False
+) -> None:
     options = subset.Options()
     options.flavor = "woff2"
     options.layout_features = ["*"]
@@ -67,6 +92,8 @@ def subset_chunk(src: Path, out: Path, codepoints: list[int]) -> None:
     subsetter = subset.Subsetter(options)
     subsetter.populate(unicodes=codepoints)
     subsetter.subset(font)
+    if patch_arrow:
+        fix_left_arrow(font)
     subset.save_font(font, str(out), options)
 
 
@@ -81,7 +108,8 @@ def build_mobo(sources: list[Path]) -> None:
             continue
         for index, ranges in enumerate(chunks):
             out = MOBO_DIR / f"{key}-{index:02d}.woff2"
-            subset_chunk(src, out, parse_ranges(ranges))
+            patch_arrow = index == 0 and key in ("extralight", "regular", "semibold")
+            subset_chunk(src, out, parse_ranges(ranges), patch_arrow=patch_arrow)
         print(f"MOBO {key}: {len(chunks)} chunks")
 
 
@@ -132,13 +160,19 @@ def write_css() -> None:
     ]
     for key, (weight, ps) in MOBO_WEIGHTS.items():
         for index, ranges in enumerate(chunks):
+            skip_local = index == 0 and key in ("extralight", "regular", "semibold")
+            src_line = (
+                f'  src: url("./mobo/{key}-{index:02d}.woff2") format("woff2");\n'
+                if skip_local
+                else f'  src: local("{ps}"), url("./mobo/{key}-{index:02d}.woff2") format("woff2");\n'
+            )
             blocks.append(
                 "@font-face {\n"
                 '  font-family: "MOBO";\n'
                 "  font-style: normal;\n"
                 f"  font-weight: {weight};\n"
                 "  font-display: swap;\n"
-                f'  src: local("{ps}"), url("./mobo/{key}-{index:02d}.woff2") format("woff2");\n'
+                f"{src_line}"
                 f"  unicode-range: {ranges};\n"
                 "}\n"
             )
