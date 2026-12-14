@@ -996,10 +996,6 @@ export function TrilogyShowcaseSection({
           >
             ムード: {artMood === "day" ? "昼 (day)" : "夜 (night)"}
           </Button>
-          <Button onClick={() => window.print()} size="sm" variant="secondary">
-            <Printer aria-hidden="true" size={14} weight="bold" />
-            印刷プレビュー
-          </Button>
         </div>
       </div>
 
@@ -1009,7 +1005,7 @@ export function TrilogyShowcaseSection({
         lead={
           <div className={styles.heroLead}>
             <div className={styles.flexRow}>
-              <Stamp code="3-TRI" label="108通り同期" tone="accent" />
+              <Stamp code="3-TRI" label="72通り同期" tone="accent" />
               <Badge tone="soft">.i484-art-slot 接続済み</Badge>
             </div>
             <h3 className={styles.heroTitle}>

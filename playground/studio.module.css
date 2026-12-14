@@ -1,0 +1,419 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* --- Hero Grain --- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 20px;
+  padding: 24px;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-grain-shadow);
+}
+
+@supports (corner-shape: squircle) {
+  .hero {
+    corner-shape: squircle;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px;
+  }
+}
+
+.heroLead {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: center;
+}
+
+.eyebrow {
+  font-family: var(--i484-font-mono);
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-accent-ui);
+  letter-spacing: var(--i484-tracking-wide);
+}
+
+.heroTitle {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.3vw, 1.65rem);
+  font-weight: var(--i484-weight-bold);
+  line-height: 1.32;
+  color: var(--i484-ink);
+  letter-spacing: var(--i484-tracking-tight);
+}
+
+.heroDesc {
+  max-width: 56ch;
+  margin: 0;
+  font-size: var(--i484-text-sm);
+  line-height: 1.68;
+  color: var(--i484-muted);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+/* Interactive live mini-card inside Hero */
+.liveWell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background-color: var(--i484-well);
+  border-radius: var(--i484-radius-card);
+}
+
+.liveWellHead {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.liveWellLabel {
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-muted);
+}
+
+.liveMiniCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.liveMiniRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* --- Section Layout --- */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.sectionTitle {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+  font-size: var(--i484-text-lg);
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-ink);
+}
+
+.titleDot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 11px;
+  height: 11px;
+  background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: 3px;
+}
+
+.sectionNote {
+  font-size: var(--i484-text-xs);
+  color: var(--i484-muted);
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--i484-grain-gap);
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .twoCol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.grainCard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-grain-shadow);
+}
+
+@supports (corner-shape: squircle) {
+  .grainCard {
+    corner-shape: squircle;
+  }
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--i484-text-md);
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-ink);
+}
+
+.recipeTag {
+  padding: 2px 8px;
+  font-family: var(--i484-font-mono);
+  font-size: 10.5px;
+  color: var(--i484-muted);
+  background-color: var(--i484-well);
+  border-radius: var(--i484-radius-sm);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wellBox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background-color: var(--i484-well);
+  border-radius: var(--i484-radius-control);
+}
+
+.monoMeta {
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
+  color: var(--i484-muted);
+}
+
+/* --- Tokens Studio --- */
+.tierGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  .tierGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .tierGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tierCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-grain-shadow);
+}
+
+.tierSwatch {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 76px;
+  padding: 10px;
+  border-radius: var(--i484-radius-control);
+}
+
+.tierSyrup {
+  background-color: var(--i484-syrup);
+  border: 1px dashed var(--i484-border-strong);
+}
+
+.tierGrain {
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  box-shadow: var(--i484-grain-shadow);
+}
+
+.tierWell {
+  background-color: var(--i484-well);
+}
+
+.tierFloat {
+  background-color: var(--i484-float);
+  border: 1px solid var(--i484-grain-outline);
+  box-shadow: var(--i484-float-shadow);
+}
+
+.tierCode {
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-ink);
+}
+
+.tierDesc {
+  margin: 0;
+  font-size: var(--i484-text-xs);
+  line-height: 1.55;
+  color: var(--i484-muted);
+}
+
+.pigmentGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 12px;
+}
+
+.pigmentCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  font-family: inherit;
+  color: var(--i484-ink);
+  text-align: left;
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+  transition:
+    transform var(--i484-dur-purun) var(--i484-ease-purun),
+    background-color var(--i484-dur-fast) ease;
+}
+
+.pigmentCard:active {
+  transform: scale(0.98);
+  transition: transform var(--i484-dur-press) ease-out;
+}
+
+.pigmentCardActive {
+  background-color: var(--i484-grain-selected);
+  box-shadow: var(--i484-grain-shadow-selected);
+}
+
+.pigmentBand {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 44px;
+  padding: 6px 8px;
+  font-family: var(--i484-font-mono);
+  font-size: 10.5px;
+  font-weight: var(--i484-weight-bold);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+}
+
+.pigmentName {
+  font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-bold);
+}
+
+.pigmentSub {
+  font-family: var(--i484-font-mono);
+  font-size: 10.5px;
+  color: var(--i484-muted);
+}
+
+/* Typography tester */
+.typeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 720px) {
+  .typeGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.typeSpecimen {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  background-color: var(--i484-well);
+  border-radius: var(--i484-radius-control);
+}
+
+.typePreview {
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  line-height: 1.4;
+  color: var(--i484-ink);
+  overflow-wrap: anywhere;
+}
+
+.typeMonoPreview {
+  margin: 0;
+  font-family: var(--i484-font-mono);
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  color: var(--i484-ink);
+  overflow-wrap: anywhere;
+}
+
+.codeBlock {
+  padding: 14px 16px;
+  margin: 0;
+  overflow-x: auto;
+  font-family: var(--i484-font-mono);
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--i484-ink);
+  background-color: var(--i484-well);
+  border-radius: var(--i484-radius-control);
+}
