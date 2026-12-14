@@ -1,18 +1,18 @@
-MOBO by i484-c — Modified Version of MOBO (モボ)
-================================================
+MOBO Patched — Patched Version of MOBO (モボ)
+=============================================
 
-Modified Font Name: MOBO by i484-c (ExtraLight / Regular / SemiBold / Bold)
-Modifications by i484-c:
+Modified Font Name: MOBO Patched (ExtraLight / Regular / SemiBold / Bold)
+Modifications (patch only; original typeface design is by FLOP DESIGN / Adobe):
 - Split into unicode-range WOFF2 chunks for web delivery.
 - Fixed U+2190 (←) glyph in ExtraLight, Regular, and SemiBold by horizontally
   mirroring U+2192 (→).
-- Renamed to "MOBO by i484-c" to distinguish this Modified Version from the
-  original distribution.
+- Renamed to "MOBO Patched" to distinguish this patched build from the original
+  distribution.
 
-i484-c による改変内容:
+改変内容（バグ修正パッチおよびWeb配信用最適化のみ。書体デザインは元の制作者によるものです）:
 - Web 配信向けに unicode-range ごとの WOFF2 チャンクへ分割。
 - ExtraLight / Regular / SemiBold の U+2190（←）グリフを U+2192（→）の水平反転により修正。
-- 元の配布物と区別するため、フォント名を「MOBO by i484-c」へ変更。
+- 元の配布物と区別するため、フォント名を「MOBO Patched」へ変更。
 
 Original Derivative Font: MOBO (モボ) by FLOP DESIGN (フロップデザイン)
 Base Font: Source Han Sans (源ノ角ゴシック)

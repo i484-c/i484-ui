@@ -5,9 +5,9 @@
  * ============================================================================ */
 
 :root {
-  /* --- Typography (MOBO by i484-c + i484 Mono; customizable on :root) --- */
+  /* --- Typography (MOBO Patched + i484 Mono; customizable on :root) --- */
   --i484-font-sans:
-    "MOBO by i484-c", "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+    "MOBO Patched", "Hiragino Kaku Gothic ProN", "Hiragino Sans",
     "Yu Gothic UI", sans-serif;
   --i484-font-heading: var(--i484-font-sans);
   --i484-font-mono:
