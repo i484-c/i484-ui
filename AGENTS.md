@@ -23,3 +23,4 @@ Personal UI component library and framework-agnostic design tokens (`@ishibashi/
 - `DESIGN.md` is gitignored; keep personal design reference notes there.
 - Keep `tokens.css` 100% framework-agnostic (zero React/JS dependency).
 - Never use `transition: all` or `ease-in` in UI motion. Always respect `prefers-reduced-motion: reduce`.
+- Git workflow: After verification passes, you may commit and push changes directly to `main` (staging only files from the current task) without asking for confirmation first.
