@@ -469,11 +469,14 @@ export function Select({
           sideOffset={6}
         >
           <BaseSelect.Popup className={styles.selectPopup}>
-            {options.map((opt) => (
+            {options.map((opt, idx) => (
               <BaseSelect.Item
                 className={styles.selectItem}
                 key={opt.value}
-                style={opt.style}
+                style={{
+                  ...opt.style,
+                  ["--i484-i" as string]: Math.min(idx, 5),
+                }}
                 value={opt.value}
               >
                 <BaseSelect.ItemText>{opt.label}</BaseSelect.ItemText>

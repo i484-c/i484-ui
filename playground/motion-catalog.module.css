@@ -130,10 +130,18 @@
   flex-direction: column;
   gap: 14px;
   padding: 18px;
+  contain: layout style paint;
   background-color: var(--i484-grain);
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-card);
   box-shadow: var(--i484-grain-shadow);
+}
+
+@supports (content-visibility: auto) {
+  .card {
+    contain-intrinsic-size: auto 280px;
+    content-visibility: auto;
+  }
 }
 
 @supports (corner-shape: squircle) {
@@ -1706,4 +1714,498 @@
 .kyuponSaveBtnDone {
   color: var(--i484-status-ink);
   background-color: var(--i484-success);
+}
+
+/* ============================================================================
+ * 5-Vocabulary Quick Inspector & GPU-Composited Pororon Demos
+ * ============================================================================ */
+
+.vocabGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.vocabBtn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  font-family: inherit;
+  color: var(--i484-ink);
+  text-align: left;
+  cursor: pointer;
+  background-color: var(--i484-well);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  transition:
+    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale))
+    var(--i484-ease-purun),
+    background-color var(--i484-dur-fast) ease;
+}
+
+.vocabBtn:active {
+  transform: scale(0.98);
+  transition: transform calc(var(--i484-dur-press) * var(--i484-dur-scale))
+    ease-out;
+}
+
+.vocabName {
+  font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-ink);
+}
+
+.vocabRole {
+  font-family: var(--i484-font-mono);
+  font-size: 10.5px;
+  color: var(--i484-muted);
+}
+
+.vocabSampleRow {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.vocabDot {
+  width: 10px;
+  height: 10px;
+  background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: 3px;
+}
+
+.vocabPulseMuni {
+  animation: i484-demo-muni calc(180ms * var(--i484-dur-scale))
+    var(--i484-ease-glide);
+}
+
+.vocabPulseGlide {
+  animation: i484-demo-glide calc(220ms * var(--i484-dur-scale))
+    var(--i484-ease-glide);
+}
+
+.vocabPulsePurun {
+  animation: i484-demo-purun calc(240ms * var(--i484-dur-scale))
+    var(--i484-ease-purun);
+}
+
+.vocabPulseKyupon {
+  animation: i484-kyupon-pop calc(220ms * var(--i484-dur-scale))
+    var(--i484-ease-kyupon);
+}
+
+.vocabPulsePororon {
+  animation: i484-pororon-in calc(190ms * var(--i484-dur-scale))
+    var(--i484-ease-purun) both;
+  animation-delay: calc(
+    var(--i484-i, 0) *
+    var(--i484-pororon-step) *
+    var(--i484-dur-scale)
+  );
+}
+
+@keyframes i484-demo-muni {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes i484-demo-glide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(18px, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes i484-demo-purun {
+  0% {
+    transform: scale(0.86);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.pororonColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+}
+
+.pororonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.demoBtnPrimary,
+.demoBtnSecondary {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-semibold);
+  cursor: pointer;
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+  transition:
+    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale))
+    var(--i484-ease-purun),
+    background-color var(--i484-dur-fast) ease;
+}
+
+.demoBtnPrimary {
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+}
+
+.demoBtnSecondary {
+  color: var(--i484-ink);
+  background-color: var(--i484-grain);
+}
+
+.demoBtnPrimary:disabled,
+.demoBtnSecondary:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.demoBtnPrimary:active:not(:disabled),
+.demoBtnSecondary:active:not(:disabled) {
+  transform: scale(0.98);
+  transition: transform calc(var(--i484-dur-press) * var(--i484-dur-scale))
+    ease-out;
+}
+
+.pororonHint,
+.pororonEmpty {
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
+  color: var(--i484-muted);
+  text-align: center;
+}
+
+.pororonMenuPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  max-width: 230px;
+  padding: 5px;
+  background-color: var(--i484-float);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-float-shadow);
+  animation: i484-pororon-panel calc(140ms * var(--i484-dur-scale))
+    var(--i484-ease-glide) both;
+}
+
+@keyframes i484-pororon-panel {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.pororonMenuItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--i484-ink);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--i484-radius-sm);
+  animation: i484-pororon-in calc(180ms * var(--i484-dur-scale))
+    var(--i484-ease-purun) both;
+  animation-delay: calc(
+    min(var(--i484-i, 0), var(--i484-pororon-max)) *
+    var(--i484-pororon-step) *
+    var(--i484-dur-scale)
+  );
+}
+
+.pororonMenuItem:hover {
+  background-color: var(--i484-well);
+}
+
+.pororonShortcut {
+  font-family: var(--i484-font-mono);
+  font-size: 10px;
+  color: var(--i484-muted);
+}
+
+.pororonChipWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  min-height: 36px;
+}
+
+.pororonChip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+  transition:
+    transform calc(var(--i484-dur-kyupon) * var(--i484-dur-scale))
+    var(--i484-ease-kyupon),
+    background-color var(--i484-dur-fast) ease,
+    color var(--i484-dur-fast) ease;
+}
+
+.pororonChip:active {
+  transform: scale(0.92);
+  transition: transform calc(var(--i484-dur-press) * var(--i484-dur-scale))
+    ease-out;
+}
+
+.pororonChipActive {
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  animation: i484-kyupon-pop calc(210ms * var(--i484-dur-scale))
+    var(--i484-ease-kyupon);
+}
+
+.pororonInItem {
+  animation: i484-pororon-in calc(180ms * var(--i484-dur-scale))
+    var(--i484-ease-purun) both;
+  animation-delay: calc(
+    min(var(--i484-i, 0), var(--i484-pororon-max)) *
+    var(--i484-pororon-step) *
+    var(--i484-dur-scale)
+  );
+}
+
+.pororonDropItem {
+  pointer-events: none;
+  animation: i484-pororon-drop calc(110ms * var(--i484-dur-scale))
+    var(--i484-ease-glide) both;
+  animation-delay: calc(
+    min(var(--i484-i, 0), var(--i484-pororon-max)) *
+    var(--i484-pororon-drop-step) *
+    var(--i484-dur-scale)
+  );
+}
+
+.pororonStarRow {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.pororonStarBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: var(--i484-muted);
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+  transition:
+    color var(--i484-dur-fast) ease,
+    background-color var(--i484-dur-fast) ease;
+}
+
+.pororonStarLit {
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  animation: i484-pororon-in calc(170ms * var(--i484-dur-scale))
+    var(--i484-ease-purun) both;
+  animation-delay: calc(
+    var(--i484-i, 0) *
+    var(--i484-pororon-step) *
+    var(--i484-dur-scale)
+  );
+}
+
+.pororonStarLead {
+  animation: i484-kyupon-pop calc(210ms * var(--i484-dur-scale))
+    var(--i484-ease-kyupon) both;
+  animation-delay: calc(
+    var(--i484-i, 0) *
+    var(--i484-pororon-step) *
+    var(--i484-dur-scale)
+  );
+}
+
+.pororonMiniGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  max-width: 248px;
+}
+
+.pororonMiniGrain {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  padding: 6px 4px;
+  font-size: 11px;
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+}
+
+.pororonMiniCode {
+  font-family: var(--i484-font-mono);
+  font-size: 9.5px;
+  color: var(--i484-accent-ui);
+}
+
+.pororonNotifList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 244px;
+  min-height: 92px;
+}
+
+.pororonNotifCard {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 10px;
+  font-size: 11.5px;
+  color: var(--i484-ink);
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+}
+
+.pororonNotifDot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  background-color: var(--i484-accent);
+  border-radius: 2px;
+}
+
+.pororonStepRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.pororonStepPill {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  height: 28px;
+  padding: 0 9px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-muted);
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+}
+
+.pororonStepIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  font-family: var(--i484-font-mono);
+  font-size: 10px;
+  background-color: var(--i484-well);
+  border-radius: 4px;
+}
+
+.pororonStepDone {
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  animation: i484-pororon-in calc(170ms * var(--i484-dur-scale))
+    var(--i484-ease-purun) both;
+  animation-delay: calc(
+    var(--i484-i, 0) *
+    var(--i484-pororon-step) *
+    var(--i484-dur-scale)
+  );
+}
+
+.pororonStepDone .pororonStepIcon {
+  color: var(--i484-accent);
+  background-color: var(--i484-accent-ink);
+}
+
+.pororonStepLead {
+  animation: i484-kyupon-pop calc(210ms * var(--i484-dur-scale))
+    var(--i484-ease-kyupon) both;
+  animation-delay: calc(
+    var(--i484-i, 0) *
+    var(--i484-pororon-step) *
+    var(--i484-dur-scale)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pororonMenuPanel,
+  .pororonMenuItem,
+  .pororonInItem,
+  .pororonDropItem,
+  .pororonStarLit,
+  .pororonStarLead,
+  .pororonStepDone,
+  .pororonStepLead,
+  .pororonChipActive,
+  .vocabPulseMuni,
+  .vocabPulseGlide,
+  .vocabPulsePurun,
+  .vocabPulseKyupon,
+  .vocabPulsePororon {
+    animation: none;
+  }
 }

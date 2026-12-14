@@ -57,24 +57,27 @@
   --i484-radius-inner: var(--i484-radius-sm);
   --i484-radius-outer: var(--i484-radius-control);
 
-  /* --- Motion: 4-Vocabulary Dense Elasticity (むにっ / ぷるん / すーっ / きゅぽんっ) --- */
+  /* --- Motion: 5-Vocabulary Dense Elasticity (むにっ / すーっ / ぷるん / きゅぽんっ / ポロロン) --- */
   --i484-ease-glide: cubic-bezier(0.2, 0.9, 0.3, 1);
   --i484-ease-purun: cubic-bezier(0.22, 1.14, 0.36, 1);
-  --i484-ease-kyupon: cubic-bezier(0.34, 1.32, 0.42, 1);
+  --i484-ease-kyupon: cubic-bezier(0.32, 1.28, 0.4, 1);
   --i484-ease: var(--i484-ease-glide);
   --i484-ease-pop: var(--i484-ease-purun);
   --i484-ease-pop-modal: var(--i484-ease-glide);
-  --i484-dur-fade: 80ms;
+  --i484-dur-fade: 70ms;
   --i484-dur-press: 80ms;
-  --i484-dur-exit: 120ms;
-  --i484-dur-fast: 150ms;
+  --i484-dur-exit: 110ms;
+  --i484-dur-fast: 140ms;
   --i484-dur-pop: 180ms;
-  --i484-dur-pop-modal: 200ms;
-  --i484-dur-base: 240ms;
-  --i484-dur-kyupon: 240ms;
-  --i484-dur-purun: 260ms;
-  --i484-dur-panel: 280ms;
-  --i484-dur-camera: 420ms;
+  --i484-dur-pop-modal: 190ms;
+  --i484-dur-kyupon: 210ms;
+  --i484-dur-base: 220ms;
+  --i484-dur-purun: 240ms;
+  --i484-dur-panel: 260ms;
+  --i484-dur-camera: 400ms;
+  --i484-pororon-step: 30ms;
+  --i484-pororon-drop-step: 22ms;
+  --i484-pororon-max: 5;
   --i484-dur-scale: 1;
   --i484-press-y: 0px;
   --i484-press-scale: 0.98;
@@ -889,5 +892,53 @@
         from var(--i484-accent) l min(calc(c * 1.08), 0.22) h
       );
     }
+  }
+}
+
+/* ============================================================================
+ * GPU-Composited 5-Vocabulary Motion Keyframes (transform + opacity only)
+ * ============================================================================ */
+
+@keyframes i484-pororon-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes i484-pororon-drop {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.94);
+  }
+}
+
+@keyframes i484-kyupon-pop {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(0.88);
+  }
+  72% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --i484-pororon-step: 0ms;
+    --i484-pororon-drop-step: 0ms;
   }
 }

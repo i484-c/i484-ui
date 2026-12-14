@@ -370,6 +370,7 @@ export function Menu({ trigger, items }: MenuProps) {
                 key={item.label}
                 onClick={item.onSelect}
                 onMouseEnter={() => setHoveredIdx(idx)}
+                style={{ ["--i484-i" as string]: Math.min(idx, 5) }}
               >
                 {hoveredIdx === idx ? (
                   <motion.span

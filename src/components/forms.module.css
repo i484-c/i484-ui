@@ -213,7 +213,7 @@
   stroke-dashoffset: 0;
 }
 
-/* Switch: Rigid square block sliding cleanly on a rail */
+/* Switch: GPU-only むにっ -> きゅぽんっ tactile block sliding on a rail */
 .switchRoot {
   position: relative;
   display: inline-flex;
@@ -247,24 +247,25 @@
   height: 16px;
   background-color: var(--i484-ink);
   border-radius: var(--i484-radius-inner);
+  transform: translate3d(0, 0, 0) scale(1);
   transition:
-    transform var(--i484-dur-purun) var(--i484-ease-purun),
-    width var(--i484-dur-fast) var(--i484-ease),
+    transform var(--i484-dur-kyupon) var(--i484-ease-kyupon),
     background-color var(--i484-dur-fast) ease;
 }
 
 .switchRoot[data-checked] .switchThumb {
   background-color: var(--i484-accent-ink);
-  transform: translateX(20px);
+  transform: translate3d(20px, 0, 0) scale(1);
 }
 
 .switchRoot:active:not([data-disabled]) .switchThumb {
-  width: 21px;
+  transform: translate3d(0, 0, 0) scale(0.88);
+  transition: transform var(--i484-dur-press) ease-out;
 }
 
 .switchRoot[data-checked]:active:not([data-disabled]) .switchThumb {
-  width: 21px;
-  transform: translateX(15px);
+  transform: translate3d(20px, 0, 0) scale(0.88);
+  transition: transform var(--i484-dur-press) ease-out;
 }
 
 /* RadioGroup */
@@ -490,23 +491,23 @@
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-card);
   box-shadow: var(--i484-float-shadow);
-  transform: translateY(0) scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
   transform-origin: var(--transform-origin);
   transition:
-    transform var(--i484-dur-pop) var(--i484-ease-pop),
+    transform var(--i484-dur-fast) var(--i484-ease-glide),
     opacity var(--i484-dur-fade) ease;
 }
 
 .selectPopup[data-starting-style] {
   opacity: 0;
-  transform: translateY(-4px) scale(0.92);
+  transform: translate3d(0, -4px, 0) scale(0.96);
 }
 
 .selectPopup[data-ending-style] {
   opacity: 0;
-  transform: translateY(-3px) scale(0.95);
+  transform: translate3d(0, -3px, 0) scale(0.97);
   transition:
-    transform var(--i484-dur-exit) var(--i484-ease),
+    transform var(--i484-dur-exit) var(--i484-ease-glide),
     opacity var(--i484-dur-fade) ease;
 }
 
@@ -525,6 +526,17 @@
   outline: none;
   border-radius: var(--i484-radius-inner);
   transition: background-color var(--i484-dur-fast) ease;
+  animation: i484-pororon-in var(--i484-dur-pop) var(--i484-ease-purun) both;
+  animation-delay: calc(
+    min(var(--i484-i, 0), var(--i484-pororon-max)) *
+    var(--i484-pororon-step)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selectItem {
+    animation: none;
+  }
 }
 
 .selectItem[data-highlighted] {
