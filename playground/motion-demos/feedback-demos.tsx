@@ -5,7 +5,7 @@ import {
   Sparkle,
   WarningCircle,
 } from "@phosphor-icons/react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useState } from "react";
 import { Button } from "../../src/index.ts";
 import styles from "../motion-catalog.module.css";
@@ -15,7 +15,7 @@ export function DynamicIslandDemo({ scale }: { scale: number }) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <motion.button
+    <m.button
       className={styles.islandPill}
       layout
       onClick={() => setExpanded((v) => !v)}
@@ -29,10 +29,10 @@ export function DynamicIslandDemo({ scale }: { scale: number }) {
       type="button"
     >
       <span className={styles.islandDot} />
-      <motion.span className={styles.islandLabel} layout="position">
+      <m.span className={styles.islandLabel} layout="position">
         {expanded ? "同期完了 · 4件の粒を更新しました" : "待機中 · クリック"}
-      </motion.span>
-    </motion.button>
+      </m.span>
+    </m.button>
   );
 }
 
@@ -51,7 +51,7 @@ export function NumberTickerDemo({ scale }: { scale: number }) {
         {slots.map(({ digit, place }) => (
           <span className={styles.tickerSlot} key={`place-${place}`}>
             <AnimatePresence initial={false} mode="popLayout">
-              <motion.span
+              <m.span
                 animate={{ y: 0, opacity: 1 }}
                 className={styles.tickerDigit}
                 exit={{ y: -16, opacity: 0 }}
@@ -64,7 +64,7 @@ export function NumberTickerDemo({ scale }: { scale: number }) {
                 }}
               >
                 {digit}
-              </motion.span>
+              </m.span>
             </AnimatePresence>
           </span>
         ))}
@@ -87,7 +87,7 @@ export function ShakeAndBadgeDemo({ scale }: { scale: number }) {
 
   return (
     <div className={styles.emphasisRow}>
-      <motion.button
+      <m.button
         animate={shakeKey > 0 ? { x: [0, -6, 5, -3, 2, 0] } : { x: 0 }}
         className={
           shakeKey > 0
@@ -101,9 +101,9 @@ export function ShakeAndBadgeDemo({ scale }: { scale: number }) {
       >
         <WarningCircle size={15} weight="bold" />
         エラー振動
-      </motion.button>
+      </m.button>
 
-      <motion.button
+      <m.button
         className={styles.badgeHostBtn}
         onClick={() => setBadgeCount((c) => c + 1)}
         type="button"
@@ -111,7 +111,7 @@ export function ShakeAndBadgeDemo({ scale }: { scale: number }) {
       >
         <Bell size={15} weight="bold" />
         <span>通知</span>
-        <motion.span
+        <m.span
           animate={{ scale: 1 }}
           className={styles.popBadge}
           initial={{ scale: 0.6 }}
@@ -123,8 +123,8 @@ export function ShakeAndBadgeDemo({ scale }: { scale: number }) {
           }}
         >
           {badgeCount}
-        </motion.span>
-      </motion.button>
+        </m.span>
+      </m.button>
     </div>
   );
 }
@@ -134,7 +134,7 @@ export function KyuponPinDemo({ scale }: { scale: number }) {
   const [pinned, setPinned] = useState(false);
 
   return (
-    <motion.button
+    <m.button
       className={styles.stampCard}
       onClick={() => setPinned((v) => !v)}
       transition={{
@@ -148,7 +148,7 @@ export function KyuponPinDemo({ scale }: { scale: number }) {
       <span className={styles.stampLabel}>ピン留めカード</span>
       <AnimatePresence mode="wait">
         {pinned ? (
-          <motion.span
+          <m.span
             animate={{ opacity: 1, scale: 1, y: 0 }}
             aria-label="ピン留め済み"
             className={styles.stampSeal}
@@ -162,9 +162,9 @@ export function KyuponPinDemo({ scale }: { scale: number }) {
             }}
           >
             <PushPin size={15} weight="fill" />
-          </motion.span>
+          </m.span>
         ) : (
-          <motion.span
+          <m.span
             animate={{ opacity: 1 }}
             className={styles.stampHint}
             exit={{ opacity: 0 }}
@@ -173,10 +173,10 @@ export function KyuponPinDemo({ scale }: { scale: number }) {
             transition={{ duration: 0.1 / scale }}
           >
             タップで留める
-          </motion.span>
+          </m.span>
         )}
       </AnimatePresence>
-    </motion.button>
+    </m.button>
   );
 }
 
@@ -198,7 +198,7 @@ export function MiniToastStackDemo({ scale }: { scale: number }) {
       <div className={styles.miniToastList}>
         <AnimatePresence initial={false} mode="popLayout">
           {items.map((item) => (
-            <motion.div
+            <m.div
               animate={{ opacity: 1, y: 0, scale: 1 }}
               className={styles.miniToastItem}
               exit={{ opacity: 0, y: -8, scale: 0.94 }}
@@ -215,7 +215,7 @@ export function MiniToastStackDemo({ scale }: { scale: number }) {
                 <Check size={10} weight="bold" />
               </span>
               <span>{item.text}</span>
-            </motion.div>
+            </m.div>
           ))}
         </AnimatePresence>
       </div>
@@ -239,7 +239,7 @@ export function StepDotsDemo({ scale }: { scale: number }) {
           const isCurrent = idx === step;
           const isPast = idx < step;
           return (
-            <motion.button
+            <m.button
               animate={{
                 width: isCurrent ? 28 : 12,
               }}
@@ -284,7 +284,7 @@ export function SkeletonResolveDemo({ scale }: { scale: number }) {
     >
       <AnimatePresence initial={false} mode="wait">
         {loaded ? (
-          <motion.div
+          <m.div
             animate={{ opacity: 1, scale: 1 }}
             className={styles.resolveLoaded}
             exit={{ opacity: 0, scale: 0.98 }}
@@ -303,9 +303,9 @@ export function SkeletonResolveDemo({ scale }: { scale: number }) {
               <span className={styles.liftTitle}>実粒の読み込み完了</span>
               <span className={styles.liftSub}>クリックでスケルトンへ戻す</span>
             </div>
-          </motion.div>
+          </m.div>
         ) : (
-          <motion.div
+          <m.div
             animate={{ opacity: 1 }}
             className={styles.resolveSkeleton}
             exit={{ opacity: 0 }}
@@ -318,7 +318,7 @@ export function SkeletonResolveDemo({ scale }: { scale: number }) {
               <span className={styles.skelLineLong} />
               <span className={styles.skelLineShort} />
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </button>

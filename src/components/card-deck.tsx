@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { Children, isValidElement, useMemo, useRef } from "react";
 import {
@@ -156,7 +156,7 @@ function CardDeckChildren({
           return child;
         }
         return (
-          <motion.div
+          <m.div
             className={styles.deckSlot}
             data-i484-deck-item="true"
             key={child.key ?? idx}
@@ -164,7 +164,7 @@ function CardDeckChildren({
             transition={{ layout: I484_SPRING_GLIDE }}
           >
             {child}
-          </motion.div>
+          </m.div>
         );
       })
     : children;
@@ -277,7 +277,7 @@ function CardDeckData<T extends CardDeckItemBase>({
             "ai";
           const selected = selectedId === item.id;
           return (
-            <motion.div
+            <m.div
               animate="animate"
               className={styles.deckSlot}
               data-i484-accent={resolvedAccent}
@@ -301,7 +301,7 @@ function CardDeckData<T extends CardDeckItemBase>({
                 selected,
                 accent: resolvedAccent,
               })}
-            </motion.div>
+            </m.div>
           );
         })}
       </AnimatePresence>

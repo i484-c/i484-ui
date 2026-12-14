@@ -4,7 +4,7 @@ import { Menu as BaseMenu } from "@base-ui/react/menu";
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import { CaretLeft, CaretRight, X } from "@phosphor-icons/react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import type { ReactElement, ReactNode } from "react";
 import { useEffect, useId, useState } from "react";
 import {
@@ -282,14 +282,14 @@ export function Drawer({
             {deckKey === undefined ? (
               children
             ) : (
-              <motion.div
+              <m.div
                 animate={{ opacity: 1, x: 0 }}
                 initial={{ opacity: 0, x: deckDirection * 16 }}
                 key={deckKey}
                 transition={I484_SPRING_GLIDE}
               >
                 {children}
-              </motion.div>
+              </m.div>
             )}
           </div>
           {footer ? <div className={styles.dialogFooter}>{footer}</div> : null}
@@ -373,7 +373,7 @@ export function Menu({ trigger, items }: MenuProps) {
                 style={{ ["--i484-i" as string]: Math.min(idx, 5) }}
               >
                 {hoveredIdx === idx ? (
-                  <motion.span
+                  <m.span
                     aria-hidden="true"
                     className={styles.menuFloatBg}
                     layoutId={`i484-menu-hl-${menuId}`}
@@ -434,7 +434,7 @@ export function ToastBanner({ accent, code = "✓", message }: ToastBannerProps)
   return (
     <AnimatePresence>
       {message ? (
-        <motion.output
+        <m.output
           animate={{ opacity: 1, y: 0, scale: 1 }}
           aria-live="polite"
           className={styles.toast}
@@ -450,16 +450,16 @@ export function ToastBanner({ accent, code = "✓", message }: ToastBannerProps)
           transition={I484_SPRING_POP}
         >
           <span aria-hidden="true" className={styles.toastCell}>
-            <motion.span
+            <m.span
               animate={{ opacity: 1, scale: 1 }}
               initial={{ opacity: 0, scale: 0.5 }}
               transition={I484_MOTION.combo.accent(0.05)}
             >
               {code}
-            </motion.span>
+            </m.span>
           </span>
           <span className={styles.toastBody}>{message}</span>
-        </motion.output>
+        </m.output>
       ) : null}
     </AnimatePresence>
   );

@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import {
   I484_EASE_GLIDE,
   I484_SPRING_GLIDE,
@@ -67,7 +67,7 @@ export function ScaleProgress({
         role="progressbar"
       >
         <div className={styles.track}>
-          <motion.div
+          <m.div
             animate={{ scaleX: ratio }}
             className={styles.fill}
             initial={false}
@@ -91,7 +91,7 @@ export function ScaleProgress({
         >
           <AnimatePresence initial={false} mode="wait">
             {showStamp ? (
-              <motion.span
+              <m.span
                 animate="animate"
                 className={styles.doneIcon}
                 exit="exit"
@@ -108,7 +108,7 @@ export function ScaleProgress({
                   viewBox="0 0 14 14"
                   width="14"
                 >
-                  <motion.path
+                  <m.path
                     animate={{ pathLength: 1 }}
                     d="M2.5 7.4L5.6 10.5L11.5 3.8"
                     initial={{ pathLength: 0 }}
@@ -118,7 +118,7 @@ export function ScaleProgress({
                     transition={{ duration: 0.18, ease: I484_EASE_GLIDE }}
                   />
                 </svg>
-              </motion.span>
+              </m.span>
             ) : (
               <span className={styles.valueText} key="val">
                 {displayValue}

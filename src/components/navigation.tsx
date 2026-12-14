@@ -2,7 +2,7 @@ import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import { Progress as BaseProgress } from "@base-ui/react/progress";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import { CaretDown } from "@phosphor-icons/react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import type { ReactNode } from "react";
 import { useId, useState } from "react";
 import { I484_SPRING_GLIDE, I484_TRANSITION_FAST } from "../tokens/motion.ts";
@@ -70,7 +70,7 @@ export function Tabs({
               value={item.value}
             >
               {isActive ? (
-                <motion.span
+                <m.span
                   aria-hidden="true"
                   className={styles.tabActiveBg}
                   layoutId={`i484-tab-bg-${layoutGroupId}`}
@@ -90,14 +90,14 @@ export function Tabs({
               key={item.value}
               value={item.value}
             >
-              <motion.div
+              <m.div
                 animate={{ opacity: 1, x: 0 }}
                 initial={{ opacity: 0, x: direction * 8 }}
                 key={active}
                 transition={I484_TRANSITION_FAST}
               >
                 {item.content}
-              </motion.div>
+              </m.div>
             </BaseTabs.Panel>
           ))}
         </AutoHeightGrain>
@@ -108,14 +108,14 @@ export function Tabs({
             key={item.value}
             value={item.value}
           >
-            <motion.div
+            <m.div
               animate={{ opacity: 1, x: 0 }}
               initial={{ opacity: 0, x: direction * 8 }}
               key={active}
               transition={I484_TRANSITION_FAST}
             >
               {item.content}
-            </motion.div>
+            </m.div>
           </BaseTabs.Panel>
         ))
       )}

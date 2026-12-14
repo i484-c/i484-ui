@@ -1,5 +1,5 @@
 import { Check } from "@phosphor-icons/react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import type { CSSProperties } from "react";
 import { useId } from "react";
 import {
@@ -118,7 +118,7 @@ export function PigmentPicker({
             type="button"
           >
             {active ? (
-              <motion.span
+              <m.span
                 aria-hidden="true"
                 className={styles.pigmentRing}
                 layoutId={`pigment-ring-${ringId}`}
@@ -127,7 +127,7 @@ export function PigmentPicker({
             ) : null}
             <AnimatePresence initial={false}>
               {active ? (
-                <motion.span
+                <m.span
                   animate="animate"
                   aria-hidden="true"
                   className={styles.pigmentCheck}
@@ -138,7 +138,7 @@ export function PigmentPicker({
                   variants={I484_VARIANTS.popSnap}
                 >
                   <Check size={12} weight="bold" />
-                </motion.span>
+                </m.span>
               ) : null}
             </AnimatePresence>
           </button>
@@ -173,7 +173,7 @@ export function PigmentPicker({
             }}
           />
           {isCustomActive ? (
-            <motion.span
+            <m.span
               aria-hidden="true"
               className={styles.pigmentRing}
               layoutId={`pigment-ring-${ringId}`}
@@ -284,7 +284,7 @@ export function ThemeBar({
                 type="button"
               >
                 {active ? (
-                  <motion.span
+                  <m.span
                     aria-hidden="true"
                     className={styles.segmentBg}
                     layoutId={`theme-rail-${railId}`}
@@ -334,7 +334,7 @@ export function ThemeBar({
                     type="button"
                   >
                     {active ? (
-                      <motion.span
+                      <m.span
                         aria-hidden="true"
                         className={styles.segmentBg}
                         layoutId={`tint-rail-${railId}`}

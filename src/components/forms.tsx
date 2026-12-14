@@ -8,7 +8,7 @@ import { Switch as BaseSwitch } from "@base-ui/react/switch";
 import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
 import { CaretDown, Check } from "@phosphor-icons/react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import type {
   CSSProperties,
   InputHTMLAttributes,
@@ -81,7 +81,7 @@ export function Field({
           ) : null}
         </div>
       ) : null}
-      <motion.div
+      <m.div
         animate={isError ? { x: [0, -5, 5, -3, 2, 0] } : { x: 0 }}
         className={styles.fieldControlWrap}
         transition={{ duration: 0.24, ease: I484_EASE_GLIDE }}
@@ -89,7 +89,7 @@ export function Field({
         {children}
         <AnimatePresence initial={false}>
           {isValid ? (
-            <motion.span
+            <m.span
               animate={{ opacity: 1, scale: 1 }}
               aria-hidden="true"
               className={styles.fieldValidMark}
@@ -105,7 +105,7 @@ export function Field({
                 viewBox="0 0 14 14"
                 width="13"
               >
-                <motion.path
+                <m.path
                   animate={{ pathLength: 1 }}
                   d="M2.5 7.3L5.6 10.4L11.5 3.8"
                   initial={{ pathLength: 0 }}
@@ -116,10 +116,10 @@ export function Field({
                   transition={{ duration: 0.16, ease: I484_EASE_GLIDE }}
                 />
               </svg>
-            </motion.span>
+            </m.span>
           ) : null}
         </AnimatePresence>
-      </motion.div>
+      </m.div>
       {description && !error ? (
         <BaseField.Description className={styles.fieldDesc}>
           {description}
@@ -127,7 +127,7 @@ export function Field({
       ) : null}
       <AnimatePresence initial={false}>
         {error ? (
-          <motion.div
+          <m.div
             animate={{ height: "auto", opacity: 1 }}
             className={styles.fieldErrorBand}
             exit={{ height: 0, opacity: 0 }}
@@ -138,7 +138,7 @@ export function Field({
             <BaseField.Error className={styles.fieldError} match>
               {error}
             </BaseField.Error>
-          </motion.div>
+          </m.div>
         ) : null}
       </AnimatePresence>
     </BaseField.Root>

@@ -6,7 +6,7 @@ import {
   Trash,
   X,
 } from "@phosphor-icons/react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../../src/index.ts";
 import styles from "../motion-catalog.module.css";
@@ -43,7 +43,7 @@ export function SubmitSuccessMorphDemo({ scale }: { scale: number }) {
   }
 
   return (
-    <motion.div
+    <m.div
       className={styles.tapShell}
       transition={{
         type: "spring",
@@ -52,7 +52,7 @@ export function SubmitSuccessMorphDemo({ scale }: { scale: number }) {
       }}
       whileTap={{ scale: 0.96 }}
     >
-      <motion.button
+      <m.button
         className={
           phase === "done"
             ? `${styles.morphBtn} ${styles.morphBtnDone}`
@@ -71,7 +71,7 @@ export function SubmitSuccessMorphDemo({ scale }: { scale: number }) {
       >
         <AnimatePresence initial={false} mode="wait">
           {phase === "idle" ? (
-            <motion.span
+            <m.span
               animate={{ opacity: 1, scale: 1 }}
               className={styles.morphInner}
               exit={{ opacity: 0, scale: 0.92 }}
@@ -81,10 +81,10 @@ export function SubmitSuccessMorphDemo({ scale }: { scale: number }) {
             >
               <PaperPlaneTilt size={15} weight="bold" />
               保存して確認
-            </motion.span>
+            </m.span>
           ) : null}
           {phase === "loading" ? (
-            <motion.span
+            <m.span
               animate={{ opacity: 1, scale: 1 }}
               className={styles.morphDotWrap}
               exit={{ opacity: 0, scale: 0.8 }}
@@ -93,10 +93,10 @@ export function SubmitSuccessMorphDemo({ scale }: { scale: number }) {
               transition={{ duration: 0.12 / scale, ease: [0.2, 0.9, 0.3, 1] }}
             >
               <span className={styles.ringSpinner} />
-            </motion.span>
+            </m.span>
           ) : null}
           {phase === "done" ? (
-            <motion.span
+            <m.span
               animate={{ opacity: 1, scale: 1 }}
               className={styles.morphInner}
               exit={{ opacity: 0, scale: 0.9 }}
@@ -116,7 +116,7 @@ export function SubmitSuccessMorphDemo({ scale }: { scale: number }) {
                 viewBox="0 0 16 16"
                 width="15"
               >
-                <motion.path
+                <m.path
                   animate={{ pathLength: 1 }}
                   d="M3 8.5L6.5 12L13 4.5"
                   initial={{ pathLength: 0 }}
@@ -132,11 +132,11 @@ export function SubmitSuccessMorphDemo({ scale }: { scale: number }) {
                 />
               </svg>
               保存しました
-            </motion.span>
+            </m.span>
           ) : null}
         </AnimatePresence>
-      </motion.button>
-    </motion.div>
+      </m.button>
+    </m.div>
   );
 }
 
@@ -172,7 +172,7 @@ export function OneShapeNeverCutDemo({ scale }: { scale: number }) {
   }
 
   return (
-    <motion.div
+    <m.div
       className={
         step === "saved"
           ? `${styles.oneShape} ${styles.oneShapeSaved}`
@@ -189,7 +189,7 @@ export function OneShapeNeverCutDemo({ scale }: { scale: number }) {
     >
       <button className={styles.oneShapeBtn} onClick={trigger} type="button">
         <span className={styles.oneShapeTop}>
-          <motion.span
+          <m.span
             animate={{ scale: 1 }}
             className={
               step === "saved"
@@ -209,7 +209,7 @@ export function OneShapeNeverCutDemo({ scale }: { scale: number }) {
             ) : (
               <Sparkle size={12} weight="bold" />
             )}
-          </motion.span>
+          </m.span>
           <span className={styles.oneShapeLabel}>
             {step === "idle" ? "変更を保存" : null}
             {step === "saving" ? "同期しています..." : null}
@@ -217,7 +217,7 @@ export function OneShapeNeverCutDemo({ scale }: { scale: number }) {
           </span>
         </span>
         {step === "saving" ? (
-          <motion.span
+          <m.span
             animate={{ scaleX: 1 }}
             className={styles.oneShapeBar}
             initial={{ scaleX: 0 }}
@@ -228,7 +228,7 @@ export function OneShapeNeverCutDemo({ scale }: { scale: number }) {
           />
         ) : null}
       </button>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -237,7 +237,7 @@ export function KyuponSaveDemo({ scale }: { scale: number }) {
   const [done, setDone] = useState(false);
 
   return (
-    <motion.button
+    <m.button
       animate={{ scale: 1 }}
       className={
         done
@@ -254,7 +254,7 @@ export function KyuponSaveDemo({ scale }: { scale: number }) {
       whileTap={{ scale: 0.9 }}
     >
       <AnimatePresence initial={false} mode="wait">
-        <motion.span
+        <m.span
           animate={{ opacity: 1, scale: 1, y: 0 }}
           className={styles.morphInner}
           exit={{ opacity: 0, scale: 0.84, y: 3 }}
@@ -277,9 +277,9 @@ export function KyuponSaveDemo({ scale }: { scale: number }) {
               保存する
             </>
           )}
-        </motion.span>
+        </m.span>
       </AnimatePresence>
-    </motion.button>
+    </m.button>
   );
 }
 
@@ -326,7 +326,7 @@ export function OptimisticUpdateDemo({ scale }: { scale: number }) {
       <div className={styles.optimisticItem}>
         <span className={styles.optimisticTitle}>粒トークン v0.2</span>
         <AnimatePresence initial={false} mode="wait">
-          <motion.span
+          <m.span
             animate={{ opacity: 1, scale: 1 }}
             className={chipClass}
             exit={{ opacity: 0, scale: 0.88 }}
@@ -341,7 +341,7 @@ export function OptimisticUpdateDemo({ scale }: { scale: number }) {
             {state === "idle" ? "DRAFT" : null}
             {state === "pending" ? "PENDING..." : null}
             {state === "confirmed" ? "CONFIRMED" : null}
-          </motion.span>
+          </m.span>
         </AnimatePresence>
       </div>
       <Button onClick={trigger} size="sm" variant="primary">
@@ -359,7 +359,7 @@ export function TwoStepConfirmDemo({ scale }: { scale: number }) {
     <div className={styles.splitConfirmWrap}>
       <AnimatePresence initial={false} mode="wait">
         {mode === "idle" ? (
-          <motion.button
+          <m.button
             animate={{ opacity: 1, scale: 1 }}
             className={styles.grainBtn}
             exit={{ opacity: 0, scale: 0.92 }}
@@ -376,10 +376,10 @@ export function TwoStepConfirmDemo({ scale }: { scale: number }) {
           >
             <Trash size={14} weight="bold" />
             項目を削除
-          </motion.button>
+          </m.button>
         ) : null}
         {mode === "confirm" ? (
-          <motion.div
+          <m.div
             animate={{ opacity: 1, scale: 1 }}
             className={styles.splitConfirmPair}
             exit={{ opacity: 0, scale: 0.92 }}
@@ -391,15 +391,15 @@ export function TwoStepConfirmDemo({ scale }: { scale: number }) {
               bounce: 0.18,
             }}
           >
-            <motion.button
+            <m.button
               className={styles.dangerMiniBtn}
               onClick={() => setMode("deleted")}
               type="button"
               whileTap={{ scale: 0.96 }}
             >
               本当に削除
-            </motion.button>
-            <motion.button
+            </m.button>
+            <m.button
               aria-label="キャンセル"
               className={styles.cancelMiniBtn}
               onClick={() => setMode("idle")}
@@ -407,11 +407,11 @@ export function TwoStepConfirmDemo({ scale }: { scale: number }) {
               whileTap={{ scale: 0.94 }}
             >
               <X size={14} weight="bold" />
-            </motion.button>
-          </motion.div>
+            </m.button>
+          </m.div>
         ) : null}
         {mode === "deleted" ? (
-          <motion.button
+          <m.button
             animate={{ opacity: 1, scale: 1 }}
             className={styles.grainBtn}
             exit={{ opacity: 0, scale: 0.92 }}
@@ -427,7 +427,7 @@ export function TwoStepConfirmDemo({ scale }: { scale: number }) {
             whileTap={{ scale: 0.96 }}
           >
             削除しました（戻す）
-          </motion.button>
+          </m.button>
         ) : null}
       </AnimatePresence>
     </div>
@@ -439,7 +439,7 @@ export function StampLandingDemo({ scale }: { scale: number }) {
   const [stamped, setStamped] = useState(false);
 
   return (
-    <motion.button
+    <m.button
       className={styles.stampCard}
       onClick={() => setStamped((v) => !v)}
       transition={{
@@ -453,7 +453,7 @@ export function StampLandingDemo({ scale }: { scale: number }) {
       <span className={styles.stampLabel}>承認メモ #14</span>
       <AnimatePresence mode="wait">
         {stamped ? (
-          <motion.span
+          <m.span
             animate={{ opacity: 1, scale: 1, rotate: -6 }}
             aria-label="完了"
             className={styles.stampSeal}
@@ -467,9 +467,9 @@ export function StampLandingDemo({ scale }: { scale: number }) {
             }}
           >
             <SealCheck size={16} weight="bold" />
-          </motion.span>
+          </m.span>
         ) : (
-          <motion.span
+          <m.span
             animate={{ opacity: 1 }}
             className={styles.stampHint}
             exit={{ opacity: 0 }}
@@ -478,10 +478,10 @@ export function StampLandingDemo({ scale }: { scale: number }) {
             transition={{ duration: 0.1 / scale }}
           >
             押して確認
-          </motion.span>
+          </m.span>
         )}
       </AnimatePresence>
-    </motion.button>
+    </m.button>
   );
 }
 
@@ -490,7 +490,7 @@ export function TwoBeatSaveDemo({ scale }: { scale: number }) {
   const [saved, setSaved] = useState(false);
 
   return (
-    <motion.button
+    <m.button
       className={
         saved
           ? `${styles.twoBeatBox} ${styles.twoBeatBoxDone}`
@@ -505,7 +505,7 @@ export function TwoBeatSaveDemo({ scale }: { scale: number }) {
       type="button"
       whileTap={{ scale: 0.98 }}
     >
-      <motion.span
+      <m.span
         animate={{ x: saved ? 2 : 0 }}
         className={styles.twoBeatText}
         transition={{
@@ -515,8 +515,8 @@ export function TwoBeatSaveDemo({ scale }: { scale: number }) {
         }}
       >
         {saved ? "下書きを保存済み" : "2拍子で保存する"}
-      </motion.span>
-      <motion.span
+      </m.span>
+      <m.span
         animate={{
           scale: saved ? 1 : 0.76,
           opacity: saved ? 1 : 0.4,
@@ -534,7 +534,7 @@ export function TwoBeatSaveDemo({ scale }: { scale: number }) {
         }}
       >
         <Check size={12} weight="bold" />
-      </motion.span>
-    </motion.button>
+      </m.span>
+    </m.button>
   );
 }

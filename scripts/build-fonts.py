@@ -60,6 +60,89 @@ def parse_ranges(text: str) -> list[int]:
     return codepoints
 
 
+def format_ranges(codepoints: list[int]) -> str:
+    if not codepoints:
+        return ""
+    pts = sorted(set(codepoints))
+    ranges: list[str] = []
+    start = prev = pts[0]
+    for cp in pts[1:]:
+        if cp == prev + 1:
+            prev = cp
+        else:
+            ranges.append(
+                f"U+{start:04X}" if start == prev else f"U+{start:04X}-{prev:04X}"
+            )
+            start = prev = cp
+    ranges.append(f"U+{start:04X}" if start == prev else f"U+{start:04X}-{prev:04X}")
+    return ", ".join(ranges)
+
+
+def split_even(codepoints: list[int], num_chunks: int) -> list[list[int]]:
+    pts = sorted(set(codepoints))
+    if not pts or num_chunks <= 1:
+        return [pts] if pts else []
+    base, rem = divmod(len(pts), num_chunks)
+    out: list[list[int]] = []
+    idx = 0
+    for i in range(num_chunks):
+        size = base + (1 if i < rem else 0)
+        out.append(pts[idx : idx + size])
+        idx += size
+    return out
+
+
+def optimize_chunks(corpus_dirs: list[Path]) -> None:
+    """Cluster mobo-chunks.json by usage frequency (62 -> 16 chunks, 100% glyphs preserved).
+
+    Tier 0 (chunk 00): ASCII, kana, symbols, arrows (unchanged; preserves U+2190 patch).
+    Tier 1 (chunk 01): Core UI & high-frequency kanji extracted from corpus (~600-750 chars).
+    Tier 2 (chunks 02-05): Remaining JIS Level-1 kanji in 4 balanced chunks (~600 chars each).
+    Tier 3 (chunks 06-15): Remaining JIS Level-2 & extended glyphs in 10 balanced chunks.
+    """
+    existing: list[str] = json.loads(CHUNKS_JSON.read_text())
+    tier0 = set(parse_ranges(existing[0]))
+    jis1 = set()
+    for ch in existing[1:22]:
+        jis1.update(parse_ranges(ch))
+    jis2 = set()
+    for ch in existing[22:]:
+        jis2.update(parse_ranges(ch))
+    all_kanji = (jis1 | jis2) - tier0
+
+    core_used: set[int] = set()
+    for base in corpus_dirs:
+        files = (
+            [base]
+            if base.is_file()
+            else [
+                p
+                for p in base.rglob("*")
+                if p.is_file() and p.suffix in (".ts", ".tsx", ".css", ".md", ".html")
+            ]
+        )
+        for f in files:
+            for ch in f.read_text(errors="ignore"):
+                cp = ord(ch)
+                if cp in all_kanji:
+                    core_used.add(cp)
+
+    rem_jis1 = sorted((jis1 - tier0) - core_used)
+    rem_jis2 = sorted((jis2 - tier0) - core_used)
+
+    new_groups: list[list[int]] = [sorted(tier0), sorted(core_used)]
+    new_groups.extend(split_even(rem_jis1, 4))
+    new_groups.extend(split_even(rem_jis2, 10))
+    new_chunks = [format_ranges(g) for g in new_groups if g]
+    CHUNKS_JSON.write_text(json.dumps(new_chunks, ensure_ascii=False, indent=2) + "\n")
+    total_before = len(tier0 | jis1 | jis2)
+    total_after = sum(len(g) for g in new_groups)
+    print(
+        f"Optimized chunks: {len(existing)} -> {len(new_chunks)} "
+        f"(codepoints preserved: {total_after}/{total_before}, core kanji: {len(core_used)})"
+    )
+
+
 def fix_left_arrow(font: TTFont) -> None:
     """Fix MOBO ExtraLight/Regular/SemiBold where U+2190 (cid00737) erroneously contains ↓."""
     cmap = font.getBestCmap()
@@ -115,6 +198,8 @@ def build_mobo(sources: list[Path]) -> None:
             print(f"skip unknown weight: {src.name}")
             continue
         key, style = matched
+        for old in MOBO_DIR.glob(f"{key}-*.woff2"):
+            old.unlink()
         for index, ranges in enumerate(chunks):
             out = MOBO_DIR / f"{key}-{index:02d}.woff2"
             patch_arrow = index == 0 and key in ("extralight", "regular", "semibold")
@@ -213,10 +298,20 @@ def extract_chunks_from_legacy(css_path: Path) -> None:
 
 
 if __name__ == "__main__":
-    args = [Path(a) for a in sys.argv[1:]]
+    raw_args = sys.argv[1:]
+    do_optimize = "--optimize-chunks" in raw_args
+    args = [Path(a) for a in raw_args if not a.startswith("--")]
     legacy = [a for a in args if a.suffix == ".css"]
     if legacy:
         extract_chunks_from_legacy(legacy[0])
+    if do_optimize:
+        corpus = [
+            ROOT / "src",
+            ROOT / "playground",
+            ROOT / "README.md",
+            ROOT.parent / "design-suji" / "src",
+        ]
+        optimize_chunks([p for p in corpus if p.exists()])
     build_mobo([a for a in args if a.suffix == ".otf"])
     build_mono()
     write_css()

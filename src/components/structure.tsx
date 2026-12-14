@@ -1,5 +1,5 @@
 import { Check, Info, Warning, X, XCircle } from "@phosphor-icons/react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import type { CSSProperties, ReactNode } from "react";
 import {
   createContext,
@@ -230,7 +230,7 @@ export function ToastProvider({
       >
         <AnimatePresence initial={false}>
           {items.map((item) => (
-            <motion.output
+            <m.output
               animate={{ opacity: 1, y: 0, scale: 1 }}
               className={styles.toastItem}
               data-i484-accent={item.accent}
@@ -263,7 +263,7 @@ export function ToastProvider({
               >
                 <X aria-hidden="true" size={14} weight="bold" />
               </button>
-            </motion.output>
+            </m.output>
           ))}
         </AnimatePresence>
       </section>

@@ -8,7 +8,7 @@ import {
   Plus,
   X,
 } from "@phosphor-icons/react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useState } from "react";
 import styles from "../motion-catalog.module.css";
 
@@ -35,7 +35,7 @@ export function SplitEdgePillDemo({ scale }: { scale: number }) {
             type="button"
           >
             {isActive ? (
-              <motion.span
+              <m.span
                 aria-hidden="true"
                 className={styles.splitPill}
                 layoutId="motion-catalog-split-pill"
@@ -59,7 +59,7 @@ export function SpringySwitchDemo({ scale }: { scale: number }) {
   const [on, setOn] = useState(true);
 
   return (
-    <motion.button
+    <m.button
       aria-checked={on}
       className={
         on
@@ -71,7 +71,7 @@ export function SpringySwitchDemo({ scale }: { scale: number }) {
       type="button"
       whileTap="pressed"
     >
-      <motion.span
+      <m.span
         className={styles.switchThumb}
         layout
         transition={{
@@ -83,7 +83,7 @@ export function SpringySwitchDemo({ scale }: { scale: number }) {
           pressed: { scaleX: 1.24, scaleY: 0.92 },
         }}
       />
-    </motion.button>
+    </m.button>
   );
 }
 
@@ -92,7 +92,7 @@ export function CheckboxStrokeDemo({ scale }: { scale: number }) {
   const [checked, setChecked] = useState(true);
 
   return (
-    <motion.button
+    <m.button
       aria-pressed={checked}
       className={styles.checkRow}
       onClick={() => setChecked((v) => !v)}
@@ -104,7 +104,7 @@ export function CheckboxStrokeDemo({ scale }: { scale: number }) {
       type="button"
       whileTap={{ scale: 0.96 }}
     >
-      <motion.span
+      <m.span
         animate={{ scale: 1 }}
         className={
           checked
@@ -126,7 +126,7 @@ export function CheckboxStrokeDemo({ scale }: { scale: number }) {
           viewBox="0 0 16 16"
           width="14"
         >
-          <motion.path
+          <m.path
             animate={{
               pathLength: checked ? 1 : 0,
               opacity: checked ? 1 : 0,
@@ -147,11 +147,11 @@ export function CheckboxStrokeDemo({ scale }: { scale: number }) {
             }}
           />
         </svg>
-      </motion.span>
+      </m.span>
       <span className={styles.checkLabel}>
         {checked ? "チェック済み（一筆書き）" : "クリックして確認"}
       </span>
-    </motion.button>
+    </m.button>
   );
 }
 
@@ -168,7 +168,7 @@ export function KyuponFavoriteDemo({ scale }: { scale: number }) {
 
   return (
     <div className={styles.kyuponStage}>
-      <motion.button
+      <m.button
         animate={{ scale: 1 }}
         aria-pressed={liked}
         className={
@@ -185,7 +185,7 @@ export function KyuponFavoriteDemo({ scale }: { scale: number }) {
         type="button"
         whileTap={{ scale: 0.88 }}
       >
-        <motion.span
+        <m.span
           animate={{ scale: 1 }}
           className={styles.iconSwapGlyph}
           initial={liked ? { scale: 0.55 } : false}
@@ -198,13 +198,13 @@ export function KyuponFavoriteDemo({ scale }: { scale: number }) {
           }}
         >
           <Heart size={16} weight={liked ? "fill" : "bold"} />
-        </motion.span>
+        </m.span>
         <span>{liked ? "お気に入り済" : "お気に入り"}</span>
-      </motion.button>
+      </m.button>
       <AnimatePresence>
         {liked
           ? SPARK_OFFSETS.map((spark) => (
-              <motion.span
+              <m.span
                 animate={{
                   opacity: [0, 1, 0],
                   scale: [0.4, 1, 0.4],
@@ -232,7 +232,7 @@ export function KyuponUnlockDemo({ scale }: { scale: number }) {
   const [unlocked, setUnlocked] = useState(false);
 
   return (
-    <motion.button
+    <m.button
       animate={{ scale: 1, y: 0 }}
       className={
         unlocked
@@ -249,7 +249,7 @@ export function KyuponUnlockDemo({ scale }: { scale: number }) {
       whileTap={{ scale: 0.9, y: 2 }}
     >
       <AnimatePresence initial={false} mode="wait">
-        <motion.span
+        <m.span
           animate={{ opacity: 1, y: 0, scale: 1 }}
           className={styles.iconSwapGlyph}
           exit={{ opacity: 0, y: 4, scale: 0.7 }}
@@ -267,10 +267,10 @@ export function KyuponUnlockDemo({ scale }: { scale: number }) {
           ) : (
             <Lock size={16} weight="bold" />
           )}
-        </motion.span>
+        </m.span>
       </AnimatePresence>
       <span>{unlocked ? "ロック解除" : "ロック中"}</span>
-    </motion.button>
+    </m.button>
   );
 }
 
@@ -279,7 +279,7 @@ export function IconSwapDemo({ scale }: { scale: number }) {
   const [copied, setCopied] = useState(false);
 
   return (
-    <motion.button
+    <m.button
       className={styles.iconSwapBtn}
       onClick={() => setCopied((v) => !v)}
       transition={{
@@ -291,7 +291,7 @@ export function IconSwapDemo({ scale }: { scale: number }) {
       whileTap={{ scale: 0.94 }}
     >
       <AnimatePresence initial={false} mode="wait">
-        <motion.span
+        <m.span
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           className={styles.iconSwapGlyph}
           exit={{ opacity: 0, scale: 0.6, rotate: -14 }}
@@ -308,10 +308,10 @@ export function IconSwapDemo({ scale }: { scale: number }) {
           ) : (
             <Copy size={16} weight="bold" />
           )}
-        </motion.span>
+        </m.span>
       </AnimatePresence>
       <span>{copied ? "コピー済" : "コピー"}</span>
-    </motion.button>
+    </m.button>
   );
 }
 
@@ -332,7 +332,7 @@ export function MultiChipDemo({ scale }: { scale: number }) {
       {CHIP_OPTIONS.map((tag) => {
         const active = selected.includes(tag);
         return (
-          <motion.div
+          <m.div
             key={tag}
             layout
             transition={{
@@ -343,7 +343,7 @@ export function MultiChipDemo({ scale }: { scale: number }) {
               },
             }}
           >
-            <motion.button
+            <m.button
               aria-pressed={active}
               className={
                 active
@@ -361,7 +361,7 @@ export function MultiChipDemo({ scale }: { scale: number }) {
             >
               <AnimatePresence initial={false}>
                 {active ? (
-                  <motion.span
+                  <m.span
                     animate={{ opacity: 1, scale: 1, width: 14 }}
                     className={styles.tagChipIcon}
                     exit={{ opacity: 0, scale: 0.6, width: 0 }}
@@ -373,12 +373,12 @@ export function MultiChipDemo({ scale }: { scale: number }) {
                     }}
                   >
                     <Check size={12} weight="bold" />
-                  </motion.span>
+                  </m.span>
                 ) : null}
               </AnimatePresence>
               <span>{tag}</span>
-            </motion.button>
-          </motion.div>
+            </m.button>
+          </m.div>
         );
       })}
     </div>
@@ -397,7 +397,7 @@ export function StepperGrainDemo({ scale }: { scale: number }) {
 
   return (
     <div className={styles.stepperBox}>
-      <motion.button
+      <m.button
         aria-label="減らす"
         className={styles.stepperBtn}
         onClick={() => step(-1)}
@@ -405,10 +405,10 @@ export function StepperGrainDemo({ scale }: { scale: number }) {
         whileTap={{ scale: 0.92 }}
       >
         <Minus size={14} weight="bold" />
-      </motion.button>
+      </m.button>
       <div className={styles.stepperVal}>
         <AnimatePresence initial={false} mode="popLayout">
-          <motion.span
+          <m.span
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: dir > 0 ? -14 : 14, opacity: 0 }}
             initial={{ y: dir > 0 ? 14 : -14, opacity: 0 }}
@@ -420,10 +420,10 @@ export function StepperGrainDemo({ scale }: { scale: number }) {
             }}
           >
             {value}
-          </motion.span>
+          </m.span>
         </AnimatePresence>
       </div>
-      <motion.button
+      <m.button
         aria-label="増やす"
         className={styles.stepperBtn}
         onClick={() => step(1)}
@@ -431,7 +431,7 @@ export function StepperGrainDemo({ scale }: { scale: number }) {
         whileTap={{ scale: 0.92 }}
       >
         <Plus size={14} weight="bold" />
-      </motion.button>
+      </m.button>
     </div>
   );
 }
@@ -449,7 +449,7 @@ export function FocusGrainInputDemo({ scale }: { scale: number }) {
           : styles.focusInputWrap
       }
     >
-      <motion.span
+      <m.span
         animate={{
           scale: focused ? 1.15 : 0.85,
           opacity: focused ? 1 : 0.4,
@@ -473,7 +473,7 @@ export function FocusGrainInputDemo({ scale }: { scale: number }) {
       />
       <AnimatePresence>
         {text.length > 0 ? (
-          <motion.button
+          <m.button
             animate={{ opacity: 1, scale: 1 }}
             aria-label="クリア"
             className={styles.focusClearBtn}
@@ -488,7 +488,7 @@ export function FocusGrainInputDemo({ scale }: { scale: number }) {
             type="button"
           >
             <X size={12} weight="bold" />
-          </motion.button>
+          </m.button>
         ) : null}
       </AnimatePresence>
     </div>

@@ -1,5 +1,5 @@
 import { ArrowUpRight, Plus, Shuffle, Stack, X } from "@phosphor-icons/react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { useState } from "react";
 import type { I484AccentId } from "../../src/index.ts";
@@ -9,7 +9,7 @@ import styles from "../motion-catalog.module.css";
 /* M-14: Hover Lift + Contact Press */
 export function HoverLiftDemo({ scale }: { scale: number }) {
   return (
-    <motion.button
+    <m.button
       className={styles.liftGrain}
       transition={{
         type: "spring",
@@ -22,7 +22,7 @@ export function HoverLiftDemo({ scale }: { scale: number }) {
     >
       <span className={styles.liftTitle}>乗せて・押す粒</span>
       <span className={styles.liftSub}>hover: -3px / tap: 0.98×</span>
-    </motion.button>
+    </m.button>
   );
 }
 
@@ -67,7 +67,7 @@ export function IntrinsicExpandDemo({ scale }: { scale: number }) {
         type="button"
       >
         <span>詳細をひらく（0fr → 1fr）</span>
-        <motion.span
+        <m.span
           animate={{ rotate: open ? 45 : 0 }}
           className={styles.expandPlus}
           transition={{
@@ -77,7 +77,7 @@ export function IntrinsicExpandDemo({ scale }: { scale: number }) {
           }}
         >
           <Plus size={14} weight="bold" />
-        </motion.span>
+        </m.span>
       </button>
       <div
         className={
@@ -127,7 +127,7 @@ export function FilterReflowDemo({ scale }: { scale: number }) {
     <div className={styles.reflowWrap}>
       <div className={styles.reflowGrid}>
         {items.map((item) => (
-          <motion.div
+          <m.div
             className={styles.reflowChip}
             data-i484-accent={item.accent}
             key={item.id}
@@ -142,7 +142,7 @@ export function FilterReflowDemo({ scale }: { scale: number }) {
           >
             <span className={styles.reflowDot} />
             <span>{item.label}</span>
-          </motion.div>
+          </m.div>
         ))}
       </div>
       <Button onClick={shuffle} size="sm" variant="soft">
@@ -182,7 +182,7 @@ export function GrainAddRemoveDemo({ scale }: { scale: number }) {
       <div className={styles.addRemoveRow}>
         <AnimatePresence initial={false} mode="popLayout">
           {list.map((item) => (
-            <motion.div
+            <m.div
               animate={{ opacity: 1, scale: 1 }}
               className={styles.addRemovePill}
               exit={{ opacity: 0, scale: 0.72 }}
@@ -204,7 +204,7 @@ export function GrainAddRemoveDemo({ scale }: { scale: number }) {
               >
                 <X size={11} weight="bold" />
               </button>
-            </motion.div>
+            </m.div>
           ))}
         </AnimatePresence>
       </div>
@@ -226,7 +226,7 @@ export function SharedDetailMorphDemo({ scale }: { scale: number }) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <motion.button
+    <m.button
       className={
         expanded
           ? `${styles.detailMorphCard} ${styles.detailMorphExpanded}`
@@ -244,17 +244,17 @@ export function SharedDetailMorphDemo({ scale }: { scale: number }) {
       type="button"
     >
       <div className={styles.detailMorphTop}>
-        <motion.span className={styles.detailMorphBadge} layout="position">
+        <m.span className={styles.detailMorphBadge} layout="position">
           01
-        </motion.span>
-        <motion.span className={styles.detailMorphTitle} layout="position">
+        </m.span>
+        <m.span className={styles.detailMorphTitle} layout="position">
           粒デザイン仕様
-        </motion.span>
+        </m.span>
         <ArrowUpRight size={14} weight="bold" />
       </div>
       <AnimatePresence>
         {expanded ? (
-          <motion.p
+          <m.p
             animate={{ opacity: 1, y: 0 }}
             className={styles.detailMorphDesc}
             exit={{ opacity: 0, y: -4 }}
@@ -262,10 +262,10 @@ export function SharedDetailMorphDemo({ scale }: { scale: number }) {
             transition={{ duration: 0.18 / scale }}
           >
             同じ 1px 黒線の粒のまま詳細へ広がり、元の位置へ戻ります。
-          </motion.p>
+          </m.p>
         ) : null}
       </AnimatePresence>
-    </motion.button>
+    </m.button>
   );
 }
 
@@ -296,7 +296,7 @@ export function StackedDeckDemo({ scale }: { scale: number }) {
       <div className={styles.deckStack}>
         <AnimatePresence initial={false} mode="popLayout">
           {order.map((card, idx) => (
-            <motion.div
+            <m.div
               animate={{
                 y: idx * 6,
                 scale: 1 - idx * 0.05,
@@ -317,7 +317,7 @@ export function StackedDeckDemo({ scale }: { scale: number }) {
               <span className={styles.reflowDot} />
               <span>{card.title}</span>
               <Stack size={13} weight="bold" />
-            </motion.div>
+            </m.div>
           ))}
         </AnimatePresence>
       </div>

@@ -1,4 +1,4 @@
-import { domAnimation, LazyMotion, MotionConfig } from "motion/react";
+import { domMax, LazyMotion, MotionConfig } from "motion/react";
 import type { CSSProperties, ReactNode } from "react";
 import {
   createContext,
@@ -310,7 +310,7 @@ export function I484Provider({
 
   return (
     <I484ThemeContext.Provider value={contextValue}>
-      <LazyMotion features={domAnimation}>
+      <LazyMotion features={domMax}>
         <MotionConfig reducedMotion={reducedMotion ? "always" : "user"}>
           <div
             className={cn("i484-root", className)}

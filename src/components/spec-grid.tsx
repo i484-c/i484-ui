@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { I484_SPRING_GLIDE, I484_TRANSITION_EXIT } from "../tokens/motion.ts";
@@ -66,7 +66,7 @@ export function RollingValue({
           return (
             <span className={styles.rollingSlot} key={`slot-${slotIndex}`}>
               <AnimatePresence custom={dir} initial={false} mode="popLayout">
-                <motion.span
+                <m.span
                   animate={{ opacity: 1, y: "0%" }}
                   className={styles.rollingChar}
                   exit={{
@@ -82,7 +82,7 @@ export function RollingValue({
                   transition={I484_SPRING_GLIDE}
                 >
                   {ch}
-                </motion.span>
+                </m.span>
               </AnimatePresence>
             </span>
           );

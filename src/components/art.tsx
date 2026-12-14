@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import type { CSSProperties } from "react";
 import { useId, useMemo } from "react";
 import {
@@ -113,7 +113,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
           fill="none"
           viewBox="0 0 120 90"
         >
-          <motion.rect
+          <m.rect
             animate={{ opacity: 1, scale: 1 }}
             fill="var(--i484-accent)"
             height="12"
@@ -125,7 +125,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
             x="54"
             y="14"
           />
-          <motion.path
+          <m.path
             animate={{ opacity: 1, pathLength: 1 }}
             d="M26 38H94V74H26V38Z"
             initial={{ opacity: 0, pathLength: 0 }}
@@ -134,7 +134,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
             strokeWidth="1.25"
             transition={drawTransition(0)}
           />
-          <motion.path
+          <m.path
             animate={{ opacity: 1, pathLength: 1 }}
             d="M26 38L18 26H52L60 38M94 38L102 26H68L60 38"
             initial={{ opacity: 0, pathLength: 0 }}
@@ -143,7 +143,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
             strokeWidth="1.25"
             transition={drawTransition(0.08)}
           />
-          <motion.path
+          <m.path
             animate={{ opacity: 1, pathLength: 1 }}
             d="M44 54H76"
             initial={{ opacity: 0, pathLength: 0 }}
@@ -163,7 +163,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
           fill="none"
           viewBox="0 0 120 90"
         >
-          <motion.circle
+          <m.circle
             animate={{ opacity: 1, scale: 1 }}
             cx="54"
             cy="40"
@@ -173,7 +173,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
             style={POP_STYLE}
             transition={ACCENT_POP_TRANSITION}
           />
-          <motion.circle
+          <m.circle
             animate={{ opacity: 1, pathLength: 1 }}
             cx="52"
             cy="40"
@@ -183,7 +183,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
             strokeWidth="1.25"
             transition={drawTransition(0)}
           />
-          <motion.path
+          <m.path
             animate={{ opacity: 1, pathLength: 1 }}
             d="M67 55L86 74"
             initial={{ opacity: 0, pathLength: 0 }}
@@ -192,7 +192,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
             strokeWidth="1.5"
             transition={drawTransition(0.1)}
           />
-          <motion.path
+          <m.path
             animate={{ opacity: 1, pathLength: 1 }}
             d="M46 40H58"
             initial={{ opacity: 0, pathLength: 0 }}
@@ -212,7 +212,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
           fill="none"
           viewBox="0 0 120 90"
         >
-          <motion.rect
+          <m.rect
             animate={{ opacity: 1, scale: 1 }}
             fill="var(--i484-accent)"
             height="18"
@@ -224,7 +224,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
             x="51"
             y="14"
           />
-          <motion.path
+          <m.path
             animate={{ opacity: 1, pathLength: 1 }}
             d="M56 23L59 26L65 20"
             initial={{ opacity: 0, pathLength: 0 }}
@@ -233,7 +233,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
             strokeWidth="1.5"
             transition={drawTransition(0.28)}
           />
-          <motion.path
+          <m.path
             animate={{ opacity: 1, pathLength: 1 }}
             d="M22 48L32 36H88L98 48V74H22V48Z"
             initial={{ opacity: 0, pathLength: 0 }}
@@ -242,7 +242,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
             strokeWidth="1.25"
             transition={drawTransition(0)}
           />
-          <motion.path
+          <m.path
             animate={{ opacity: 1, pathLength: 1 }}
             d="M22 48H44L49 56H71L76 48H98"
             initial={{ opacity: 0, pathLength: 0 }}
@@ -262,7 +262,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
           fill="none"
           viewBox="0 0 120 90"
         >
-          <motion.path
+          <m.path
             animate={{ opacity: 1, scale: 1 }}
             d="M24 22H48L54 30H24V22Z"
             fill="var(--i484-accent)"
@@ -270,7 +270,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
             style={POP_STYLE}
             transition={ACCENT_POP_TRANSITION}
           />
-          <motion.path
+          <m.path
             animate={{ opacity: 1, pathLength: 1 }}
             d="M24 22H48L54 30H96V72H24V22Z"
             initial={{ opacity: 0, pathLength: 0 }}
@@ -279,7 +279,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
             strokeWidth="1.25"
             transition={drawTransition(0)}
           />
-          <motion.path
+          <m.path
             animate={{ opacity: 1, pathLength: 1 }}
             d="M36 44H84M36 54H70"
             initial={{ opacity: 0, pathLength: 0 }}
@@ -299,7 +299,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
           fill="none"
           viewBox="0 0 120 90"
         >
-          <motion.rect
+          <m.rect
             animate={{ opacity: 1, scale: 1 }}
             fill="var(--i484-danger)"
             height="10"
@@ -311,7 +311,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
             x="80"
             y="20"
           />
-          <motion.path
+          <m.path
             animate={{ opacity: 1, pathLength: 1 }}
             d="M24 20H72L60 44L70 50L56 72H24V20Z"
             initial={{ opacity: 0, pathLength: 0 }}
@@ -320,7 +320,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
             strokeWidth="1.25"
             transition={drawTransition(0)}
           />
-          <motion.path
+          <m.path
             animate={{ opacity: 1, pathLength: 1 }}
             d="M96 34V72H66L78 52L69 46L78 34H96Z"
             initial={{ opacity: 0, pathLength: 0 }}
@@ -366,7 +366,7 @@ export function I484Art({
 
   if (!svg && variant) {
     return (
-      <motion.div
+      <m.div
         animate={reveal ? { opacity: 1, y: 0 } : undefined}
         aria-hidden={label ? undefined : true}
         aria-label={label}
@@ -383,12 +383,12 @@ export function I484Art({
         transition={reveal ? I484_TRANSITION_BASE : undefined}
       >
         <BuiltInVariantArt variant={variant} />
-      </motion.div>
+      </m.div>
     );
   }
 
   return (
-    <motion.div
+    <m.div
       animate={reveal ? { opacity: 1, y: 0 } : undefined}
       aria-hidden={label ? undefined : true}
       aria-label={label}

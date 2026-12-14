@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import type { KeyboardEvent, ReactNode } from "react";
 import { useId, useRef } from "react";
 import { I484_SPRING_PURUN } from "../tokens/motion.ts";
@@ -100,7 +100,7 @@ export function SegmentedControl<T extends string = string>({
             type="button"
           >
             {isActive ? (
-              <motion.span
+              <m.span
                 aria-hidden="true"
                 className={styles.activeGrain}
                 layoutId={`i484-seg-${groupId}`}

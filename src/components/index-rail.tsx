@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useId } from "react";
 import { I484_SPRING_GLIDE, I484_SPRING_POP } from "../tokens/motion.ts";
 import type { I484AccentId } from "../tokens/palette.ts";
@@ -53,21 +53,21 @@ export function IndexRail({
             type="button"
           >
             {active ? (
-              <motion.span
+              <m.span
                 aria-hidden="true"
                 className={styles.activeBand}
                 layoutId={`index-rail-${railId}`}
                 transition={I484_SPRING_GLIDE}
               />
             ) : null}
-            <motion.span
+            <m.span
               animate={active ? { scale: [0.88, 1] } : { scale: 1 }}
               className={styles.itemCode}
               key={`${item.id}-${active ? "on" : "off"}`}
               transition={I484_SPRING_POP}
             >
               {code}
-            </motion.span>
+            </m.span>
             <span className={styles.itemLabel}>{item.label}</span>
           </button>
         );

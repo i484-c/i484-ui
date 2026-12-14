@@ -11,7 +11,7 @@ import {
   Warning,
   X,
 } from "@phosphor-icons/react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import type { HTMLAttributes, KeyboardEvent, ReactNode } from "react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { I484_SPRING_GLIDE, I484_TRANSITION_EXIT } from "../tokens/motion.ts";
@@ -182,7 +182,7 @@ export function CopyButton({
           <span>{copiedLabel}</span>
         </span>
         <AnimatePresence initial={false} mode="popLayout">
-          <motion.span
+          <m.span
             animate={{ opacity: 1, y: 0 }}
             className={styles.copyActive}
             exit={{ opacity: 0, y: -8, transition: I484_TRANSITION_EXIT }}
@@ -211,7 +211,7 @@ export function CopyButton({
               <Copy aria-hidden="true" size={14} weight="bold" />
             )}
             <span>{buttonText}</span>
-          </motion.span>
+          </m.span>
         </AnimatePresence>
       </span>
     </Button>
@@ -305,7 +305,7 @@ export function Pagination({
             type="button"
           >
             {isActive ? (
-              <motion.span
+              <m.span
                 aria-hidden="true"
                 className={styles.pageActiveBg}
                 layoutId={`i484-page-${navId}`}
@@ -669,7 +669,7 @@ export function CommandPalette({
                         type="button"
                       >
                         {isActive ? (
-                          <motion.span
+                          <m.span
                             aria-hidden="true"
                             className={styles.cmdActiveBg}
                             layoutId={`i484-cmd-active-${paletteId}`}

@@ -45,10 +45,10 @@
 | :--- | :--- | :---: | :--- | :--- | :--- | :---: | :--- |
 | `shu` | 朱 | `#C23B2B` | 危険・強調 | `fukamidori` | 深緑 | `#22734E` | 成功・完了 |
 | `enji` | 臙脂 | `#B0334B` | 創作・モーション | `seiji` | 青磁 | `#1F7578` | 整理・設計 |
-| `kaki` | 柿 | `#C9643B` | 実験・ノート | `asagi` | 浅葱 | `#2C749E` | 情報・軽快 |
+| `kaki` | 柿 | `#B8542C` | 実験・ノート | `asagi` | 浅葱 | `#2C749E` | 情報・軽快 |
 | `oudo` | 黄土 | `#D6941E` | 警告・注意 | `ai` | 藍 | `#255091` | **既定の基準色** |
 | `kihada` | 黄蘗 | `#DFDF24` | 高明度アクセント | `fujizumi` | 藤墨 | `#5F518A` | 表現・深み |
-| `wakakusa` | 若草 | `#6B9938` | フレッシュ | `haicha` | 灰茶 | `#6B6054` | ニュートラル |
+| `wakakusa` | 若草 | `#537D25` | フレッシュ | `haicha` | 灰茶 | `#6B6054` | ニュートラル |
 
 ---
 
@@ -56,7 +56,7 @@
 
 ナタデココのような密度のある弾力を、**短い時間・最大1回の跳ね・GPU合成専用**で引き締めた5語彙体系です。そのまま `import` できるモバイル優先の **シグネチャー粒 20 コンポーネント**（`AutoHeightGrain`, `BottomSheet`, `ThumbSnapSheet`, `ConfirmSwapButton`, `HoldConfirmButton`, `CollapseGrain`, `StatusPill`, `UndoToastGrain`, `CompareCurtain`, `ElasticOtpInput`, `BatchActionTray`, `PororonStack`, `KyuponReaction`, `PororonRating`, `DetentSlider`, `FlipGrainCard`, `SwipeDismissCard`, `KineticCounter`, `ThumbBloomAction`, `PeelRevealCard`）と、14 種の実験レシピを [**モーション辞典**](https://i484-c.github.io/i484-ui/?tab=motion-catalog) で触って試せます。
 
-![i484-ui モーション辞典（5語彙・42パターン）](./docs/assets/02-motion-catalog.png)
+![i484-ui モーション辞典（5語彙・20シグネチャー粒＋14レシピ）](./docs/assets/02-motion-catalog.png)
 
 | 語彙 | 体感 | 物理設定（代表値） | 役割 |
 | :--- | :--- | :--- | :--- |
@@ -73,7 +73,7 @@
 外部 CDN に頼らず、オフラインでも同じ表情を再現できるようフォントとアイコンを一式揃えています。
 
 - **見出し・本文：`MOBO Patched`**（SIL OFL 1.1）
-  4ウェイト（`200 / 400 / 600 / 700`）を 62 チャンクの `unicode-range` WOFF2 に分割同梱。ページで使われた文字だけを読み込みます（`ExtraLight` / `Regular` / `SemiBold` の `←` グリフも修正済み）。
+  4ウェイト（`200 / 400 / 600 / 700`）を頻度クラスタリングされた 16 チャンクの `unicode-range` WOFF2 に分割同梱（全 10,164 文字保持）。ページで使われた文字だけを読み込みます（`ExtraLight` / `Regular` / `SemiBold` の `←` グリフも修正済み）。
 - **実データ等幅：`i484 Mono`**（SIL OFL 1.1）
   Recursive を柔らかな等幅（`MONO=1, CASL=0.4`）へ調整。数値・日付・ID・HEX コードが角丸の粒に自然に馴染みます。
 - **アイコン：`@phosphor-icons/react`（`weight="bold"`）**

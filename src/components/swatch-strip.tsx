@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import type { KeyboardEvent, MouseEvent } from "react";
 import { useId, useMemo, useRef } from "react";
 import { I484_SPRING_GLIDE } from "../tokens/motion.ts";
@@ -107,7 +107,7 @@ export function SwatchStrip({
               type="button"
             >
               {isActive ? (
-                <motion.span
+                <m.span
                   aria-hidden="true"
                   className={styles.activeRing}
                   layoutId={`i484-swatch-ring-${stripId}`}

@@ -99,6 +99,7 @@ export function ComponentsStudioSection({
   const [selectVal, setSelectVal] = useState("pororon");
   const [comboVal, setComboVal] = useState<string | null>("ai");
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(false);
 
   // Section 03 input & data states
   const [projectName, setProjectName] = useState("i484-ui Studio");
@@ -478,12 +479,17 @@ export function ComponentsStudioSection({
                 description="大きな器は跳ねさせず、すーっと静かに開きます。"
                 footer={
                   <Button
-                    onClick={() => onNotify("ダイアログ確定")}
+                    onClick={() => {
+                      setDialogOpen(false);
+                      onNotify("ダイアログ確定");
+                    }}
                     variant="primary"
                   >
                     了解
                   </Button>
                 }
+                onOpenChange={setDialogOpen}
+                open={dialogOpen}
                 title="粒立ちダイアログ"
                 trigger={<Button variant="secondary">Dialog</Button>}
               >
