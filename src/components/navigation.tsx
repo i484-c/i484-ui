@@ -8,8 +8,9 @@ import { useId, useState } from "react";
 import { I484_SPRING_GLIDE, I484_TRANSITION_FAST } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
 import styles from "./navigation.module.css";
+import { AutoHeightGrain } from "./signature-surfaces.tsx";
 
-/* --- Tabs (Base UI + Motion layoutId smooth slide) --- */
+/* --- Tabs (Base UI + Motion layoutId smooth slide + AutoHeightGrain) --- */
 export interface TabItem {
   content: ReactNode;
   label: ReactNode;
@@ -17,6 +18,8 @@ export interface TabItem {
 }
 
 export interface TabsProps {
+  /** Smoothly animate panel height changes between tabs (default: true) */
+  animateHeight?: boolean;
   className?: string;
   defaultValue?: string;
   items: TabItem[];
@@ -29,6 +32,7 @@ export function Tabs({
   value,
   defaultValue,
   onValueChange,
+  animateHeight = true,
   className,
 }: TabsProps) {
   const layoutGroupId = useId();
@@ -78,22 +82,43 @@ export function Tabs({
           );
         })}
       </BaseTabs.List>
-      {items.map((item) => (
-        <BaseTabs.Panel
-          className={styles.tabPanel}
-          key={item.value}
-          value={item.value}
-        >
-          <motion.div
-            animate={{ opacity: 1, x: 0 }}
-            initial={{ opacity: 0, x: direction * 8 }}
-            key={active}
-            transition={I484_TRANSITION_FAST}
+      {animateHeight ? (
+        <AutoHeightGrain>
+          {items.map((item) => (
+            <BaseTabs.Panel
+              className={styles.tabPanel}
+              key={item.value}
+              value={item.value}
+            >
+              <motion.div
+                animate={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, x: direction * 8 }}
+                key={active}
+                transition={I484_TRANSITION_FAST}
+              >
+                {item.content}
+              </motion.div>
+            </BaseTabs.Panel>
+          ))}
+        </AutoHeightGrain>
+      ) : (
+        items.map((item) => (
+          <BaseTabs.Panel
+            className={styles.tabPanel}
+            key={item.value}
+            value={item.value}
           >
-            {item.content}
-          </motion.div>
-        </BaseTabs.Panel>
-      ))}
+            <motion.div
+              animate={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, x: direction * 8 }}
+              key={active}
+              transition={I484_TRANSITION_FAST}
+            >
+              {item.content}
+            </motion.div>
+          </BaseTabs.Panel>
+        ))
+      )}
     </BaseTabs.Root>
   );
 }

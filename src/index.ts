@@ -143,6 +143,8 @@ export {
   type StatusPillTone,
 } from "./components/signature-controls.tsx";
 export {
+  AutoHeightGrain,
+  type AutoHeightGrainProps,
   BottomSheet,
   type BottomSheetProps,
   CollapseGrain,

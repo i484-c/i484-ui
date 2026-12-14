@@ -1020,6 +1020,27 @@
   overflow-y: auto;
 }
 
+/* ============================================================================
+ * 15. AutoHeightGrain (すーっ / ResizeObserver smooth height container)
+ * ============================================================================ */
+.autoHeightWrap {
+  width: 100%;
+  transition: height var(--i484-dur-base) var(--i484-ease-glide);
+}
+
+.autoHeightNoTransition {
+  transition: none;
+}
+
+.autoHeightClip {
+  overflow: hidden;
+}
+
+.autoHeightInner {
+  display: flow-root;
+  width: 100%;
+}
+
 @supports (user-select: none) {
   .holdBtn,
   .reactionBtn,
@@ -1056,7 +1077,8 @@
   .statusDetailCol,
   .collapseGrid,
   .sheetPopup,
-  .sheetBackdrop {
+  .sheetBackdrop,
+  .autoHeightWrap {
     transition-duration: 0.01ms;
   }
 }

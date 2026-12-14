@@ -1,7 +1,14 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { Plus, X } from "@phosphor-icons/react";
 import type { PointerEvent, ReactElement, ReactNode } from "react";
-import { Children, isValidElement, useCallback, useRef, useState } from "react";
+import {
+  Children,
+  isValidElement,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { cn } from "../utils/cn.ts";
 import styles from "./signature-grains.module.css";
 
@@ -493,5 +500,69 @@ export function BottomSheet({
         </BaseDialog.Popup>
       </BaseDialog.Portal>
     </BaseDialog.Root>
+  );
+}
+
+/* ============================================================================
+ * 15. AutoHeightGrain (すーっ / ResizeObserver smooth height container)
+ * ============================================================================ */
+export interface AutoHeightGrainProps {
+  children: ReactNode;
+  className?: string;
+}
+
+export function AutoHeightGrain({ children, className }: AutoHeightGrainProps) {
+  const innerRef = useRef<HTMLDivElement | null>(null);
+  const [height, setHeight] = useState<number | null>(null);
+  const [ready, setReady] = useState(false);
+  const [animating, setAnimating] = useState(false);
+
+  useEffect(() => {
+    const el = innerRef.current;
+    if (!el || typeof ResizeObserver === "undefined") {
+      return;
+    }
+
+    let measuredOnce = false;
+    const observer = new ResizeObserver(() => {
+      const next = Math.ceil(el.getBoundingClientRect().height);
+      if (!measuredOnce) {
+        measuredOnce = true;
+        setHeight(next);
+        window.requestAnimationFrame(() => setReady(true));
+        return;
+      }
+      setHeight((prev) => {
+        if (prev !== null && Math.abs(prev - next) < 1) {
+          return prev;
+        }
+        setAnimating(true);
+        return next;
+      });
+    });
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      className={cn(
+        styles.autoHeightWrap,
+        !ready && styles.autoHeightNoTransition,
+        animating && styles.autoHeightClip,
+        className
+      )}
+      onTransitionEnd={(e) => {
+        if (e.propertyName === "height") {
+          setAnimating(false);
+        }
+      }}
+      style={height === null ? undefined : { height: `${height}px` }}
+    >
+      <div className={styles.autoHeightInner} ref={innerRef}>
+        {children}
+      </div>
+    </div>
   );
 }
