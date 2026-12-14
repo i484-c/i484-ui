@@ -126,6 +126,31 @@ export {
   type SegmentedControlProps,
 } from "./components/segmented-control.tsx";
 export {
+  DetentSlider,
+  type DetentSliderProps,
+  HoldConfirmButton,
+  type HoldConfirmButtonProps,
+  KineticCounter,
+  type KineticCounterProps,
+  KyuponReaction,
+  type KyuponReactionProps,
+  PororonRating,
+  type PororonRatingProps,
+} from "./components/signature-controls.tsx";
+export {
+  FlipGrainCard,
+  type FlipGrainCardProps,
+  PeelRevealCard,
+  type PeelRevealCardProps,
+  PororonStack,
+  type PororonStackProps,
+  SwipeDismissCard,
+  type SwipeDismissCardProps,
+  ThumbBloomAction,
+  type ThumbBloomActionProps,
+  type ThumbBloomItem,
+} from "./components/signature-surfaces.tsx";
+export {
   CameraStage,
   type CameraStageProps,
   type CameraStageRatio,

@@ -1,0 +1,789 @@
+/* ============================================================================
+ * i484-ui Signature Motion Grains (10 Mobile-First Components)
+ * GPU-composited (transform / opacity / CSS Grid 0fr-1fr) & 44px touch targets
+ * ============================================================================ */
+
+@keyframes sigKyupon {
+  0% {
+    transform: scale(1);
+  }
+  28% {
+    transform: scale(0.86);
+  }
+  68% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes sigPororonIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.9);
+  }
+  68% {
+    opacity: 1;
+    transform: translate3d(0, 1.5px, 0) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes sigPororonDrop {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.88);
+  }
+}
+
+@keyframes sigSparkFly {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.4);
+  }
+  30% {
+    opacity: 1;
+    transform: translate3d(var(--sx), var(--sy), 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--sx) * 1.45), calc(var(--sy) * 1.45), 0)
+      scale(0.35);
+  }
+}
+
+@keyframes sigBloomItem {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.5);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(calc(var(--bx) * 1.05), calc(var(--by) * 1.05), 0)
+      scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(var(--bx), var(--by), 0) scale(1);
+  }
+}
+
+/* --- Shared Stable Label (zero horizontal jump) --- */
+.stableLabel {
+  display: inline-grid;
+  align-items: center;
+  justify-items: center;
+}
+
+.stableSizer,
+.stableActive {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+.stableSizer {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ============================================================================
+ * 1. HoldConfirmButton (ぐーっ -> きゅぽんっ)
+ * ============================================================================ */
+.holdBtn {
+  position: relative;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  overflow: hidden;
+  font-family: var(--i484-font-sans);
+  font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-ink);
+  cursor: pointer;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+  transition:
+    transform var(--i484-dur-purun) var(--i484-ease-purun),
+    color var(--i484-dur-fast) ease,
+    background-color var(--i484-dur-fast) ease;
+}
+
+@supports (corner-shape: squircle) {
+  .holdBtn {
+    corner-shape: squircle;
+  }
+}
+
+.holdBtn:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
+}
+
+.holdBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.holdBtnHolding {
+  transform: scale(0.975);
+  transition: transform var(--i484-dur-press) ease-out;
+}
+
+.holdBtnConfirmed {
+  color: var(--i484-status-ink);
+  background-color: var(--i484-success);
+  animation: sigKyupon var(--i484-dur-kyupon) var(--i484-ease-glide);
+}
+
+.holdBtnDanger.holdBtnConfirmed {
+  background-color: var(--i484-danger);
+}
+
+.holdGauge {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--i484-accent);
+  opacity: 0.2;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 140ms var(--i484-ease-glide);
+}
+
+.holdBtnDanger .holdGauge {
+  background-color: var(--i484-danger);
+  opacity: 0.22;
+}
+
+.holdBtnHolding .holdGauge {
+  transform: scaleX(1);
+  transition: transform var(--hold-ms, 700ms) linear;
+}
+
+.holdBtnConfirmed .holdGauge {
+  opacity: 0;
+  transform: scaleX(1);
+}
+
+.holdContent {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ============================================================================
+ * 2. KyuponReaction (むにっ -> きゅぽんっ + 4 sparks + rolling count)
+ * ============================================================================ */
+.reactionBtn {
+  position: relative;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-family: var(--i484-font-sans);
+  font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-ink);
+  touch-action: manipulation;
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+  transition:
+    transform var(--i484-dur-kyupon) var(--i484-ease-kyupon),
+    background-color var(--i484-dur-fast) ease,
+    color var(--i484-dur-fast) ease;
+}
+
+.reactionBtn:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
+}
+
+.reactionBtn:active {
+  transform: scale(0.94);
+  transition: transform var(--i484-dur-press) ease-out;
+}
+
+.reactionBtnActive {
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  animation: sigKyupon var(--i484-dur-kyupon) var(--i484-ease-glide);
+}
+
+.reactionIconWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reactionSpark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  pointer-events: none;
+  background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: 2px;
+  animation: sigSparkFly 360ms var(--i484-ease-glide) forwards;
+}
+
+/* ============================================================================
+ * 3. PororonRating (ポロロン -> きゅぽんっ)
+ * ============================================================================ */
+.ratingGroup {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.ratingBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--i484-muted);
+  touch-action: manipulation;
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+  transition:
+    color var(--i484-dur-fast) ease,
+    background-color var(--i484-dur-fast) ease;
+}
+
+.ratingBtn:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
+}
+
+.ratingBtnLit {
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  animation: sigPororonIn var(--i484-dur-base) var(--i484-ease-glide) both;
+  animation-delay: calc(var(--i484-i, 0) * var(--i484-pororon-step));
+}
+
+.ratingBtnLead {
+  animation: sigKyupon var(--i484-dur-kyupon) var(--i484-ease-glide) both;
+  animation-delay: calc(var(--i484-i, 0) * var(--i484-pororon-step));
+}
+
+/* ============================================================================
+ * 4. DetentSlider (カチッ -> ぷるん)
+ * ============================================================================ */
+.detentWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.detentHead {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.detentLabel {
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-ink);
+}
+
+.detentTrack {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 12px;
+  touch-action: pan-y;
+  cursor: pointer;
+  background-color: var(--i484-well);
+  border-radius: var(--i484-radius-control);
+}
+
+.detentRail {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  background-color: var(--i484-border);
+  border-radius: 2px;
+}
+
+.detentFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background-color: var(--i484-accent);
+  border-radius: 2px;
+  transition: width 140ms var(--i484-ease-glide);
+}
+
+.detentTicks {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.detentTick {
+  width: 6px;
+  height: 6px;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: 2px;
+  transition: background-color var(--i484-dur-fast) ease;
+}
+
+.detentTickActive {
+  background-color: var(--i484-accent);
+}
+
+.detentThumb {
+  position: absolute;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+  box-shadow: var(--i484-control-shadow);
+  transform: translate(-50%, -50%) scale(1);
+  transition:
+    left 140ms var(--i484-ease-purun),
+    transform var(--i484-dur-purun) var(--i484-ease-purun);
+}
+
+.detentThumbPop {
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.detentFloatingVal {
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  padding: 2px 7px;
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-accent-ink);
+  white-space: nowrap;
+  pointer-events: none;
+  background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+  opacity: 0;
+  transform: translate(-50%, 4px) scale(0.92);
+  transition:
+    opacity var(--i484-dur-fast) ease,
+    transform var(--i484-dur-fast) var(--i484-ease-glide);
+}
+
+.detentTrackActive .detentFloatingVal {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* ============================================================================
+ * 5. KineticCounter (すーっ + ぷるん, zero width shift)
+ * ============================================================================ */
+.counterWrap {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--i484-font-mono);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--i484-ink);
+}
+
+.counterDigitMask {
+  display: inline-block;
+  height: 1.15em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.counterDigitTrack {
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--i484-dur-purun) var(--i484-ease-purun);
+}
+
+.counterDigitCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.15em;
+}
+
+.counterStatic {
+  display: inline-block;
+}
+
+/* ============================================================================
+ * 6. PororonStack (すーっ -> ポロロン / 下向きポロロン)
+ * ============================================================================ */
+.pororonStack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pororonStackColumn {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+
+.pororonStackItem {
+  animation: sigPororonIn var(--i484-dur-base) var(--i484-ease-glide) both;
+  animation-delay: calc(
+    min(var(--i484-i, 0), var(--i484-pororon-max)) *
+    var(--i484-pororon-step)
+  );
+}
+
+.pororonStackDropping {
+  pointer-events: none;
+  animation: sigPororonDrop 160ms var(--i484-ease-glide) both;
+  animation-delay: calc(
+    min(var(--i484-i, 0), var(--i484-pororon-max)) *
+    var(--i484-pororon-drop-step)
+  );
+}
+
+/* ============================================================================
+ * 7. FlipGrainCard (むにっ -> くるん -> ぷるん)
+ * ============================================================================ */
+.flipScene {
+  width: 100%;
+  max-width: 280px;
+  perspective: 900px;
+}
+
+.flipCardBtn {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 132px;
+  padding: 0;
+  font-family: inherit;
+  color: inherit;
+  text-align: left;
+  touch-action: manipulation;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  transform-style: preserve-3d;
+  transition: transform 420ms var(--i484-ease-purun);
+}
+
+.flipCardBtn:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 4px;
+  border-radius: var(--i484-radius-card);
+}
+
+.flipCardFlipped {
+  transform: rotateY(180deg);
+}
+
+.flipFace {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 16px;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-grain-shadow);
+  backface-visibility: hidden;
+}
+
+.flipFaceBack {
+  background-color: var(--i484-grain-selected);
+  transform: rotateY(180deg);
+}
+
+/* ============================================================================
+ * 8. SwipeDismissCard (すーっ -> シャッ + 0fr collapse)
+ * ============================================================================ */
+.swipeCollapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  width: 100%;
+  transition:
+    grid-template-rows var(--i484-dur-base) var(--i484-ease-glide),
+    opacity var(--i484-dur-exit) ease;
+}
+
+.swipeCollapseGone {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.swipeCollapseInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.swipeShell {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--i484-radius-control);
+}
+
+.swipeBackdrop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 14px;
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  border-radius: inherit;
+}
+
+.swipeCard {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 10px 14px;
+  touch-action: pan-y;
+  cursor: grab;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: inherit;
+  box-shadow: var(--i484-control-shadow);
+}
+
+.swipeCardSettling {
+  transition:
+    transform var(--i484-dur-purun) var(--i484-ease-purun),
+    opacity var(--i484-dur-exit) ease;
+}
+
+.swipeDismissBtn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--i484-muted);
+  cursor: pointer;
+  background-color: var(--i484-well);
+  border: 0;
+  border-radius: var(--i484-radius-sm);
+}
+
+/* ============================================================================
+ * 9. ThumbBloomAction (むにっ -> ポロロン -> きゅぽんっ)
+ * ============================================================================ */
+.bloomAnchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 168px;
+  min-height: 112px;
+  padding-top: 48px;
+}
+
+.bloomTrigger {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: var(--i484-accent-ink);
+  touch-action: manipulation;
+  cursor: pointer;
+  background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-control-shadow);
+  transition: transform var(--i484-dur-kyupon) var(--i484-ease-kyupon);
+}
+
+.bloomTrigger:active {
+  transform: scale(0.92);
+  transition: transform var(--i484-dur-press) ease-out;
+}
+
+.bloomTriggerIcon {
+  display: inline-flex;
+  transition: transform var(--i484-dur-base) var(--i484-ease-purun);
+}
+
+.bloomTriggerOpen .bloomTriggerIcon {
+  transform: rotate(45deg);
+}
+
+.bloomPetal {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  color: var(--i484-ink);
+  touch-action: manipulation;
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-float-shadow);
+  animation: sigBloomItem var(--i484-dur-base) var(--i484-ease-glide) both;
+  animation-delay: calc(var(--i484-i, 0) * var(--i484-pororon-step));
+}
+
+.bloomPetal:active {
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+}
+
+/* ============================================================================
+ * 10. PeelRevealCard (めくっ -> すーっ)
+ * ============================================================================ */
+.peelCard {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  min-height: 92px;
+  overflow: hidden;
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-grain-shadow);
+}
+
+.peelUnder {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  justify-content: center;
+  min-height: 92px;
+  padding: 14px 14px 14px 52px;
+  background-color: var(--i484-well);
+}
+
+.peelCover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px 14px 16px;
+  font-family: inherit;
+  color: var(--i484-ink);
+  text-align: left;
+  touch-action: pan-y;
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 0;
+  transform: translate3d(0, 0, 0);
+  transition: transform 280ms var(--i484-ease-glide);
+}
+
+.peelCoverPeeled {
+  transform: translate3d(calc(-100% + 42px), 0, 0);
+}
+
+.peelCornerTab {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+}
+
+@supports (user-select: none) {
+  .holdBtn,
+  .reactionBtn,
+  .detentTrack,
+  .swipeCard,
+  .peelCover {
+    user-select: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holdBtnConfirmed,
+  .reactionBtnActive,
+  .reactionSpark,
+  .ratingBtnLit,
+  .ratingBtnLead,
+  .pororonStackItem,
+  .pororonStackDropping,
+  .bloomPetal {
+    animation: none;
+  }
+
+  .holdGauge,
+  .flipCardBtn,
+  .swipeCollapse,
+  .swipeCardSettling,
+  .peelCover,
+  .counterDigitTrack,
+  .detentThumb,
+  .detentFill {
+    transition-duration: 0.01ms;
+  }
+}

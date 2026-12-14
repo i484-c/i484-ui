@@ -1,0 +1,476 @@
+import { Check, Heart, Star } from "@phosphor-icons/react";
+import type { PointerEvent, ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { cn } from "../utils/cn.ts";
+import styles from "./signature-grains.module.css";
+
+/* ============================================================================
+ * 1. KineticCounter (すーっ + ぷるん, zero width shift)
+ * ============================================================================ */
+export interface KineticCounterProps {
+  className?: string;
+  prefix?: string;
+  suffix?: string;
+  value: number;
+}
+
+const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
+
+export function KineticCounter({
+  value,
+  prefix,
+  suffix,
+  className,
+}: KineticCounterProps) {
+  const chars = String(value).split("");
+
+  return (
+    <span className={cn(styles.counterWrap, className)}>
+      {prefix ? <span className={styles.counterStatic}>{prefix}</span> : null}
+      {chars.map((ch, idx) => {
+        const digit = Number(ch);
+        const posKey = `pos-${chars.length - idx}`;
+        if (Number.isNaN(digit)) {
+          return (
+            <span className={styles.counterStatic} key={posKey}>
+              {ch}
+            </span>
+          );
+        }
+        return (
+          <span className={styles.counterDigitMask} key={posKey}>
+            <span
+              className={styles.counterDigitTrack}
+              style={{ transform: `translate3d(0, -${digit * 10}%, 0)` }}
+            >
+              {DIGITS.map((d) => (
+                <span className={styles.counterDigitCell} key={d}>
+                  {d}
+                </span>
+              ))}
+            </span>
+          </span>
+        );
+      })}
+      {suffix ? <span className={styles.counterStatic}>{suffix}</span> : null}
+    </span>
+  );
+}
+
+/* ============================================================================
+ * 2. HoldConfirmButton (ぐーっ -> きゅぽんっ)
+ * ============================================================================ */
+export interface HoldConfirmButtonProps {
+  className?: string;
+  confirmedLabel?: string;
+  disabled?: boolean;
+  holdingLabel?: string;
+  holdMs?: number;
+  idleLabel: string;
+  onConfirm: () => void;
+  tone?: "accent" | "danger";
+}
+
+export function HoldConfirmButton({
+  idleLabel,
+  holdingLabel = "そのまま長押し...",
+  confirmedLabel = "確定しました",
+  holdMs = 700,
+  tone = "accent",
+  disabled = false,
+  onConfirm,
+  className,
+}: HoldConfirmButtonProps) {
+  const [phase, setPhase] = useState<"idle" | "holding" | "confirmed">("idle");
+  const holdTimer = useRef<number | null>(null);
+  const resetTimer = useRef<number | null>(null);
+
+  const clearTimers = useCallback(() => {
+    if (holdTimer.current !== null) {
+      window.clearTimeout(holdTimer.current);
+      holdTimer.current = null;
+    }
+    if (resetTimer.current !== null) {
+      window.clearTimeout(resetTimer.current);
+      resetTimer.current = null;
+    }
+  }, []);
+
+  useEffect(() => clearTimers, [clearTimers]);
+
+  const startHold = useCallback(() => {
+    if (disabled || phase === "confirmed") {
+      return;
+    }
+    clearTimers();
+    setPhase("holding");
+    holdTimer.current = window.setTimeout(() => {
+      setPhase("confirmed");
+      onConfirm();
+      resetTimer.current = window.setTimeout(() => {
+        setPhase("idle");
+      }, 1300);
+    }, holdMs);
+  }, [clearTimers, disabled, holdMs, onConfirm, phase]);
+
+  const cancelHold = useCallback(() => {
+    if (phase === "holding") {
+      clearTimers();
+      setPhase("idle");
+    }
+  }, [clearTimers, phase]);
+
+  let activeLabel = idleLabel;
+  if (phase === "holding") {
+    activeLabel = holdingLabel;
+  } else if (phase === "confirmed") {
+    activeLabel = confirmedLabel;
+  }
+
+  return (
+    <button
+      aria-busy={phase === "holding"}
+      className={cn(
+        styles.holdBtn,
+        tone === "danger" && styles.holdBtnDanger,
+        phase === "holding" && styles.holdBtnHolding,
+        phase === "confirmed" && styles.holdBtnConfirmed,
+        className
+      )}
+      disabled={disabled}
+      onKeyDown={(e) => {
+        if ((e.key === " " || e.key === "Enter") && !e.repeat) {
+          e.preventDefault();
+          startHold();
+        }
+      }}
+      onKeyUp={(e) => {
+        if (e.key === " " || e.key === "Enter") {
+          cancelHold();
+        }
+      }}
+      onPointerCancel={cancelHold}
+      onPointerDown={startHold}
+      onPointerLeave={cancelHold}
+      onPointerUp={cancelHold}
+      style={{ ["--hold-ms" as string]: `${holdMs}ms` }}
+      type="button"
+    >
+      <span aria-hidden="true" className={styles.holdGauge} />
+      <span className={styles.holdContent}>
+        {phase === "confirmed" ? <Check size={15} weight="bold" /> : null}
+        <span className={styles.stableLabel}>
+          {[idleLabel, holdingLabel, confirmedLabel].map((text) => (
+            <span aria-hidden="true" className={styles.stableSizer} key={text}>
+              {text}
+            </span>
+          ))}
+          <span className={styles.stableActive}>{activeLabel}</span>
+        </span>
+      </span>
+    </button>
+  );
+}
+
+/* ============================================================================
+ * 3. KyuponReaction (むにっ -> きゅぽんっ + 4 sparks + KineticCounter)
+ * ============================================================================ */
+export interface KyuponReactionProps {
+  active?: boolean;
+  className?: string;
+  count?: number;
+  defaultActive?: boolean;
+  icon?: ReactNode;
+  label?: string;
+  onActiveChange?: (active: boolean) => void;
+}
+
+const SPARKS = [
+  { id: "tl", sx: "-14px", sy: "-12px" },
+  { id: "tr", sx: "14px", sy: "-12px" },
+  { id: "bl", sx: "-12px", sy: "12px" },
+  { id: "br", sx: "12px", sy: "12px" },
+] as const;
+
+export function KyuponReaction({
+  active: controlledActive,
+  defaultActive = false,
+  count,
+  label = "いいね",
+  icon,
+  onActiveChange,
+  className,
+}: KyuponReactionProps) {
+  const [uncontrolled, setUncontrolled] = useState(defaultActive);
+  const [sparkEpoch, setSparkEpoch] = useState(0);
+  const isActive = controlledActive ?? uncontrolled;
+
+  function toggle() {
+    const next = !isActive;
+    if (controlledActive === undefined) {
+      setUncontrolled(next);
+    }
+    if (next) {
+      setSparkEpoch((n) => n + 1);
+    }
+    onActiveChange?.(next);
+  }
+
+  return (
+    <button
+      aria-label={label}
+      aria-pressed={isActive}
+      className={cn(
+        styles.reactionBtn,
+        isActive && styles.reactionBtnActive,
+        className
+      )}
+      onClick={toggle}
+      type="button"
+    >
+      <span className={styles.reactionIconWrap}>
+        {icon ?? <Heart size={16} weight={isActive ? "fill" : "bold"} />}
+        {isActive && sparkEpoch > 0
+          ? SPARKS.map((sp) => (
+              <span
+                aria-hidden="true"
+                className={styles.reactionSpark}
+                key={`${sp.id}-${sparkEpoch}`}
+                style={{
+                  ["--sx" as string]: sp.sx,
+                  ["--sy" as string]: sp.sy,
+                }}
+              />
+            ))
+          : null}
+      </span>
+      {count === undefined ? null : <KineticCounter value={count} />}
+    </button>
+  );
+}
+
+/* ============================================================================
+ * 4. PororonRating (ポロロン -> きゅぽんっ)
+ * ============================================================================ */
+export interface PororonRatingProps {
+  ariaLabel?: string;
+  className?: string;
+  defaultValue?: number;
+  max?: number;
+  onValueChange?: (value: number) => void;
+  value?: number;
+}
+
+export function PororonRating({
+  value: controlledValue,
+  defaultValue = 0,
+  max = 5,
+  ariaLabel = "評価",
+  onValueChange,
+  className,
+}: PororonRatingProps) {
+  const [uncontrolled, setUncontrolled] = useState(defaultValue);
+  const [epoch, setEpoch] = useState(0);
+  const current = controlledValue ?? uncontrolled;
+
+  const select = useCallback(
+    (next: number) => {
+      const clamped = Math.max(0, Math.min(max, next));
+      const resolved = clamped === current ? 0 : clamped;
+      if (controlledValue === undefined) {
+        setUncontrolled(resolved);
+      }
+      setEpoch((n) => n + 1);
+      onValueChange?.(resolved);
+    },
+    [controlledValue, current, max, onValueChange]
+  );
+
+  const items = Array.from({ length: max }, (_, idx) => idx + 1);
+
+  return (
+    <fieldset
+      aria-label={ariaLabel}
+      className={cn(styles.ratingGroup, className)}
+      key={epoch}
+      style={{ border: 0, margin: 0, padding: 0 }}
+    >
+      {items.map((n, idx) => {
+        const lit = n <= current;
+        const isLead = n === current;
+        return (
+          <button
+            aria-label={`${n} / ${max}`}
+            aria-pressed={lit}
+            className={cn(
+              styles.ratingBtn,
+              lit && styles.ratingBtnLit,
+              isLead && styles.ratingBtnLead
+            )}
+            key={n}
+            onClick={() => select(n)}
+            style={{ ["--i484-i" as string]: idx }}
+            type="button"
+          >
+            <Star size={18} weight={lit ? "fill" : "bold"} />
+          </button>
+        );
+      })}
+    </fieldset>
+  );
+}
+
+/* ============================================================================
+ * 5. DetentSlider (カチッ -> ぷるん, touch-friendly floating readout)
+ * ============================================================================ */
+export interface DetentSliderProps {
+  className?: string;
+  defaultValue?: number;
+  label?: string;
+  max?: number;
+  min?: number;
+  onValueChange?: (value: number) => void;
+  step?: number;
+  unit?: string;
+  value?: number;
+}
+
+export function DetentSlider({
+  value: controlledValue,
+  defaultValue = 50,
+  min = 0,
+  max = 100,
+  step = 25,
+  label,
+  unit = "",
+  onValueChange,
+  className,
+}: DetentSliderProps) {
+  const [uncontrolled, setUncontrolled] = useState(defaultValue);
+  const [dragging, setDragging] = useState(false);
+  const [popping, setPopping] = useState(false);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const popTimer = useRef<number | null>(null);
+  const current = controlledValue ?? uncontrolled;
+
+  useEffect(
+    () => () => {
+      if (popTimer.current !== null) {
+        window.clearTimeout(popTimer.current);
+      }
+    },
+    []
+  );
+
+  const commitValue = useCallback(
+    (next: number) => {
+      const snapped =
+        Math.round((Math.min(max, Math.max(min, next)) - min) / step) * step +
+        min;
+      if (snapped === current) {
+        return;
+      }
+      if (controlledValue === undefined) {
+        setUncontrolled(snapped);
+      }
+      setPopping(true);
+      if (popTimer.current !== null) {
+        window.clearTimeout(popTimer.current);
+      }
+      popTimer.current = window.setTimeout(() => setPopping(false), 160);
+      onValueChange?.(snapped);
+    },
+    [controlledValue, current, max, min, onValueChange, step]
+  );
+
+  const updateFromPointer = useCallback(
+    (e: PointerEvent<HTMLDivElement>) => {
+      const rect = trackRef.current?.getBoundingClientRect();
+      if (!rect || rect.width <= 0) {
+        return;
+      }
+      const ratio = Math.min(
+        1,
+        Math.max(0, (e.clientX - rect.left) / rect.width)
+      );
+      commitValue(min + ratio * (max - min));
+    },
+    [commitValue, max, min]
+  );
+
+  const pct = max > min ? ((current - min) / (max - min)) * 100 : 0;
+  const tickCount = Math.min(
+    9,
+    Math.max(2, Math.floor((max - min) / step) + 1)
+  );
+  const ticks = Array.from({ length: tickCount }, (_, i) => i);
+
+  return (
+    <div className={cn(styles.detentWrap, className)}>
+      {label ? (
+        <div className={styles.detentHead}>
+          <span className={styles.detentLabel}>{label}</span>
+          <KineticCounter suffix={unit} value={current} />
+        </div>
+      ) : null}
+      <div
+        aria-label={label ?? "刻みスライダー"}
+        aria-valuemax={max}
+        aria-valuemin={min}
+        aria-valuenow={current}
+        className={cn(styles.detentTrack, dragging && styles.detentTrackActive)}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+            e.preventDefault();
+            commitValue(current + step);
+          } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+            e.preventDefault();
+            commitValue(current - step);
+          }
+        }}
+        onPointerCancel={() => setDragging(false)}
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId);
+          setDragging(true);
+          updateFromPointer(e);
+        }}
+        onPointerMove={(e) => {
+          if (dragging) {
+            updateFromPointer(e);
+          }
+        }}
+        onPointerUp={() => setDragging(false)}
+        ref={trackRef}
+        role="slider"
+        tabIndex={0}
+      >
+        <div className={styles.detentRail}>
+          <div className={styles.detentFill} style={{ width: `${pct}%` }} />
+          <div className={styles.detentTicks}>
+            {ticks.map((idx) => {
+              const tickPct = (idx / (tickCount - 1)) * 100;
+              return (
+                <span
+                  className={cn(
+                    styles.detentTick,
+                    tickPct <= pct + 0.5 && styles.detentTickActive
+                  )}
+                  key={idx}
+                />
+              );
+            })}
+          </div>
+          <div
+            className={cn(styles.detentThumb, popping && styles.detentThumbPop)}
+            style={{ left: `${pct}%` }}
+          >
+            <span className={styles.detentFloatingVal}>
+              {current}
+              {unit}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

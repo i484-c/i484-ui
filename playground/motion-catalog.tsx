@@ -58,9 +58,11 @@ import {
   SharedDetailMorphDemo,
   StackedDeckDemo,
 } from "./motion-demos/surface-demos.tsx";
+import { SignatureGrainsSection } from "./signature-showcase.tsx";
 
 type CatalogCategory =
   | "all"
+  | "signature"
   | "pororon"
   | "confirm"
   | "controls"
@@ -197,6 +199,7 @@ export function MotionCatalogSection() {
 
   const scale = Number(speed);
 
+  const showSignature = category === "all" || category === "signature";
   const showPororon = category === "all" || category === "pororon";
   const showConfirm = category === "all" || category === "confirm";
   const showControls = category === "all" || category === "controls";
@@ -214,15 +217,16 @@ export function MotionCatalogSection() {
           <div className={styles.heroTop}>
             <div className={styles.heroLead}>
               <span className={styles.eyebrow}>
-                I484-UI MOTION CATALOG — 5 VOCABULARIES × 42 PATTERNS
+                I484-UI MOTION LIBRARY — 10 SIGNATURE GRAINS + 42 PATTERNS
               </span>
               <h1 className={styles.heroTitle}>
-                i484-ui モーション辞典（5語彙・全 42 パターン）
+                シグネチャー粒（10種）＆ モーション辞典（42パターン）
               </h1>
               <p className={styles.heroSub}>
-                「むにっ（沈む）」「すーっ（滑る）」「ぷるん（収まる）」「きゅぽんっ（抜ける）」「ポロロン（連鎖する）」の
-                5 語彙に、思考を妨げない「無音（0ms）」を加えた完結体系。GPU
-                合成専用とカード隔離で、輪郭の締まりと軽快な応答速度を両立します。
+                そのまま import して使えるモバイル優先のシグネチャー粒 10
+                種と、5 語彙（むにっ / すーっ / ぷるん / きゅぽんっ /
+                ポロロン）の基礎辞典 42 パターンを収録。GPU
+                合成と骨格カクンゼロで軽快に応答します。
               </p>
             </div>
             <div className={styles.heroTools}>
@@ -255,7 +259,8 @@ export function MotionCatalogSection() {
               ariaLabel="モーションカテゴリ"
               onValueChange={setCategory}
               options={[
-                { value: "all", label: "すべて", badge: 42 },
+                { value: "all", label: "すべて", badge: 52 },
+                { value: "signature", label: "シグネチャー粒", badge: 10 },
                 { value: "pororon", label: "ポロロン・連鎖", badge: 6 },
                 { value: "confirm", label: "保存・確定", badge: 7 },
                 { value: "controls", label: "選択・トグル", badge: 9 },
@@ -270,6 +275,8 @@ export function MotionCatalogSection() {
         </section>
 
         <div className={styles.wrap} key={replayEpoch}>
+          {showSignature ? <SignatureGrainsSection /> : null}
+
           {showPororon ? (
             <section className={styles.section}>
               <header className={styles.sectionHead}>
