@@ -111,7 +111,7 @@ export const PororonTagCascadeDemo = memo(function PororonTagCascadeDemoImpl({
     }
     setDropping(true);
     const totalMs = Math.round(
-      (110 + Math.min(tags.length - 1, 5) * 22) * scale
+      (160 + Math.min(tags.length - 1, 5) * 28) * scale
     );
     timerRef.current = window.setTimeout(() => {
       setTags([]);
@@ -322,7 +322,7 @@ export const PororonNotifClearDemo = memo(function PororonNotifClearDemoImpl({
     }
     setClearing(true);
     const totalMs = Math.round(
-      (110 + Math.min(items.length - 1, 5) * 22) * scale
+      (160 + Math.min(items.length - 1, 5) * 28) * scale
     );
     timerRef.current = window.setTimeout(() => {
       setItems([]);

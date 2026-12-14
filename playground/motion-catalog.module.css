@@ -1793,14 +1793,55 @@
     var(--i484-ease-purun);
 }
 
+@keyframes catalogPororonIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.9);
+  }
+  68% {
+    opacity: 1;
+    transform: translate3d(0, 1.5px, 0) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes catalogPororonDrop {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.88);
+  }
+}
+
+@keyframes catalogKyuponPop {
+  0% {
+    transform: scale(1);
+  }
+  28% {
+    transform: scale(0.86);
+  }
+  68% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
 .vocabPulseKyupon {
-  animation: i484-kyupon-pop calc(220ms * var(--i484-dur-scale))
-    var(--i484-ease-kyupon);
+  animation: catalogKyuponPop calc(220ms * var(--i484-dur-scale))
+    var(--i484-ease-glide);
 }
 
 .vocabPulsePororon {
-  animation: i484-pororon-in calc(190ms * var(--i484-dur-scale))
-    var(--i484-ease-purun) both;
+  animation: catalogPororonIn calc(220ms * var(--i484-dur-scale))
+    var(--i484-ease-glide) both;
   animation-delay: calc(
     var(--i484-i, 0) *
     var(--i484-pororon-step) *
@@ -1948,8 +1989,8 @@
   background: transparent;
   border: 0;
   border-radius: var(--i484-radius-sm);
-  animation: i484-pororon-in calc(180ms * var(--i484-dur-scale))
-    var(--i484-ease-purun) both;
+  animation: catalogPororonIn calc(220ms * var(--i484-dur-scale))
+    var(--i484-ease-glide) both;
   animation-delay: calc(
     min(var(--i484-i, 0), var(--i484-pororon-max)) *
     var(--i484-pororon-step) *
@@ -2004,13 +2045,13 @@
 .pororonChipActive {
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
-  animation: i484-kyupon-pop calc(210ms * var(--i484-dur-scale))
-    var(--i484-ease-kyupon);
+  animation: catalogKyuponPop calc(220ms * var(--i484-dur-scale))
+    var(--i484-ease-glide);
 }
 
 .pororonInItem {
-  animation: i484-pororon-in calc(180ms * var(--i484-dur-scale))
-    var(--i484-ease-purun) both;
+  animation: catalogPororonIn calc(220ms * var(--i484-dur-scale))
+    var(--i484-ease-glide) both;
   animation-delay: calc(
     min(var(--i484-i, 0), var(--i484-pororon-max)) *
     var(--i484-pororon-step) *
@@ -2020,7 +2061,7 @@
 
 .pororonDropItem {
   pointer-events: none;
-  animation: i484-pororon-drop calc(110ms * var(--i484-dur-scale))
+  animation: catalogPororonDrop calc(160ms * var(--i484-dur-scale))
     var(--i484-ease-glide) both;
   animation-delay: calc(
     min(var(--i484-i, 0), var(--i484-pororon-max)) *
@@ -2053,8 +2094,8 @@
 .pororonStarLit {
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
-  animation: i484-pororon-in calc(170ms * var(--i484-dur-scale))
-    var(--i484-ease-purun) both;
+  animation: catalogPororonIn calc(210ms * var(--i484-dur-scale))
+    var(--i484-ease-glide) both;
   animation-delay: calc(
     var(--i484-i, 0) *
     var(--i484-pororon-step) *
@@ -2063,8 +2104,8 @@
 }
 
 .pororonStarLead {
-  animation: i484-kyupon-pop calc(210ms * var(--i484-dur-scale))
-    var(--i484-ease-kyupon) both;
+  animation: catalogKyuponPop calc(220ms * var(--i484-dur-scale))
+    var(--i484-ease-glide) both;
   animation-delay: calc(
     var(--i484-i, 0) *
     var(--i484-pororon-step) *
@@ -2167,8 +2208,8 @@
 .pororonStepDone {
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
-  animation: i484-pororon-in calc(170ms * var(--i484-dur-scale))
-    var(--i484-ease-purun) both;
+  animation: catalogPororonIn calc(210ms * var(--i484-dur-scale))
+    var(--i484-ease-glide) both;
   animation-delay: calc(
     var(--i484-i, 0) *
     var(--i484-pororon-step) *
@@ -2182,8 +2223,8 @@
 }
 
 .pororonStepLead {
-  animation: i484-kyupon-pop calc(210ms * var(--i484-dur-scale))
-    var(--i484-ease-kyupon) both;
+  animation: catalogKyuponPop calc(220ms * var(--i484-dur-scale))
+    var(--i484-ease-glide) both;
   animation-delay: calc(
     var(--i484-i, 0) *
     var(--i484-pororon-step) *

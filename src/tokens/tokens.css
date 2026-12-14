@@ -75,8 +75,8 @@
   --i484-dur-purun: 240ms;
   --i484-dur-panel: 260ms;
   --i484-dur-camera: 400ms;
-  --i484-pororon-step: 30ms;
-  --i484-pororon-drop-step: 22ms;
+  --i484-pororon-step: 38ms;
+  --i484-pororon-drop-step: 28ms;
   --i484-pororon-max: 5;
   --i484-dur-scale: 1;
   --i484-press-y: 0px;
@@ -900,24 +900,28 @@
  * ============================================================================ */
 
 @keyframes i484-pororon-in {
-  from {
+  0% {
     opacity: 0;
-    transform: translate3d(0, -6px, 0) scale(0.96);
+    transform: translate3d(0, -10px, 0) scale(0.9);
   }
-  to {
+  68% {
+    opacity: 1;
+    transform: translate3d(0, 1.5px, 0) scale(1.02);
+  }
+  100% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 @keyframes i484-pororon-drop {
-  from {
+  0% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
   }
-  to {
+  100% {
     opacity: 0;
-    transform: translate3d(0, 8px, 0) scale(0.94);
+    transform: translate3d(0, 14px, 0) scale(0.88);
   }
 }
 
@@ -925,11 +929,11 @@
   0% {
     transform: scale(1);
   }
-  30% {
-    transform: scale(0.88);
+  28% {
+    transform: scale(0.86);
   }
-  72% {
-    transform: scale(1.06);
+  68% {
+    transform: scale(1.08);
   }
   100% {
     transform: scale(1);

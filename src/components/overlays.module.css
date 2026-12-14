@@ -391,6 +391,21 @@
     opacity var(--i484-dur-fade) ease;
 }
 
+@keyframes menuPororonIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) scale(0.92);
+  }
+  68% {
+    opacity: 1;
+    transform: translate3d(0, 1px, 0) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 .menuItem {
   position: relative;
   display: flex;
@@ -404,7 +419,7 @@
   cursor: pointer;
   outline: none;
   border-radius: var(--i484-radius-inner);
-  animation: i484-pororon-in var(--i484-dur-pop) var(--i484-ease-purun) both;
+  animation: menuPororonIn var(--i484-dur-base) var(--i484-ease-glide) both;
   animation-delay: calc(
     min(var(--i484-i, 0), var(--i484-pororon-max)) *
     var(--i484-pororon-step)
