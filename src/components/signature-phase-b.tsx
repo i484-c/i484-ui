@@ -248,7 +248,17 @@ export interface ElasticOtpInputProps {
   value?: string;
 }
 
+const FULLWIDTH_DIGIT_RE = /[０-９]/gu;
 const NON_DIGIT_RE = /\D+/gu;
+
+function normalizeOtpDigits(raw: string, maxLen: number): string {
+  return raw
+    .replace(FULLWIDTH_DIGIT_RE, (ch) =>
+      String.fromCharCode(ch.charCodeAt(0) - 0xfe_e0)
+    )
+    .replace(NON_DIGIT_RE, "")
+    .slice(0, maxLen);
+}
 
 export function ElasticOtpInput({
   value: controlledValue,
@@ -261,12 +271,13 @@ export function ElasticOtpInput({
 }: ElasticOtpInputProps) {
   const [uncontrolled, setUncontrolled] = useState("");
   const [focused, setFocused] = useState(false);
+  const inputRef = useRef<HTMLInputElement | null>(null);
   const current = controlledValue ?? uncontrolled;
   const maxLen = Math.max(4, Math.min(6, length));
   const complete = current.length === maxLen && !error;
 
   function handleChange(raw: string) {
-    const cleaned = raw.replace(NON_DIGIT_RE, "").slice(0, maxLen);
+    const cleaned = normalizeOtpDigits(raw, maxLen);
     if (controlledValue === undefined) {
       setUncontrolled(cleaned);
     }
@@ -279,7 +290,7 @@ export function ElasticOtpInput({
   const slots = Array.from({ length: maxLen }, (_, idx) => idx);
 
   return (
-    <div
+    <label
       className={cn(styles.otpWrap, error && styles.otpWrapError, className)}
     >
       <input
@@ -290,7 +301,12 @@ export function ElasticOtpInput({
         maxLength={maxLen}
         onBlur={() => setFocused(false)}
         onChange={(e) => handleChange(e.target.value)}
-        onFocus={() => setFocused(true)}
+        onFocus={(e) => {
+          setFocused(true);
+          const len = e.currentTarget.value.length;
+          e.currentTarget.setSelectionRange(len, len);
+        }}
+        ref={inputRef}
         type="text"
         value={current}
       />
@@ -300,6 +316,12 @@ export function ElasticOtpInput({
           focused &&
           (idx === current.length ||
             (idx === maxLen - 1 && current.length === maxLen));
+        let cellContent: ReactNode = null;
+        if (char !== "") {
+          cellContent = char;
+        } else if (isCurrent) {
+          cellContent = <span className={styles.otpCaret} />;
+        }
         return (
           <span
             aria-hidden="true"
@@ -313,11 +335,11 @@ export function ElasticOtpInput({
             key={`otp-${idx}-${char}-${complete ? "c" : "p"}`}
             style={{ ["--i484-i" as string]: idx }}
           >
-            {char}
+            {cellContent}
           </span>
         );
       })}
-    </div>
+    </label>
   );
 }
 
