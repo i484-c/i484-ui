@@ -1,5 +1,6 @@
+import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { Plus, X } from "@phosphor-icons/react";
-import type { PointerEvent, ReactNode } from "react";
+import type { PointerEvent, ReactElement, ReactNode } from "react";
 import { Children, isValidElement, useCallback, useRef, useState } from "react";
 import { cn } from "../utils/cn.ts";
 import styles from "./signature-grains.module.css";
@@ -356,5 +357,141 @@ export function PeelRevealCard({
         <span className={styles.peelCornerTab}>{tabLabel}</span>
       </button>
     </div>
+  );
+}
+
+/* ============================================================================
+ * 13. CollapseGrain (すーっ / CSS Grid 0fr <-> 1fr zero-jump container)
+ * ============================================================================ */
+export interface CollapseGrainProps {
+  children: ReactNode;
+  className?: string;
+  open: boolean;
+}
+
+export function CollapseGrain({
+  open,
+  children,
+  className,
+}: CollapseGrainProps) {
+  return (
+    <div
+      aria-hidden={!open}
+      className={cn(
+        styles.collapseGrid,
+        open && styles.collapseGridOpen,
+        className
+      )}
+    >
+      <div className={styles.collapseInner}>{children}</div>
+    </div>
+  );
+}
+
+/* ============================================================================
+ * 14. BottomSheet (すーっ / mobile-first swipe-to-dismiss sheet)
+ * ============================================================================ */
+export interface BottomSheetProps {
+  children: ReactNode;
+  closeAriaLabel?: string;
+  onOpenChange?: (open: boolean) => void;
+  open?: boolean;
+  title: string;
+  trigger?: ReactElement;
+}
+
+export function BottomSheet({
+  trigger,
+  open: controlledOpen,
+  onOpenChange,
+  title,
+  closeAriaLabel = "閉じる",
+  children,
+}: BottomSheetProps) {
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
+  const [dragY, setDragY] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const startY = useRef(0);
+
+  const isOpen = controlledOpen ?? uncontrolledOpen;
+
+  function setOpen(next: boolean) {
+    if (controlledOpen === undefined) {
+      setUncontrolledOpen(next);
+    }
+    if (!next) {
+      setDragY(0);
+      setDragging(false);
+    }
+    onOpenChange?.(next);
+  }
+
+  return (
+    <BaseDialog.Root onOpenChange={setOpen} open={isOpen}>
+      {trigger ? <BaseDialog.Trigger render={trigger} /> : null}
+      <BaseDialog.Portal>
+        <BaseDialog.Backdrop className={styles.sheetBackdrop} />
+        <BaseDialog.Popup
+          className={styles.sheetPopup}
+          style={
+            dragY > 0
+              ? {
+                  transform: `translate3d(0, ${dragY}px, 0)`,
+                  transition: dragging ? "none" : undefined,
+                }
+              : undefined
+          }
+        >
+          <div
+            className={styles.sheetHandleArea}
+            onPointerCancel={() => {
+              setDragging(false);
+              setDragY(0);
+            }}
+            onPointerDown={(e) => {
+              e.currentTarget.setPointerCapture(e.pointerId);
+              startY.current = e.clientY;
+              setDragging(true);
+            }}
+            onPointerMove={(e) => {
+              if (!dragging) {
+                return;
+              }
+              setDragY(Math.max(0, e.clientY - startY.current));
+            }}
+            onPointerUp={() => {
+              if (!dragging) {
+                return;
+              }
+              setDragging(false);
+              if (dragY > 72) {
+                setOpen(false);
+              } else {
+                setDragY(0);
+              }
+            }}
+          >
+            <span aria-hidden="true" className={styles.sheetHandleBar} />
+          </div>
+          <div className={styles.sheetHeader}>
+            <BaseDialog.Title className={styles.sheetTitle}>
+              {title}
+            </BaseDialog.Title>
+            <BaseDialog.Close
+              render={
+                <button
+                  aria-label={closeAriaLabel}
+                  className={styles.sheetCloseBtn}
+                  type="button"
+                >
+                  <X aria-hidden="true" size={16} weight="bold" />
+                </button>
+              }
+            />
+          </div>
+          <div className={styles.sheetBody}>{children}</div>
+        </BaseDialog.Popup>
+      </BaseDialog.Portal>
+    </BaseDialog.Root>
   );
 }

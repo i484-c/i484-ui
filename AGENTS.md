@@ -24,3 +24,4 @@ Personal UI component library and framework-agnostic design tokens (`@ishibashi/
 - Keep `tokens.css` 100% framework-agnostic (zero React/JS dependency).
 - Never use `transition: all` or `ease-in` in UI motion. Always respect `prefers-reduced-motion: reduce`.
 - Git workflow: After verification passes, you may commit and push changes directly to `main` (staging only files from the current task) without asking for confirmation first.
+- Promotion rule: Promote motion patterns into `src/components/` (or absorb into existing components) when they are both frequently reused and non-trivial ("ちょいむず" edge cases: touch-action, timers, keyboard, 0fr collapse, width locking); keep one-off experiments in `playground/`.

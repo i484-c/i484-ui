@@ -7,7 +7,7 @@
 澄んだ淡色シロップ、角の取れた純白の一粒、1px の輪郭線、密度のある弾力。<br>
 日常のツールからポートフォリオまで、静かな統一感と心地よい手触りをもたらす個人用 UI コンポーネント＆デザインシステムです。
 
-**[▶ ライブカタログを見る（GitHub Pages）](https://i484-c.github.io/i484-ui/)**　｜　**[モーション辞典（5語彙・42パターン）](https://i484-c.github.io/i484-ui/?tab=motion-catalog)**　｜　**[3部作ショーケース](https://i484-c.github.io/i484-ui/?tab=showcase)**
+**[▶ ライブカタログを見る（GitHub Pages）](https://i484-c.github.io/i484-ui/)**　｜　**[シグネチャー粒＆モーション辞典](https://i484-c.github.io/i484-ui/?tab=motion-catalog)**　｜　**[3部作ショーケース](https://i484-c.github.io/i484-ui/?tab=showcase)**
 
 </div>
 
@@ -52,9 +52,9 @@
 
 ---
 
-### 02. 5語彙が溶け合う、締まりのある弾力モーション
+### 02. 5語彙が溶け合う、締まりのある弾力モーション＆14種のシグネチャー粒
 
-ナタデココのような密度のある弾力を、**短い時間・最大1回の跳ね・GPU合成専用**で引き締めた5語彙体系です。全42パターンを実機で触って確かめられる [**モーション辞典**](https://i484-c.github.io/i484-ui/?tab=motion-catalog) を同梱しています。
+ナタデココのような密度のある弾力を、**短い時間・最大1回の跳ね・GPU合成専用**で引き締めた5語彙体系です。そのまま `import` できるモバイル優先の **シグネチャー粒 14 コンポーネント**（`BottomSheet`, `ConfirmSwapButton`, `HoldConfirmButton`, `CollapseGrain`, `StatusPill`, `PororonStack`, `KyuponReaction`, `PororonRating`, `DetentSlider`, `FlipGrainCard`, `SwipeDismissCard`, `KineticCounter`, `ThumbBloomAction`, `PeelRevealCard`）と、14 種の実験レシピを [**モーション辞典**](https://i484-c.github.io/i484-ui/?tab=motion-catalog) で触って試せます。
 
 ![i484-ui モーション辞典（5語彙・42パターン）](./docs/assets/02-motion-catalog.png)
 

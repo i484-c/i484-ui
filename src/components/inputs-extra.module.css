@@ -14,8 +14,14 @@
   border: 0;
   border-radius: var(--i484-radius-outer);
   transition:
+    transform var(--i484-dur-kyupon) var(--i484-ease-kyupon),
     background-color var(--i484-dur-fast) ease,
     color var(--i484-dur-fast) ease;
+}
+
+.chip:active:not(.chipDisabled) {
+  transform: scale(0.95);
+  transition: transform var(--i484-dur-press) ease-out;
 }
 
 .chip::after {
@@ -54,6 +60,31 @@
 .chipMainBtn {
   cursor: pointer;
   transition: background-color var(--i484-dur-fast) ease;
+}
+
+.chipCheckCol {
+  display: inline-grid;
+  grid-template-columns: 0fr;
+  align-items: center;
+  margin-right: -6px;
+  opacity: 0;
+  transition:
+    grid-template-columns var(--i484-dur-fast) var(--i484-ease-glide),
+    margin-right var(--i484-dur-fast) var(--i484-ease-glide),
+    opacity var(--i484-dur-fade) ease;
+}
+
+.chipCheckColOpen {
+  grid-template-columns: 1fr;
+  margin-right: 0;
+  opacity: 1;
+}
+
+.chipCheckInner {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .chipMainBtn:focus-visible {

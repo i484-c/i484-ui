@@ -1,5 +1,6 @@
 import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
 import {
+  Check,
   CloudArrowUp,
   FileText,
   MagnifyingGlass,
@@ -59,7 +60,21 @@ export function FilterChip({
           onClick={onClick}
           type="button"
         >
-          {dot ? <span aria-hidden="true" className={styles.chipDot} /> : null}
+          {dot ? (
+            <span aria-hidden="true" className={styles.chipDot} />
+          ) : (
+            <span
+              aria-hidden="true"
+              className={cn(
+                styles.chipCheckCol,
+                selected && styles.chipCheckColOpen
+              )}
+            >
+              <span className={styles.chipCheckInner}>
+                <Check size={12} weight="bold" />
+              </span>
+            </span>
+          )}
           <span className={styles.chipLabel}>{children}</span>
           {count === undefined ? null : (
             <span className={styles.chipCount}>{count}</span>
@@ -67,7 +82,21 @@ export function FilterChip({
         </button>
       ) : (
         <span className={styles.chipMainStatic}>
-          {dot ? <span aria-hidden="true" className={styles.chipDot} /> : null}
+          {dot ? (
+            <span aria-hidden="true" className={styles.chipDot} />
+          ) : (
+            <span
+              aria-hidden="true"
+              className={cn(
+                styles.chipCheckCol,
+                selected && styles.chipCheckColOpen
+              )}
+            >
+              <span className={styles.chipCheckInner}>
+                <Check size={12} weight="bold" />
+              </span>
+            </span>
+          )}
           <span className={styles.chipLabel}>{children}</span>
           {count === undefined ? null : (
             <span className={styles.chipCount}>{count}</span>

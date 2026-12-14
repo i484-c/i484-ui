@@ -754,6 +754,272 @@
   border-radius: var(--i484-radius-sm);
 }
 
+/* ============================================================================
+ * 11. ConfirmSwapButton (むにっ -> ぷるん / 2-step safe confirm)
+ * ============================================================================ */
+.confirmSwapWrap {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.confirmSwapBtn {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  font-family: var(--i484-font-sans);
+  font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-ink);
+  touch-action: manipulation;
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+  transition:
+    transform var(--i484-dur-purun) var(--i484-ease-purun),
+    background-color var(--i484-dur-fast) ease,
+    color var(--i484-dur-fast) ease;
+}
+
+.confirmSwapBtn:active {
+  transform: scale(0.96);
+  transition: transform var(--i484-dur-press) ease-out;
+}
+
+.confirmSwapArmed {
+  color: var(--i484-status-ink);
+  background-color: var(--i484-danger);
+  animation: sigKyupon var(--i484-dur-kyupon) var(--i484-ease-glide);
+}
+
+.confirmCancelCol {
+  display: grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-columns var(--i484-dur-base) var(--i484-ease-glide),
+    opacity var(--i484-dur-fast) ease;
+}
+
+.confirmCancelColOpen {
+  grid-template-columns: 1fr;
+  opacity: 1;
+}
+
+.confirmCancelInner {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.confirmCancelBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--i484-ink);
+  touch-action: manipulation;
+  cursor: pointer;
+  background-color: var(--i484-well);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+}
+
+/* ============================================================================
+ * 12. StatusPill (すーっ + ぷるん / expanding dynamic status grain)
+ * ============================================================================ */
+.statusPill {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  font-family: var(--i484-font-sans);
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-ink);
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+  transition:
+    background-color var(--i484-dur-fast) ease,
+    color var(--i484-dur-fast) ease;
+}
+
+.statusPillDone {
+  color: var(--i484-status-ink);
+  background-color: var(--i484-success);
+  animation: sigKyupon var(--i484-dur-kyupon) var(--i484-ease-glide);
+}
+
+.statusPillError {
+  color: var(--i484-status-ink);
+  background-color: var(--i484-danger);
+}
+
+.statusDot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  background-color: var(--i484-accent);
+  border-radius: 2px;
+}
+
+.statusPillDone .statusDot,
+.statusPillError .statusDot {
+  background-color: currentColor;
+}
+
+.statusDetailCol {
+  display: grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-columns var(--i484-dur-base) var(--i484-ease-glide),
+    opacity var(--i484-dur-fast) ease;
+}
+
+.statusDetailColOpen {
+  grid-template-columns: 1fr;
+  opacity: 1;
+}
+
+.statusDetailInner {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: var(--i484-weight-body);
+  white-space: nowrap;
+}
+
+/* ============================================================================
+ * 13. CollapseGrain (すーっ / CSS Grid 0fr <-> 1fr zero-jump container)
+ * ============================================================================ */
+.collapseGrid {
+  display: grid;
+  grid-template-rows: 0fr;
+  width: 100%;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--i484-dur-base) var(--i484-ease-glide),
+    opacity var(--i484-dur-fast) ease;
+}
+
+.collapseGridOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.collapseInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ============================================================================
+ * 14. BottomSheet (すーっ / mobile-first swipe-to-dismiss sheet)
+ * ============================================================================ */
+.sheetBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: var(--i484-backdrop);
+  opacity: 1;
+  transition: opacity var(--i484-dur-fast) var(--i484-ease-glide);
+}
+
+.sheetBackdrop[data-starting-style],
+.sheetBackdrop[data-ending-style] {
+  opacity: 0;
+}
+
+.sheetPopup {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  max-width: 560px;
+  max-height: min(84dvh, 640px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  margin: 0 auto;
+  overflow: hidden;
+  font-family: var(--i484-font-sans);
+  color: var(--i484-ink);
+  background-color: var(--i484-float);
+  border: 1px solid var(--i484-grain-outline);
+  border-bottom: 0;
+  border-radius: var(--i484-radius-card) var(--i484-radius-card) 0 0;
+  box-shadow: var(--i484-float-shadow);
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--i484-dur-panel) var(--i484-ease-glide);
+}
+
+.sheetPopup[data-starting-style],
+.sheetPopup[data-ending-style] {
+  transform: translate3d(0, 100%, 0);
+}
+
+.sheetHandleArea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  touch-action: none;
+  cursor: grab;
+}
+
+.sheetHandleBar {
+  width: 40px;
+  height: 4px;
+  background-color: var(--i484-border-strong);
+  border-radius: 2px;
+  opacity: 0.36;
+}
+
+.sheetHeader {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px 12px;
+}
+
+.sheetTitle {
+  margin: 0;
+  font-size: var(--i484-text-md);
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-ink);
+}
+
+.sheetCloseBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--i484-ink);
+  cursor: pointer;
+  background-color: var(--i484-well);
+  border: 0;
+  border-radius: var(--i484-radius-control);
+}
+
+.sheetBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 18px 20px;
+  overflow-y: auto;
+}
+
 @supports (user-select: none) {
   .holdBtn,
   .reactionBtn,
@@ -772,7 +1038,9 @@
   .ratingBtnLead,
   .pororonStackItem,
   .pororonStackDropping,
-  .bloomPetal {
+  .bloomPetal,
+  .confirmSwapArmed,
+  .statusPillDone {
     animation: none;
   }
 
@@ -783,7 +1051,12 @@
   .peelCover,
   .counterDigitTrack,
   .detentThumb,
-  .detentFill {
+  .detentFill,
+  .confirmCancelCol,
+  .statusDetailCol,
+  .collapseGrid,
+  .sheetPopup,
+  .sheetBackdrop {
     transition-duration: 0.01ms;
   }
 }

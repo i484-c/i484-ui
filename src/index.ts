@@ -126,6 +126,8 @@ export {
   type SegmentedControlProps,
 } from "./components/segmented-control.tsx";
 export {
+  ConfirmSwapButton,
+  type ConfirmSwapButtonProps,
   DetentSlider,
   type DetentSliderProps,
   HoldConfirmButton,
@@ -136,8 +138,15 @@ export {
   type KyuponReactionProps,
   PororonRating,
   type PororonRatingProps,
+  StatusPill,
+  type StatusPillProps,
+  type StatusPillTone,
 } from "./components/signature-controls.tsx";
 export {
+  BottomSheet,
+  type BottomSheetProps,
+  CollapseGrain,
+  type CollapseGrainProps,
   FlipGrainCard,
   type FlipGrainCardProps,
   PeelRevealCard,

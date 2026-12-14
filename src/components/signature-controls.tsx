@@ -1,4 +1,4 @@
-import { Check, Heart, Star } from "@phosphor-icons/react";
+import { Check, Heart, Star, X } from "@phosphor-icons/react";
 import type { PointerEvent, ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "../utils/cn.ts";
@@ -472,5 +472,146 @@ export function DetentSlider({
         </div>
       </div>
     </div>
+  );
+}
+
+/* ============================================================================
+ * 11. ConfirmSwapButton (むにっ -> ぷるん / 2-step safe confirm)
+ * ============================================================================ */
+export interface ConfirmSwapButtonProps {
+  autoResetMs?: number;
+  cancelAriaLabel?: string;
+  className?: string;
+  confirmLabel?: string;
+  idleLabel: string;
+  onConfirm: () => void;
+}
+
+export function ConfirmSwapButton({
+  idleLabel,
+  confirmLabel = "本当に実行",
+  cancelAriaLabel = "キャンセル",
+  autoResetMs = 4000,
+  onConfirm,
+  className,
+}: ConfirmSwapButtonProps) {
+  const [armed, setArmed] = useState(false);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(
+    () => () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+    },
+    []
+  );
+
+  function disarm() {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    setArmed(false);
+  }
+
+  function handlePrimary() {
+    if (!armed) {
+      setArmed(true);
+      if (autoResetMs > 0) {
+        timerRef.current = window.setTimeout(
+          () => setArmed(false),
+          autoResetMs
+        );
+      }
+      return;
+    }
+    disarm();
+    onConfirm();
+  }
+
+  const activeLabel = armed ? confirmLabel : idleLabel;
+
+  return (
+    <div className={cn(styles.confirmSwapWrap, className)}>
+      <button
+        className={cn(styles.confirmSwapBtn, armed && styles.confirmSwapArmed)}
+        onClick={handlePrimary}
+        type="button"
+      >
+        <span className={styles.stableLabel}>
+          {[idleLabel, confirmLabel].map((text) => (
+            <span aria-hidden="true" className={styles.stableSizer} key={text}>
+              {text}
+            </span>
+          ))}
+          <span className={styles.stableActive}>{activeLabel}</span>
+        </span>
+      </button>
+      <div
+        className={cn(
+          styles.confirmCancelCol,
+          armed && styles.confirmCancelColOpen
+        )}
+      >
+        <div className={styles.confirmCancelInner}>
+          <button
+            aria-label={cancelAriaLabel}
+            className={styles.confirmCancelBtn}
+            onClick={disarm}
+            tabIndex={armed ? 0 : -1}
+            type="button"
+          >
+            <X size={16} weight="bold" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
+ * 12. StatusPill (すーっ + ぷるん / expanding dynamic status grain)
+ * ============================================================================ */
+export type StatusPillTone = "idle" | "active" | "done" | "error";
+
+export interface StatusPillProps {
+  className?: string;
+  detail?: string;
+  label: string;
+  tone?: StatusPillTone;
+}
+
+export function StatusPill({
+  label,
+  detail,
+  tone = "idle",
+  className,
+}: StatusPillProps) {
+  const expanded = Boolean(detail) && tone !== "idle";
+
+  return (
+    <output
+      aria-live="polite"
+      className={cn(
+        styles.statusPill,
+        tone === "done" && styles.statusPillDone,
+        tone === "error" && styles.statusPillError,
+        className
+      )}
+    >
+      <span aria-hidden="true" className={styles.statusDot} />
+      <span>{label}</span>
+      <span
+        className={cn(
+          styles.statusDetailCol,
+          expanded && styles.statusDetailColOpen
+        )}
+      >
+        <span className={styles.statusDetailInner}>
+          {detail ? `— ${detail}` : ""}
+        </span>
+      </span>
+    </output>
   );
 }

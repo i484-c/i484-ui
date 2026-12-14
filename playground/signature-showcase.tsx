@@ -6,9 +6,13 @@ import {
   ShareNetwork,
 } from "@phosphor-icons/react";
 import { memo, useState } from "react";
+import type { StatusPillTone } from "../src/index.ts";
 import {
   Badge,
+  BottomSheet,
   Button,
+  CollapseGrain,
+  ConfirmSwapButton,
   CopyButton,
   DetentSlider,
   FlipGrainCard,
@@ -18,6 +22,7 @@ import {
   PeelRevealCard,
   PororonRating,
   PororonStack,
+  StatusPill,
   SwipeDismissCard,
   ThumbBloomAction,
 } from "../src/index.ts";
@@ -74,8 +79,22 @@ const SWIPE_SEED = [
 
 const PORORON_CHIPS = ["藍", "朱", "常盤", "黄蘗", "藤墨", "灰茶"] as const;
 
+const PILL_STATES: readonly {
+  detail?: string;
+  label: string;
+  tone: StatusPillTone;
+}[] = [
+  { tone: "idle", label: "待機中" },
+  { tone: "active", label: "同期中", detail: "3ファイルを更新" },
+  { tone: "done", label: "完了", detail: "すべて最新です" },
+  { tone: "error", label: "再試行", detail: "オフライン検出" },
+];
+
 function SignatureGrainsSectionImpl() {
   const [holdCount, setHoldCount] = useState(0);
+  const [swapCount, setSwapCount] = useState(0);
+  const [collapseOpen, setCollapseOpen] = useState(false);
+  const [pillIdx, setPillIdx] = useState(0);
   const [pororonKey, setPororonKey] = useState(0);
   const [pororonDropping, setPororonDropping] = useState(false);
   const [liked, setLiked] = useState(false);
@@ -101,26 +120,78 @@ function SignatureGrainsSectionImpl() {
     }, 360);
   }
 
+  const activePill = PILL_STATES[pillIdx] ?? PILL_STATES[0];
+
   return (
     <section className={styles.section}>
       <header className={styles.sectionHead}>
         <h2 className={styles.sectionTitle}>
           <span aria-hidden="true" className={styles.titleDot} />
-          シグネチャー粒ライブラリ — そのまま import できる 10 コンポーネント
+          本体昇格済みシグネチャー粒（14 コンポーネント・import 可）
         </h2>
         <span className={styles.sectionNote}>
-          すべてモバイル優先（44px 以上タップ領域）・キーボード対応・GPU
-          合成・骨格カクンゼロ
+          「よく使う × ちょいむず」を本体へ集約。44px
+          タップ領域・キーボード対応・GPU 合成
         </span>
       </header>
 
       <div className={styles.grid}>
-        {/* S-01: HoldConfirmButton */}
+        {/* S-01: BottomSheet */}
         <SigCard
-          badge="実用"
+          badge="モバイル本命"
+          componentName="BottomSheet"
+          desc="下端からすーっとせり上がり、上部ハンドルを下スワイプで閉じられるモバイル標準シート。"
+          id="S-01"
+          recipe="すーっ"
+          title="スワイプ閉じボトムシート"
+        >
+          <BottomSheet
+            title="モバイル用ボトムシート"
+            trigger={
+              <Button size="md" variant="primary">
+                シートを開く
+              </Button>
+            }
+          >
+            <p className={styles.cardDesc}>
+              上のバーを下方向へスワイプすると、指に 1:1
+              追従して閉じられます。iOS の safe-area と Esc キーにも対応。
+            </p>
+            <PororonStack>
+              <Badge tone="accent">safe-area 対応</Badge>
+              <Badge tone="soft">下スワイプ閉じ</Badge>
+              <Badge tone="soft">無反射すーっ</Badge>
+            </PororonStack>
+          </BottomSheet>
+        </SigCard>
+
+        {/* S-02: ConfirmSwapButton */}
+        <SigCard
+          badge="誤操作防止"
+          componentName="ConfirmSwapButton"
+          desc="1回押すと「本当に削除 / ×」へ幅ロックのまま切替。4秒経過または × で自動解除されます。"
+          id="S-02"
+          recipe="むにっ → ぷるん / きゅぽんっ"
+          title="2段階確認スワップボタン"
+        >
+          <div className={styles.pororonColumn}>
+            <ConfirmSwapButton
+              confirmLabel="本当に削除"
+              idleLabel="項目を削除"
+              onConfirm={() => setSwapCount((n) => n + 1)}
+            />
+            <span className={styles.pororonFixedHint}>
+              実行回数: {swapCount}
+            </span>
+          </div>
+        </SigCard>
+
+        {/* S-03: HoldConfirmButton */}
+        <SigCard
+          badge="誤操作防止"
           componentName="HoldConfirmButton"
           desc="長押しで和顔料ゲージが溜まり、満タンで栓が抜けるように確定。途中離しはすーっと戻ります。"
-          id="S-01"
+          id="S-03"
           recipe="ぐーっ → きゅぽんっ"
           title="長押しゲージ確定ボタン"
         >
@@ -132,17 +203,67 @@ function SignatureGrainsSectionImpl() {
               onConfirm={() => setHoldCount((n) => n + 1)}
             />
             <span className={styles.pororonFixedHint}>
-              確定回数: {holdCount}（キーボード Space / Enter 長押し対応）
+              確定回数: {holdCount}（Space / Enter 長押し対応）
             </span>
           </div>
         </SigCard>
 
-        {/* S-02: PororonStack */}
+        {/* S-04: CollapseGrain */}
+        <SigCard
+          badge="骨格すーっ"
+          componentName="CollapseGrain"
+          desc="CSS Grid 0fr ↔ 1fr で開閉時のカクンをゼロにする汎用コンテナ。フィルタや補足欄にそのまま使えます。"
+          id="S-04"
+          recipe="すーっ"
+          title="歪まない高さ開閉コンテナ"
+        >
+          <div className={styles.pororonColumn}>
+            <Button
+              onClick={() => setCollapseOpen((v) => !v)}
+              size="sm"
+              variant="secondary"
+            >
+              {collapseOpen ? "詳細を閉じる" : "詳細を開く"}
+            </Button>
+            <CollapseGrain open={collapseOpen}>
+              <div className={styles.pororonNotifCard}>
+                開閉しても中の文字が歪まず、周囲の骨格もすーっと滑らかに伸縮します。
+              </div>
+            </CollapseGrain>
+          </div>
+        </SigCard>
+
+        {/* S-05: StatusPill */}
+        <SigCard
+          badge="実用"
+          componentName="StatusPill"
+          desc="待機中はコンパクトな粒で、処理中・完了・エラー時だけ横にすーっと伸びて詳細を表示します。"
+          id="S-05"
+          recipe="すーっ + きゅぽんっ"
+          title="伸縮ステータス粒"
+        >
+          <div className={styles.pororonColumn}>
+            <StatusPill
+              detail={activePill?.detail}
+              label={activePill?.label ?? "待機中"}
+              tone={activePill?.tone ?? "idle"}
+            />
+            <Button
+              onClick={() => setPillIdx((i) => (i + 1) % PILL_STATES.length)}
+              size="sm"
+              variant="soft"
+            >
+              状態を次へ進める
+            </Button>
+          </div>
+        </SigCard>
+
+        {/* S-06: PororonStack */}
         <SigCard
           badge="実用"
           componentName="PororonStack"
           desc="任意の子要素を能動トリガーで上限6粒アルペジオ展開＆下向き粒こぼれ解除できる汎用コンテナ。"
-          id="S-02"
+          id="S-06"
           recipe="すーっ → ポロロン / 下"
           title="ポロロン汎用スタック"
         >
@@ -165,12 +286,12 @@ function SignatureGrainsSectionImpl() {
           </div>
         </SigCard>
 
-        {/* S-03: KyuponReaction */}
+        {/* S-07: KyuponReaction */}
         <SigCard
           badge="実用"
           componentName="KyuponReaction"
           desc="押し込み溜めからアイコン切替＋4粒スパーク＋桁ズレなしの数字ロールを1コンポーネントに凝縮。"
-          id="S-03"
+          id="S-07"
           recipe="むにっ → きゅぽんっ"
           title="感情リアクション粒"
         >
@@ -195,12 +316,12 @@ function SignatureGrainsSectionImpl() {
           </div>
         </SigCard>
 
-        {/* S-04: PororonRating */}
+        {/* S-08: PororonRating */}
         <SigCard
           badge="実用"
           componentName="PororonRating"
           desc="44px 粒ボタンを左から波打って点灯させ、到達した最後の1粒だけきゅぽんっと決めます。"
-          id="S-04"
+          id="S-08"
           recipe="ポロロン → きゅぽんっ"
           title="波及レーティング粒"
         >
@@ -212,12 +333,12 @@ function SignatureGrainsSectionImpl() {
           </div>
         </SigCard>
 
-        {/* S-05: DetentSlider */}
+        {/* S-09: DetentSlider */}
         <SigCard
           badge="実用"
           componentName="DetentSlider"
           desc="目盛りごとにカチッと吸い付き、タッチ中は指で隠れない位置に現在地ポップが浮き上がります。"
-          id="S-05"
+          id="S-09"
           recipe="カチッ → ぷるん"
           title="目盛り吸着スライダー"
         >
@@ -232,12 +353,12 @@ function SignatureGrainsSectionImpl() {
           />
         </SigCard>
 
-        {/* S-06: FlipGrainCard */}
+        {/* S-10: FlipGrainCard */}
         <SigCard
           badge="実用"
           componentName="FlipGrainCard"
           desc="1px 黒線の角丸キューブのまま、タップで表面（要約）と裏面（詳細・仕様）を歯切れよく反転。"
-          id="S-06"
+          id="S-10"
           recipe="むにっ → くるん → ぷるん"
           title="表裏反転キューブカード"
         >
@@ -259,12 +380,12 @@ function SignatureGrainsSectionImpl() {
           />
         </SigCard>
 
-        {/* S-07: SwipeDismissCard */}
+        {/* S-11: SwipeDismissCard */}
         <SigCard
           badge="実用"
           componentName="SwipeDismissCard"
-          desc="左へスワイプ（または×）でシャッと抜け、下の粒が CSS Grid 0fr ですーっと滑らかに詰まります。"
-          id="S-07"
+          desc="左へスワイプ（または 44px ×）でシャッと抜け、下の粒が CSS Grid 0fr ですーっと滑らかに詰まります。"
+          id="S-11"
           recipe="すーっ → シャッ"
           title="スワイプ解除＋骨格詰め"
         >
@@ -295,12 +416,12 @@ function SignatureGrainsSectionImpl() {
           </div>
         </SigCard>
 
-        {/* S-08: KineticCounter */}
+        {/* S-12: KineticCounter */}
         <SigCard
           badge="実用"
           componentName="KineticCounter"
           desc="i484 Mono の等幅数字が桁ごとに独立して縦ロール。横幅が揺れず骨格を崩しません。"
-          id="S-08"
+          id="S-12"
           recipe="すーっ + ぷるん"
           title="桁独立ロールカウンター"
         >
@@ -325,14 +446,14 @@ function SignatureGrainsSectionImpl() {
           </div>
         </SigCard>
 
-        {/* S-09: ThumbBloomAction */}
+        {/* S-13: ThumbBloomAction */}
         <SigCard
           badge="飛び道具"
           componentName="ThumbBloomAction"
           desc="親指タップで4つの小粒アクションが扇状にポロロンと咲き、選んだ瞬間に収まります。"
-          id="S-09"
+          id="S-13"
           recipe="むにっ → ポロロン → きゅぽんっ"
-          title="親指扇bloomアクション"
+          title="親指扇 bloom アクション"
         >
           <div className={styles.pororonColumn}>
             <ThumbBloomAction
@@ -367,12 +488,12 @@ function SignatureGrainsSectionImpl() {
           </div>
         </SigCard>
 
-        {/* S-10: PeelRevealCard */}
+        {/* S-14: PeelRevealCard */}
         <SigCard
           badge="飛び道具"
           componentName="PeelRevealCard"
           desc="タップまたは左スワイプで和紙ラベルのようにすーっとめくれ、裏側の秘密メモが覗きます。"
-          id="S-10"
+          id="S-14"
           recipe="めくっ → すーっ"
           title="和紙めくりリビール粒"
         >
