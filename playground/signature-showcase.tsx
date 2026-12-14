@@ -9,12 +9,15 @@ import { memo, useState } from "react";
 import type { StatusPillTone } from "../src/index.ts";
 import {
   Badge,
+  BatchActionTray,
   BottomSheet,
   Button,
   CollapseGrain,
+  CompareCurtain,
   ConfirmSwapButton,
   CopyButton,
   DetentSlider,
+  ElasticOtpInput,
   FlipGrainCard,
   HoldConfirmButton,
   KineticCounter,
@@ -25,6 +28,8 @@ import {
   StatusPill,
   SwipeDismissCard,
   ThumbBloomAction,
+  ThumbSnapSheet,
+  UndoToastGrain,
 } from "../src/index.ts";
 import styles from "./motion-catalog.module.css";
 
@@ -106,6 +111,11 @@ function SignatureGrainsSectionImpl() {
     useState<readonly { id: string; label: string }[]>(SWIPE_SEED);
   const [counterVal, setCounterVal] = useState(128);
   const [bloomMsg, setBloomMsg] = useState("＋ボタンをタップして扇展開");
+  const [undoOpen, setUndoOpen] = useState(false);
+  const [undoMsg, setUndoMsg] = useState("削除後に元へ戻せます");
+  const [otpVal, setOtpVal] = useState("");
+  const [otpDone, setOtpDone] = useState(false);
+  const [batchCount, setBatchCount] = useState(2);
 
   function replayPororon() {
     setPororonDropping(false);
@@ -127,7 +137,7 @@ function SignatureGrainsSectionImpl() {
       <header className={styles.sectionHead}>
         <h2 className={styles.sectionTitle}>
           <span aria-hidden="true" className={styles.titleDot} />
-          本体昇格済みシグネチャー粒（14 コンポーネント・import 可）
+          本体昇格済みシグネチャー粒（19 コンポーネント・import 可）
         </h2>
         <span className={styles.sectionNote}>
           「よく使う × ちょいむず」を本体へ集約。44px
@@ -514,6 +524,194 @@ function SignatureGrainsSectionImpl() {
             }
             tabLabel="めくる"
           />
+        </SigCard>
+
+        {/* S-15: UndoToastGrain */}
+        <SigCard
+          badge="Phase B"
+          componentName="UndoToastGrain"
+          desc="WAAPI scaleX で残時間ゲージを同期し、ホバー中は自動停止。押下で即復元できます。"
+          id="S-15"
+          recipe="ぷるん + すーっ → きゅぽんっ"
+          title="取り消しゲージ付きトースト"
+        >
+          <div className={styles.pororonColumn}>
+            {undoOpen ? (
+              <UndoToastGrain
+                durationMs={4500}
+                inline
+                message="1件アーカイブしました"
+                onDismiss={() => {
+                  setUndoOpen(false);
+                  setUndoMsg("時間経過で確定しました");
+                }}
+                onUndo={() => {
+                  setUndoOpen(false);
+                  setUndoMsg("元に戻しました（きゅぽんっ）");
+                }}
+                open={undoOpen}
+              />
+            ) : (
+              <Button
+                onClick={() => {
+                  setUndoOpen(true);
+                  setUndoMsg("ゲージ進行中（ホバーで一時停止）");
+                }}
+                size="sm"
+                variant="primary"
+              >
+                アーカイブを実行して試す
+              </Button>
+            )}
+            <span className={styles.pororonFixedHint}>{undoMsg}</span>
+          </div>
+        </SigCard>
+
+        {/* S-16: CompareCurtain */}
+        <SigCard
+          badge="Phase B"
+          componentName="CompareCurtain"
+          desc="clip-path と pan-y で縦スクロールを邪魔せず2面比較。矢印キーの0ms微調整にも対応。"
+          id="S-16"
+          recipe="すーっ + むにっ → ぷるん"
+          title="2面スライド比較カーテン"
+        >
+          <CompareCurtain
+            after={
+              <div
+                data-i484-theme="dark"
+                style={{
+                  padding: "36px 14px 14px",
+                  background: "var(--i484-syrup)",
+                  color: "var(--i484-ink)",
+                  fontSize: "12px",
+                }}
+              >
+                <strong>ダーク土台</strong>
+                <div>濃いシロップ × 1px 淡枠</div>
+              </div>
+            }
+            afterLabel="DARK"
+            before={
+              <div
+                data-i484-theme="light"
+                style={{
+                  padding: "36px 14px 14px",
+                  background: "var(--i484-syrup)",
+                  color: "var(--i484-ink)",
+                  fontSize: "12px",
+                }}
+              >
+                <strong>ライト土台</strong>
+                <div>澄んだシロップ × 1px 墨枠</div>
+              </div>
+            }
+            beforeLabel="LIGHT"
+          />
+        </SigCard>
+
+        {/* S-17: ElasticOtpInput */}
+        <SigCard
+          badge="Phase B"
+          componentName="ElasticOtpInput"
+          desc="透過単一input＋6粒角丸キューブ。ペースト・自動補完対応、6桁完了でポロロン点灯します。"
+          id="S-17"
+          recipe="むにっ → きゅぽんっ → ポロロン"
+          title="6粒弾力 OTP 入力"
+        >
+          <div className={styles.pororonColumn}>
+            <ElasticOtpInput
+              onComplete={() => setOtpDone(true)}
+              onValueChange={(next) => {
+                setOtpVal(next);
+                if (next.length < 6) {
+                  setOtpDone(false);
+                }
+              }}
+              value={otpVal}
+            />
+            <span className={styles.pororonFixedHint}>
+              {otpDone
+                ? "6桁完了！（ポロロン点灯）"
+                : "数字6桁を入力 / ペースト"}
+            </span>
+          </div>
+        </SigCard>
+
+        {/* S-18: BatchActionTray */}
+        <SigCard
+          badge="Phase B"
+          componentName="BatchActionTray"
+          desc="複数選択で浮上し、KineticCounter で件数をロールしつつ操作粒をポロロン展開。"
+          id="S-18"
+          recipe="きゅぽんっ → ポロロン → すーっ"
+          title="複数選択アクション・トレイ"
+        >
+          <div className={styles.pororonColumn}>
+            <div className={styles.pororonRow}>
+              <Button
+                onClick={() => setBatchCount((n) => n + 1)}
+                size="sm"
+                variant="secondary"
+              >
+                +1 選択
+              </Button>
+              <Button onClick={() => setBatchCount(0)} size="sm" variant="soft">
+                0件にする
+              </Button>
+            </div>
+            <BatchActionTray
+              actions={[
+                {
+                  id: "tag",
+                  label: "タグ",
+                  onSelect: () => setBatchCount((n) => n),
+                },
+                {
+                  id: "del",
+                  label: "削除",
+                  danger: true,
+                  onSelect: () => setBatchCount(0),
+                },
+              ]}
+              count={batchCount}
+              inline
+              onClear={() => setBatchCount(0)}
+            />
+          </div>
+        </SigCard>
+
+        {/* S-19: ThumbSnapSheet */}
+        <SigCard
+          badge="Phase B"
+          componentName="ThumbSnapSheet"
+          desc="高さ84dvh固定＋translate3dでハーフ／フル2段階吸着。フル到達時に追加ツールがポロロン展開。"
+          id="S-19"
+          recipe="すーっ → ぷるん → ポロロン"
+          title="2段階デテント吸着シート"
+        >
+          <ThumbSnapSheet
+            fullContent={
+              <>
+                <span className={styles.cardId}>FULL DETENT TOOLS</span>
+                <PororonStack>
+                  <Badge tone="accent">詳細フィルタ</Badge>
+                  <Badge tone="soft">書き出し</Badge>
+                  <Badge tone="soft">共有リンク</Badge>
+                </PororonStack>
+              </>
+            }
+            title="ハーフ / フル吸着シート"
+            trigger={
+              <Button size="md" variant="primary">
+                2段階シートを開く
+              </Button>
+            }
+          >
+            <p className={styles.cardDesc}>
+              上のバーを上へ引き上げる（または「全画面」タップ）とフル展開し、下部に追加ツールがポロロン展開します。
+            </p>
+          </ThumbSnapSheet>
         </SigCard>
       </div>
     </section>

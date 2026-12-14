@@ -52,9 +52,9 @@
 
 ---
 
-### 02. 5語彙が溶け合う、締まりのある弾力モーション＆14種のシグネチャー粒
+### 02. 5語彙が溶け合う、締まりのある弾力モーション＆20種のシグネチャー粒
 
-ナタデココのような密度のある弾力を、**短い時間・最大1回の跳ね・GPU合成専用**で引き締めた5語彙体系です。そのまま `import` できるモバイル優先の **シグネチャー粒 14 コンポーネント**（`BottomSheet`, `ConfirmSwapButton`, `HoldConfirmButton`, `CollapseGrain`, `StatusPill`, `PororonStack`, `KyuponReaction`, `PororonRating`, `DetentSlider`, `FlipGrainCard`, `SwipeDismissCard`, `KineticCounter`, `ThumbBloomAction`, `PeelRevealCard`）と、14 種の実験レシピを [**モーション辞典**](https://i484-c.github.io/i484-ui/?tab=motion-catalog) で触って試せます。
+ナタデココのような密度のある弾力を、**短い時間・最大1回の跳ね・GPU合成専用**で引き締めた5語彙体系です。そのまま `import` できるモバイル優先の **シグネチャー粒 20 コンポーネント**（`AutoHeightGrain`, `BottomSheet`, `ThumbSnapSheet`, `ConfirmSwapButton`, `HoldConfirmButton`, `CollapseGrain`, `StatusPill`, `UndoToastGrain`, `CompareCurtain`, `ElasticOtpInput`, `BatchActionTray`, `PororonStack`, `KyuponReaction`, `PororonRating`, `DetentSlider`, `FlipGrainCard`, `SwipeDismissCard`, `KineticCounter`, `ThumbBloomAction`, `PeelRevealCard`）と、14 種の実験レシピを [**モーション辞典**](https://i484-c.github.io/i484-ui/?tab=motion-catalog) で触って試せます。
 
 ![i484-ui モーション辞典（5語彙・42パターン）](./docs/assets/02-motion-catalog.png)
 

@@ -157,6 +157,11 @@
   justify-content: space-between;
 }
 
+.cardHead > button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .cardTitleGroup {
   display: flex;
   flex-direction: column;
@@ -1847,6 +1852,31 @@
     var(--i484-pororon-step) *
     var(--i484-dur-scale)
   );
+}
+
+.vocabPulseNg {
+  animation: i484-demo-ng calc(520ms * var(--i484-dur-scale)) ease-in-out;
+}
+
+@keyframes i484-demo-ng {
+  0% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.38, 0.72);
+  }
+  44% {
+    transform: scale(0.84, 1.2);
+  }
+  68% {
+    transform: scale(1.12, 0.92);
+  }
+  86% {
+    transform: scale(0.96, 1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 @keyframes i484-demo-muni {

@@ -30,7 +30,7 @@ import { SignatureGrainsSection } from "./signature-showcase.tsx";
 
 type CatalogView = "all" | "signature" | "recipes";
 type SpeedPreset = "0.5" | "1" | "1.5";
-type VocabKey = "muni" | "glide" | "purun" | "kyupon" | "pororon";
+type VocabKey = "muni" | "glide" | "purun" | "kyupon" | "pororon" | "ng";
 
 interface MotionCardFrameProps {
   badge?: string;
@@ -87,6 +87,12 @@ const VOCAB_SPECS: readonly {
     role: "能動連鎖・上限6粒",
     dots: [0, 1, 2, 3],
   },
+  {
+    key: "ng",
+    name: "NG: 過剰バウンド",
+    role: "500ms・2回跳ね（比較用）",
+    dots: [0],
+  },
 ];
 
 function VocabInspectorImpl() {
@@ -96,6 +102,7 @@ function VocabInspectorImpl() {
     purun: 0,
     kyupon: 0,
     pororon: 0,
+    ng: 0,
   });
 
   function trigger(key: VocabKey) {
@@ -103,7 +110,7 @@ function VocabInspectorImpl() {
   }
 
   return (
-    <section aria-label="5語彙クイック体感" className={styles.vocabGrid}>
+    <section aria-label="5語彙リズム・サンプラー" className={styles.vocabGrid}>
       {VOCAB_SPECS.map((v) => {
         const count = pulse[v.key];
         let pulseClass: string | undefined;
@@ -116,8 +123,10 @@ function VocabInspectorImpl() {
             pulseClass = styles.vocabPulsePurun;
           } else if (v.key === "kyupon") {
             pulseClass = styles.vocabPulseKyupon;
-          } else {
+          } else if (v.key === "pororon") {
             pulseClass = styles.vocabPulsePororon;
+          } else {
+            pulseClass = styles.vocabPulseNg;
           }
         }
         return (
@@ -171,13 +180,13 @@ export function MotionCatalogSection() {
           <div className={styles.heroTop}>
             <div className={styles.heroLead}>
               <span className={styles.eyebrow}>
-                I484-UI MOTION LIBRARY — 14 PROMOTED GRAINS + 14 RECIPES
+                I484-UI MOTION LIBRARY — 19 PROMOTED GRAINS + 14 RECIPES
               </span>
               <h1 className={styles.heroTitle}>
-                シグネチャー粒（14種）＆ 実験レシピ集（14種）
+                シグネチャー粒（19種）＆ 実験レシピ集（14種）
               </h1>
               <p className={styles.heroSub}>
-                「よく使う × ちょいむず」なモーションは本体コンポーネント（全 14
+                「よく使う × ちょいむず」なモーションは本体コンポーネント（全 19
                 種）へ昇格し、画面固有の演出や実験アイデアは下のレシピ集に整理しました。5
                 語彙の重複を排し、軽快な動作速度と締まりのある手触りを両立します。
               </p>
@@ -212,8 +221,8 @@ export function MotionCatalogSection() {
               ariaLabel="表示切替"
               onValueChange={setView}
               options={[
-                { value: "all", label: "すべて", badge: 28 },
-                { value: "signature", label: "本体粒", badge: 14 },
+                { value: "all", label: "すべて", badge: 33 },
+                { value: "signature", label: "本体粒", badge: 19 },
                 { value: "recipes", label: "レシピ", badge: 14 },
               ]}
               size="md"

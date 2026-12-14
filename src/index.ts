@@ -143,6 +143,20 @@ export {
   type StatusPillTone,
 } from "./components/signature-controls.tsx";
 export {
+  type BatchActionItem,
+  BatchActionTray,
+  type BatchActionTrayProps,
+  CompareCurtain,
+  type CompareCurtainProps,
+  ElasticOtpInput,
+  type ElasticOtpInputProps,
+  type SnapDetent,
+  ThumbSnapSheet,
+  type ThumbSnapSheetProps,
+  UndoToastGrain,
+  type UndoToastGrainProps,
+} from "./components/signature-phase-b.tsx";
+export {
   AutoHeightGrain,
   type AutoHeightGrainProps,
   BottomSheet,

@@ -6,7 +6,7 @@ import {
   Sparkle,
 } from "@phosphor-icons/react";
 import { useState } from "react";
-import type { StatusButtonState } from "../src/index.ts";
+import type { StatusButtonState, StatusPillTone } from "../src/index.ts";
 import {
   Accordion,
   Alert,
@@ -16,29 +16,35 @@ import {
   Checkbox,
   Combobox,
   CopyButton,
+  DetentSlider,
   Dialog,
   Drawer,
   EmptyState,
   Field,
   FilterChip,
+  HoldConfirmButton,
   IconButton,
   Input,
   Kbd,
+  KineticCounter,
   Menu,
   NumberInput,
   Popover,
   Progress,
   RadioGroup,
   SearchInput,
+  SegmentedControl,
   Select,
   Skeleton,
   Slider,
   StatusButton,
+  StatusPill,
   Switch,
   Table,
   Tabs,
   ToggleGroup,
   Tooltip,
+  UndoToastGrain,
   useI484Theme,
 } from "../src/index.ts";
 import styles from "./studio.module.css";
@@ -99,6 +105,43 @@ export function ComponentsStudioSection({
   const [searchText, setSearchText] = useState("");
   const [countVal, setCountVal] = useState<number | null>(5);
   const [showSkeleton, setShowSkeleton] = useState(false);
+
+  // Killer Demo: One-hand Coffee Stand Order Ticket
+  const [roast, setRoast] = useState<"light" | "medium" | "dark">("medium");
+  const [brewStrength, setBrewStrength] = useState(75);
+  const [toppings, setToppings] = useState<string[]>(["オーツミルク"]);
+  const [orderTone, setOrderTone] = useState<StatusPillTone>("idle");
+  const [orderUndoOpen, setOrderUndoOpen] = useState(false);
+
+  const coffeePrice =
+    480 +
+    (roast === "dark" ? 40 : 0) +
+    toppings.length * 80 +
+    (brewStrength === 100 ? 50 : 0);
+
+  function toggleTopping(item: string) {
+    setToppings((prev) =>
+      prev.includes(item) ? prev.filter((x) => x !== item) : [...prev, item]
+    );
+  }
+
+  function submitCoffeeOrder() {
+    setOrderTone("active");
+    setOrderUndoOpen(true);
+    window.setTimeout(() => {
+      setOrderTone((prev) => (prev === "active" ? "done" : prev));
+    }, 900);
+  }
+
+  let orderLabel = "注文前";
+  let orderDetail: string | undefined;
+  if (orderTone === "active") {
+    orderLabel = "受付済み";
+    orderDetail = "抽出準備中...";
+  } else if (orderTone === "done") {
+    orderLabel = "抽出完了";
+    orderDetail = "カウンターでお受け取り";
+  }
 
   function triggerSave() {
     if (saveState === "loading") {
@@ -616,6 +659,105 @@ export function ComponentsStudioSection({
             <Progress label="デザインシステム完成度" value={96} />
           </article>
         </div>
+      </section>
+
+      {/* 04. Killer Demo: One-Hand Coffee Stand Order Ticket */}
+      <section className={styles.section}>
+        <header className={styles.sectionHead}>
+          <h2 className={styles.sectionTitle}>
+            <span aria-hidden="true" className={styles.titleDot} />
+            04. 片手完結ミニアプリ体験（和顔料コーヒースタンド注文票）
+          </h2>
+          <span className={styles.sectionNote}>
+            既存シグネチャー粒だけで組む、390px 片手操作の一気通貫デモ
+          </span>
+        </header>
+
+        <article className={styles.grainCard}>
+          <div className={styles.cardHead}>
+            <h3 className={styles.cardTitle}>本日のハンドドリップ注文票</h3>
+            <StatusPill
+              detail={orderDetail}
+              label={orderLabel}
+              tone={orderTone}
+            />
+          </div>
+
+          <div className={styles.twoCol}>
+            <div className={styles.stack}>
+              <span className={styles.monoMeta}>1. 焙煎を選ぶ（すーっ）</span>
+              <SegmentedControl
+                ariaLabel="焙煎度"
+                onValueChange={(v) =>
+                  setRoast(v as "light" | "medium" | "dark")
+                }
+                options={[
+                  { value: "light", label: "浅煎り" },
+                  { value: "medium", label: "中煎り" },
+                  { value: "dark", label: "深煎り +¥40" },
+                ]}
+                size="sm"
+                value={roast}
+              />
+
+              <DetentSlider
+                label="2. 濃さ（カチッ → ぷるん）"
+                max={100}
+                min={25}
+                onValueChange={setBrewStrength}
+                step={25}
+                unit="%"
+                value={brewStrength}
+              />
+            </div>
+
+            <div className={styles.stack}>
+              <span className={styles.monoMeta}>
+                3. トッピング +¥80（むにっ → きゅぽんっ）
+              </span>
+              <div className={styles.row}>
+                {["オーツミルク", "黒蜜", "氷少なめ"].map((item) => (
+                  <FilterChip
+                    key={item}
+                    onClick={() => toggleTopping(item)}
+                    selected={toppings.includes(item)}
+                  >
+                    {item}
+                  </FilterChip>
+                ))}
+              </div>
+
+              <div className={styles.wellBox}>
+                <div className={styles.liveMiniRow}>
+                  <span className={styles.monoMeta}>お会計（桁ロール）</span>
+                  <KineticCounter prefix="¥" value={coffeePrice} />
+                </div>
+                <div className={styles.liveMiniRow}>
+                  <HoldConfirmButton
+                    confirmedLabel="注文を受け付けました"
+                    holdingLabel="長押しで注文確定..."
+                    idleLabel="長押しで注文する"
+                    onConfirm={submitCoffeeOrder}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <UndoToastGrain
+            durationMs={4500}
+            inline
+            message={`注文を受け付けました（¥${coffeePrice}）`}
+            onDismiss={() => setOrderUndoOpen(false)}
+            onUndo={() => {
+              setOrderUndoOpen(false);
+              setOrderTone("idle");
+              onNotify("注文を取り消しました");
+            }}
+            open={orderUndoOpen}
+            undoLabel="注文を取消"
+          />
+        </article>
       </section>
 
       <Drawer

@@ -1,0 +1,553 @@
+/* ============================================================================
+ * i484-ui Phase B Signature Components (5 Mobile-First "ちょいむず" Grains)
+ * UndoToastGrain / CompareCurtain / ElasticOtpInput / BatchActionTray / ThumbSnapSheet
+ * ============================================================================ */
+
+@keyframes pbKyupon {
+  0% {
+    transform: scale(1);
+  }
+  28% {
+    transform: scale(0.86);
+  }
+  68% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pbPororonIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.9);
+  }
+  68% {
+    opacity: 1;
+    transform: translate3d(0, 1.5px, 0) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes pbShake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  22% {
+    transform: translate3d(-5px, 0, 0);
+  }
+  48% {
+    transform: translate3d(5px, 0, 0);
+  }
+  74% {
+    transform: translate3d(-3px, 0, 0);
+  }
+}
+
+@keyframes pbFloatIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.95);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, -1.5px, 0) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* ============================================================================
+ * 1. UndoToastGrain (ぷるん + すーっ WAAPI gauge -> むにっ -> きゅぽんっ)
+ * ============================================================================ */
+.undoToast {
+  position: relative;
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 360px;
+  min-height: 48px;
+  padding: 8px 10px 10px 14px;
+  overflow: hidden;
+  font-family: var(--i484-font-sans);
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+  background-color: var(--i484-float);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-float-shadow);
+  animation: pbFloatIn var(--i484-dur-purun) var(--i484-ease-glide) both;
+}
+
+.undoToastFixed {
+  position: fixed;
+  right: 16px;
+  bottom: max(20px, calc(12px + env(safe-area-inset-bottom, 0px)));
+  left: 16px;
+  z-index: 80;
+  margin: 0 auto;
+}
+
+.undoToastMsg {
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.undoToastBtn {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-accent-ink);
+  touch-action: manipulation;
+  cursor: pointer;
+  background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  transition: transform var(--i484-dur-kyupon) var(--i484-ease-kyupon);
+}
+
+.undoToastBtn:active {
+  transform: scale(var(--i484-press-scale));
+  transition: transform var(--i484-dur-press) ease-out;
+}
+
+.undoToastGauge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  pointer-events: none;
+  background-color: var(--i484-accent);
+  transform-origin: left center;
+}
+
+/* ============================================================================
+ * 2. CompareCurtain (すーっ + むにっ -> ぷるん + 0ms arrow keys)
+ * ============================================================================ */
+.curtainWrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-grain-shadow);
+}
+
+.curtainBase {
+  width: 100%;
+}
+
+.curtainTop {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0);
+}
+
+.curtainLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split, 50%);
+  z-index: 3;
+  width: 2px;
+  pointer-events: none;
+  background-color: var(--i484-grain-outline);
+  transform: translate3d(-50%, 0, 0);
+}
+
+.curtainKnob {
+  position: absolute;
+  top: 50%;
+  left: var(--split, 50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font-family: var(--i484-font-mono);
+  font-size: 13px;
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-accent-ink);
+  touch-action: pan-y;
+  cursor: ew-resize;
+  background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-float-shadow);
+  transform: translate3d(-50%, -50%, 0) scale(1);
+  transition: transform var(--i484-dur-purun) var(--i484-ease-purun);
+}
+
+.curtainKnob:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
+}
+
+.curtainKnobDragging {
+  transform: translate3d(-50%, -50%, 0) scale(var(--i484-press-scale));
+  transition: transform var(--i484-dur-press) ease-out;
+}
+
+.curtainLabelLeft,
+.curtainLabelRight {
+  position: absolute;
+  top: 10px;
+  z-index: 3;
+  padding: 2px 8px;
+  font-family: var(--i484-font-mono);
+  font-size: 10.5px;
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-ink);
+  pointer-events: none;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+}
+
+.curtainLabelLeft {
+  left: 10px;
+}
+
+.curtainLabelRight {
+  right: 10px;
+}
+
+/* ============================================================================
+ * 3. ElasticOtpInput (むにっ -> きゅぽんっ -> ポロロン 6粒完了)
+ * ============================================================================ */
+.otpWrap {
+  position: relative;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  max-width: 100%;
+}
+
+.otpWrapError {
+  animation: pbShake 240ms var(--i484-ease-glide);
+}
+
+.otpHiddenInput {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  font-size: max(1rem, var(--i484-text-md));
+  color: transparent;
+  cursor: text;
+  caret-color: transparent;
+  background: transparent;
+  border: 0;
+  opacity: 0;
+}
+
+.otpCell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 46px;
+  font-family: var(--i484-font-mono);
+  font-size: var(--i484-text-lg);
+  font-weight: var(--i484-weight-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--i484-ink);
+  pointer-events: none;
+  background-color: var(--i484-well);
+  border: 1px solid var(--i484-border);
+  border-radius: var(--i484-radius-control);
+  transition:
+    border-color var(--i484-dur-fast) ease,
+    background-color var(--i484-dur-fast) ease,
+    transform var(--i484-dur-kyupon) var(--i484-ease-kyupon);
+}
+
+.otpCellFocused {
+  background-color: var(--i484-grain);
+  border-color: var(--i484-accent-ui);
+  box-shadow: 0 0 0 2px var(--i484-accent-soft);
+  transform: scale(0.98);
+}
+
+.otpCellFilled {
+  background-color: var(--i484-grain);
+  border-color: var(--i484-grain-outline);
+  box-shadow: var(--i484-control-shadow);
+  animation: pbKyupon var(--i484-dur-kyupon) var(--i484-ease-glide);
+}
+
+.otpCellComplete {
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  border-color: var(--i484-grain-outline);
+  animation: pbPororonIn var(--i484-dur-base) var(--i484-ease-glide) both;
+  animation-delay: calc(var(--i484-i, 0) * var(--i484-pororon-step));
+}
+
+.otpCellError {
+  border-color: var(--i484-danger-ui);
+}
+
+/* ============================================================================
+ * 4. BatchActionTray (きゅぽんっ -> ポロロン -> むにっ -> すーっ)
+ * ============================================================================ */
+.batchTrayShell {
+  display: grid;
+  grid-template-rows: 0fr;
+  width: 100%;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--i484-dur-base) var(--i484-ease-glide),
+    opacity var(--i484-dur-exit) ease;
+}
+
+.batchTrayOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.batchTrayInner {
+  min-height: 0;
+  padding: 2px;
+  overflow: hidden;
+}
+
+.batchTrayBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background-color: var(--i484-float);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-float-shadow);
+}
+
+.batchTrayFixed {
+  position: fixed;
+  right: 12px;
+  bottom: max(16px, calc(8px + env(safe-area-inset-bottom, 0px)));
+  left: 12px;
+  z-index: 75;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.batchTrayCount {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-width: 5ch;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-ink);
+}
+
+.batchTrayActions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.batchTrayActionBtn {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 11px;
+  font-family: inherit;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-ink);
+  touch-action: manipulation;
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  transition: transform var(--i484-dur-purun) var(--i484-ease-purun);
+  animation: pbPororonIn var(--i484-dur-base) var(--i484-ease-glide) both;
+  animation-delay: calc(
+    min(var(--i484-i, 0), var(--i484-pororon-max)) *
+    var(--i484-pororon-step)
+  );
+}
+
+.batchTrayActionBtn:active {
+  transform: scale(var(--i484-press-scale));
+  transition: transform var(--i484-dur-press) ease-out;
+}
+
+.batchTrayActionDanger {
+  color: var(--i484-status-ink);
+  background-color: var(--i484-danger);
+}
+
+/* ============================================================================
+ * 5. ThumbSnapSheet (すーっ -> ぷるん 2-detent half/full -> ポロロン)
+ * ============================================================================ */
+.snapBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: var(--i484-backdrop);
+  opacity: 1;
+  transition: opacity var(--i484-dur-fast) var(--i484-ease-glide);
+}
+
+.snapBackdrop[data-starting-style],
+.snapBackdrop[data-ending-style] {
+  opacity: 0;
+}
+
+.snapPopup {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  max-width: 560px;
+  height: 84dvh;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  margin: 0 auto;
+  overflow: hidden;
+  font-family: var(--i484-font-sans);
+  color: var(--i484-ink);
+  background-color: var(--i484-float);
+  border: 1px solid var(--i484-grain-outline);
+  border-bottom: 0;
+  border-radius: var(--i484-radius-card) var(--i484-radius-card) 0 0;
+  box-shadow: var(--i484-float-shadow);
+  transform: translate3d(0, 40dvh, 0);
+  transition: transform var(--i484-dur-panel) var(--i484-ease-purun);
+}
+
+.snapPopupFull {
+  transform: translate3d(0, 0, 0);
+}
+
+.snapPopup[data-starting-style],
+.snapPopup[data-ending-style] {
+  transform: translate3d(0, 100%, 0);
+}
+
+.snapHandleArea {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  touch-action: none;
+  cursor: grab;
+}
+
+.snapHandleBar {
+  width: 44px;
+  height: 4px;
+  background-color: var(--i484-border-strong);
+  border-radius: 2px;
+  opacity: 0.36;
+}
+
+.snapHeader {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px 12px;
+}
+
+.snapTitle {
+  margin: 0;
+  font-size: var(--i484-text-md);
+  font-weight: var(--i484-weight-bold);
+}
+
+.snapHeaderActions {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.snapBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-ink);
+  touch-action: manipulation;
+  cursor: pointer;
+  background-color: var(--i484-well);
+  border: 0;
+  border-radius: var(--i484-radius-control);
+}
+
+.snapBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 18px 24px;
+  overflow-y: auto;
+}
+
+.snapExtraSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--i484-border);
+  animation: pbPororonIn var(--i484-dur-base) var(--i484-ease-glide) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .undoToast,
+  .otpWrapError,
+  .otpCellFilled,
+  .otpCellComplete,
+  .batchTrayActionBtn,
+  .snapExtraSection {
+    animation: none;
+  }
+
+  .curtainKnob,
+  .batchTrayShell,
+  .snapPopup,
+  .snapBackdrop {
+    transition-duration: 0.01ms;
+  }
+}

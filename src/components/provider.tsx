@@ -1,4 +1,4 @@
-import { MotionConfig } from "motion/react";
+import { domAnimation, LazyMotion, MotionConfig } from "motion/react";
 import type { CSSProperties, ReactNode } from "react";
 import {
   createContext,
@@ -310,28 +310,30 @@ export function I484Provider({
 
   return (
     <I484ThemeContext.Provider value={contextValue}>
-      <MotionConfig reducedMotion={reducedMotion ? "always" : "user"}>
-        <div
-          className={cn("i484-root", className)}
-          data-i484-accent={!syncDocument && isPreset ? accent : undefined}
-          data-i484-high-lightness={
-            !syncDocument && highLightness ? "true" : undefined
-          }
-          data-i484-print={
-            !syncDocument && printMode === "paper-safe"
-              ? "paper-safe"
-              : undefined
-          }
-          data-i484-reduced-motion={
-            !syncDocument && reducedMotion ? "true" : undefined
-          }
-          data-i484-theme={syncDocument ? undefined : theme}
-          data-i484-tint={syncDocument ? undefined : tint}
-          style={syncDocument ? undefined : customStyle}
-        >
-          {children}
-        </div>
-      </MotionConfig>
+      <LazyMotion features={domAnimation}>
+        <MotionConfig reducedMotion={reducedMotion ? "always" : "user"}>
+          <div
+            className={cn("i484-root", className)}
+            data-i484-accent={!syncDocument && isPreset ? accent : undefined}
+            data-i484-high-lightness={
+              !syncDocument && highLightness ? "true" : undefined
+            }
+            data-i484-print={
+              !syncDocument && printMode === "paper-safe"
+                ? "paper-safe"
+                : undefined
+            }
+            data-i484-reduced-motion={
+              !syncDocument && reducedMotion ? "true" : undefined
+            }
+            data-i484-theme={syncDocument ? undefined : theme}
+            data-i484-tint={syncDocument ? undefined : tint}
+            style={syncDocument ? undefined : customStyle}
+          >
+            {children}
+          </div>
+        </MotionConfig>
+      </LazyMotion>
     </I484ThemeContext.Provider>
   );
 }

@@ -1,7 +1,9 @@
 import { useState } from "react";
 import {
   Badge,
+  CompareCurtain,
   CopyButton,
+  DetentSlider,
   I484_PALETTE,
   Input,
   SegmentedControl,
@@ -49,6 +51,7 @@ export function TokensStudioSection() {
     "← 前のカード / 粒立ちで分ける和顔料デザイン →"
   );
   const [snippetTab, setSnippetTab] = useState<"html" | "react">("html");
+  const [xraySpread, setXraySpread] = useState(50);
 
   const activeAccentId = typeof accent === "string" ? accent : "ai";
 
@@ -124,6 +127,77 @@ export function App() {
               <p className={styles.tierDesc}>{tier.desc}</p>
             </article>
           ))}
+        </div>
+
+        <div className={styles.twoCol}>
+          <article className={styles.grainCard}>
+            <div className={styles.cardHead}>
+              <h3 className={styles.cardTitle}>
+                ナタデココ 4 層・水平分解ビュー
+              </h3>
+              <span className={styles.recipeTag}>translate3d GPU 合成</span>
+            </div>
+            <DetentSlider
+              label="層オフセット"
+              max={100}
+              min={0}
+              onValueChange={setXraySpread}
+              step={25}
+              unit="%"
+              value={xraySpread}
+            />
+            <div className={styles.xrayStage}>
+              {[
+                { label: "01 syrup", cls: styles.tierSyrup, idx: 0 },
+                { label: "02 grain (1px)", cls: styles.tierGrain, idx: 1 },
+                { label: "03 well", cls: styles.tierWell, idx: 2 },
+                { label: "04 float", cls: styles.tierFloat, idx: 3 },
+              ].map((layer) => (
+                <div
+                  className={`${styles.xrayPlate} ${layer.cls}`}
+                  key={layer.label}
+                  style={{
+                    transform: `translate3d(${Math.round(
+                      layer.idx * (xraySpread * 0.22)
+                    )}px, ${Math.round(layer.idx * (xraySpread * 0.12))}px, 0)`,
+                  }}
+                >
+                  <span className={styles.tierCode}>{layer.label}</span>
+                </div>
+              ))}
+            </div>
+          </article>
+
+          <article className={styles.grainCard}>
+            <div className={styles.cardHead}>
+              <h3 className={styles.cardTitle}>ライト × ダーク 2面比較</h3>
+              <span className={styles.recipeTag}>CompareCurtain</span>
+            </div>
+            <CompareCurtain
+              after={
+                <div className={styles.comparePanel} data-i484-theme="dark">
+                  <div className={styles.compareMiniGrain}>
+                    <strong>ダーク土台</strong>
+                    <span className={styles.monoMeta}>
+                      --i484-grain-outline: 44%
+                    </span>
+                  </div>
+                </div>
+              }
+              afterLabel="DARK"
+              before={
+                <div className={styles.comparePanel} data-i484-theme="light">
+                  <div className={styles.compareMiniGrain}>
+                    <strong>ライト土台</strong>
+                    <span className={styles.monoMeta}>
+                      --i484-grain-outline: #17181a
+                    </span>
+                  </div>
+                </div>
+              }
+              beforeLabel="LIGHT"
+            />
+          </article>
         </div>
       </section>
 
