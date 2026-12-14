@@ -3,7 +3,7 @@
 - MOBO (SIL OFL 1.1, FLOP DESIGN / Source Han Sans derivative):
   every glyph split into unicode-range WOFF2 chunks so browsers fetch only
   the chunks a page actually uses. Chunk boundaries come from chunks.json.
-- i484 Mono: Recursive (SIL OFL 1.1) instanced to MONO=1 / CASL=0.4 /
+- Recursive Patched: Recursive (SIL OFL 1.1) instanced to MONO=1 / CASL=0.4 /
   slnt=0 / CRSV=0 with the wght axis kept variable (300-1000). Renamed
   because it is a modified version.
 
@@ -228,6 +228,8 @@ def rename(font: TTFont, family: str, style: str = "Regular") -> None:
 
 def build_mono() -> None:
     MONO_DIR.mkdir(parents=True, exist_ok=True)
+    for old in MONO_DIR.glob("*.woff2"):
+        old.unlink()
     for key in MONO_SUBSETS:
         src = RECURSIVE_DIR / f"recursive-{key}-full-normal.woff2"
         font = TTFont(str(src))
@@ -235,11 +237,11 @@ def build_mono() -> None:
             font,
             {"MONO": 1, "CASL": 0.4, "slnt": 0, "CRSV": 0, "wght": (300, 1000)},
         )
-        rename(instanced, "i484 Mono")
+        rename(instanced, "Recursive Patched")
         instanced.flavor = "woff2"
-        out = MONO_DIR / f"i484-mono-{key}.woff2"
+        out = MONO_DIR / f"recursive-patched-{key}.woff2"
         instanced.save(str(out))
-        print(f"i484 Mono {key}: {out.stat().st_size} bytes")
+        print(f"Recursive Patched {key}: {out.stat().st_size} bytes")
 
 
 def write_css() -> None:
@@ -251,7 +253,7 @@ def write_css() -> None:
         " *   from MOBO (FLOP DESIGN), derived from Source Han Sans",
         " *   (Copyright 2014 Adobe Systems Incorporated). Every glyph, unicode-range",
         " *   chunked so only the chunks a page uses are downloaded.",
-        " * i484 Mono: SIL OFL 1.1 — modified (instanced MONO=1, CASL=0.4) from",
+        " * Recursive Patched: SIL OFL 1.1 — modified (instanced MONO=1, CASL=0.4) from",
         " *   Recursive (Copyright 2020 The Recursive Project Authors).",
         " * Licenses: ./OFL-MOBO.txt, ./OFL-RECURSIVE.txt",
         " * ============================================================================ */",
@@ -272,11 +274,11 @@ def write_css() -> None:
     for key, ranges in MONO_SUBSETS.items():
         blocks.append(
             "@font-face {\n"
-            '  font-family: "i484 Mono";\n'
+            '  font-family: "Recursive Patched";\n'
             "  font-style: normal;\n"
             "  font-weight: 300 1000;\n"
             "  font-display: swap;\n"
-            f'  src: url("./mono/i484-mono-{key}.woff2") format("woff2");\n'
+            f'  src: url("./mono/recursive-patched-{key}.woff2") format("woff2");\n'
             f"  unicode-range: {ranges};\n"
             "}\n"
         )

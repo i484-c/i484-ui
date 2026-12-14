@@ -430,7 +430,7 @@ function SignatureGrainsSectionImpl() {
         <SigCard
           badge="実用"
           componentName="KineticCounter"
-          desc="i484 Mono の等幅数字が桁ごとに独立して縦ロール。横幅が揺れず骨格を崩しません。"
+          desc="Recursive Patched の等幅数字が桁ごとに独立して縦ロール。横幅が揺れず骨格を崩しません。"
           id="S-12"
           recipe="すーっ + ぷるん"
           title="桁独立ロールカウンター"

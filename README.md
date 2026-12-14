@@ -74,7 +74,7 @@
 
 - **見出し・本文：`MOBO Patched`**（SIL OFL 1.1）
   4ウェイト（`200 / 400 / 600 / 700`）を頻度クラスタリングされた 16 チャンクの `unicode-range` WOFF2 に分割同梱（全 10,164 文字保持）。ページで使われた文字だけを読み込みます（`ExtraLight` / `Regular` / `SemiBold` の `←` グリフも修正済み）。
-- **実データ等幅：`i484 Mono`**（SIL OFL 1.1）
+- **実データ等幅：`Recursive Patched`**（SIL OFL 1.1）
   Recursive を柔らかな等幅（`MONO=1, CASL=0.4`）へ調整。数値・日付・ID・HEX コードが角丸の粒に自然に馴染みます。
 - **アイコン：`@phosphor-icons/react`（`weight="bold"`）**
   太さと丸みのバランスが `MOBO Patched` と調和するボールドラインで統一しています。

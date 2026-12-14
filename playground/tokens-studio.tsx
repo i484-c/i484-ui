@@ -256,7 +256,7 @@ export function App() {
         <header className={styles.sectionHead}>
           <h2 className={styles.sectionTitle}>
             <span aria-hidden="true" className={styles.titleDot} />
-            03. 同梱書体テスター（MOBO Patched × i484 Mono）
+            03. 同梱書体テスター（MOBO Patched × Recursive Patched）
           </h2>
           <span className={styles.sectionNote}>
             文字を打ち込んで 4 ウェイトと修正済み ← 矢印・等幅数字を確認できます
@@ -287,7 +287,7 @@ export function App() {
           </div>
           <div className={styles.typeSpecimen}>
             <span className={styles.monoMeta}>
-              i484 Mono（Recursive MONO=1, CASL=0.4 / 等幅数字）
+              Recursive Patched（Recursive MONO=1, CASL=0.4 / 等幅数字）
             </span>
             <p className={styles.typeMonoPreview}>
               0123456789 · 14px / 10px / 6px · --i484-pororon-step: 38ms · ← → ↑

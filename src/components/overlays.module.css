@@ -499,26 +499,33 @@
     transform var(--i484-dur-exit) ease-out;
 }
 
-.toast {
+.toastHost {
   position: fixed;
+  right: 16px;
   bottom: max(24px, calc(16px + env(safe-area-inset-bottom, 0px)));
-  left: 50%;
+  left: 16px;
   z-index: 80;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.toast {
   display: inline-flex;
   gap: 10px;
   align-items: center;
-  max-width: min(400px, calc(100vw - 32px));
+  max-width: min(400px, 100%);
   padding: 10px 14px 10px 10px;
   font-family: var(--i484-font-sans);
   font-size: var(--i484-text-sm);
   font-weight: var(--i484-weight-semibold);
   -webkit-font-smoothing: antialiased;
   color: var(--i484-ink);
+  pointer-events: auto;
   background-color: var(--i484-float);
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-card);
   box-shadow: var(--i484-float-shadow);
-  transform: translateX(-50%);
 }
 
 @supports (corner-shape: squircle) {

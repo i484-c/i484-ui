@@ -5,13 +5,13 @@
  * ============================================================================ */
 
 :root {
-  /* --- Typography (MOBO Patched + i484 Mono; customizable on :root) --- */
+  /* --- Typography (MOBO Patched + Recursive Patched; customizable on :root) --- */
   --i484-font-sans:
     "MOBO Patched", "Hiragino Kaku Gothic ProN", "Hiragino Sans",
     "Yu Gothic UI", sans-serif;
   --i484-font-heading: var(--i484-font-sans);
   --i484-font-mono:
-    "i484 Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Recursive Patched", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     monospace;
 
   --i484-text-xs: 0.75rem;

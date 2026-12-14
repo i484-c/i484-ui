@@ -432,35 +432,37 @@ export interface ToastBannerProps {
 
 export function ToastBanner({ accent, code = "✓", message }: ToastBannerProps) {
   return (
-    <AnimatePresence>
-      {message ? (
-        <m.output
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          aria-live="polite"
-          className={styles.toast}
-          data-i484-accent={accent}
-          exit={{
-            opacity: 0,
-            y: 8,
-            scale: 0.96,
-            transition: I484_TRANSITION_EXIT,
-          }}
-          initial={{ opacity: 0, y: 14, scale: 0.94 }}
-          key={message}
-          transition={I484_SPRING_POP}
-        >
-          <span aria-hidden="true" className={styles.toastCell}>
-            <m.span
-              animate={{ opacity: 1, scale: 1 }}
-              initial={{ opacity: 0, scale: 0.5 }}
-              transition={I484_MOTION.combo.accent(0.05)}
-            >
-              {code}
-            </m.span>
-          </span>
-          <span className={styles.toastBody}>{message}</span>
-        </m.output>
-      ) : null}
-    </AnimatePresence>
+    <div className={styles.toastHost}>
+      <AnimatePresence>
+        {message ? (
+          <m.output
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            aria-live="polite"
+            className={styles.toast}
+            data-i484-accent={accent}
+            exit={{
+              opacity: 0,
+              y: 8,
+              scale: 0.96,
+              transition: I484_TRANSITION_EXIT,
+            }}
+            initial={{ opacity: 0, y: 14, scale: 0.94 }}
+            key={message}
+            transition={I484_SPRING_POP}
+          >
+            <span aria-hidden="true" className={styles.toastCell}>
+              <m.span
+                animate={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, scale: 0.5 }}
+                transition={I484_MOTION.combo.accent(0.05)}
+              >
+                {code}
+              </m.span>
+            </span>
+            <span className={styles.toastBody}>{message}</span>
+          </m.output>
+        ) : null}
+      </AnimatePresence>
+    </div>
   );
 }
