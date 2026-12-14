@@ -407,6 +407,7 @@
 }
 
 .codeBlock {
+  max-width: 100%;
   padding: 14px 16px;
   margin: 0;
   overflow-x: auto;
@@ -414,6 +415,8 @@
   font-size: 12px;
   line-height: 1.65;
   color: var(--i484-ink);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
   background-color: var(--i484-well);
   border-radius: var(--i484-radius-control);
 }

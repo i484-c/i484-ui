@@ -10,6 +10,7 @@
   line-height: 1.25;
   text-align: center;
   overflow-wrap: anywhere;
+  touch-action: manipulation;
   cursor: pointer;
   border: 1px solid transparent;
   border-radius: var(--i484-radius-control);
@@ -106,7 +107,11 @@
 
 @media (hover: hover) and (pointer: fine) {
   .primary:hover:not(:disabled) {
-    background-color: color-mix(in oklch, var(--i484-accent), #ffffff 12%);
+    background-color: color-mix(
+      in oklch,
+      var(--i484-accent),
+      var(--i484-accent-hover-target) 12%
+    );
   }
 }
 

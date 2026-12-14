@@ -189,6 +189,13 @@
   align-items: center;
 }
 
+.holdConfirmedRow {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+
 /* ============================================================================
  * 2. KyuponReaction (むにっ -> きゅぽんっ + 4 sparks + rolling count)
  * ============================================================================ */
@@ -223,7 +230,7 @@
 }
 
 .reactionBtn:active {
-  transform: scale(0.94);
+  transform: scale(var(--i484-press-scale));
   transition: transform var(--i484-dur-press) ease-out;
 }
 
@@ -342,10 +349,12 @@
 
 .detentFill {
   position: absolute;
-  inset: 0 auto 0 0;
+  inset: 0;
+  width: 100%;
   background-color: var(--i484-accent);
   border-radius: 2px;
-  transition: width 140ms var(--i484-ease-glide);
+  transform-origin: left center;
+  transition: transform 140ms var(--i484-ease-glide);
 }
 
 .detentTicks {
@@ -409,6 +418,11 @@
   transition:
     opacity var(--i484-dur-fast) ease,
     transform var(--i484-dur-fast) var(--i484-ease-glide);
+}
+
+.detentTrackActive .detentFill,
+.detentTrackActive .detentThumb {
+  transition: none;
 }
 
 .detentTrackActive .detentFloatingVal {
@@ -787,7 +801,7 @@
 }
 
 .confirmSwapBtn:active {
-  transform: scale(0.96);
+  transform: scale(var(--i484-press-scale));
   transition: transform var(--i484-dur-press) ease-out;
 }
 

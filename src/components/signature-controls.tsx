@@ -150,22 +150,39 @@ export function HoldConfirmButton({
         }
       }}
       onPointerCancel={cancelHold}
-      onPointerDown={startHold}
-      onPointerLeave={cancelHold}
+      onPointerDown={(e) => {
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        } catch {
+          // Ignore synthetic pointer events without active pointerId
+        }
+        startHold();
+      }}
       onPointerUp={cancelHold}
       style={{ ["--hold-ms" as string]: `${holdMs}ms` }}
       type="button"
     >
       <span aria-hidden="true" className={styles.holdGauge} />
       <span className={styles.holdContent}>
-        {phase === "confirmed" ? <Check size={15} weight="bold" /> : null}
         <span className={styles.stableLabel}>
-          {[idleLabel, holdingLabel, confirmedLabel].map((text) => (
-            <span aria-hidden="true" className={styles.stableSizer} key={text}>
-              {text}
+          <span aria-hidden="true" className={styles.stableSizer}>
+            {idleLabel}
+          </span>
+          <span aria-hidden="true" className={styles.stableSizer}>
+            {holdingLabel}
+          </span>
+          <span aria-hidden="true" className={styles.stableSizer}>
+            <span className={styles.holdConfirmedRow}>
+              <Check size={15} weight="bold" />
+              {confirmedLabel}
             </span>
-          ))}
-          <span className={styles.stableActive}>{activeLabel}</span>
+          </span>
+          <span className={styles.stableActive}>
+            <span className={styles.holdConfirmedRow}>
+              {phase === "confirmed" ? <Check size={15} weight="bold" /> : null}
+              {activeLabel}
+            </span>
+          </span>
         </span>
       </span>
     </button>
@@ -261,6 +278,53 @@ export interface PororonRatingProps {
   value?: number;
 }
 
+function playRatingWave(
+  buttons: readonly (HTMLButtonElement | null)[],
+  resolved: number
+) {
+  if (
+    resolved <= 0 ||
+    typeof window === "undefined" ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+  for (let i = 0; i < resolved; i += 1) {
+    const btn = buttons[i];
+    if (!btn || typeof btn.animate !== "function") {
+      continue;
+    }
+    for (const anim of btn.getAnimations()) {
+      anim.cancel();
+    }
+    const isLead = i === resolved - 1;
+    btn.animate(
+      isLead
+        ? [
+            { transform: "scale(1)" },
+            { transform: "scale(0.86)", offset: 0.28 },
+            { transform: "scale(1.08)", offset: 0.68 },
+            { transform: "scale(1)" },
+          ]
+        : [
+            { opacity: 0.6, transform: "translate3d(0, -8px, 0) scale(0.9)" },
+            {
+              opacity: 1,
+              transform: "translate3d(0, 1px, 0) scale(1.02)",
+              offset: 0.68,
+            },
+            { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
+          ],
+      {
+        duration: isLead ? 210 : 200,
+        delay: i * 30,
+        easing: "cubic-bezier(0.2, 0.9, 0.3, 1)",
+        fill: "both",
+      }
+    );
+  }
+}
+
 export function PororonRating({
   value: controlledValue,
   defaultValue = 0,
@@ -270,7 +334,7 @@ export function PororonRating({
   className,
 }: PororonRatingProps) {
   const [uncontrolled, setUncontrolled] = useState(defaultValue);
-  const [epoch, setEpoch] = useState(0);
+  const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const current = controlledValue ?? uncontrolled;
 
   const select = useCallback(
@@ -280,7 +344,7 @@ export function PororonRating({
       if (controlledValue === undefined) {
         setUncontrolled(resolved);
       }
-      setEpoch((n) => n + 1);
+      playRatingWave(btnRefs.current, resolved);
       onValueChange?.(resolved);
     },
     [controlledValue, current, max, onValueChange]
@@ -292,24 +356,20 @@ export function PororonRating({
     <fieldset
       aria-label={ariaLabel}
       className={cn(styles.ratingGroup, className)}
-      key={epoch}
       style={{ border: 0, margin: 0, padding: 0 }}
     >
       {items.map((n, idx) => {
         const lit = n <= current;
-        const isLead = n === current;
         return (
           <button
             aria-label={`${n} / ${max}`}
             aria-pressed={lit}
-            className={cn(
-              styles.ratingBtn,
-              lit && styles.ratingBtnLit,
-              isLead && styles.ratingBtnLead
-            )}
+            className={cn(styles.ratingBtn, lit && styles.ratingBtnLit)}
             key={n}
             onClick={() => select(n)}
-            style={{ ["--i484-i" as string]: idx }}
+            ref={(el) => {
+              btnRefs.current[idx] = el;
+            }}
             type="button"
           >
             <Star size={18} weight={lit ? "fill" : "bold"} />
@@ -445,7 +505,10 @@ export function DetentSlider({
         tabIndex={0}
       >
         <div className={styles.detentRail}>
-          <div className={styles.detentFill} style={{ width: `${pct}%` }} />
+          <div
+            className={styles.detentFill}
+            style={{ transform: `scaleX(${pct / 100})` }}
+          />
           <div className={styles.detentTicks}>
             {ticks.map((idx) => {
               const tickPct = (idx / (tickCount - 1)) * 100;

@@ -75,12 +75,13 @@
   --i484-dur-purun: 240ms;
   --i484-dur-panel: 260ms;
   --i484-dur-camera: 400ms;
-  --i484-pororon-step: 38ms;
-  --i484-pororon-drop-step: 28ms;
+  --i484-pororon-step: 30ms;
+  --i484-pororon-drop-step: 22ms;
   --i484-pororon-max: 5;
   --i484-dur-scale: 1;
   --i484-press-y: 0px;
   --i484-press-scale: 0.98;
+  --i484-accent-hover-target: #000000;
 
   /* --- Spatial Layout Scale --- */
   --i484-container-max: 1120px;
@@ -89,10 +90,18 @@
 
   /* --- Semantic status colors (from Clarified 12 Matte Pigments) --- */
   --i484-success: #22734e;
+  --i484-success-ui: #22734e;
   --i484-warning: #d6941e;
   --i484-warning-ink: #161616;
   --i484-danger: #c23b2b;
+  --i484-danger-ui: #c23b2b;
   --i484-status-ink: #ffffff;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --i484-ctrl-h-md: 44px;
+  }
 }
 
 :root,
@@ -351,7 +360,9 @@
   --i484-base-surface: var(--i484-base-grain);
   --i484-base-border: #323640;
   --i484-base-border-strong: #f2f3f0;
-  --i484-grain-outline: rgba(242, 243, 240, 0.34);
+  --i484-grain-outline: rgba(242, 243, 240, 0.44);
+  --i484-danger-ui: #ef7467;
+  --i484-success-ui: #5ec996;
   --i484-base-muted: #a2a6b0;
   --i484-base-ink: #f2f3f0;
   --i484-grain-shadow:
@@ -404,10 +415,10 @@
 /* Ensure dark-theme local [data-i484-accent] scopes inherit dark surface math */
 [data-i484-theme="dark"] [data-i484-accent] {
   --i484-accent-ui: color-mix(in oklch, var(--i484-accent) 72%, #ffffff);
-  --i484-tint-grain: 10%;
-  --i484-tint-grain-selected: 24%;
-  --i484-tint-well: 8%;
-  --i484-tint-float: 10%;
+  --i484-tint-grain: 4%;
+  --i484-tint-grain-selected: 22%;
+  --i484-tint-well: 14%;
+  --i484-tint-float: 5%;
   --i484-stock-ink-mix: 16%;
   --i484-stock-ink-base: #ffffff;
   --i484-stock-muted-base: #c8cbd2;
@@ -461,21 +472,23 @@
   --i484-accent-ink: #ffffff;
 }
 [data-i484-accent="kaki"] {
-  --i484-accent: #c9643b;
+  --i484-accent: #b8542c;
   --i484-accent-ink: #ffffff;
 }
 [data-i484-accent="oudo"] {
   --i484-accent: #d6941e;
   --i484-accent-ink: #161616;
+  --i484-accent-hover-target: #ffffff;
   --i484-accent-deep-mix: 46%;
   --i484-cell-mix: 90%;
 }
 [data-i484-accent="kihada"] {
   --i484-accent: #dfdf24;
   --i484-accent-ink: #161616;
+  --i484-accent-hover-target: #ffffff;
 }
 [data-i484-accent="wakakusa"] {
-  --i484-accent: #6b9938;
+  --i484-accent: #537d25;
   --i484-accent-ink: #ffffff;
 }
 [data-i484-accent="fukamidori"] {
@@ -506,6 +519,8 @@
 /* High-lightness light-mode suppression (e.g. kihada) */
 [data-i484-accent="kihada"]:not([data-i484-theme="dark"]),
 [data-i484-high-lightness="true"]:not([data-i484-theme="dark"]) {
+  --i484-base-syrup: #f5f6f1;
+  --i484-base-well: #f2f3ee;
   --i484-tint-grain: 7%;
   --i484-tint-grain-selected: 22%;
   --i484-tint-well: 10%;
@@ -743,12 +758,16 @@
   --i484-dur-fast: 0ms;
   --i484-dur-base: 0ms;
   --i484-dur-purun: 0ms;
+  --i484-dur-kyupon: 0ms;
   --i484-dur-panel: 0ms;
   --i484-dur-pop: 0ms;
   --i484-dur-pop-modal: 0ms;
   --i484-dur-exit: 0ms;
   --i484-dur-fade: 0ms;
   --i484-dur-press: 0ms;
+  --i484-dur-camera: 0ms;
+  --i484-pororon-step: 0ms;
+  --i484-pororon-drop-step: 0ms;
   --i484-press-y: 0px;
   --i484-press-scale: 1;
 }
@@ -766,12 +785,16 @@
     --i484-dur-fast: 0ms;
     --i484-dur-base: 0ms;
     --i484-dur-purun: 0ms;
+    --i484-dur-kyupon: 0ms;
     --i484-dur-panel: 0ms;
     --i484-dur-pop: 0ms;
     --i484-dur-pop-modal: 0ms;
     --i484-dur-exit: 0ms;
     --i484-dur-fade: 0ms;
     --i484-dur-press: 0ms;
+    --i484-dur-camera: 0ms;
+    --i484-pororon-step: 0ms;
+    --i484-pororon-drop-step: 0ms;
     --i484-press-y: 0px;
     --i484-press-scale: 1;
   }

@@ -91,13 +91,13 @@
 .input::placeholder,
 .textarea::placeholder {
   color: var(--i484-muted);
-  opacity: 0.7;
+  opacity: 1;
 }
 
 .input:focus,
 .textarea:focus {
   background-color: var(--i484-surface);
-  border-color: var(--i484-accent);
+  border-color: var(--i484-accent-ui);
   box-shadow: 0 0 0 2px var(--i484-accent-soft);
 }
 
@@ -121,12 +121,22 @@
 
 .field[data-field-status="error"] .input,
 .field[data-field-status="error"] .textarea {
-  border-color: var(--i484-danger);
+  border-color: var(--i484-danger-ui);
 }
 
 .field[data-field-status="valid"] .input {
   padding-right: 32px;
-  border-color: var(--i484-success);
+  border-color: var(--i484-success-ui);
+}
+
+@media (pointer: coarse) {
+  .input,
+  .input_sm,
+  .input_md,
+  .textarea,
+  .selectTrigger {
+    font-size: max(1rem, var(--i484-text-md));
+  }
 }
 
 /* Checkbox + One-Stroke SVG Draw */
@@ -181,8 +191,8 @@
 }
 
 .checkboxRoot:active:not([data-disabled]) {
-  transform: scale(0.92);
-  transition: transform 80ms ease-out;
+  transform: scale(var(--i484-press-scale));
+  transition: transform var(--i484-dur-press) ease-out;
 }
 
 .checkboxIndicator {
@@ -303,7 +313,7 @@
 }
 
 .radioRoot[data-checked] {
-  border-color: var(--i484-accent);
+  border-color: var(--i484-accent-ui);
 }
 
 .radioIndicator {
@@ -561,5 +571,5 @@
 
 .selectCheck {
   display: inline-flex;
-  color: var(--i484-accent);
+  color: var(--i484-accent-ui);
 }

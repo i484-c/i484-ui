@@ -157,6 +157,7 @@ export function MotionCatalogSection() {
   const [replayEpoch, setReplayEpoch] = useState(0);
 
   const scale = Number(speed);
+  const cssDurScale = String(Number((1 / scale).toFixed(3)));
   const showSignature = view === "all" || view === "signature";
   const showRecipes = view === "all" || view === "recipes";
 
@@ -164,7 +165,7 @@ export function MotionCatalogSection() {
     <MotionConfig reducedMotion="user">
       <div
         className={styles.wrap}
-        style={{ ["--i484-dur-scale" as string]: speed }}
+        style={{ ["--i484-dur-scale" as string]: cssDurScale }}
       >
         <section className={styles.heroGrain}>
           <div className={styles.heroTop}>
@@ -212,8 +213,8 @@ export function MotionCatalogSection() {
               onValueChange={setView}
               options={[
                 { value: "all", label: "すべて", badge: 28 },
-                { value: "signature", label: "本体シグネチャー粒", badge: 14 },
-                { value: "recipes", label: "実験レシピ集", badge: 14 },
+                { value: "signature", label: "本体粒", badge: 14 },
+                { value: "recipes", label: "レシピ", badge: 14 },
               ]}
               size="md"
               value={view}

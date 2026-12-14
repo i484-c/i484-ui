@@ -416,21 +416,53 @@ export function BottomSheet({
   children,
 }: BottomSheetProps) {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
-  const [dragY, setDragY] = useState(0);
-  const [dragging, setDragging] = useState(false);
-  const startY = useRef(0);
+  const popupRef = useRef<HTMLDivElement | null>(null);
+  const draggingRef = useRef<boolean>(false);
+  const startYRef = useRef(0);
+  const dragYRef = useRef(0);
+  const rafRef = useRef<number | null>(null);
 
   const isOpen = controlledOpen ?? uncontrolledOpen;
+
+  const resetPopupTransform = useCallback(() => {
+    if (rafRef.current !== null) {
+      window.cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    dragYRef.current = 0;
+    draggingRef.current = false;
+    const popup = popupRef.current;
+    if (popup) {
+      popup.style.transition = "";
+      popup.style.transform = "";
+    }
+  }, []);
+
+  useEffect(() => resetPopupTransform, [resetPopupTransform]);
 
   function setOpen(next: boolean) {
     if (controlledOpen === undefined) {
       setUncontrolledOpen(next);
     }
     if (!next) {
-      setDragY(0);
-      setDragging(false);
+      resetPopupTransform();
     }
     onOpenChange?.(next);
+  }
+
+  function applyDragY(nextY: number) {
+    dragYRef.current = nextY;
+    if (rafRef.current !== null) {
+      return;
+    }
+    rafRef.current = window.requestAnimationFrame(() => {
+      rafRef.current = null;
+      const popup = popupRef.current;
+      if (popup && draggingRef.current) {
+        popup.style.transition = "none";
+        popup.style.transform = `translate3d(0, ${dragYRef.current}px, 0)`;
+      }
+    });
   }
 
   return (
@@ -438,43 +470,30 @@ export function BottomSheet({
       {trigger ? <BaseDialog.Trigger render={trigger} /> : null}
       <BaseDialog.Portal>
         <BaseDialog.Backdrop className={styles.sheetBackdrop} />
-        <BaseDialog.Popup
-          className={styles.sheetPopup}
-          style={
-            dragY > 0
-              ? {
-                  transform: `translate3d(0, ${dragY}px, 0)`,
-                  transition: dragging ? "none" : undefined,
-                }
-              : undefined
-          }
-        >
+        <BaseDialog.Popup className={styles.sheetPopup} ref={popupRef}>
           <div
             className={styles.sheetHandleArea}
-            onPointerCancel={() => {
-              setDragging(false);
-              setDragY(0);
-            }}
+            onPointerCancel={resetPopupTransform}
             onPointerDown={(e) => {
               e.currentTarget.setPointerCapture(e.pointerId);
-              startY.current = e.clientY;
-              setDragging(true);
+              startYRef.current = e.clientY;
+              dragYRef.current = 0;
+              draggingRef.current = true;
             }}
             onPointerMove={(e) => {
-              if (!dragging) {
+              if (!draggingRef.current) {
                 return;
               }
-              setDragY(Math.max(0, e.clientY - startY.current));
+              applyDragY(Math.max(0, e.clientY - startYRef.current));
             }}
             onPointerUp={() => {
-              if (!dragging) {
+              if (!draggingRef.current) {
                 return;
               }
-              setDragging(false);
-              if (dragY > 72) {
+              const finalY = dragYRef.current;
+              resetPopupTransform();
+              if (finalY > 72) {
                 setOpen(false);
-              } else {
-                setDragY(0);
               }
             }}
           >

@@ -313,15 +313,21 @@ export function I484Provider({
       <MotionConfig reducedMotion={reducedMotion ? "always" : "user"}>
         <div
           className={cn("i484-root", className)}
-          data-i484-accent={isPreset ? accent : undefined}
-          data-i484-high-lightness={highLightness ? "true" : undefined}
-          data-i484-print={
-            printMode === "paper-safe" ? "paper-safe" : undefined
+          data-i484-accent={!syncDocument && isPreset ? accent : undefined}
+          data-i484-high-lightness={
+            !syncDocument && highLightness ? "true" : undefined
           }
-          data-i484-reduced-motion={reducedMotion ? "true" : undefined}
-          data-i484-theme={theme}
-          data-i484-tint={tint}
-          style={customStyle}
+          data-i484-print={
+            !syncDocument && printMode === "paper-safe"
+              ? "paper-safe"
+              : undefined
+          }
+          data-i484-reduced-motion={
+            !syncDocument && reducedMotion ? "true" : undefined
+          }
+          data-i484-theme={syncDocument ? undefined : theme}
+          data-i484-tint={syncDocument ? undefined : tint}
+          style={syncDocument ? undefined : customStyle}
         >
           {children}
         </div>

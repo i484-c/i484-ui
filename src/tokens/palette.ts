@@ -37,7 +37,7 @@ export const I484_THEMES: readonly I484ThemeDef[] = [
 export const I484_PALETTE: readonly I484AccentDef[] = [
   { id: "shu", name: "朱", hex: "#C23B2B", ink: "#FFFFFF" },
   { id: "enji", name: "臙脂", hex: "#B0334B", ink: "#FFFFFF" },
-  { id: "kaki", name: "柿", hex: "#C9643B", ink: "#FFFFFF" },
+  { id: "kaki", name: "柿", hex: "#B8542C", ink: "#FFFFFF" },
   { id: "oudo", name: "黄土", hex: "#D6941E", ink: "#161616" },
   {
     id: "kihada",
@@ -46,7 +46,7 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#161616",
     highLightness: true,
   },
-  { id: "wakakusa", name: "若草", hex: "#6B9938", ink: "#FFFFFF" },
+  { id: "wakakusa", name: "若草", hex: "#537D25", ink: "#FFFFFF" },
   { id: "fukamidori", name: "深緑", hex: "#22734E", ink: "#FFFFFF" },
   { id: "seiji", name: "青磁", hex: "#1F7578", ink: "#FFFFFF" },
   { id: "asagi", name: "浅葱", hex: "#2C749E", ink: "#FFFFFF" },

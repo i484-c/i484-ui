@@ -20,7 +20,7 @@
 }
 
 .chip:active:not(.chipDisabled) {
-  transform: scale(0.95);
+  transform: scale(var(--i484-press-scale));
   transition: transform var(--i484-dur-press) ease-out;
 }
 
