@@ -15,6 +15,29 @@ interface DemoProps {
   scale: number;
 }
 
+/**
+ * Locks button label width to the widest candidate so toggling text
+ * never shifts button geometry ("カクン" prevention).
+ */
+function StableLabel({
+  active,
+  candidates,
+}: {
+  active: string;
+  candidates: readonly string[];
+}) {
+  return (
+    <span className={styles.stableLabel}>
+      {candidates.map((text) => (
+        <span aria-hidden="true" className={styles.stableSizer} key={text}>
+          {text}
+        </span>
+      ))}
+      <span className={styles.stableActive}>{active}</span>
+    </span>
+  );
+}
+
 const MENU_ITEMS = [
   { id: "copy", label: "リンクをコピー", shortcut: "⌘C" },
   { id: "dup", label: "複製して編集", shortcut: "⌘D" },
@@ -23,47 +46,76 @@ const MENU_ITEMS = [
   { id: "archive", label: "アーカイブへ移動", shortcut: "E" },
 ] as const;
 
-/** P-01: Menu arpeggio — container glides (すーっ), items cascade in (ポロロン) on GPU */
+/** P-01: Menu arpeggio — skeleton glides (すーっ 0fr↔1fr), items cascade in (ポロロン) */
 export const PororonMenuDemo = memo(function PororonMenuDemoImpl(
   _props: DemoProps
 ) {
   const [open, setOpen] = useState(false);
+  const [openEpoch, setOpenEpoch] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
+
+  const toggle = useCallback(() => {
+    setOpen((prev) => {
+      if (!prev) {
+        setOpenEpoch((n) => n + 1);
+      }
+      return !prev;
+    });
+  }, []);
 
   return (
     <div className={styles.pororonColumn}>
-      <div className={styles.pororonRow}>
-        <button
-          aria-expanded={open}
-          className={styles.demoBtnPrimary}
-          onClick={() => setOpen((v) => !v)}
-          type="button"
-        >
-          <ListBullets size={14} weight="bold" />
-          {open ? "メニューを閉じる" : "メニューを開く"}
-        </button>
-        {picked ? <span className={styles.pororonHint}>{picked}</span> : null}
-      </div>
-      {open ? (
-        <div className={styles.pororonMenuPanel} role="menu">
-          {MENU_ITEMS.map((item, idx) => (
-            <button
-              className={styles.pororonMenuItem}
-              key={item.id}
-              onClick={() => {
-                setPicked(item.label);
-                setOpen(false);
-              }}
-              role="menuitem"
-              style={{ ["--i484-i" as string]: idx }}
-              type="button"
-            >
-              <span>{item.label}</span>
-              <span className={styles.pororonShortcut}>{item.shortcut}</span>
-            </button>
-          ))}
+      <button
+        aria-expanded={open}
+        className={styles.demoBtnPrimary}
+        onClick={toggle}
+        type="button"
+      >
+        <ListBullets size={14} weight="bold" />
+        <StableLabel
+          active={open ? "メニューを閉じる" : "メニューを開く"}
+          candidates={["メニューを開く", "メニューを閉じる"]}
+        />
+      </button>
+
+      <div
+        className={`${styles.glideCollapse} ${
+          open ? styles.glideCollapseOpen : ""
+        }`}
+      >
+        <div className={styles.glideCollapseInner}>
+          <div
+            aria-hidden={!open}
+            className={styles.pororonMenuPanel}
+            key={openEpoch}
+            role="menu"
+          >
+            {MENU_ITEMS.map((item, idx) => (
+              <button
+                className={`${styles.pororonMenuItem} ${
+                  open ? styles.pororonInItem : ""
+                }`}
+                key={item.id}
+                onClick={() => {
+                  setPicked(item.label);
+                  setOpen(false);
+                }}
+                role="menuitem"
+                style={{ ["--i484-i" as string]: idx }}
+                tabIndex={open ? 0 : -1}
+                type="button"
+              >
+                <span>{item.label}</span>
+                <span className={styles.pororonShortcut}>{item.shortcut}</span>
+              </button>
+            ))}
+          </div>
         </div>
-      ) : null}
+      </div>
+
+      <span className={styles.pororonFixedHint}>
+        {picked ? `選択済み：${picked}` : "クリックで骨格ごとすーっと開閉"}
+      </span>
     </div>
   );
 });
@@ -147,30 +199,32 @@ export const PororonTagCascadeDemo = memo(function PororonTagCascadeDemoImpl({
           一括クリア
         </button>
       </div>
-      <div className={styles.pororonChipWrap} key={epoch}>
-        {tags.length === 0 ? (
-          <span className={styles.pororonEmpty}>
-            空になりました（「候補を出す」で再展開）
-          </span>
-        ) : (
-          tags.map((tag, idx) => {
-            const isSelected = selected.includes(tag);
-            return (
-              <button
-                aria-pressed={isSelected}
-                className={`${styles.pororonChip} ${
-                  dropping ? styles.pororonDropItem : styles.pororonInItem
-                } ${isSelected ? styles.pororonChipActive : ""}`}
-                key={tag}
-                onClick={() => toggleTag(tag)}
-                style={{ ["--i484-i" as string]: Math.min(idx, 5) }}
-                type="button"
-              >
-                {tag}
-              </button>
-            );
-          })
-        )}
+      <div className={styles.pororonChipWell}>
+        <div className={styles.pororonChipWrap} key={epoch}>
+          {tags.length === 0 ? (
+            <span className={styles.pororonEmpty}>
+              空になりました（「候補を出す」で再展開）
+            </span>
+          ) : (
+            tags.map((tag, idx) => {
+              const isSelected = selected.includes(tag);
+              return (
+                <button
+                  aria-pressed={isSelected}
+                  className={`${styles.pororonChip} ${
+                    dropping ? styles.pororonDropItem : styles.pororonInItem
+                  } ${isSelected ? styles.pororonChipActive : ""}`}
+                  key={tag}
+                  onClick={() => toggleTag(tag)}
+                  style={{ ["--i484-i" as string]: Math.min(idx, 5) }}
+                  type="button"
+                >
+                  {tag}
+                </button>
+              );
+            })
+          )}
+        </div>
       </div>
     </div>
   );
@@ -211,10 +265,10 @@ export const PororonRatingWaveDemo = memo(function PororonRatingWaveDemoImpl(
           );
         })}
       </div>
-      <span className={styles.pororonHint}>
+      <span className={styles.pororonFixedHint}>
         {rating === 0
           ? "星を押すと左から波打ちます"
-          : `★ ${rating} / 5 — 先頭からポロロン → 最後だけきゅぽんっ`}
+          : `★ ${rating} / 5（ポロロン → 最後だけきゅぽんっ）`}
       </span>
     </div>
   );
@@ -233,7 +287,7 @@ const FILTER_ITEMS = [
 
 type FilterKey = "all" | "cool" | "warm";
 
-/** P-04: Filter switch grain arpeggio — demonstrates 6-grain cap (150ms max delay) */
+/** P-04: Filter switch grain arpeggio — 2nd row glides smoothly (0fr↔1fr) with no height snap */
 export const PororonFilterCapDemo = memo(function PororonFilterCapDemoImpl(
   _props: DemoProps
 ) {
@@ -244,6 +298,10 @@ export const PororonFilterCapDemo = memo(function PororonFilterCapDemoImpl(
     filter === "all"
       ? FILTER_ITEMS
       : FILTER_ITEMS.filter((item) => item.cat === filter);
+
+  const firstRow = visible.slice(0, 4);
+  const secondRow = visible.slice(4);
+  const hasSecondRow = secondRow.length > 0;
 
   const selectFilter = useCallback((next: FilterKey) => {
     setFilter(next);
@@ -273,19 +331,46 @@ export const PororonFilterCapDemo = memo(function PororonFilterCapDemoImpl(
           </button>
         ))}
       </div>
-      <div className={styles.pororonMiniGrid} key={epoch}>
-        {visible.map((item, idx) => (
-          <div
-            className={`${styles.pororonMiniGrain} ${
-              epoch > 0 ? styles.pororonInItem : ""
-            }`}
-            key={item.id}
-            style={{ ["--i484-i" as string]: Math.min(idx, 5) }}
-          >
-            <span className={styles.pororonMiniCode}>{item.id}</span>
-            <span>{item.title}</span>
+      <div className={styles.pororonMiniRows}>
+        <div className={styles.pororonMiniGrid} key={`r1-${epoch}`}>
+          {firstRow.map((item, idx) => (
+            <div
+              className={`${styles.pororonMiniGrain} ${
+                epoch > 0 ? styles.pororonInItem : ""
+              }`}
+              key={item.id}
+              style={{ ["--i484-i" as string]: idx }}
+            >
+              <span className={styles.pororonMiniCode}>{item.id}</span>
+              <span>{item.title}</span>
+            </div>
+          ))}
+        </div>
+        <div
+          className={`${styles.glideCollapse} ${
+            hasSecondRow ? styles.glideCollapseOpen : ""
+          }`}
+        >
+          <div className={styles.glideCollapseInner}>
+            <div
+              className={`${styles.pororonMiniGrid} ${styles.pororonMiniGridSecond}`}
+              key={`r2-${epoch}`}
+            >
+              {FILTER_ITEMS.slice(4).map((item, idx) => (
+                <div
+                  className={`${styles.pororonMiniGrain} ${
+                    epoch > 0 && hasSecondRow ? styles.pororonInItem : ""
+                  }`}
+                  key={item.id}
+                  style={{ ["--i484-i" as string]: Math.min(idx + 4, 5) }}
+                >
+                  <span className={styles.pororonMiniCode}>{item.id}</span>
+                  <span>{item.title}</span>
+                </div>
+              ))}
+            </div>
           </div>
-        ))}
+        </div>
       </div>
     </div>
   );
@@ -297,7 +382,7 @@ const INITIAL_NOTIFS = [
   { id: "n3", title: "GitHub Pages デプロイ完了" },
 ] as const;
 
-/** P-05: Notification stack clear — reverse cascade drop (下向きポロロン) */
+/** P-05: Notification stack clear — reverse cascade drop + locked button width & height */
 export const PororonNotifClearDemo = memo(function PororonNotifClearDemoImpl({
   scale,
 }: DemoProps) {
@@ -339,30 +424,22 @@ export const PororonNotifClearDemo = memo(function PororonNotifClearDemoImpl({
     setEpoch((n) => n + 1);
   }, []);
 
+  const hasItems = items.length > 0;
+
   return (
     <div className={styles.pororonColumn}>
-      <div className={styles.pororonRow}>
-        {items.length > 0 ? (
-          <button
-            className={styles.demoBtnPrimary}
-            disabled={clearing}
-            onClick={clearAll}
-            type="button"
-          >
-            <Bell size={14} weight="bold" />
-            すべて既読にして払う
-          </button>
-        ) : (
-          <button
-            className={styles.demoBtnSecondary}
-            onClick={restore}
-            type="button"
-          >
-            <Bell size={14} weight="bold" />
-            通知を戻す
-          </button>
-        )}
-      </div>
+      <button
+        className={hasItems ? styles.demoBtnPrimary : styles.demoBtnSecondary}
+        disabled={clearing}
+        onClick={hasItems ? clearAll : restore}
+        type="button"
+      >
+        <Bell size={14} weight="bold" />
+        <StableLabel
+          active={hasItems ? "すべて既読にして払う" : "通知を戻す"}
+          candidates={["すべて既読にして払う", "通知を戻す"]}
+        />
+      </button>
       <div className={styles.pororonNotifList} key={epoch}>
         {items.length === 0 ? (
           <span className={styles.pororonEmpty}>未読の通知はありません</span>
@@ -397,7 +474,7 @@ export const PororonNotifClearDemo = memo(function PororonNotifClearDemoImpl({
 
 const STEPS = ["設計", "トークン", "検証", "公開"] as const;
 
-/** P-06: Stepper cascade complete — dots light up in ポロロン then finish with きゅぽんっ */
+/** P-06: Stepper cascade complete — locked button width, dots light up in ポロロン then きゅぽんっ */
 export const PororonStepCascadeDemo = memo(function PororonStepCascadeDemoImpl(
   _props: DemoProps
 ) {
@@ -408,6 +485,8 @@ export const PororonStepCascadeDemo = memo(function PororonStepCascadeDemoImpl(
     setActiveCount((prev) => (prev >= STEPS.length ? 1 : STEPS.length));
     setEpoch((n) => n + 1);
   }, []);
+
+  const isAllDone = activeCount >= STEPS.length;
 
   return (
     <div className={styles.pororonColumn}>
@@ -436,16 +515,17 @@ export const PororonStepCascadeDemo = memo(function PororonStepCascadeDemoImpl(
           );
         })}
       </div>
-      <div className={styles.pororonRow}>
-        <button
-          className={styles.demoBtnPrimary}
-          onClick={completeAll}
-          type="button"
-        >
-          <Sparkle size={14} weight="bold" />
-          {activeCount >= STEPS.length ? "1番目へ戻す" : "最後まで一気に完了"}
-        </button>
-      </div>
+      <button
+        className={styles.demoBtnPrimary}
+        onClick={completeAll}
+        type="button"
+      >
+        <Sparkle size={14} weight="bold" />
+        <StableLabel
+          active={isAllDone ? "1番目へ戻す" : "最後まで一気に完了"}
+          candidates={["最後まで一気に完了", "1番目へ戻す"]}
+        />
+      </button>
     </div>
   );
 });
