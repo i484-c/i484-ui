@@ -1,7 +1,14 @@
-import { ArrowUpRight, Plus, Shuffle, Stack, X } from "@phosphor-icons/react";
+import {
+  ArrowUpRight,
+  DotsSixVertical,
+  Plus,
+  Shuffle,
+  Stack,
+  X,
+} from "@phosphor-icons/react";
 import { AnimatePresence, m } from "motion/react";
 import type { PointerEvent as ReactPointerEvent } from "react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { I484AccentId } from "../../src/index.ts";
 import { Button } from "../../src/index.ts";
 import styles from "../motion-catalog.module.css";
@@ -322,5 +329,175 @@ export function StackedDeckDemo({ scale }: { scale: number }) {
         </AnimatePresence>
       </div>
     </button>
+  );
+}
+
+/* R-15: Drag & Drop Reorder Grain (むにっ -> 1:1 すーっ -> きゅぽんっ) */
+interface DndGrainItem {
+  accent: I484AccentId;
+  id: string;
+  label: string;
+}
+
+const INITIAL_DND_ITEMS: readonly DndGrainItem[] = [
+  { id: "dnd-1", label: "藍の粒", accent: "ai" },
+  { id: "dnd-2", label: "深緑の粒", accent: "fukamidori" },
+  { id: "dnd-3", label: "朱の粒", accent: "shu" },
+];
+
+const DND_SLOT = 50; // 44px height + 6px gap
+
+function moveItem<T>(list: readonly T[], from: number, to: number): T[] {
+  const next = [...list];
+  const [moved] = next.splice(from, 1);
+  if (moved !== undefined) {
+    next.splice(to, 0, moved);
+  }
+  return next;
+}
+
+export function DragReorderGrainDemo({ scale }: { scale: number }) {
+  const [items, setItems] =
+    useState<readonly DndGrainItem[]>(INITIAL_DND_ITEMS);
+  const [draggingId, setDraggingId] = useState<string | null>(null);
+  const [settledId, setSettledId] = useState<string | null>(null);
+  const dragRef = useRef<{
+    el: HTMLLIElement | null;
+    id: string;
+    idx: number;
+    startY: number;
+  } | null>(null);
+  const settleTimerRef = useRef<number | null>(null);
+
+  function triggerSettle(id: string) {
+    setSettledId(id);
+    if (settleTimerRef.current !== null) {
+      window.clearTimeout(settleTimerRef.current);
+    }
+    settleTimerRef.current = window.setTimeout(() => {
+      setSettledId((curr) => (curr === id ? null : curr));
+    }, 260);
+  }
+
+  function handlePointerDown(
+    e: ReactPointerEvent<HTMLLIElement>,
+    id: string,
+    idx: number
+  ) {
+    if (e.button !== 0 && e.pointerType === "mouse") {
+      return;
+    }
+    if (e.pointerType === "touch") {
+      e.preventDefault();
+    }
+    const el = e.currentTarget;
+    try {
+      el.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore synthetic events
+    }
+    dragRef.current = { id, idx, startY: e.clientY, el };
+    setDraggingId(id);
+    el.style.transform = "translate3d(0, 0, 0) scale(1.03)";
+  }
+
+  function handlePointerMove(e: ReactPointerEvent<HTMLLIElement>) {
+    const d = dragRef.current;
+    if (!d?.el) {
+      return;
+    }
+    let dy = e.clientY - d.startY;
+    const maxUp = -d.idx * DND_SLOT;
+    const maxDown = (items.length - 1 - d.idx) * DND_SLOT;
+
+    // Swap when crossing half a slot
+    if (dy > DND_SLOT * 0.5 && d.idx < items.length - 1) {
+      const nextIdx = d.idx + 1;
+      setItems((prev) => moveItem(prev, d.idx, nextIdx));
+      d.idx = nextIdx;
+      d.startY += DND_SLOT;
+      dy = e.clientY - d.startY;
+    } else if (dy < -DND_SLOT * 0.5 && d.idx > 0) {
+      const nextIdx = d.idx - 1;
+      setItems((prev) => moveItem(prev, d.idx, nextIdx));
+      d.idx = nextIdx;
+      d.startY -= DND_SLOT;
+      dy = e.clientY - d.startY;
+    }
+
+    // Rubber-band past edges
+    if (dy < maxUp) {
+      dy = maxUp + (dy - maxUp) * 0.22;
+    } else if (dy > maxDown) {
+      dy = maxDown + (dy - maxDown) * 0.22;
+    }
+    d.el.style.transform = `translate3d(0, ${dy}px, 0) scale(1.03)`;
+  }
+
+  function handlePointerUp() {
+    const d = dragRef.current;
+    if (!d) {
+      return;
+    }
+    if (d.el) {
+      d.el.style.transform = "";
+    }
+    const finishedId = d.id;
+    dragRef.current = null;
+    setDraggingId(null);
+    triggerSettle(finishedId);
+  }
+
+  function handleKeyDown(e: React.KeyboardEvent, idx: number, id: string) {
+    if (e.key === "ArrowUp" && idx > 0) {
+      e.preventDefault();
+      setItems((prev) => moveItem(prev, idx, idx - 1));
+      triggerSettle(id);
+    } else if (e.key === "ArrowDown" && idx < items.length - 1) {
+      e.preventDefault();
+      setItems((prev) => moveItem(prev, idx, idx + 1));
+      triggerSettle(id);
+    }
+  }
+
+  return (
+    <ul aria-label="ドラッグ並び替えデモ" className={styles.dndList}>
+      {items.map((item, idx) => {
+        const isDragging = draggingId === item.id;
+        const isSettled = settledId === item.id;
+        return (
+          <m.li
+            className={`${styles.dndRow} ${isDragging ? styles.dndRowDragging : ""} ${isSettled ? styles.dndRowSettled : ""}`}
+            data-i484-accent={item.accent}
+            key={item.id}
+            layout={isDragging ? false : "position"}
+            onContextMenu={(e) => e.preventDefault()}
+            onKeyDown={(e) => handleKeyDown(e, idx, item.id)}
+            onPointerCancel={handlePointerUp}
+            onPointerDown={(e) => handlePointerDown(e, item.id, idx)}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            tabIndex={0}
+            transition={{
+              layout: {
+                type: "spring",
+                visualDuration: 0.22 / scale,
+                bounce: 0,
+              },
+            }}
+          >
+            <DotsSixVertical
+              aria-hidden="true"
+              className={styles.dndGrip}
+              size={16}
+              weight="bold"
+            />
+            <span aria-hidden="true" className={styles.dndDot} />
+            <span className={styles.dndLabel}>{item.label}</span>
+            <span className={styles.dndIndex}>0{idx + 1}</span>
+          </m.li>
+        );
+      })}
+    </ul>
   );
 }

@@ -2329,6 +2329,93 @@
   );
 }
 
+/* --- R-15: Drag & Drop Reorder Grain --- */
+.dndList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 240px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.dndRow {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 44px;
+  padding: 0 12px;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-bold);
+  color: var(--i484-ink);
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+  transition:
+    box-shadow var(--i484-dur-fast) ease,
+    border-color var(--i484-dur-fast) ease;
+}
+
+@supports (user-select: none) {
+  .dndRow,
+  .dndRow * {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+.dndRow:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
+}
+
+.dndRowDragging {
+  z-index: 10;
+  cursor: grabbing;
+  border-color: var(--i484-accent-ui);
+  box-shadow: var(--i484-float-shadow);
+  transition: none;
+}
+
+.dndRowSettled {
+  animation: catalogKyuponPop calc(220ms * var(--i484-dur-scale))
+    var(--i484-ease-glide);
+}
+
+.dndGrip {
+  flex-shrink: 0;
+  color: var(--i484-muted);
+}
+
+.dndDot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: 3px;
+}
+
+.dndLabel {
+  flex: 1;
+  min-width: 0;
+}
+
+.dndIndex {
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--i484-muted);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pororonMenuPanel,
   .pororonMenuItem,
@@ -2343,7 +2430,8 @@
   .vocabPulseGlide,
   .vocabPulsePurun,
   .vocabPulseKyupon,
-  .vocabPulsePororon {
+  .vocabPulsePororon,
+  .dndRowSettled {
     animation: none;
   }
 }

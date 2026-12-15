@@ -21,6 +21,7 @@ import {
 } from "./motion-demos/feedback-demos.tsx";
 import {
   CardSpotlightDemo,
+  DragReorderGrainDemo,
   FilterReflowDemo,
   GrainAddRemoveDemo,
   SharedDetailMorphDemo,
@@ -180,10 +181,10 @@ export function MotionCatalogSection() {
           <div className={styles.heroTop}>
             <div className={styles.heroLead}>
               <span className={styles.eyebrow}>
-                I484-UI MOTION LIBRARY — 19 PROMOTED GRAINS + 14 RECIPES
+                I484-UI MOTION LIBRARY — 19 PROMOTED GRAINS + 15 RECIPES
               </span>
               <h1 className={styles.heroTitle}>
-                シグネチャー粒（19種）＆ 実験レシピ集（14種）
+                シグネチャー粒（19種）＆ 実験レシピ集（15種）
               </h1>
               <p className={styles.heroSub}>
                 「よく使う × ちょいむず」なモーションは本体コンポーネント（全 19
@@ -221,9 +222,9 @@ export function MotionCatalogSection() {
               ariaLabel="表示切替"
               onValueChange={setView}
               options={[
-                { value: "all", label: "すべて", badge: 33 },
+                { value: "all", label: "すべて", badge: 34 },
                 { value: "signature", label: "本体粒", badge: 19 },
-                { value: "recipes", label: "レシピ", badge: 14 },
+                { value: "recipes", label: "レシピ", badge: 15 },
               ]}
               size="md"
               value={view}
@@ -239,7 +240,7 @@ export function MotionCatalogSection() {
               <header className={styles.sectionHead}>
                 <h2 className={styles.sectionTitle}>
                   <span aria-hidden="true" className={styles.titleDot} />
-                  プレイグラウンド限定・実験レシピ集（厳選 14 パターン）
+                  プレイグラウンド限定・実験レシピ集（厳選 15 パターン）
                 </h2>
                 <span className={styles.sectionNote}>
                   画面固有のデータ構造に紐づく演出や、今後の昇格候補をここにストック
@@ -359,6 +360,15 @@ export function MotionCatalogSection() {
                   title="スケルトン → 実粒の解決"
                 >
                   <SkeletonResolveDemo scale={scale} />
+                </MotionCardFrame>
+                <MotionCardFrame
+                  badge="ジェスチャー"
+                  desc="掴むと1:1で指に追従し、他の粒がすーっと席を譲り、離すと新位置へきゅぽんっと着地します（↑↓キー対応）。"
+                  id="R-15"
+                  recipe="むにっ → すーっ → きゅぽんっ"
+                  title="ドラッグ＆ドロップ並び替え粒"
+                >
+                  <DragReorderGrainDemo scale={scale} />
                 </MotionCardFrame>
               </div>
             </section>
