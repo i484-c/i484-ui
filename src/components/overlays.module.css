@@ -374,7 +374,7 @@
   transform: translate3d(0, 0, 0) scale(1);
   transform-origin: var(--transform-origin);
   transition:
-    transform var(--i484-dur-fast) var(--i484-ease-glide),
+    transform var(--i484-dur-exit) var(--i484-ease-glide),
     opacity var(--i484-dur-fade) ease;
 }
 
@@ -394,11 +394,11 @@
 @keyframes menuPororonIn {
   0% {
     opacity: 0;
-    transform: translate3d(0, -8px, 0) scale(0.92);
+    transform: translate3d(0, -14px, 0) scale(0.88);
   }
-  68% {
+  64% {
     opacity: 1;
-    transform: translate3d(0, 1px, 0) scale(1.015);
+    transform: translate3d(0, 2px, 0) scale(1.025);
   }
   100% {
     opacity: 1;
@@ -419,10 +419,11 @@
   cursor: pointer;
   outline: none;
   border-radius: var(--i484-radius-inner);
-  animation: menuPororonIn var(--i484-dur-base) var(--i484-ease-glide) both;
+  animation: menuPororonIn calc(var(--i484-dur-purun) * var(--i484-dur-scale))
+    var(--i484-ease-glide) both;
   animation-delay: calc(
-    min(var(--i484-i, 0), var(--i484-pororon-max)) *
-    var(--i484-pororon-step)
+    (35ms + min(var(--i484-i, 0), var(--i484-pororon-max)) * 42ms) *
+    var(--i484-dur-scale)
   );
 }
 

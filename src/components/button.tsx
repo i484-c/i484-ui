@@ -1,7 +1,11 @@
 import { Check } from "@phosphor-icons/react";
 import { AnimatePresence, m } from "motion/react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
-import { I484_SPRING_KYUPON, I484_TRANSITION_FAST } from "../tokens/motion.ts";
+import {
+  I484_SPRING_KYUPON,
+  I484_TRANSITION_EXIT,
+  I484_TRANSITION_FAST,
+} from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
 import styles from "./button.module.css";
 
@@ -159,10 +163,10 @@ export function StatusButton({
         </span>
         <AnimatePresence initial={false} mode="popLayout">
           <m.span
-            animate={{ opacity: 1, y: 0 }}
+            animate={{ opacity: 1, scale: 1 }}
             className={styles.statusLabel}
-            exit={{ opacity: 0, y: -8 }}
-            initial={{ opacity: 0, y: 8 }}
+            exit={{ opacity: 0, scale: 0.92, transition: I484_TRANSITION_EXIT }}
+            initial={{ opacity: 0, scale: status === "done" ? 0.86 : 0.94 }}
             key={status}
             transition={
               status === "done" ? I484_SPRING_KYUPON : I484_TRANSITION_FAST

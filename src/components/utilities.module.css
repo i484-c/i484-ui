@@ -178,10 +178,30 @@
   pointer-events: none;
 }
 
+@keyframes copyKyupon {
+  0% {
+    transform: scale(0.94);
+  }
+  58% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
 .copyBtnDone {
   color: var(--i484-status-ink);
   background-color: var(--i484-success);
   border-color: var(--i484-success);
+  animation: copyKyupon calc(var(--i484-dur-kyupon) * var(--i484-dur-scale))
+    var(--i484-ease-glide);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copyBtnDone {
+    animation: none;
+  }
 }
 
 .copyBtnDone:hover:not(:disabled) {

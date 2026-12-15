@@ -14,7 +14,12 @@ import {
 import { AnimatePresence, m } from "motion/react";
 import type { HTMLAttributes, KeyboardEvent, ReactNode } from "react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { I484_SPRING_GLIDE, I484_TRANSITION_EXIT } from "../tokens/motion.ts";
+import {
+  I484_SPRING_GLIDE,
+  I484_SPRING_KYUPON,
+  I484_TRANSITION_EXIT,
+  I484_TRANSITION_FAST,
+} from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
 import type { ButtonSize } from "./button.tsx";
 import { Button } from "./button.tsx";
@@ -183,12 +188,12 @@ export function CopyButton({
         </span>
         <AnimatePresence initial={false} mode="popLayout">
           <m.span
-            animate={{ opacity: 1, y: 0 }}
+            animate={{ opacity: 1, scale: 1 }}
             className={styles.copyActive}
-            exit={{ opacity: 0, y: -8, transition: I484_TRANSITION_EXIT }}
-            initial={{ opacity: 0, y: 8 }}
+            exit={{ opacity: 0, scale: 0.92, transition: I484_TRANSITION_EXIT }}
+            initial={{ opacity: 0, scale: copied ? 0.86 : 0.94 }}
             key={copied ? "copied" : "idle"}
-            transition={I484_SPRING_GLIDE}
+            transition={copied ? I484_SPRING_KYUPON : I484_TRANSITION_FAST}
           >
             {copied ? (
               <svg
