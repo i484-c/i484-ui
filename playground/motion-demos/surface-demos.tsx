@@ -362,7 +362,7 @@ export function DragReorderGrainDemo({ scale }: { scale: number }) {
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [settledId, setSettledId] = useState<string | null>(null);
   const dragRef = useRef<{
-    el: HTMLLIElement | null;
+    el: HTMLButtonElement | null;
     id: string;
     idx: number;
     startY: number;
@@ -380,7 +380,7 @@ export function DragReorderGrainDemo({ scale }: { scale: number }) {
   }
 
   function handlePointerDown(
-    e: ReactPointerEvent<HTMLLIElement>,
+    e: ReactPointerEvent<HTMLButtonElement>,
     id: string,
     idx: number
   ) {
@@ -401,7 +401,7 @@ export function DragReorderGrainDemo({ scale }: { scale: number }) {
     el.style.transform = "translate3d(0, 0, 0) scale(1.03)";
   }
 
-  function handlePointerMove(e: ReactPointerEvent<HTMLLIElement>) {
+  function handlePointerMove(e: ReactPointerEvent<HTMLButtonElement>) {
     const d = dragRef.current;
     if (!d?.el) {
       return;
@@ -412,14 +412,16 @@ export function DragReorderGrainDemo({ scale }: { scale: number }) {
 
     // Swap when crossing half a slot
     if (dy > DND_SLOT * 0.5 && d.idx < items.length - 1) {
-      const nextIdx = d.idx + 1;
-      setItems((prev) => moveItem(prev, d.idx, nextIdx));
+      const fromIdx = d.idx;
+      const nextIdx = fromIdx + 1;
+      setItems((prev) => moveItem(prev, fromIdx, nextIdx));
       d.idx = nextIdx;
       d.startY += DND_SLOT;
       dy = e.clientY - d.startY;
     } else if (dy < -DND_SLOT * 0.5 && d.idx > 0) {
-      const nextIdx = d.idx - 1;
-      setItems((prev) => moveItem(prev, d.idx, nextIdx));
+      const fromIdx = d.idx;
+      const nextIdx = fromIdx - 1;
+      setItems((prev) => moveItem(prev, fromIdx, nextIdx));
       d.idx = nextIdx;
       d.startY -= DND_SLOT;
       dy = e.clientY - d.startY;
@@ -467,17 +469,9 @@ export function DragReorderGrainDemo({ scale }: { scale: number }) {
         const isSettled = settledId === item.id;
         return (
           <m.li
-            className={`${styles.dndRow} ${isDragging ? styles.dndRowDragging : ""} ${isSettled ? styles.dndRowSettled : ""}`}
-            data-i484-accent={item.accent}
             key={item.id}
             layout={isDragging ? false : "position"}
-            onContextMenu={(e) => e.preventDefault()}
-            onKeyDown={(e) => handleKeyDown(e, idx, item.id)}
-            onPointerCancel={handlePointerUp}
-            onPointerDown={(e) => handlePointerDown(e, item.id, idx)}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            tabIndex={0}
+            style={{ position: "relative", zIndex: isDragging ? 10 : 1 }}
             transition={{
               layout: {
                 type: "spring",
@@ -486,15 +480,27 @@ export function DragReorderGrainDemo({ scale }: { scale: number }) {
               },
             }}
           >
-            <DotsSixVertical
-              aria-hidden="true"
-              className={styles.dndGrip}
-              size={16}
-              weight="bold"
-            />
-            <span aria-hidden="true" className={styles.dndDot} />
-            <span className={styles.dndLabel}>{item.label}</span>
-            <span className={styles.dndIndex}>0{idx + 1}</span>
+            <button
+              className={`${styles.dndRow} ${isDragging ? styles.dndRowDragging : ""} ${isSettled ? styles.dndRowSettled : ""}`}
+              data-i484-accent={item.accent}
+              onContextMenu={(e) => e.preventDefault()}
+              onKeyDown={(e) => handleKeyDown(e, idx, item.id)}
+              onPointerCancel={handlePointerUp}
+              onPointerDown={(e) => handlePointerDown(e, item.id, idx)}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              type="button"
+            >
+              <DotsSixVertical
+                aria-hidden="true"
+                className={styles.dndGrip}
+                size={16}
+                weight="bold"
+              />
+              <span aria-hidden="true" className={styles.dndDot} />
+              <span className={styles.dndLabel}>{item.label}</span>
+              <span className={styles.dndIndex}>0{idx + 1}</span>
+            </button>
           </m.li>
         );
       })}
