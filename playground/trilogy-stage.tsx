@@ -11,7 +11,6 @@ import type {
   ArtFrameFocus,
   CameraStop,
   I484AccentId,
-  I484ArtMood,
   I484ThemeId,
 } from "../src/index.ts";
 import {
@@ -104,7 +103,6 @@ const FOCUS_ITEMS = [
 function SlideBodyContent({
   slideIndex,
   artwork,
-  artMood,
   cameraStopIdx,
   onCameraStopChange,
   focusIdx,
@@ -114,7 +112,6 @@ function SlideBodyContent({
   accentLabel,
 }: {
   accentLabel: string;
-  artMood: I484ArtMood;
   artwork: SlideArtworkInput;
   cameraStopIdx: number;
   focusIdx: number;
@@ -140,7 +137,7 @@ function SlideBodyContent({
         </div>
         <div className={`i484-art-slot ${styles.slideArtPane}`}>
           <ArtFrame bleed focus={artwork.focus} mat="none" ratio="16/10">
-            <I484Art aspectRatio="16 / 10" mood={artMood} svg={artwork.svg} />
+            <I484Art aspectRatio="16 / 10" svg={artwork.svg} />
           </ArtFrame>
         </div>
       </div>
@@ -162,7 +159,7 @@ function SlideBodyContent({
         </div>
         <div className={`i484-art-slot ${styles.slideArtPane}`}>
           <ArtFrame bleed focus={artwork.focus} mat="none" ratio="16/10">
-            <I484Art aspectRatio="16 / 10" mood={artMood} svg={artwork.svg} />
+            <I484Art aspectRatio="16 / 10" svg={artwork.svg} />
           </ArtFrame>
         </div>
       </div>
@@ -175,7 +172,7 @@ function SlideBodyContent({
         <div className={styles.slideCameraWrap}>
           <div className={`i484-art-slot ${styles.slideCameraFlat}`}>
             <ArtFrame bleed focus={artwork.focus} mat="none" ratio="16/9">
-              <I484Art aspectRatio="16 / 9" mood={artMood} svg={artwork.svg} />
+              <I484Art aspectRatio="16 / 9" svg={artwork.svg} />
             </ArtFrame>
             <span className={styles.slidePrintBadge}>
               PRINT MODE: CameraStage scale(1.0x) 平坦化
@@ -200,7 +197,7 @@ function SlideBodyContent({
             style={{ width: "100%", height: "100%" }}
           >
             <ArtFrame bleed focus={artwork.focus} mat="none" ratio="16/9">
-              <I484Art aspectRatio="16 / 9" mood={artMood} svg={artwork.svg} />
+              <I484Art aspectRatio="16 / 9" svg={artwork.svg} />
             </ArtFrame>
           </div>
         </CameraStage>
@@ -237,7 +234,7 @@ function SlideBodyContent({
               plateCode="INV-04"
               ratio="16/10"
             >
-              <I484Art aspectRatio="16 / 10" mood={artMood} svg={artwork.svg} />
+              <I484Art aspectRatio="16 / 10" svg={artwork.svg} />
             </ArtFrame>
           </div>
         </div>
@@ -273,7 +270,7 @@ function SlideBodyContent({
       </div>
       <div className={`i484-art-slot ${styles.slideArtPane}`}>
         <ArtFrame bleed focus={artwork.focus} mat="thin" ratio="16/10">
-          <I484Art aspectRatio="16 / 10" mood={artMood} svg={artwork.svg} />
+          <I484Art aspectRatio="16 / 10" svg={artwork.svg} />
         </ArtFrame>
       </div>
     </div>
@@ -282,11 +279,9 @@ function SlideBodyContent({
 
 export function PersistentSlideStage({
   artwork,
-  artMood,
   printSim,
   onPrintSimChange,
 }: {
-  artMood: I484ArtMood;
   artwork: SlideArtworkInput;
   onPrintSimChange: (next: boolean) => void;
   printSim: boolean;
@@ -452,7 +447,6 @@ export function PersistentSlideStage({
         >
           <SlideBodyContent
             accentLabel={accentLabel}
-            artMood={artMood}
             artwork={artwork}
             cameraStopIdx={cameraStopIdx}
             focusIdx={focusIdx}
@@ -528,7 +522,6 @@ export function PersistentSlideStage({
             >
               <SlideBodyContent
                 accentLabel={accentLabel}
-                artMood={artMood}
                 artwork={artwork}
                 cameraStopIdx={cameraStopIdx}
                 focusIdx={focusIdx}
@@ -628,12 +621,10 @@ function CurtainCardSurface({
   label,
   themeId,
   accentId,
-  artMood,
   align,
 }: {
   accentId: string;
   align: "left" | "right";
-  artMood: I484ArtMood;
   artwork: SlideArtworkInput;
   label: string;
   themeId: I484ThemeId;
@@ -654,7 +645,7 @@ function CurtainCardSurface({
         />
         <div className="i484-art-slot" style={{ width: "100%" }}>
           <ArtFrame bleed focus={artwork.focus} mat="none" ratio="16/10">
-            <I484Art aspectRatio="16 / 10" mood={artMood} svg={artwork.svg} />
+            <I484Art aspectRatio="16 / 10" svg={artwork.svg} />
           </ArtFrame>
         </div>
       </Card>
@@ -664,9 +655,7 @@ function CurtainCardSurface({
 
 export function SplitCurtainCompare({
   artwork,
-  artMood,
 }: {
-  artMood: I484ArtMood;
   artwork: SlideArtworkInput;
 }) {
   const { accent, theme, tint } = useI484Theme();
@@ -740,7 +729,6 @@ export function SplitCurtainCompare({
             <CurtainCardSurface
               accentId={accent}
               align="left"
-              artMood={artMood}
               artwork={artwork}
               label={`現在: ${theme}`}
               themeId={theme}
@@ -759,7 +747,6 @@ export function SplitCurtainCompare({
             <CurtainCardSurface
               accentId={compareAccent}
               align="right"
-              artMood={artMood}
               artwork={artwork}
               label={`比較: ${resolvedCompareTheme}`}
               themeId={resolvedCompareTheme}

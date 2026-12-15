@@ -2,7 +2,6 @@ import "./tokens/tokens.css";
 
 export {
   I484Art,
-  type I484ArtMood,
   type I484ArtProps,
   type I484ArtVariant,
   prepareI484ArtSvg,

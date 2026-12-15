@@ -9,8 +9,6 @@ import {
 import { cn } from "../utils/cn.ts";
 import styles from "./art.module.css";
 
-export type I484ArtMood = "morning" | "day" | "dusk" | "night";
-
 export type I484ArtVariant =
   | "box-empty"
   | "search-none"
@@ -26,8 +24,6 @@ export interface I484ArtProps {
   fit?: "cover" | "contain";
   /** Accessible label for screen readers (omit for decorative art) */
   label?: string;
-  /** Optional time-of-day mood passed to data-art-mood */
-  mood?: I484ArtMood;
   /** Glide-in reveal on mount (default: false) */
   reveal?: boolean;
   style?: CSSProperties;
@@ -340,7 +336,6 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
 export function I484Art({
   svg,
   variant,
-  mood,
   fit = "cover",
   aspectRatio,
   reveal = false,
@@ -376,7 +371,6 @@ export function I484Art({
           fit === "contain" ? styles.fitContain : styles.fitCover,
           className
         )}
-        data-art-mood={mood}
         initial={reveal ? { opacity: 0, y: 6 } : false}
         role={label ? "img" : undefined}
         style={frameStyle}
@@ -399,7 +393,6 @@ export function I484Art({
       )}
       // biome-ignore lint/security/noDangerouslySetInnerHtml: SVG is sanitized via prepareI484ArtSvg and rendered in Light DOM for CSS variable reactivity
       dangerouslySetInnerHTML={{ __html: sanitizedSvg }}
-      data-art-mood={mood}
       initial={reveal ? { opacity: 0, y: 6 } : false}
       role={label ? "img" : undefined}
       style={frameStyle}

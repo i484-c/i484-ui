@@ -14,7 +14,6 @@ import type {
   CameraStop,
   FieldStatus,
   I484AccentId,
-  I484ArtMood,
   I484TintStrength,
   StampTone,
 } from "../src/index.ts";
@@ -684,13 +683,11 @@ function TrilogyArtDeckGrid({
   companionMix,
   accent,
   activeAccentLabel,
-  artMood,
   onOpenDetail,
   onResetCategory,
 }: {
   accent: string;
   activeAccentLabel: string;
-  artMood: I484ArtMood;
   companionMix: boolean;
   items: ArtDeckItem[];
   onOpenDetail: (id: string) => void;
@@ -751,12 +748,7 @@ function TrilogyArtDeckGrid({
             />
             <div className={`i484-art-slot ${styles.artSlotFrame}`}>
               <ArtFrame bleed focus={item.focus} mat="none" ratio="16/10">
-                <I484Art
-                  aspectRatio="16 / 10"
-                  mood={artMood}
-                  reveal
-                  svg={item.svg}
-                />
+                <I484Art aspectRatio="16 / 10" reveal svg={item.svg} />
               </ArtFrame>
             </div>
             <CardBody>
@@ -779,13 +771,11 @@ function TrilogyDetailSheet({
   index,
   open,
   siteWideSync,
-  artMood,
   cameraIndex,
   onCameraIndexChange,
   onOpenChange,
   onStep,
 }: {
-  artMood: I484ArtMood;
   cameraIndex: number;
   index: number;
   item: ArtDeckItem | undefined;
@@ -845,7 +835,7 @@ function TrilogyDetailSheet({
               plateCode={item.code}
               ratio="16/10"
             >
-              <I484Art aspectRatio="16 / 10" mood={artMood} svg={item.svg} />
+              <I484Art aspectRatio="16 / 10" svg={item.svg} />
             </ArtFrame>
           </div>
         </CameraStage>
@@ -915,7 +905,6 @@ export function TrilogyShowcaseSection({
 }: TrilogyShowcaseProps = {}) {
   const { accent, theme, tint } = useI484Theme();
   const [artCategory, setArtCategory] = useState<string>("すべて");
-  const [artMood, setArtMood] = useState<I484ArtMood>("day");
   const [artItems, setArtItems] = useState<ArtDeckItem[]>(ART_DECK_SEED);
   const [internalArtId, setInternalArtId] = useState<string | null>(null);
   const [internalSync, setInternalSync] = useState<boolean>(true);
@@ -989,13 +978,6 @@ export function TrilogyShowcaseSection({
             <Shuffle aria-hidden="true" size={14} weight="bold" />
             並び替え（すーっ）
           </Button>
-          <Button
-            onClick={() => setArtMood((m) => (m === "day" ? "night" : "day"))}
-            size="sm"
-            variant="secondary"
-          >
-            ムード: {artMood === "day" ? "昼 (day)" : "夜 (night)"}
-          </Button>
         </div>
       </div>
 
@@ -1056,7 +1038,6 @@ export function TrilogyShowcaseSection({
             >
               <I484Art
                 aspectRatio="16 / 10"
-                mood={artMood}
                 reveal
                 svg={heroArt?.svg ?? miyajimaSvg}
               />
@@ -1109,7 +1090,6 @@ export function TrilogyShowcaseSection({
       <TrilogyArtDeckGrid
         accent={accent}
         activeAccentLabel={activeAccentLabel}
-        artMood={artMood}
         companionMix={companionMix}
         items={filteredArtItems}
         onOpenDetail={openArtDetail}
@@ -1121,7 +1101,6 @@ export function TrilogyShowcaseSection({
       {/* 02. Persistent 5-Slide Interactive Stage */}
       {slideArt ? (
         <PersistentSlideStage
-          artMood={artMood}
           artwork={slideArt}
           onPrintSimChange={setPrintSim}
           printSim={printSim}
@@ -1129,12 +1108,9 @@ export function TrilogyShowcaseSection({
       ) : null}
 
       {/* 03. Split Curtain Compare */}
-      {curtainArt ? (
-        <SplitCurtainCompare artMood={artMood} artwork={curtainArt} />
-      ) : null}
+      {curtainArt ? <SplitCurtainCompare artwork={curtainArt} /> : null}
 
       <TrilogyDetailSheet
-        artMood={artMood}
         cameraIndex={cameraIndex}
         index={activeArtIdx}
         item={detailArt}

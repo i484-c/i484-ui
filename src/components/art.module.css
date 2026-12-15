@@ -49,7 +49,6 @@
     transform var(--i484-dur-pop) var(--i484-ease-pop);
 }
 
-.artFrame[data-art-mood="night"] :global(.art-mood-night-only),
 [data-i484-theme="dark"] .artFrame :global(.art-mood-night-only) {
   opacity: 1;
   transform: scale(1);
