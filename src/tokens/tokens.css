@@ -49,11 +49,11 @@
   --i484-cell-w-slim: 40px;
   --i484-foot-h: 38px;
 
-  /* --- Shape: Rounded Cube (no pill buttons) --- */
+  /* --- Shape: Firm Rounded Cube (no pill buttons) --- */
   --i484-radius-none: 0px;
-  --i484-radius-sm: 6px;
-  --i484-radius-control: 10px;
-  --i484-radius-card: 14px;
+  --i484-radius-sm: 4px;
+  --i484-radius-control: 6px;
+  --i484-radius-card: 8px;
   --i484-radius-inner: var(--i484-radius-sm);
   --i484-radius-outer: var(--i484-radius-control);
 

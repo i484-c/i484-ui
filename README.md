@@ -96,7 +96,7 @@
 | **パッケージ名** | `@ishibashi/i484-ui` |
 | **提供形態（2層構成）** | **React Mode**：React 19 + TypeScript + CSS Modules（`@base-ui/react` / `motion` / `@phosphor-icons/react`）<br>**Token-Only Mode**：`@ishibashi/i484-ui/tokens.css` 単体（フレームワーク非依存・JS ゼロ） |
 | **4面階層** | `--i484-syrup`（土台） / `--i484-grain`（純白粒） / `--i484-well`（枠なし凹み面） / `--i484-float`（浮遊パネル） |
-| **形状規格** | カード `14px` / コントロール `10px` / 小要素 `6px`（対応ブラウザでは `corner-shape: squircle` 漸進強化）・粒間余白 `20px` |
+| **形状規格** | カード `8px` / コントロール `6px` / 小要素 `4px`（対応ブラウザでは `corner-shape: squircle` 漸進強化）・粒間余白 `20px` |
 | **アクセシビリティ＆印刷** | `prefers-reduced-motion: reduce` 完全対応・`@media print` 自動最適化（`printMode="paper-safe"` 搭載） |
 | **同梱エントリポイント** | `.` / `./tokens` / `./motion` / `./styles.css` / `./tokens.css` / `./fonts.css` / `./print.css` / `./bridges/svg-art.css` / `./bridges/slides.css` |
 | **旧版アーカイブ** | リデザイン前の P3 Product-Package 版は [`archive/p3-product-package`](https://github.com/i484-c/i484-ui/tree/archive/p3-product-package) ブランチおよびタグ `v0-p3-archive` に保全 |

@@ -266,7 +266,7 @@ function PlaygroundHeader({
               />
               <div className={styles.mobileSubActions}>
                 <span className={styles.brandSub}>
-                  {themeName} × {accentLabel}（{accentHex}）× 粒立ち 14/10/6px
+                  {themeName} × {accentLabel}（{accentHex}）× 粒立ち 8/6/4px
                 </span>
                 <div className={styles.flexRow}>
                   <span className={styles.touchHide}>
@@ -505,7 +505,7 @@ function PlaygroundContent() {
           />
           <span className={styles.brandSub}>
             {activeThemeDef?.name} × {accentMeta.label}（{accentMeta.hex}）×
-            粒立ち 14/10/6px
+            粒立ち 8/6/4px
           </span>
         </div>
 

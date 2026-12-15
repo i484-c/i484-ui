@@ -290,8 +290,7 @@ export function App() {
               Recursive Patched（Recursive MONO=1, CASL=0.4 / 等幅数字）
             </span>
             <p className={styles.typeMonoPreview}>
-              0123456789 · 14px / 10px / 6px · --i484-pororon-step: 38ms · ← → ↑
-              ↓
+              0123456789 · 8px / 6px / 4px · --i484-pororon-step: 30ms · ← → ↑ ↓
             </p>
           </div>
         </article>
