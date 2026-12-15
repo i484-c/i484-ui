@@ -35,7 +35,6 @@ export function UndoToastGrain({
   onDismiss,
   className,
 }: UndoToastGrainProps) {
-  const toastRef = useRef<HTMLOutputElement | null>(null);
   const gaugeRef = useRef<HTMLSpanElement | null>(null);
   const animRef = useRef<Animation | null>(null);
   const onDismissRef = useRef(onDismiss);
@@ -48,22 +47,11 @@ export function UndoToastGrain({
       return;
     }
     const el = gaugeRef.current;
-    const host = toastRef.current;
-    const pause = () => animRef.current?.pause();
-    const resume = () => animRef.current?.play();
-    host?.addEventListener("pointerenter", pause);
-    host?.addEventListener("pointerleave", resume);
-    host?.addEventListener("focusin", pause);
-    host?.addEventListener("focusout", resume);
 
     if (!el || typeof el.animate !== "function") {
       const id = window.setTimeout(() => onDismissRef.current(), durationMs);
       return () => {
         window.clearTimeout(id);
-        host?.removeEventListener("pointerenter", pause);
-        host?.removeEventListener("pointerleave", resume);
-        host?.removeEventListener("focusin", pause);
-        host?.removeEventListener("focusout", resume);
       };
     }
     const anim = el.animate(
@@ -78,10 +66,6 @@ export function UndoToastGrain({
       anim.onfinish = null;
       anim.cancel();
       animRef.current = null;
-      host?.removeEventListener("pointerenter", pause);
-      host?.removeEventListener("pointerleave", resume);
-      host?.removeEventListener("focusin", pause);
-      host?.removeEventListener("focusout", resume);
     };
   }, [durationMs, open]);
 
@@ -97,7 +81,6 @@ export function UndoToastGrain({
         !inline && styles.undoToastFixed,
         className
       )}
-      ref={toastRef}
     >
       <span className={styles.undoToastMsg}>{message}</span>
       <button

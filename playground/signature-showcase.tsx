@@ -347,7 +347,7 @@ function SignatureGrainsSectionImpl() {
         <SigCard
           badge="実用"
           componentName="DetentSlider"
-          desc="目盛りごとにぷるんと吸い付き、タッチ中は指で隠れない位置に現在地ポップが浮き上がります。"
+          desc="指にすーっと連続追従しながら目盛り付近で柔らかく引き寄せられ、離すとぷるんと弾性着地します。"
           id="S-09"
           recipe="すーっ → ぷるん"
           title="目盛り吸着スライダー"
@@ -530,7 +530,7 @@ function SignatureGrainsSectionImpl() {
         <SigCard
           badge="Phase B"
           componentName="UndoToastGrain"
-          desc="WAAPI scaleX で残時間ゲージを同期し、ホバー中は自動停止。押下で即復元できます。"
+          desc="WAAPI scaleX で残時間ゲージを同期。ゲージが尽きる前に押下で即復元できます。"
           id="S-15"
           recipe="ぷるん + すーっ → きゅぽんっ"
           title="取り消しゲージ付きトースト"
@@ -555,7 +555,7 @@ function SignatureGrainsSectionImpl() {
               <Button
                 onClick={() => {
                   setUndoOpen(true);
-                  setUndoMsg("ゲージ進行中（ホバーで一時停止）");
+                  setUndoMsg("ゲージ進行中（押下で即復元）");
                 }}
                 size="sm"
                 variant="primary"

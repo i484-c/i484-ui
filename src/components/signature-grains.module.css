@@ -356,7 +356,7 @@
   background-color: var(--i484-accent);
   border-radius: 2px;
   transform-origin: left center;
-  transition: transform 140ms var(--i484-ease-glide);
+  transition: transform var(--i484-dur-purun) var(--i484-ease-purun);
 }
 
 .detentTicks {
@@ -392,13 +392,12 @@
   border-radius: var(--i484-radius-sm);
   box-shadow: var(--i484-control-shadow);
   transform: translate(-50%, -50%) scale(1);
-  transition:
-    left 140ms var(--i484-ease-purun),
-    transform var(--i484-dur-purun) var(--i484-ease-purun);
+  transition: left var(--i484-dur-purun) var(--i484-ease-purun);
 }
 
-.detentThumbPop {
-  transform: translate(-50%, -50%) scale(1.12);
+.detentTrackDragging .detentFill,
+.detentTrackDragging .detentThumb {
+  transition: none;
 }
 
 .detentFloatingVal {

@@ -385,7 +385,7 @@ export function PororonRating({
 }
 
 /* ============================================================================
- * 5. DetentSlider (カチッ -> ぷるん, touch-friendly floating readout)
+ * 5. DetentSlider (すーっ -> ぷるん, continuous magnetic drag + elastic settle)
  * ============================================================================ */
 export interface DetentSliderProps {
   className?: string;
@@ -397,6 +397,39 @@ export interface DetentSliderProps {
   step?: number;
   unit?: string;
   value?: number;
+}
+
+function magneticDetentPct(rawRatio: number, tickCount: number): number {
+  const segments = Math.max(1, tickCount - 1);
+  const pos = rawRatio * segments;
+  const pulled = pos - Math.sin(pos * Math.PI * 2) * 0.08;
+  return Math.min(100, Math.max(0, (pulled / segments) * 100));
+}
+
+function playThumbPurun(el: HTMLDivElement | null, strong: boolean) {
+  if (!el || typeof el.animate !== "function") {
+    return;
+  }
+  if (
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+  const sx = strong ? 1.15 : 1.09;
+  const sy = strong ? 0.88 : 0.93;
+  el.animate(
+    [
+      { transform: "translate(-50%, -50%) scale(1, 1)" },
+      { transform: `translate(-50%, -50%) scale(${sx}, ${sy})`, offset: 0.32 },
+      { transform: "translate(-50%, -50%) scale(0.96, 1.05)", offset: 0.68 },
+      { transform: "translate(-50%, -50%) scale(1, 1)" },
+    ],
+    {
+      duration: 260,
+      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+    }
+  );
 }
 
 export function DetentSlider({
@@ -412,22 +445,24 @@ export function DetentSlider({
 }: DetentSliderProps) {
   const [uncontrolled, setUncontrolled] = useState(defaultValue);
   const [dragging, setDragging] = useState(false);
-  const [popping, setPopping] = useState(false);
   const trackRef = useRef<HTMLDivElement | null>(null);
-  const popTimer = useRef<number | null>(null);
+  const railRef = useRef<HTMLDivElement | null>(null);
+  const thumbRef = useRef<HTMLDivElement | null>(null);
+  const fillRef = useRef<HTMLDivElement | null>(null);
+  const draggingRef = useRef<boolean>(false);
+  const dragPctRef = useRef<number>(0);
   const current = controlledValue ?? uncontrolled;
 
-  useEffect(
-    () => () => {
-      if (popTimer.current !== null) {
-        window.clearTimeout(popTimer.current);
-      }
-    },
-    []
+  const pct = max > min ? ((current - min) / (max - min)) * 100 : 0;
+  const shownPct = dragging ? dragPctRef.current : pct;
+  const tickCount = Math.min(
+    9,
+    Math.max(2, Math.floor((max - min) / step) + 1)
   );
+  const ticks = Array.from({ length: tickCount }, (_, i) => i);
 
   const commitValue = useCallback(
-    (next: number) => {
+    (next: number, strongPurun = true) => {
       const snapped =
         Math.round((Math.min(max, Math.max(min, next)) - min) / step) * step +
         min;
@@ -437,19 +472,27 @@ export function DetentSlider({
       if (controlledValue === undefined) {
         setUncontrolled(snapped);
       }
-      setPopping(true);
-      if (popTimer.current !== null) {
-        window.clearTimeout(popTimer.current);
-      }
-      popTimer.current = window.setTimeout(() => setPopping(false), 160);
+      playThumbPurun(thumbRef.current, strongPurun);
       onValueChange?.(snapped);
     },
     [controlledValue, current, max, min, onValueChange, step]
   );
 
+  const applyVisualPct = useCallback((visualPct: number) => {
+    dragPctRef.current = visualPct;
+    if (thumbRef.current) {
+      thumbRef.current.style.left = `${visualPct}%`;
+    }
+    if (fillRef.current) {
+      fillRef.current.style.transform = `scaleX(${visualPct / 100})`;
+    }
+  }, []);
+
   const updateFromPointer = useCallback(
-    (e: PointerEvent<HTMLDivElement>) => {
-      const rect = trackRef.current?.getBoundingClientRect();
+    (e: PointerEvent<HTMLDivElement>, continuous: boolean) => {
+      const rect = (
+        railRef.current ?? trackRef.current
+      )?.getBoundingClientRect();
       if (!rect || rect.width <= 0) {
         return;
       }
@@ -457,17 +500,29 @@ export function DetentSlider({
         1,
         Math.max(0, (e.clientX - rect.left) / rect.width)
       );
-      commitValue(min + ratio * (max - min));
+      const nextSnapped =
+        Math.round((min + ratio * (max - min) - min) / step) * step + min;
+      const snappedPct =
+        max > min ? ((nextSnapped - min) / (max - min)) * 100 : 0;
+      if (continuous) {
+        applyVisualPct(magneticDetentPct(ratio, tickCount));
+      } else {
+        dragPctRef.current = snappedPct;
+      }
+      commitValue(min + ratio * (max - min), !continuous);
     },
-    [commitValue, max, min]
+    [applyVisualPct, commitValue, max, min, step, tickCount]
   );
 
-  const pct = max > min ? ((current - min) / (max - min)) * 100 : 0;
-  const tickCount = Math.min(
-    9,
-    Math.max(2, Math.floor((max - min) / step) + 1)
-  );
-  const ticks = Array.from({ length: tickCount }, (_, i) => i);
+  const endDrag = useCallback(() => {
+    if (!draggingRef.current) {
+      return;
+    }
+    draggingRef.current = false;
+    setDragging(false);
+    applyVisualPct(pct);
+    playThumbPurun(thumbRef.current, true);
+  }, [applyVisualPct, pct]);
 
   return (
     <div className={cn(styles.detentWrap, className)}>
@@ -482,36 +537,42 @@ export function DetentSlider({
         aria-valuemax={max}
         aria-valuemin={min}
         aria-valuenow={current}
-        className={cn(styles.detentTrack, dragging && styles.detentTrackActive)}
+        className={cn(
+          styles.detentTrack,
+          dragging && styles.detentTrackActive,
+          dragging && styles.detentTrackDragging
+        )}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight" || e.key === "ArrowUp") {
             e.preventDefault();
-            commitValue(current + step);
+            commitValue(current + step, true);
           } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
             e.preventDefault();
-            commitValue(current - step);
+            commitValue(current - step, true);
           }
         }}
-        onPointerCancel={() => setDragging(false)}
+        onPointerCancel={endDrag}
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);
+          draggingRef.current = true;
           setDragging(true);
-          updateFromPointer(e);
+          updateFromPointer(e, false);
         }}
         onPointerMove={(e) => {
-          if (dragging) {
-            updateFromPointer(e);
+          if (draggingRef.current) {
+            updateFromPointer(e, true);
           }
         }}
-        onPointerUp={() => setDragging(false)}
+        onPointerUp={endDrag}
         ref={trackRef}
         role="slider"
         tabIndex={0}
       >
-        <div className={styles.detentRail}>
+        <div className={styles.detentRail} ref={railRef}>
           <div
             className={styles.detentFill}
-            style={{ transform: `scaleX(${pct / 100})` }}
+            ref={fillRef}
+            style={{ transform: `scaleX(${shownPct / 100})` }}
           />
           <div className={styles.detentTicks}>
             {ticks.map((idx) => {
@@ -528,8 +589,9 @@ export function DetentSlider({
             })}
           </div>
           <div
-            className={cn(styles.detentThumb, popping && styles.detentThumbPop)}
-            style={{ left: `${pct}%` }}
+            className={styles.detentThumb}
+            ref={thumbRef}
+            style={{ left: `${shownPct}%` }}
           >
             <span className={styles.detentFloatingVal}>
               {current}
