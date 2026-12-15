@@ -556,7 +556,7 @@
 }
 
 /* ============================================================================
- * 8. SwipeDismissCard (ポロロン drop -> すーっ 0fr collapse)
+ * 8. SwipeDismissCard (すーっ exit + 0fr collapse)
  * ============================================================================ */
 .swipeCollapse {
   display: grid;
@@ -564,12 +564,21 @@
   width: 100%;
   transition:
     grid-template-rows var(--i484-dur-base) var(--i484-ease-glide),
+    padding-bottom var(--i484-dur-base) var(--i484-ease-glide),
     opacity var(--i484-dur-exit) ease;
+}
+
+.swipeCollapse:not(:last-child) {
+  padding-bottom: 8px;
 }
 
 .swipeCollapseGone {
   grid-template-rows: 0fr;
   opacity: 0;
+}
+
+.swipeCollapseGone:not(:last-child) {
+  padding-bottom: 0;
 }
 
 .swipeCollapseInner {
@@ -628,8 +637,8 @@
 
 .swipeCardDismissing {
   transition:
-    transform var(--i484-dur-pop) var(--i484-ease-glide),
-    opacity var(--i484-dur-fast) ease;
+    transform 160ms var(--i484-ease-glide),
+    opacity 140ms ease;
 }
 
 .swipeDismissBtn {

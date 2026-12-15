@@ -149,8 +149,8 @@ export function SwipeDismissCard({
 
   const completeDismiss = useCallback(() => {
     setDismissing(true);
-    window.setTimeout(() => setCollapsing(true), 120);
-    window.setTimeout(onDismiss, 340);
+    window.setTimeout(() => setCollapsing(true), 60);
+    window.setTimeout(onDismiss, 300);
   }, [onDismiss]);
 
   function onPointerDown(e: PointerEvent<HTMLDivElement>) {
@@ -213,7 +213,7 @@ export function SwipeDismissCard({
             onPointerUp={onPointerUp}
             style={{
               transform: dismissing
-                ? `translate3d(${offsetX}px, 16px, 0) scale(0.88)`
+                ? `translate3d(${offsetX - 24}px, 0, 0) scale(0.96)`
                 : `translate3d(${offsetX}px, 0, 0)`,
               opacity: dismissing ? 0 : 1,
             }}
