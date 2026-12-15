@@ -330,12 +330,13 @@ function PlaygroundHeader({
               書き出し
             </Button>
           </span>
-          <button
+          <Button
             aria-expanded={mobileOpen}
             aria-label="テーマ設定とメニューを開く"
             className={styles.mobileAccordionBtn}
             onClick={() => setMobileOpen((prev) => !prev)}
-            type="button"
+            size="sm"
+            variant="secondary"
           >
             <SlidersHorizontal aria-hidden="true" size={15} weight="bold" />
             <span>設定</span>
@@ -345,7 +346,7 @@ function PlaygroundHeader({
               size={14}
               weight="bold"
             />
-          </button>
+          </Button>
         </div>
       </div>
     </header>

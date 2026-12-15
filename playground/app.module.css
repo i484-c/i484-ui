@@ -84,7 +84,7 @@
   align-items: center;
 }
 
-.mobileAccordionBtn {
+.headerActions .mobileAccordionBtn {
   display: none;
 }
 
@@ -561,7 +561,7 @@
     display: none;
   }
 
-  .mobileAccordionBtn {
+  .headerActions .mobileAccordionBtn {
     display: inline-flex;
   }
 
