@@ -1,5 +1,5 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
-import { Plus, X } from "@phosphor-icons/react";
+import { Check, Plus, X } from "@phosphor-icons/react";
 import type { PointerEvent, ReactElement, ReactNode } from "react";
 import {
   Children,
@@ -124,7 +124,7 @@ export function FlipGrainCard({
 }
 
 /* ============================================================================
- * 8. SwipeDismissCard (すーっ -> シャッ + 0fr collapse)
+ * 8. SwipeDismissCard (むにっ -> すーっ -> きゅぽんっ -> すーっ / キャンセル: ぷるん)
  * ============================================================================ */
 export interface SwipeDismissCardProps {
   children: ReactNode;
@@ -134,104 +134,330 @@ export interface SwipeDismissCardProps {
   thresholdPx?: number;
 }
 
+const SWIPE_RIGHT_RUBBER = 0.16;
+const SWIPE_OVER_RUBBER = 0.28;
+const SWIPE_DEADZONE_PX = 4;
+
+function mapSwipeOffset(rawDx: number, thresholdPx: number): number {
+  if (rawDx > 0) {
+    return rawDx * SWIPE_RIGHT_RUBBER;
+  }
+  const abs = -rawDx;
+  if (abs <= thresholdPx) {
+    return rawDx;
+  }
+  return -(thresholdPx + (abs - thresholdPx) * SWIPE_OVER_RUBBER);
+}
+
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+interface SwipeDragState {
+  active: boolean;
+  armed: boolean;
+  engaged: boolean;
+  offsetX: number;
+  pointerId: number;
+  startX: number;
+  startY: number;
+}
+
 export function SwipeDismissCard({
   children,
   dismissLabel = "完了",
-  thresholdPx = 84,
+  thresholdPx = 76,
   onDismiss,
   className,
 }: SwipeDismissCardProps) {
-  const [offsetX, setOffsetX] = useState(0);
-  const [dragging, setDragging] = useState(false);
-  const [dismissing, setDismissing] = useState(false);
-  const [collapsing, setCollapsing] = useState(false);
-  const startX = useRef(0);
+  const [armed, setArmed] = useState(false);
+  const slotRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
 
-  const completeDismiss = useCallback(() => {
-    setDismissing(true);
-    window.setTimeout(() => setCollapsing(true), 60);
-    window.setTimeout(onDismiss, 300);
-  }, [onDismiss]);
+  const dragRef = useRef<SwipeDragState>({
+    active: false,
+    engaged: false,
+    pointerId: -1,
+    startX: 0,
+    startY: 0,
+    offsetX: 0,
+    armed: false,
+  });
+  const dismissedRef = useRef<boolean>(false);
+  const settleAnimRef = useRef<Animation | null>(null);
+  const mountedRef = useRef<boolean>(true);
 
-  function onPointerDown(e: PointerEvent<HTMLDivElement>) {
-    if (dismissing) {
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      settleAnimRef.current?.cancel();
+    };
+  }, []);
+
+  const syncVisual = useCallback(
+    (x: number, pressing: boolean) => {
+      const cardEl = cardRef.current;
+      if (cardEl) {
+        const scale = pressing ? 0.985 : 1;
+        cardEl.style.transform = `translate3d(${x}px, 0, 0) scale(${scale})`;
+      }
+      const pillEl = pillRef.current;
+      if (pillEl) {
+        const progress = Math.min(1, Math.max(0, -x / thresholdPx));
+        pillEl.style.opacity = String(progress);
+        if (progress < 1) {
+          pillEl.style.transform = `scale(${0.82 + 0.18 * progress})`;
+        } else {
+          pillEl.style.transform = "";
+        }
+      }
+    },
+    [thresholdPx]
+  );
+
+  const settleBackPurun = useCallback((fromX: number) => {
+    const cardEl = cardRef.current;
+    const pillEl = pillRef.current;
+    if (pillEl) {
+      pillEl.style.opacity = "0";
+      pillEl.style.transform = "scale(0.82)";
+    }
+    if (!cardEl) {
       return;
     }
+    settleAnimRef.current?.cancel();
+    if (prefersReducedMotion() || Math.abs(fromX) < 1) {
+      cardEl.style.transform = "translate3d(0, 0, 0) scale(1)";
+      return;
+    }
+    const overshoot = fromX < 0 ? 4 : -3;
+    const anim = cardEl.animate(
+      [
+        { transform: `translate3d(${fromX}px, 0, 0) scale(0.985)` },
+        {
+          transform: `translate3d(${overshoot}px, 0, 0) scale(1.01)`,
+          offset: 0.56,
+        },
+        { transform: "translate3d(-1px, 0, 0) scale(0.996)", offset: 0.82 },
+        { transform: "translate3d(0, 0, 0) scale(1)" },
+      ],
+      {
+        duration: 260,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+      }
+    );
+    settleAnimRef.current = anim;
+    anim.onfinish = () => {
+      cardEl.style.transform = "translate3d(0, 0, 0) scale(1)";
+      if (settleAnimRef.current === anim) {
+        settleAnimRef.current = null;
+      }
+    };
+  }, []);
+
+  const runDismiss = useCallback(
+    async (via: "swipe" | "button") => {
+      if (dismissedRef.current) {
+        return;
+      }
+      dismissedRef.current = true;
+      settleAnimRef.current?.cancel();
+
+      const slotEl = slotRef.current;
+      const cardEl = cardRef.current;
+      const pillEl = pillRef.current;
+
+      if (!(slotEl && cardEl) || prefersReducedMotion()) {
+        onDismiss();
+        return;
+      }
+
+      const startX = dragRef.current.offsetX;
+      const exitX = via === "swipe" ? startX - 44 : 0;
+
+      // Phase 1: きゅぽんっ -> すーっ (粒が静かに抜ける)
+      cardEl.animate(
+        [
+          {
+            transform: `translate3d(${startX}px, 0, 0) scale(${via === "swipe" ? 0.985 : 1})`,
+            opacity: 1,
+          },
+          {
+            transform: `translate3d(${exitX}px, 0, 0) scale(0.94)`,
+            opacity: 0,
+          },
+        ],
+        {
+          duration: 150,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          fill: "forwards",
+        }
+      );
+
+      if (pillEl && via === "swipe") {
+        pillEl.animate(
+          [
+            { transform: "scale(1.08)", opacity: 1 },
+            { transform: "scale(0.86)", opacity: 0 },
+          ],
+          {
+            duration: 140,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            fill: "forwards",
+          }
+        );
+      }
+
+      // Phase 2: すーっ (実測高さ + 余白を1本のWAAPIで完全に0pxへ詰め、終了後にアンマウント)
+      const rect = slotEl.getBoundingClientRect();
+      const marginBottom = Number.parseFloat(
+        window.getComputedStyle(slotEl).marginBottom || "0"
+      );
+
+      slotEl.style.overflow = "hidden";
+      slotEl.style.pointerEvents = "none";
+
+      const collapseAnim = slotEl.animate(
+        [
+          {
+            height: `${rect.height}px`,
+            marginBottom: `${marginBottom}px`,
+            opacity: 1,
+          },
+          {
+            height: "0px",
+            marginBottom: "0px",
+            opacity: 0,
+          },
+        ],
+        {
+          delay: 65,
+          duration: 210,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          fill: "forwards",
+        }
+      );
+
+      try {
+        await collapseAnim.finished;
+      } catch {
+        // Animation cancelled on unmount
+        return;
+      }
+      if (mountedRef.current) {
+        onDismiss();
+      }
+    },
+    [onDismiss]
+  );
+
+  function onPointerDown(e: PointerEvent<HTMLDivElement>) {
+    if (dismissedRef.current || e.button > 0) {
+      return;
+    }
+    settleAnimRef.current?.cancel();
     e.currentTarget.setPointerCapture(e.pointerId);
-    startX.current = e.clientX;
-    setDragging(true);
+    dragRef.current = {
+      active: true,
+      engaged: false,
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      offsetX: 0,
+      armed: false,
+    };
+    syncVisual(0, true);
   }
 
   function onPointerMove(e: PointerEvent<HTMLDivElement>) {
-    if (!dragging) {
+    const d = dragRef.current;
+    if (!d.active || d.pointerId !== e.pointerId) {
       return;
     }
-    const delta = Math.min(0, e.clientX - startX.current);
-    setOffsetX(delta);
+    const rawDx = e.clientX - d.startX;
+    const rawDy = e.clientY - d.startY;
+    if (!d.engaged) {
+      if (
+        Math.abs(rawDx) < SWIPE_DEADZONE_PX &&
+        Math.abs(rawDy) < SWIPE_DEADZONE_PX
+      ) {
+        return;
+      }
+      if (Math.abs(rawDy) > Math.abs(rawDx)) {
+        d.active = false;
+        syncVisual(0, false);
+        return;
+      }
+      d.engaged = true;
+    }
+    const nextX = mapSwipeOffset(rawDx, thresholdPx);
+    d.offsetX = nextX;
+    syncVisual(nextX, true);
+
+    const nextArmed = -rawDx >= thresholdPx;
+    if (nextArmed !== d.armed) {
+      d.armed = nextArmed;
+      setArmed(nextArmed);
+    }
   }
 
-  function onPointerUp() {
-    if (!dragging) {
+  function finishPointer(e: PointerEvent<HTMLDivElement>) {
+    const d = dragRef.current;
+    if (!d.active || d.pointerId !== e.pointerId) {
       return;
     }
-    setDragging(false);
-    if (Math.abs(offsetX) >= thresholdPx) {
-      completeDismiss();
+    d.active = false;
+    if (d.armed) {
+      runDismiss("swipe");
     } else {
-      setOffsetX(0);
+      const fromX = d.offsetX;
+      d.offsetX = 0;
+      setArmed(false);
+      settleBackPurun(fromX);
     }
   }
 
   return (
-    <div
-      className={cn(
-        styles.swipeCollapse,
-        collapsing && styles.swipeCollapseGone,
-        className
-      )}
-    >
-      <div className={styles.swipeCollapseInner}>
-        <div className={styles.swipeShell}>
-          <div
-            aria-hidden="true"
+    <div className={cn(styles.swipeSlot, className)} ref={slotRef}>
+      <div className={styles.swipeShell}>
+        <div aria-hidden="true" className={styles.swipeTrack}>
+          <span
             className={cn(
-              styles.swipeBackdrop,
-              dismissing && styles.swipeBackdropGone
+              styles.swipeConfirmPill,
+              armed && styles.swipeConfirmPillArmed
             )}
+            ref={pillRef}
           >
-            {dismissLabel}
-          </div>
-          <div
-            className={cn(
-              styles.swipeCard,
-              !(dragging || dismissing) && styles.swipeCardSettling,
-              dismissing && styles.swipeCardDismissing
-            )}
-            onPointerCancel={onPointerUp}
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={onPointerUp}
-            style={{
-              transform: dismissing
-                ? `translate3d(${offsetX - 24}px, 0, 0) scale(0.96)`
-                : `translate3d(${offsetX}px, 0, 0)`,
-              opacity: dismissing ? 0 : 1,
+            <Check size={12} weight="bold" />
+            <span>{dismissLabel}</span>
+          </span>
+        </div>
+        <div
+          className={styles.swipeCard}
+          onPointerCancel={finishPointer}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={finishPointer}
+          ref={cardRef}
+        >
+          <div className={styles.swipeBody}>{children}</div>
+          <button
+            aria-label={dismissLabel}
+            className={styles.swipeDismissBtn}
+            onClick={(e) => {
+              e.stopPropagation();
+              runDismiss("button");
             }}
+            onPointerDown={(e) => e.stopPropagation()}
+            type="button"
           >
-            <div>{children}</div>
-            <button
-              aria-label={dismissLabel}
-              className={styles.swipeDismissBtn}
-              onClick={(e) => {
-                e.stopPropagation();
-                completeDismiss();
-              }}
-              onPointerDown={(e) => e.stopPropagation()}
-              type="button"
-            >
-              <X size={14} weight="bold" />
-            </button>
-          </div>
+            <X size={14} weight="bold" />
+          </button>
         </div>
       </div>
     </div>

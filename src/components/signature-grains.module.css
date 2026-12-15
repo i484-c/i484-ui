@@ -556,34 +556,15 @@
 }
 
 /* ============================================================================
- * 8. SwipeDismissCard (すーっ exit + 0fr collapse)
+ * 8. SwipeDismissCard (むにっ -> すーっ -> きゅぽんっ -> すーっ / キャンセル: ぷるん)
  * ============================================================================ */
-.swipeCollapse {
-  display: grid;
-  grid-template-rows: 1fr;
+.swipeSlot {
   width: 100%;
-  transition:
-    grid-template-rows var(--i484-dur-base) var(--i484-ease-glide),
-    padding-bottom var(--i484-dur-base) var(--i484-ease-glide),
-    opacity var(--i484-dur-exit) ease;
+  margin-bottom: 8px;
 }
 
-.swipeCollapse:not(:last-child) {
-  padding-bottom: 8px;
-}
-
-.swipeCollapseGone {
-  grid-template-rows: 0fr;
-  opacity: 0;
-}
-
-.swipeCollapseGone:not(:last-child) {
-  padding-bottom: 0;
-}
-
-.swipeCollapseInner {
-  min-height: 0;
-  overflow: hidden;
+.swipeSlot:last-child {
+  margin-bottom: 0;
 }
 
 .swipeShell {
@@ -592,24 +573,41 @@
   border-radius: var(--i484-radius-control);
 }
 
-.swipeBackdrop {
+.swipeTrack {
   position: absolute;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding: 0 14px;
+  padding: 0 12px;
+  pointer-events: none;
+  background-color: var(--i484-well);
+  border-radius: inherit;
+}
+
+.swipeConfirmPill {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  padding: 5px 10px;
   font-family: var(--i484-font-mono);
   font-size: 11px;
   font-weight: var(--i484-weight-bold);
-  color: var(--i484-accent-ink);
-  background-color: var(--i484-accent);
-  border-radius: inherit;
-  transition: opacity var(--i484-dur-exit) ease;
+  color: var(--i484-muted);
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+  opacity: 0;
+  transform: scale(0.82);
+  transition:
+    color var(--i484-dur-fast) ease,
+    background-color var(--i484-dur-fast) ease;
 }
 
-.swipeBackdropGone {
-  opacity: 0;
+.swipeConfirmPillArmed {
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  animation: sigKyupon var(--i484-dur-kyupon) var(--i484-ease-glide) both;
 }
 
 .swipeCard {
@@ -620,25 +618,24 @@
   align-items: center;
   justify-content: space-between;
   min-height: 52px;
-  padding: 10px 14px;
+  padding: 10px 12px 10px 14px;
   touch-action: pan-y;
   cursor: grab;
   background-color: var(--i484-grain);
   border: 1px solid var(--i484-grain-outline);
   border-radius: inherit;
   box-shadow: var(--i484-control-shadow);
+  will-change: transform, opacity;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.swipeCardSettling {
-  transition:
-    transform var(--i484-dur-purun) var(--i484-ease-purun),
-    opacity var(--i484-dur-exit) ease;
+.swipeCard:active {
+  cursor: grabbing;
 }
 
-.swipeCardDismissing {
-  transition:
-    transform 160ms var(--i484-ease-glide),
-    opacity 140ms ease;
+.swipeBody {
+  flex: 1;
+  min-width: 0;
 }
 
 .swipeDismissBtn {
@@ -649,10 +646,29 @@
   width: 44px;
   height: 44px;
   color: var(--i484-muted);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   cursor: pointer;
   background-color: var(--i484-well);
   border: 0;
   border-radius: var(--i484-radius-sm);
+  transition:
+    transform var(--i484-dur-press) var(--i484-ease-muni),
+    color var(--i484-dur-fast) ease,
+    background-color var(--i484-dur-fast) ease;
+}
+
+.swipeDismissBtn:hover {
+  color: var(--i484-ink);
+}
+
+.swipeDismissBtn:active {
+  transform: scale(0.92);
+}
+
+.swipeDismissBtn:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
 }
 
 /* ============================================================================
@@ -1099,15 +1115,15 @@
   .pororonStackDropping,
   .bloomPetal,
   .confirmSwapArmed,
-  .statusPillDone {
+  .statusPillDone,
+  .swipeConfirmPillArmed {
     animation: none;
   }
 
   .holdGauge,
   .flipCardBtn,
-  .swipeCollapse,
-  .swipeCardSettling,
-  .swipeCardDismissing,
+  .swipeConfirmPill,
+  .swipeDismissBtn,
   .peelCover,
   .counterDigitTrack,
   .detentThumb,
