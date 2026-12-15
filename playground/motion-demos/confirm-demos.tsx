@@ -8,7 +8,7 @@ import {
 } from "@phosphor-icons/react";
 import { AnimatePresence, m } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { Button } from "../../src/index.ts";
+import { Button, PororonLoader } from "../../src/index.ts";
 import styles from "../motion-catalog.module.css";
 
 /* M-01: Submit Success Morph (むにっ -> すーっ -> きゅぽんっ) */
@@ -92,7 +92,7 @@ export function SubmitSuccessMorphDemo({ scale }: { scale: number }) {
               key="loading"
               transition={{ duration: 0.12 / scale, ease: [0.2, 0.9, 0.3, 1] }}
             >
-              <span className={styles.ringSpinner} />
+              <PororonLoader size="md" />
             </m.span>
           ) : null}
           {phase === "done" ? (

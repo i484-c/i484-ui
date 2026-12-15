@@ -216,24 +216,73 @@
   align-items: center;
 }
 
-.spinner {
-  display: inline-block;
-  width: 13px;
-  height: 13px;
-  border: 2px solid currentColor;
-  border-top-color: transparent;
-  border-radius: 50%;
-  animation: i484-spin 0.65s linear infinite;
+.pororonLoader {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  justify-content: center;
+  height: 14px;
 }
 
-@keyframes i484-spin {
-  to {
-    transform: rotate(360deg);
+.pororonLoaderSm {
+  gap: 2.5px;
+}
+
+.pororonLoaderLg {
+  gap: 4px;
+  height: 18px;
+}
+
+.pororonGrain {
+  display: inline-block;
+  width: 5.5px;
+  height: 5.5px;
+  background-color: currentColor;
+  border-radius: 1.5px;
+  animation: pororonGrainBounce calc(780ms * var(--i484-dur-scale))
+    var(--i484-ease-glide) infinite;
+  animation-delay: calc(var(--i484-i, 0) * 95ms * var(--i484-dur-scale));
+}
+
+.pororonLoaderSm .pororonGrain {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 1px;
+}
+
+.pororonLoaderLg .pororonGrain {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+}
+
+@keyframes pororonGrainBounce {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: translate3d(0, 0, 0) scale(0.88);
+  }
+  18% {
+    opacity: 0.72;
+    transform: translate3d(0, 1.5px, 0) scale(1.06, 0.86);
+  }
+  42% {
+    opacity: 1;
+    transform: translate3d(0, -4.5px, 0) scale(0.96, 1.08);
+  }
+  64% {
+    opacity: 0.92;
+    transform: translate3d(0, 0.5px, 0) scale(1.02, 0.98);
+  }
+  76% {
+    opacity: 0.48;
+    transform: translate3d(0, 0, 0) scale(0.9);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .spinner {
-    animation-duration: 2.4s;
+  .pororonGrain {
+    opacity: 0.75;
+    animation: none;
   }
 }

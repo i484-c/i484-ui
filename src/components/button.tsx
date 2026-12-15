@@ -78,6 +78,58 @@ export function IconButton({
   );
 }
 
+export interface PororonLoaderProps {
+  className?: string;
+  label?: string;
+  size?: "sm" | "md" | "lg";
+}
+
+/**
+ * 3 rounded-cube grains cascading in a crisp ポロロン wave (replaces generic spinners).
+ */
+export function PororonLoader({
+  size = "md",
+  label,
+  className,
+}: PororonLoaderProps) {
+  const loaderClass = cn(
+    styles.pororonLoader,
+    size === "sm" && styles.pororonLoaderSm,
+    size === "lg" && styles.pororonLoaderLg,
+    className
+  );
+  const grains = (
+    <>
+      <span
+        className={styles.pororonGrain}
+        style={{ ["--i484-i" as string]: 0 }}
+      />
+      <span
+        className={styles.pororonGrain}
+        style={{ ["--i484-i" as string]: 1 }}
+      />
+      <span
+        className={styles.pororonGrain}
+        style={{ ["--i484-i" as string]: 2 }}
+      />
+    </>
+  );
+
+  if (label) {
+    return (
+      <output aria-label={label} className={loaderClass}>
+        {grains}
+      </output>
+    );
+  }
+
+  return (
+    <span aria-hidden="true" className={loaderClass}>
+      {grains}
+    </span>
+  );
+}
+
 export type StatusButtonState = "idle" | "loading" | "done";
 
 export interface StatusButtonProps
@@ -110,7 +162,7 @@ export function StatusButton({
   if (status === "loading") {
     activeContent = (
       <span className={styles.statusInner}>
-        <span aria-hidden="true" className={styles.spinner} />
+        <PororonLoader size="sm" />
         {loadingLabel}
       </span>
     );
@@ -151,7 +203,7 @@ export function StatusButton({
         </span>
         <span aria-hidden="true" className={styles.statusSizer}>
           <span className={styles.statusInner}>
-            <span className={styles.spinner} />
+            <PororonLoader size="sm" />
             {loadingLabel}
           </span>
         </span>

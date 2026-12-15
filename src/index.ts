@@ -21,6 +21,8 @@ export {
   type ButtonVariant,
   IconButton,
   type IconButtonProps,
+  PororonLoader,
+  type PororonLoaderProps,
   StatusButton,
   type StatusButtonProps,
   type StatusButtonState,
