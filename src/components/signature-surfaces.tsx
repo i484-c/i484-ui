@@ -149,9 +149,8 @@ export function SwipeDismissCard({
 
   const completeDismiss = useCallback(() => {
     setDismissing(true);
-    setOffsetX(-280);
-    window.setTimeout(() => setCollapsing(true), 90);
-    window.setTimeout(onDismiss, 310);
+    window.setTimeout(() => setCollapsing(true), 120);
+    window.setTimeout(onDismiss, 340);
   }, [onDismiss]);
 
   function onPointerDown(e: PointerEvent<HTMLDivElement>) {
@@ -193,7 +192,13 @@ export function SwipeDismissCard({
     >
       <div className={styles.swipeCollapseInner}>
         <div className={styles.swipeShell}>
-          <div aria-hidden="true" className={styles.swipeBackdrop}>
+          <div
+            aria-hidden="true"
+            className={cn(
+              styles.swipeBackdrop,
+              dismissing && styles.swipeBackdropGone
+            )}
+          >
             {dismissLabel}
           </div>
           <div
@@ -207,7 +212,9 @@ export function SwipeDismissCard({
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
             style={{
-              transform: `translate3d(${offsetX}px, 0, 0)`,
+              transform: dismissing
+                ? `translate3d(${offsetX}px, 16px, 0) scale(0.88)`
+                : `translate3d(${offsetX}px, 0, 0)`,
               opacity: dismissing ? 0 : 1,
             }}
           >

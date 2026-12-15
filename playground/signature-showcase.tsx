@@ -394,9 +394,9 @@ function SignatureGrainsSectionImpl() {
         <SigCard
           badge="実用"
           componentName="SwipeDismissCard"
-          desc="左へスワイプ（または 44px ×）ですーっと滑って抜け、下の粒が CSS Grid 0fr ですーっと詰まります（途中離しはぷるんと復帰）。"
+          desc="左へスワイプ（または 44px ×）で粒が下へポロッとこぼれ落ち、下の粒が CSS Grid 0fr ですーっと滑らかに詰まります。"
           id="S-11"
-          recipe="すーっ / ぷるん"
+          recipe="ポロロン → すーっ"
           title="スワイプ解除＋骨格詰め"
         >
           <div className={styles.pororonColumn}>
