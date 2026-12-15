@@ -17,8 +17,8 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   I484_SPRING_GLIDE,
   I484_SPRING_KYUPON,
+  I484_SPRING_POP,
   I484_TRANSITION_EXIT,
-  I484_TRANSITION_FAST,
 } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
 import type { ButtonSize } from "./button.tsx";
@@ -139,13 +139,18 @@ export function CopyButton({
   size = "sm",
   onCopied,
 }: CopyButtonProps) {
-  const [copied, setCopied] = useState(false);
+  const [phase, setPhase] = useState<"idle" | "copied" | "returning">("idle");
   const timerRef = useRef<number | null>(null);
+  const returnTimerRef = useRef<number | null>(null);
+  const copied = phase === "copied";
 
   useEffect(
     () => () => {
       if (timerRef.current !== null) {
         window.clearTimeout(timerRef.current);
+      }
+      if (returnTimerRef.current !== null) {
+        window.clearTimeout(returnTimerRef.current);
       }
     },
     []
@@ -160,11 +165,18 @@ export function CopyButton({
     if (timerRef.current !== null) {
       window.clearTimeout(timerRef.current);
     }
-    setCopied(true);
+    if (returnTimerRef.current !== null) {
+      window.clearTimeout(returnTimerRef.current);
+    }
+    setPhase("copied");
     onCopied?.(value);
     timerRef.current = window.setTimeout(() => {
       timerRef.current = null;
-      setCopied(false);
+      setPhase("returning");
+      returnTimerRef.current = window.setTimeout(() => {
+        returnTimerRef.current = null;
+        setPhase("idle");
+      }, 260);
     }, 1500);
   }
 
@@ -172,7 +184,11 @@ export function CopyButton({
 
   return (
     <Button
-      className={cn(styles.copyBtn, copied && styles.copyBtnDone)}
+      className={cn(
+        styles.copyBtn,
+        copied && styles.copyBtnDone,
+        phase === "returning" && styles.copyBtnReturn
+      )}
       onClick={() => void handleCopy()}
       size={size}
       variant="secondary"
@@ -190,10 +206,10 @@ export function CopyButton({
           <m.span
             animate={{ opacity: 1, scale: 1 }}
             className={styles.copyActive}
-            exit={{ opacity: 0, scale: 0.92, transition: I484_TRANSITION_EXIT }}
-            initial={{ opacity: 0, scale: copied ? 0.86 : 0.94 }}
+            exit={{ opacity: 0, scale: 0.9, transition: I484_TRANSITION_EXIT }}
+            initial={{ opacity: 0, scale: copied ? 0.84 : 0.88 }}
             key={copied ? "copied" : "idle"}
-            transition={copied ? I484_SPRING_KYUPON : I484_TRANSITION_FAST}
+            transition={copied ? I484_SPRING_KYUPON : I484_SPRING_POP}
           >
             {copied ? (
               <svg

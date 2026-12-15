@@ -1,8 +1,10 @@
 import { Check } from "@phosphor-icons/react";
+import type { Transition } from "motion/react";
 import { AnimatePresence, m } from "motion/react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import {
   I484_SPRING_KYUPON,
+  I484_SPRING_POP,
   I484_TRANSITION_EXIT,
   I484_TRANSITION_FAST,
 } from "../tokens/motion.ts";
@@ -183,6 +185,13 @@ export function StatusButton({
     );
   }
 
+  let statusTransition: Transition = I484_TRANSITION_FAST;
+  if (status === "done") {
+    statusTransition = I484_SPRING_KYUPON;
+  } else if (status === "idle") {
+    statusTransition = I484_SPRING_POP;
+  }
+
   return (
     <button
       className={cn(
@@ -217,12 +226,10 @@ export function StatusButton({
           <m.span
             animate={{ opacity: 1, scale: 1 }}
             className={styles.statusLabel}
-            exit={{ opacity: 0, scale: 0.92, transition: I484_TRANSITION_EXIT }}
-            initial={{ opacity: 0, scale: status === "done" ? 0.86 : 0.94 }}
+            exit={{ opacity: 0, scale: 0.9, transition: I484_TRANSITION_EXIT }}
+            initial={{ opacity: 0, scale: status === "loading" ? 0.94 : 0.86 }}
             key={status}
-            transition={
-              status === "done" ? I484_SPRING_KYUPON : I484_TRANSITION_FAST
-            }
+            transition={statusTransition}
           >
             {activeContent}
           </m.span>
