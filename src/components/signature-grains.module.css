@@ -556,7 +556,7 @@
 }
 
 /* ============================================================================
- * 8. SwipeDismissCard (すーっ -> シャッ + 0fr collapse)
+ * 8. SwipeDismissCard (すーっ / ぷるん + 0fr collapse)
  * ============================================================================ */
 .swipeCollapse {
   display: grid;
@@ -619,6 +619,12 @@
   transition:
     transform var(--i484-dur-purun) var(--i484-ease-purun),
     opacity var(--i484-dur-exit) ease;
+}
+
+.swipeCardDismissing {
+  transition:
+    transform var(--i484-dur-fast) var(--i484-ease-glide),
+    opacity var(--i484-dur-fast) ease;
 }
 
 .swipeDismissBtn {
@@ -1087,6 +1093,7 @@
   .flipCardBtn,
   .swipeCollapse,
   .swipeCardSettling,
+  .swipeCardDismissing,
   .peelCover,
   .counterDigitTrack,
   .detentThumb,

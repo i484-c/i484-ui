@@ -143,17 +143,19 @@ export function SwipeDismissCard({
 }: SwipeDismissCardProps) {
   const [offsetX, setOffsetX] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const [dismissed, setDismissed] = useState(false);
+  const [dismissing, setDismissing] = useState(false);
+  const [collapsing, setCollapsing] = useState(false);
   const startX = useRef(0);
 
   const completeDismiss = useCallback(() => {
-    setDismissed(true);
-    setOffsetX(-260);
-    window.setTimeout(onDismiss, 230);
+    setDismissing(true);
+    setOffsetX(-280);
+    window.setTimeout(() => setCollapsing(true), 90);
+    window.setTimeout(onDismiss, 310);
   }, [onDismiss]);
 
   function onPointerDown(e: PointerEvent<HTMLDivElement>) {
-    if (dismissed) {
+    if (dismissing) {
       return;
     }
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -185,7 +187,7 @@ export function SwipeDismissCard({
     <div
       className={cn(
         styles.swipeCollapse,
-        dismissed && styles.swipeCollapseGone,
+        collapsing && styles.swipeCollapseGone,
         className
       )}
     >
@@ -197,7 +199,8 @@ export function SwipeDismissCard({
           <div
             className={cn(
               styles.swipeCard,
-              !dragging && styles.swipeCardSettling
+              !(dragging || dismissing) && styles.swipeCardSettling,
+              dismissing && styles.swipeCardDismissing
             )}
             onPointerCancel={onPointerUp}
             onPointerDown={onPointerDown}
@@ -205,7 +208,7 @@ export function SwipeDismissCard({
             onPointerUp={onPointerUp}
             style={{
               transform: `translate3d(${offsetX}px, 0, 0)`,
-              opacity: dismissed ? 0 : 1,
+              opacity: dismissing ? 0 : 1,
             }}
           >
             <div>{children}</div>

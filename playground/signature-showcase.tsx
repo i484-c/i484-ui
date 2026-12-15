@@ -202,7 +202,7 @@ function SignatureGrainsSectionImpl() {
           componentName="HoldConfirmButton"
           desc="長押しで和顔料ゲージが溜まり、満タンで栓が抜けるように確定。途中離しはすーっと戻ります。"
           id="S-03"
-          recipe="ぐーっ → きゅぽんっ"
+          recipe="むにっ → すーっ → きゅぽんっ"
           title="長押しゲージ確定ボタン"
         >
           <div className={styles.pororonColumn}>
@@ -347,9 +347,9 @@ function SignatureGrainsSectionImpl() {
         <SigCard
           badge="実用"
           componentName="DetentSlider"
-          desc="目盛りごとにカチッと吸い付き、タッチ中は指で隠れない位置に現在地ポップが浮き上がります。"
+          desc="目盛りごとにぷるんと吸い付き、タッチ中は指で隠れない位置に現在地ポップが浮き上がります。"
           id="S-09"
-          recipe="カチッ → ぷるん"
+          recipe="すーっ → ぷるん"
           title="目盛り吸着スライダー"
         >
           <DetentSlider
@@ -369,7 +369,7 @@ function SignatureGrainsSectionImpl() {
           componentName="FlipGrainCard"
           desc="1px 黒線の角丸キューブのまま、タップで表面（要約）と裏面（詳細・仕様）を歯切れよく反転。"
           id="S-10"
-          recipe="むにっ → くるん → ぷるん"
+          recipe="むにっ → すーっ → ぷるん"
           title="表裏反転キューブカード"
         >
           <FlipGrainCard
@@ -394,9 +394,9 @@ function SignatureGrainsSectionImpl() {
         <SigCard
           badge="実用"
           componentName="SwipeDismissCard"
-          desc="左へスワイプ（または 44px ×）でシャッと抜け、下の粒が CSS Grid 0fr ですーっと滑らかに詰まります。"
+          desc="左へスワイプ（または 44px ×）ですーっと滑って抜け、下の粒が CSS Grid 0fr ですーっと詰まります（途中離しはぷるんと復帰）。"
           id="S-11"
-          recipe="すーっ → シャッ"
+          recipe="すーっ / ぷるん"
           title="スワイプ解除＋骨格詰め"
         >
           <div className={styles.pororonColumn}>
@@ -504,7 +504,7 @@ function SignatureGrainsSectionImpl() {
           componentName="PeelRevealCard"
           desc="タップまたは左スワイプで和紙ラベルのようにすーっとめくれ、裏側の秘密メモが覗きます。"
           id="S-14"
-          recipe="めくっ → すーっ"
+          recipe="むにっ → すーっ"
           title="和紙めくりリビール粒"
         >
           <PeelRevealCard
