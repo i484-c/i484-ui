@@ -356,27 +356,86 @@ function moveItem<T>(list: readonly T[], from: number, to: number): T[] {
   return next;
 }
 
+interface DndDragState {
+  fromIdx: number;
+  id: string;
+  toIdx: number;
+}
+
+function computeDndSlotVisual(
+  idx: number,
+  isDragging: boolean,
+  dragState: DndDragState | null
+): { displayNum: number; shiftPx: number } {
+  if (!dragState) {
+    return { shiftPx: 0, displayNum: idx + 1 };
+  }
+  if (isDragging) {
+    return { shiftPx: 0, displayNum: dragState.toIdx + 1 };
+  }
+  const movingDown =
+    dragState.fromIdx < dragState.toIdx &&
+    idx > dragState.fromIdx &&
+    idx <= dragState.toIdx;
+  if (movingDown) {
+    return { shiftPx: -DND_SLOT, displayNum: idx };
+  }
+  const movingUp =
+    dragState.fromIdx > dragState.toIdx &&
+    idx >= dragState.toIdx &&
+    idx < dragState.fromIdx;
+  if (movingUp) {
+    return { shiftPx: DND_SLOT, displayNum: idx + 2 };
+  }
+  return { shiftPx: 0, displayNum: idx + 1 };
+}
+
 export function DragReorderGrainDemo({ scale }: { scale: number }) {
   const [items, setItems] =
     useState<readonly DndGrainItem[]>(INITIAL_DND_ITEMS);
-  const [draggingId, setDraggingId] = useState<string | null>(null);
-  const [settledId, setSettledId] = useState<string | null>(null);
+  const [dragState, setDragState] = useState<DndDragState | null>(null);
   const dragRef = useRef<{
+    dy: number;
     el: HTMLButtonElement | null;
+    fromIdx: number;
     id: string;
-    idx: number;
     startY: number;
+    toIdx: number;
   } | null>(null);
-  const settleTimerRef = useRef<number | null>(null);
+  const rowRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
 
-  function triggerSettle(id: string) {
-    setSettledId(id);
-    if (settleTimerRef.current !== null) {
-      window.clearTimeout(settleTimerRef.current);
+  function animateSettle(
+    el: HTMLButtonElement | undefined,
+    fromY: number,
+    fromScale: number
+  ) {
+    if (!el || typeof el.animate !== "function") {
+      return;
     }
-    settleTimerRef.current = window.setTimeout(() => {
-      setSettledId((curr) => (curr === id ? null : curr));
-    }, 260);
+    const reduced =
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ||
+      document.documentElement.dataset.i484ReducedMotion === "true";
+    if (reduced) {
+      return;
+    }
+    el.animate(
+      [
+        {
+          transform: `translate3d(0, ${fromY}px, 0) scale(${fromScale})`,
+        },
+        {
+          transform: "translate3d(0, 1.5px, 0) scale(0.99)",
+          offset: 0.66,
+        },
+        {
+          transform: "translate3d(0, 0, 0) scale(1)",
+        },
+      ],
+      {
+        duration: Math.round(220 / scale),
+        easing: "cubic-bezier(0.2, 0.9, 0.3, 1)",
+      }
+    );
   }
 
   function handlePointerDown(
@@ -396,8 +455,15 @@ export function DragReorderGrainDemo({ scale }: { scale: number }) {
     } catch {
       // Ignore synthetic events
     }
-    dragRef.current = { id, idx, startY: e.clientY, el };
-    setDraggingId(id);
+    dragRef.current = {
+      id,
+      fromIdx: idx,
+      toIdx: idx,
+      startY: e.clientY,
+      dy: 0,
+      el,
+    };
+    setDragState({ id, fromIdx: idx, toIdx: idx });
     el.style.transform = "translate3d(0, 0, 0) scale(1.03)";
   }
 
@@ -407,33 +473,27 @@ export function DragReorderGrainDemo({ scale }: { scale: number }) {
       return;
     }
     let dy = e.clientY - d.startY;
-    const maxUp = -d.idx * DND_SLOT;
-    const maxDown = (items.length - 1 - d.idx) * DND_SLOT;
+    const maxUp = -d.fromIdx * DND_SLOT;
+    const maxDown = (items.length - 1 - d.fromIdx) * DND_SLOT;
 
-    // Swap when crossing half a slot
-    if (dy > DND_SLOT * 0.5 && d.idx < items.length - 1) {
-      const fromIdx = d.idx;
-      const nextIdx = fromIdx + 1;
-      setItems((prev) => moveItem(prev, fromIdx, nextIdx));
-      d.idx = nextIdx;
-      d.startY += DND_SLOT;
-      dy = e.clientY - d.startY;
-    } else if (dy < -DND_SLOT * 0.5 && d.idx > 0) {
-      const fromIdx = d.idx;
-      const nextIdx = fromIdx - 1;
-      setItems((prev) => moveItem(prev, fromIdx, nextIdx));
-      d.idx = nextIdx;
-      d.startY -= DND_SLOT;
-      dy = e.clientY - d.startY;
-    }
-
-    // Rubber-band past edges
+    // Rubber-band past top/bottom edges
     if (dy < maxUp) {
       dy = maxUp + (dy - maxUp) * 0.22;
     } else if (dy > maxDown) {
       dy = maxDown + (dy - maxDown) * 0.22;
     }
+
+    d.dy = dy;
     d.el.style.transform = `translate3d(0, ${dy}px, 0) scale(1.03)`;
+
+    const nextToIdx = Math.max(
+      0,
+      Math.min(items.length - 1, Math.round(d.fromIdx + dy / DND_SLOT))
+    );
+    if (nextToIdx !== d.toIdx) {
+      d.toIdx = nextToIdx;
+      setDragState({ id: d.id, fromIdx: d.fromIdx, toIdx: nextToIdx });
+    }
   }
 
   function handlePointerUp() {
@@ -441,47 +501,64 @@ export function DragReorderGrainDemo({ scale }: { scale: number }) {
     if (!d) {
       return;
     }
-    if (d.el) {
-      d.el.style.transform = "";
-    }
-    const finishedId = d.id;
+    const { id, fromIdx, toIdx, dy, el } = d;
     dragRef.current = null;
-    setDraggingId(null);
-    triggerSettle(finishedId);
+    if (el) {
+      el.style.transform = "";
+    }
+    setDragState(null);
+
+    const residualY = dy - (toIdx - fromIdx) * DND_SLOT;
+    if (fromIdx !== toIdx) {
+      setItems((prev) => moveItem(prev, fromIdx, toIdx));
+    }
+    window.requestAnimationFrame(() => {
+      animateSettle(rowRefs.current.get(id), residualY, 1.03);
+    });
   }
 
   function handleKeyDown(e: React.KeyboardEvent, idx: number, id: string) {
     if (e.key === "ArrowUp" && idx > 0) {
       e.preventDefault();
       setItems((prev) => moveItem(prev, idx, idx - 1));
-      triggerSettle(id);
+      window.requestAnimationFrame(() => {
+        animateSettle(rowRefs.current.get(id), DND_SLOT, 1);
+      });
     } else if (e.key === "ArrowDown" && idx < items.length - 1) {
       e.preventDefault();
       setItems((prev) => moveItem(prev, idx, idx + 1));
-      triggerSettle(id);
+      window.requestAnimationFrame(() => {
+        animateSettle(rowRefs.current.get(id), -DND_SLOT, 1);
+      });
     }
   }
 
   return (
     <ul aria-label="ドラッグ並び替えデモ" className={styles.dndList}>
       {items.map((item, idx) => {
-        const isDragging = draggingId === item.id;
-        const isSettled = settledId === item.id;
+        const isDragging = dragState?.id === item.id;
+        const { shiftPx, displayNum } = computeDndSlotVisual(
+          idx,
+          isDragging,
+          dragState
+        );
+
         return (
-          <m.li
+          <li
+            className={styles.dndSlot}
             key={item.id}
-            layout={isDragging ? false : "position"}
-            style={{ position: "relative", zIndex: isDragging ? 10 : 1 }}
-            transition={{
-              layout: {
-                type: "spring",
-                visualDuration: 0.22 / scale,
-                bounce: 0,
-              },
+            style={{
+              zIndex: isDragging ? 10 : 1,
+              transform:
+                shiftPx === 0 ? undefined : `translate3d(0, ${shiftPx}px, 0)`,
+              transition:
+                dragState && !isDragging
+                  ? `transform ${Math.round(220 / scale)}ms cubic-bezier(0.2, 0.9, 0.3, 1)`
+                  : "none",
             }}
           >
             <button
-              className={`${styles.dndRow} ${isDragging ? styles.dndRowDragging : ""} ${isSettled ? styles.dndRowSettled : ""}`}
+              className={`${styles.dndRow} ${isDragging ? styles.dndRowDragging : ""}`}
               data-i484-accent={item.accent}
               onContextMenu={(e) => e.preventDefault()}
               onKeyDown={(e) => handleKeyDown(e, idx, item.id)}
@@ -489,6 +566,13 @@ export function DragReorderGrainDemo({ scale }: { scale: number }) {
               onPointerDown={(e) => handlePointerDown(e, item.id, idx)}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
+              ref={(node) => {
+                if (node) {
+                  rowRefs.current.set(item.id, node);
+                } else {
+                  rowRefs.current.delete(item.id);
+                }
+              }}
               type="button"
             >
               <DotsSixVertical
@@ -499,9 +583,9 @@ export function DragReorderGrainDemo({ scale }: { scale: number }) {
               />
               <span aria-hidden="true" className={styles.dndDot} />
               <span className={styles.dndLabel}>{item.label}</span>
-              <span className={styles.dndIndex}>0{idx + 1}</span>
+              <span className={styles.dndIndex}>0{displayNum}</span>
             </button>
-          </m.li>
+          </li>
         );
       })}
     </ul>

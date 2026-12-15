@@ -2341,6 +2341,10 @@
   list-style: none;
 }
 
+.dndSlot {
+  position: relative;
+}
+
 .dndRow {
   position: relative;
   display: flex;
