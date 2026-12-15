@@ -138,6 +138,7 @@ export function HoldConfirmButton({
         className
       )}
       disabled={disabled}
+      onContextMenu={(e) => e.preventDefault()}
       onKeyDown={(e) => {
         if ((e.key === " " || e.key === "Enter") && !e.repeat) {
           e.preventDefault();
@@ -151,6 +152,9 @@ export function HoldConfirmButton({
       }}
       onPointerCancel={cancelHold}
       onPointerDown={(e) => {
+        if (e.pointerType === "touch") {
+          e.preventDefault();
+        }
         try {
           e.currentTarget.setPointerCapture(e.pointerId);
         } catch {

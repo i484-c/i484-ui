@@ -111,8 +111,9 @@
   font-weight: var(--i484-weight-bold);
   color: var(--i484-ink);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
-  touch-action: manipulation;
+  touch-action: none;
   background-color: var(--i484-grain);
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-control);
@@ -187,6 +188,7 @@
   display: inline-flex;
   gap: 8px;
   align-items: center;
+  pointer-events: none;
 }
 
 .holdConfirmedRow {
@@ -1057,10 +1059,12 @@
 
 @supports (user-select: none) {
   .holdBtn,
+  .holdBtn *,
   .reactionBtn,
   .detentTrack,
   .swipeCard,
   .peelCover {
+    -webkit-user-select: none;
     user-select: none;
   }
 }
