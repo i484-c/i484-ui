@@ -524,11 +524,15 @@
 @keyframes selectPororonIn {
   0% {
     opacity: 0;
-    transform: translate3d(0, -14px, 0) scale(0.88);
+    transform: translate3d(0, -22px, 0) scale(0.86);
   }
-  64% {
+  55% {
     opacity: 1;
-    transform: translate3d(0, 2px, 0) scale(1.025);
+    transform: translate3d(0, 4px, 0) scale(1.03);
+  }
+  78% {
+    opacity: 1;
+    transform: translate3d(0, -1.5px, 0) scale(0.995);
   }
   100% {
     opacity: 1;
@@ -551,10 +555,10 @@
   outline: none;
   border-radius: var(--i484-radius-inner);
   transition: background-color var(--i484-dur-fast) ease;
-  animation: selectPororonIn calc(var(--i484-dur-purun) * var(--i484-dur-scale))
+  animation: selectPororonIn calc(300ms * var(--i484-dur-scale))
     var(--i484-ease-glide) both;
   animation-delay: calc(
-    (35ms + min(var(--i484-i, 0), var(--i484-pororon-max)) * 42ms) *
+    (20ms + min(var(--i484-i, 0), var(--i484-pororon-max)) * 55ms) *
     var(--i484-dur-scale)
   );
 }

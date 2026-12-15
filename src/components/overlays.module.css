@@ -394,11 +394,15 @@
 @keyframes menuPororonIn {
   0% {
     opacity: 0;
-    transform: translate3d(0, -14px, 0) scale(0.88);
+    transform: translate3d(0, -22px, 0) scale(0.86);
   }
-  64% {
+  55% {
     opacity: 1;
-    transform: translate3d(0, 2px, 0) scale(1.025);
+    transform: translate3d(0, 4px, 0) scale(1.03);
+  }
+  78% {
+    opacity: 1;
+    transform: translate3d(0, -1.5px, 0) scale(0.995);
   }
   100% {
     opacity: 1;
@@ -419,10 +423,10 @@
   cursor: pointer;
   outline: none;
   border-radius: var(--i484-radius-inner);
-  animation: menuPororonIn calc(var(--i484-dur-purun) * var(--i484-dur-scale))
+  animation: menuPororonIn calc(300ms * var(--i484-dur-scale))
     var(--i484-ease-glide) both;
   animation-delay: calc(
-    (35ms + min(var(--i484-i, 0), var(--i484-pororon-max)) * 42ms) *
+    (20ms + min(var(--i484-i, 0), var(--i484-pororon-max)) * 55ms) *
     var(--i484-dur-scale)
   );
 }
@@ -434,7 +438,7 @@
 }
 
 .menuDanger {
-  color: var(--i484-danger);
+  color: var(--i484-danger-ui);
 }
 
 .menuFloatBg {
@@ -506,13 +510,14 @@
   bottom: max(24px, calc(16px + env(safe-area-inset-bottom, 0px)));
   left: 16px;
   z-index: 80;
-  display: flex;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   pointer-events: none;
 }
 
 .toast {
   display: inline-flex;
+  grid-area: 1 / 1;
   gap: 10px;
   align-items: center;
   max-width: min(400px, 100%);
