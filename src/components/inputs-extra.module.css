@@ -1,6 +1,6 @@
-/* --- FilterChip / Tag (Selectable & removable P3 chip) --- */
+/* --- FilterChip / Tag (凹: 未選択は枠なし well / 凸: 選択時は 1px 外枠＋接地影で立ち上がる) --- */
 .chip {
-  --_chip-border: var(--i484-stock-line);
+  --_chip-border: transparent;
   position: relative;
   display: inline-flex;
   align-items: stretch;
@@ -9,14 +9,15 @@
   font-size: var(--i484-text-xs);
   font-weight: var(--i484-weight-medium);
   color: var(--i484-stock-ink);
-  background-color: var(--i484-foot-bg);
+  background-color: var(--i484-well);
   background-clip: padding-box;
   border: 0;
   border-radius: var(--i484-radius-outer);
   transition:
     transform var(--i484-dur-kyupon) var(--i484-ease-kyupon),
     background-color var(--i484-dur-fast) ease,
-    color var(--i484-dur-fast) ease;
+    color var(--i484-dur-fast) ease,
+    box-shadow var(--i484-dur-fast) ease;
 }
 
 .chip:active:not(.chipDisabled) {
@@ -36,9 +37,10 @@
 }
 
 .chipSelected {
-  --_chip-border: var(--i484-accent);
+  --_chip-border: var(--i484-grain-outline);
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
+  box-shadow: var(--i484-control-shadow);
 }
 
 .chipDisabled {

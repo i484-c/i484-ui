@@ -30,12 +30,18 @@ import {
   useToast,
 } from "../src/index.ts";
 import styles from "./app.module.css";
+import { AppDemoSection } from "./app-demo.tsx";
 import { ComponentsStudioSection } from "./components-studio.tsx";
 import { TrilogyShowcaseSection } from "./expansion-sections.tsx";
 import { MotionCatalogSection } from "./motion-catalog.tsx";
 import { TokensStudioSection } from "./tokens-studio.tsx";
 
-type PlaygroundTab = "components" | "motion-catalog" | "showcase" | "tokens";
+type PlaygroundTab =
+  | "components"
+  | "motion-catalog"
+  | "showcase"
+  | "tokens"
+  | "app-demo";
 
 const PLAYGROUND_TABS = [
   {
@@ -62,6 +68,12 @@ const PLAYGROUND_TABS = [
     label: "色・書体・トークン",
     accent: "kaki" as const,
   },
+  {
+    id: "app-demo",
+    code: "05",
+    label: "アプリデモ",
+    accent: "seiji" as const,
+  },
 ] as const;
 
 const HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/u;
@@ -83,7 +95,8 @@ function readInitialTab(): PlaygroundTab {
     param === "components" ||
     param === "motion-catalog" ||
     param === "showcase" ||
-    param === "tokens"
+    param === "tokens" ||
+    param === "app-demo"
   ) {
     return param;
   }
@@ -530,6 +543,8 @@ function PlaygroundContent() {
         ) : null}
 
         {activeTab === "tokens" ? <TokensStudioSection /> : null}
+
+        {activeTab === "app-demo" ? <AppDemoSection onNotify={notify} /> : null}
       </main>
 
       <CommandPalette
