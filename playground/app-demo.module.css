@@ -46,14 +46,14 @@
   font-size: var(--i484-text-xl);
   font-weight: var(--i484-weight-bold);
   line-height: 1.2;
-  color: var(--i484-ink);
+  color: var(--i484-syrup-ink);
   letter-spacing: -0.02em;
 }
 
 .appSubtitle {
   margin: 0;
   font-size: var(--i484-text-xs);
-  color: var(--i484-muted);
+  color: var(--i484-syrup-muted);
 }
 
 .appBarActions {

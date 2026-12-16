@@ -84,6 +84,8 @@ const TINT_CHOICES: readonly I484TintStrength[] = [
   "minimal",
   "standard",
   "deep",
+  "rich",
+  "full",
 ];
 
 function readInitialTab(): PlaygroundTab {
@@ -153,7 +155,11 @@ function readInitialQueryParams(): {
 
   const rawTint = params.get("tint");
   const tint: I484TintStrength =
-    rawTint === "minimal" || rawTint === "standard" || rawTint === "deep"
+    rawTint === "minimal" ||
+    rawTint === "standard" ||
+    rawTint === "deep" ||
+    rawTint === "rich" ||
+    rawTint === "full"
       ? rawTint
       : "standard";
   return { theme, accent, ground, spark, tint };

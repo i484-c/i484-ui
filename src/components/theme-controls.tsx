@@ -28,8 +28,10 @@ import styles from "./theme-controls.module.css";
 
 const TINT_PRESETS: Array<{ id: I484TintStrength; label: string }> = [
   { id: "minimal", label: "ミニマル" },
-  { id: "standard", label: "スタンダード" },
+  { id: "standard", label: "標準" },
   { id: "deep", label: "ディープ" },
+  { id: "rich", label: "色画用紙" },
+  { id: "full", label: "フル" },
 ];
 
 function runWithViewTransition(enabled: boolean, update: () => void) {

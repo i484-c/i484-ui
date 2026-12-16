@@ -134,7 +134,7 @@
   margin: 0;
   font-size: var(--i484-text-lg);
   font-weight: var(--i484-weight-bold);
-  color: var(--i484-ink);
+  color: var(--i484-syrup-ink);
 }
 
 .titleDot {
@@ -149,7 +149,7 @@
 
 .sectionNote {
   font-size: var(--i484-text-xs);
-  color: var(--i484-muted);
+  color: var(--i484-syrup-muted);
 }
 
 .twoCol {
@@ -258,6 +258,7 @@
   flex-direction: column;
   gap: 10px;
   padding: 16px;
+  color: var(--i484-ink);
   background-color: var(--i484-grain);
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-card);
@@ -322,6 +323,10 @@
   font-size: 11px;
   font-weight: var(--i484-weight-bold);
   color: var(--i484-ink);
+}
+
+.tierSyrup .tierCode {
+  color: var(--i484-syrup-ink);
 }
 
 .tierDesc {
@@ -587,6 +592,14 @@
   gap: 12px;
   align-items: center;
   justify-content: space-between;
+}
+
+.recipeHeaderRow .cardTitle {
+  color: var(--i484-syrup-ink);
+}
+
+.recipeHeaderRow .tierDesc {
+  color: var(--i484-syrup-muted);
 }
 
 .recipePreviewGrid {

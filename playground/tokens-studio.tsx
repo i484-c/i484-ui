@@ -218,12 +218,14 @@ export function App() {
             <SegmentedControl
               ariaLabel="色寄せ"
               onValueChange={(v) =>
-                setTint(v as "minimal" | "standard" | "deep")
+                setTint(v as "minimal" | "standard" | "deep" | "rich" | "full")
               }
               options={[
                 { value: "minimal", label: "ミニマル" },
                 { value: "standard", label: "標準" },
                 { value: "deep", label: "ディープ" },
+                { value: "rich", label: "色画用紙" },
+                { value: "full", label: "フル" },
               ]}
               size="sm"
               value={tint}

@@ -1,5 +1,10 @@
 export type I484ThemeId = "light" | "dark";
-export type I484TintStrength = "minimal" | "standard" | "deep";
+export type I484TintStrength =
+  | "minimal"
+  | "standard"
+  | "deep"
+  | "rich"
+  | "full";
 export type I484PigmentGroup =
   | "warm"
   | "earth"

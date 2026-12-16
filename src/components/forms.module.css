@@ -165,7 +165,7 @@
   font-family: var(--i484-font-sans);
   font-size: var(--i484-text-sm);
   font-weight: var(--i484-weight-body);
-  color: var(--i484-ink);
+  color: inherit;
 }
 
 .checkboxRoot {

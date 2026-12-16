@@ -78,10 +78,12 @@
 - **非色覚構造区別**: `Button variant="danger"` は既定を **白粒＋赤枠＋赤文字** とし、`AlertDialog` の最終確定ボタンのみ赤ベタ面（`data-i484-danger-solid="true"`）。状態 `Badge`（`success / warning / danger`）は先頭 6px ドットを既定表示。
 - **検証スクリプト**: `pnpm run check:contrast`（`scripts/check-contrast.mjs`）で全 24 色・8 Trio・信号色の WCAG AA を自動検査。
 
-### 3 段階の OKLCH 色寄せ濃度（`data-i484-tint`）
+### 5 段階の OKLCH 色寄せ濃度（`data-i484-tint`）
 - `minimal`: シロップ 4%、ウェル 7% の極淡ニュートラル。
 - `standard`（既定）: シロップ 10%、ウェル 13% の澄んだパステル。
-- `deep`: シロップ 16%、ウェル 19% の豊かな和顔料。
+- `deep`: シロップ 18%、ウェル 19% の豊かなパステル。
+- `rich`（色画用紙）: シロップ 46%（ダーク 22%）。しっかり色付いた画用紙キャンバス上に真っ白な粒が浮かぶ。
+- `full`（フル顔料）: シロップ 100%（ダーク 48%）。器のマット顔料そのものを背景に敷き、シロップ直置き文字は `--i484-syrup-ink` / `--i484-syrup-muted` へ自動反転しつつ、粒（カード）内は白地＋墨文字＋`1px` 外枠で独立させる。
 
 ### 視認保証色 `--i484-accent-ui` と高明度保護
 - フォーカスリングや文字強調・アイコンには `--i484-accent` ではなく必ず **`--i484-accent-ui`**（器は `--i484-ground-ui`、差は `--i484-spark-ui`）を使う。
