@@ -120,7 +120,7 @@ export function App() {
               >
                 <span className={styles.tierCode}>{tier.token}</span>
               </div>
-              <div className={styles.liveMiniRow}>
+              <div className={styles.tierHeadRow}>
                 <strong className={styles.pigmentName}>{tier.name}</strong>
                 <CopyButton label="コピー" value={`var(${tier.token})`} />
               </div>
@@ -236,7 +236,7 @@ export function App() {
                   <span>{pigment.id}</span>
                   <span>{pigment.hex}</span>
                 </span>
-                <div className={styles.liveMiniRow}>
+                <div className={styles.pigmentHeadRow}>
                   <span className={styles.pigmentName}>{pigment.name}</span>
                   {isActive ? <Badge tone="accent">選択中</Badge> : null}
                 </div>

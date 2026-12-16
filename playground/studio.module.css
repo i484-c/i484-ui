@@ -264,6 +264,28 @@
   box-shadow: var(--i484-grain-shadow);
 }
 
+@supports (grid-template-rows: subgrid) {
+  .tierCard {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    row-gap: 10px;
+  }
+}
+
+.tierHeadRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.tierHeadRow > button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .tierSwatch {
   display: flex;
   align-items: flex-end;
@@ -286,6 +308,7 @@
 
 .tierWell {
   background-color: var(--i484-well);
+  box-shadow: var(--i484-track-shadow);
 }
 
 .tierFloat {
@@ -355,9 +378,19 @@
   border-radius: var(--i484-radius-sm);
 }
 
+.pigmentHeadRow {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 24px;
+}
+
 .pigmentName {
   font-size: var(--i484-text-sm);
   font-weight: var(--i484-weight-bold);
+  line-height: 1.25;
 }
 
 .pigmentSub {
