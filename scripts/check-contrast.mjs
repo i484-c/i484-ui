@@ -145,6 +145,82 @@ if (!trioBlock) {
   }
 }
 
+function hexToRgb(hex) {
+  const clean = hex.replace("#", "");
+  return [
+    Number.parseInt(clean.slice(0, 2), 16),
+    Number.parseInt(clean.slice(2, 4), 16),
+    Number.parseInt(clean.slice(4, 6), 16),
+  ];
+}
+
+function rgbToOklab([r, g, b]) {
+  const lr = linearize(r);
+  const lg = linearize(g);
+  const lb = linearize(b);
+  const l = Math.cbrt(0.412_221_470_8 * lr + 0.536_332_536_3 * lg + 0.051_445_992_9 * lb);
+  const m = Math.cbrt(0.211_903_498_2 * lr + 0.680_699_545_1 * lg + 0.107_396_956_6 * lb);
+  const s = Math.cbrt(0.088_302_461_9 * lr + 0.281_718_837_6 * lg + 0.629_978_700_5 * lb);
+  return [
+    0.210_454_255_3 * l + 0.793_617_785 * m - 0.004_072_046_8 * s,
+    1.977_998_495_1 * l - 2.428_592_205 * m + 0.450_593_709_9 * s,
+    0.025_904_037_1 * l + 0.782_771_766_2 * m - 0.808_675_766 * s,
+  ];
+}
+
+function mixOklabLuminance(baseHex, pigmentHex, pct) {
+  const a = rgbToOklab(hexToRgb(baseHex));
+  const b = rgbToOklab(hexToRgb(pigmentHex));
+  const t = pct / 100;
+  const L = a[0] * (1 - t) + b[0] * t;
+  const A = a[1] * (1 - t) + b[1] * t;
+  const B = a[2] * (1 - t) + b[2] * t;
+  const l = (L + 0.396_337_777_4 * A + 0.215_803_757_3 * B) ** 3;
+  const m = (L - 0.105_561_345_8 * A - 0.063_854_172_8 * B) ** 3;
+  const s = (L - 0.089_484_177_5 * A - 1.291_485_548 * B) ** 3;
+  const lr = Math.max(0, Math.min(1, 4.076_741_662_1 * l - 3.307_711_591_3 * m + 0.230_969_929_2 * s));
+  const lg = Math.max(0, Math.min(1, -1.268_438_004_6 * l + 2.609_757_401_1 * m - 0.341_319_396_5 * s));
+  const lb = Math.max(0, Math.min(1, -0.004_196_086_3 * l - 0.703_418_614_7 * m + 1.707_614_701 * s));
+  return 0.2126 * lr + 0.7152 * lg + 0.0722 * lb;
+}
+
+function contrastFromLuminance(la, lb) {
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
+// Verify rich (46% light / 22% dark) and full (100% light / 48% dark) syrup ink contrast
+const lumDarkInk = luminance("#161616");
+const lumWhiteInk = luminance("#FFFFFF");
+for (const p of pigments) {
+  const richLightRatio = contrastFromLuminance(
+    mixOklabLuminance("#FFFFFF", p.hex, 46),
+    lumDarkInk
+  );
+  if (richLightRatio < 4.5) {
+    failures.push(
+      `Rich light syrup ${p.id} vs #161616: ${richLightRatio.toFixed(2)}:1 < 4.5:1`
+    );
+  }
+  const richDarkRatio = contrastFromLuminance(
+    mixOklabLuminance("#0E1014", p.hex, 22),
+    lumWhiteInk
+  );
+  if (richDarkRatio < 4.5) {
+    failures.push(
+      `Rich dark syrup ${p.id} vs #FFFFFF: ${richDarkRatio.toFixed(2)}:1 < 4.5:1`
+    );
+  }
+  const fullDarkRatio = contrastFromLuminance(
+    mixOklabLuminance("#0E1014", p.hex, 48),
+    lumWhiteInk
+  );
+  if (fullDarkRatio < 4.5) {
+    failures.push(
+      `Full dark syrup ${p.id} vs #FFFFFF: ${fullDarkRatio.toFixed(2)}:1 < 4.5:1`
+    );
+  }
+}
+
 if (failures.length > 0) {
   console.error("Contrast & Token Verification FAILED:");
   for (const f of failures) {

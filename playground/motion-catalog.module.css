@@ -100,7 +100,7 @@
   margin: 0;
   font-size: var(--i484-text-lg);
   font-weight: var(--i484-weight-semibold);
-  color: var(--i484-ink);
+  color: var(--i484-syrup-ink);
 }
 
 .titleDot {
@@ -115,7 +115,7 @@
 
 .sectionNote {
   font-size: var(--i484-text-xs);
-  color: var(--i484-muted);
+  color: var(--i484-syrup-muted);
 }
 
 .grid {

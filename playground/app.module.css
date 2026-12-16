@@ -354,7 +354,7 @@
   font-size: var(--i484-text-md);
   font-weight: var(--i484-weight-bold);
   font-variant-numeric: tabular-nums;
-  color: var(--i484-ink);
+  color: var(--i484-syrup-ink);
   letter-spacing: var(--i484-tracking-tight);
 }
 

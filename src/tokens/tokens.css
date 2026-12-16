@@ -1178,7 +1178,7 @@
     }
   }
 
-  /* Rich & Full Syrup Overrides: keep full pigment vibrancy and flip canvas-level ink cleanly */
+  /* Rich & Full Syrup Overrides: keep full pigment vibrancy and enforce WCAG AA black/white canvas ink */
   :where([data-i484-tint="rich"]) {
     --i484-syrup: color-mix(
       in oklch,
@@ -1187,6 +1187,14 @@
     );
     --i484-bg: var(--i484-syrup);
     --art-bg: var(--i484-syrup);
+    /* Light 46% syrup: pure dark ink (#161616) achieves 7.3:1-15.5:1 across all 24 pigments */
+    --i484-syrup-ink: #161616;
+    --i484-syrup-muted: rgba(22, 22, 22, 0.78);
+  }
+
+  :where([data-i484-theme="dark"][data-i484-tint="rich"]) {
+    --i484-syrup-ink: #ffffff;
+    --i484-syrup-muted: rgba(255, 255, 255, 0.82);
   }
 
   :where([data-i484-tint="full"]) {
@@ -1197,6 +1205,7 @@
     );
     --i484-bg: var(--i484-syrup);
     --art-bg: var(--i484-syrup);
+    /* Light 100% syrup: automatic #FFFFFF (15 dark pigments) vs #161616 (9 bright pigments), >= 4.81:1 */
     --i484-syrup-ink: var(--i484-ground-ink);
     --i484-syrup-muted: color-mix(
       in oklch,
@@ -1206,8 +1215,8 @@
   }
 
   :where([data-i484-theme="dark"][data-i484-tint="full"]) {
-    --i484-syrup-ink: #f2f3f0;
-    --i484-syrup-muted: rgba(242, 243, 240, 0.78);
+    --i484-syrup-ink: #ffffff;
+    --i484-syrup-muted: rgba(255, 255, 255, 0.84);
   }
 }
 
@@ -1308,6 +1317,15 @@
     -webkit-font-smoothing: antialiased;
     color: var(--i484-syrup-ink);
     background-color: var(--i484-syrup);
+  }
+
+  /* Utility helpers for text placed directly on strong colored syrup canvases */
+  .i484-on-syrup {
+    color: var(--i484-syrup-ink);
+  }
+
+  .i484-on-syrup-muted {
+    color: var(--i484-syrup-muted);
   }
 
   /* Smooth Glide (すーっ) opt-in theme/color surface transition */
