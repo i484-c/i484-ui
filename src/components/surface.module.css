@@ -50,6 +50,12 @@
   background-color: var(--i484-surface-bg, var(--i484-grain));
 }
 
+.cardSurfaceSolid {
+  color: var(--i484-surface-ink, var(--i484-ink));
+  background-color: var(--i484-surface-bg, var(--i484-grain));
+  border-color: var(--i484-base-border-strong);
+}
+
 .cardAccentEdge {
   background-color: var(--i484-grain-selected);
 }

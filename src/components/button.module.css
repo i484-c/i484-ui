@@ -128,6 +128,48 @@
   }
 }
 
+/* Release 2: 3-tier contrast shift inside solid matte pigment surfaces */
+:global([data-i484-surface="accent"][data-i484-surface-fill="solid"]) .primary,
+:global([data-i484-surface="spark"][data-i484-surface-fill="solid"]) .primary {
+  color: var(--i484-surface-bg);
+  background-color: var(--i484-surface-ink);
+  border-color: var(--i484-surface-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :global([data-i484-surface="accent"][data-i484-surface-fill="solid"])
+    .primary:hover:not(:disabled),
+  :global([data-i484-surface="spark"][data-i484-surface-fill="solid"])
+    .primary:hover:not(:disabled) {
+    background-color: color-mix(
+      in oklch,
+      var(--i484-surface-ink) 90%,
+      var(--i484-surface-bg)
+    );
+  }
+}
+
+:global([data-i484-surface-fill="solid"]) .secondary {
+  color: var(--i484-surface-ink);
+  background-color: color-mix(
+    in oklch,
+    var(--i484-surface-ink) 14%,
+    transparent
+  );
+  border-color: color-mix(in oklch, var(--i484-surface-ink) 44%, transparent);
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :global([data-i484-surface-fill="solid"]) .secondary:hover:not(:disabled) {
+    background-color: color-mix(
+      in oklch,
+      var(--i484-surface-ink) 22%,
+      transparent
+    );
+  }
+}
+
 .soft {
   font-weight: var(--i484-weight-semibold);
   color: var(--i484-recess-ink);

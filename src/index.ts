@@ -243,6 +243,7 @@ export {
   type CardSpecFooterProps,
   CardSplit,
   type CardSurface,
+  type CardSurfaceFill,
   CardWell,
   EmptyState,
   type EmptyStateProps,

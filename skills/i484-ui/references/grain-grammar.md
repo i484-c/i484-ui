@@ -66,7 +66,11 @@
 | `haicha` | 灰茶 | `#6B6054` | `#FFFFFF` | 器・主 | `fuji` | 藤 | `#9B8BC7` | `#161616` | 差（高明度） |
 
 ### 公式 8 Trio プリセット（`I484_TRIO_PRESETS`）
-`washi-rakkan`（和紙と落款: `suna/haicha/shu`）・`blueprint-light`（設計図と光: `nibi/ai/kihada`）・`chashitsu-doki`（茶室と土器: `suna/uguisu/kaki`）・`night-study`（夜の書斎: `nibi/fujizumi/oudo`）・`mizube-jiki`（水辺の磁器: `nibi/seiji/toki`）・`autumn-kyoto`（秋の京都: `haicha/ebizome/oudo`）・`midcentury-studio`（工房とポスター: `suna/nando/sango`）・`fresh-botanical`（木陰と新芽: `nibi/fukamidori/moegi`）。
+`washi-rakkan`（和紙と落款: `suna/haicha/shu`）・`blueprint-light`（設計図と光: `nibi/ai/kihada`）・`chashitsu-doki`（茶室と土器: `suna/uguisu/kaki`）・`night-study`（夜の書斎: `nibi/fujizumi/oudo`）・`mizube-jiki`（水辺の磁器: `byakugun/seiji/toki`）・`autumn-kyoto`（秋の京都: `haicha/ebizome/oudo`）・`midcentury-studio`（工房とポスター: `suna/nando/sango`）・`fresh-botanical`（木陰と新芽: `uguisu/fukamidori/moegi`）。
+
+### Quiet / Block 面積比レシピとベタ面トークン反転（`surfaceFill="solid"`）
+- **Quiet レシピ（70:20:7:3）**: `Card surface="ground | accent | spark"`（既定 `surfaceFill="tint"`）の淡ティント面＋白粒中心。ツール・管理画面向き。
+- **Block レシピ（55:25:15:5）**: ヒーローや強調ブロックに `surfaceFill="solid"` を適用。コンテナ内部で `--i484-ink / --i484-muted / --i484-grain-outline / --i484-ghost-hover-bg` を `--i484-surface-ink` ベースへ極性独立で自動反転し、`surface="accent" | "spark"` ベタ面上の `.primary` は面インクベタ粒・`.secondary` は半透明ティント粒へ 3 段シフトする。
 
 ### 3 層セマンティック衝突ガード
 - **専用信号トークン分離**: `--i484-danger-fg` (`#C8232C`) / `--i484-success-fg` (`#166E43`) / `--i484-warning-fg` (`#9A5B00`) と対応 `*-bg` を装飾顔料から独立定義。

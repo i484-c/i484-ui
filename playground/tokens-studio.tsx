@@ -89,6 +89,7 @@ export function TokensStudioSection() {
   const [snippetTab, setSnippetTab] = useState<"html" | "react">("html");
   const [xraySpread, setXraySpread] = useState(50);
   const [editSlot, setEditSlot] = useState<I484PigmentRole>("primary");
+  const [recipeMode, setRecipeMode] = useState<"quiet" | "block">("block");
 
   const activeGroundId = isI484AccentId(ground) ? ground : "ai";
   const activeAccentId = isI484AccentId(accent) ? accent : "ai";
@@ -388,61 +389,131 @@ export function App() {
           })}
         </div>
 
-        {/* Live 3-Role Balance Preview */}
-        <Card surface="ground">
-          <div className={styles.cardHead}>
-            <div>
-              <h3 className={styles.cardTitle}>
-                3色ロールの役割プレビュー（Quiet レシピ：器70 / 粒20 / 主7 /
-                差3）
-              </h3>
-              <p className={styles.tierDesc}>
-                器（{groundDef.name}）＝シロップ・溝・淡面 ／ 主（
-                {accentDef.name}）＝主操作・選択 ／ 差（{sparkDef.name}
-                ）＝注目バッジ・印
-              </p>
-            </div>
+        {/* Live 3-Role Composition Preview (Quiet vs Block Recipe) */}
+        <div className={styles.recipeHeaderRow}>
+          <div>
+            <h3 className={styles.cardTitle}>
+              3色ロール面積比プレビュー（
+              {recipeMode === "block"
+                ? "Block レシピ：ベース55 / 大面25 / 対比面15 / 差5"
+                : "Quiet レシピ：器70 / 白粒20 / 主7 / 差3"}
+              ）
+            </h3>
+            <p className={styles.tierDesc}>
+              器（{groundDef.name}）× 主（{accentDef.name}）× 差（
+              {sparkDef.name}）のまま、<code>surfaceFill</code> で Quiet と
+              Block を切り替えて比較できます。
+            </p>
+          </div>
+          <SegmentedControl
+            ariaLabel="面積比レシピ切替"
+            onValueChange={(v) => setRecipeMode(v as "quiet" | "block")}
+            options={[
+              { value: "quiet", label: "Quiet（静謐な器）" },
+              { value: "block", label: "Block（ベタ面展示）" },
+            ]}
+            size="sm"
+            value={recipeMode}
+          />
+        </div>
+
+        <div className={styles.recipePreviewGrid}>
+          {/* 25% Hero Solid / Tint Block (Primary Accent Surface) */}
+          <Card
+            className={styles.recipeHeroCard}
+            surface="accent"
+            surfaceFill={recipeMode === "block" ? "solid" : "tint"}
+          >
             <div className={styles.row}>
-              <Badge tone="ground">器: {groundDef.name}</Badge>
-              <Badge tone="accent">主: {accentDef.name}</Badge>
-              <Badge tone="spark">差: {sparkDef.name}</Badge>
+              <Badge tone="spark">差: {sparkDef.name} 5%</Badge>
+              <span className={styles.recipeMetaText}>
+                surface=&quot;accent&quot; surfaceFill=&quot;
+                {recipeMode === "block" ? "solid" : "tint"}&quot;
+              </span>
+            </div>
+            <h4 className={styles.recipeHeroTitle}>
+              配色で世界観を立ち上げる、3色トリオの面構成
+            </h4>
+            <p className={styles.recipeHeroDesc}>
+              {recipeMode === "block"
+                ? "マット顔料のベタ面内では、文字・1px 輪郭線・ホバースクリム・主ボタンが自動で極性反転し、有粒／無面のヒエラルキーを保ちます。"
+                : "Quiet レシピでは淡いティント面と真っ白な粒を中心に据え、情報を静かに読ませます。"}
+            </p>
+            <div className={styles.row}>
+              <Button size="sm" variant="primary">
+                はじめる（主操作）
+              </Button>
+              <Button size="sm" variant="secondary">
+                仕様を見る
+              </Button>
+              <Button size="sm" variant="ghost">
+                あとで
+              </Button>
+            </div>
+          </Card>
+
+          {/* 15% Contrast Block (Ground Surface) */}
+          <Card
+            surface="ground"
+            surfaceFill={recipeMode === "block" ? "solid" : "tint"}
+          >
+            <div className={styles.row}>
+              <Badge tone="accent">器: {groundDef.name}</Badge>
+              <Badge tone="spark">注目</Badge>
+            </div>
+            <h4 className={styles.recipeSubTitle}>対比ブロック（15%）</h4>
+            <p className={styles.recipeSubDesc}>
+              器（{groundDef.name}
+              ）のマット面。ダークテーマでも高明度顔料の極性（墨文字＋1px
+              枠）が独立して保たれます。
+            </p>
+            <div className={styles.row} style={{ marginTop: "auto" }}>
+              <Button size="sm" variant="primary">
+                詳細へ
+              </Button>
+              <Button size="sm" variant="ghost">
+                閉じる
+              </Button>
+            </div>
+          </Card>
+
+          {/* Pure Grain Card (55% Base + Semantic Collision Guard) */}
+          <Card surface="grain">
+            <div className={styles.row}>
+              <Badge tone="success">完了</Badge>
+              <Badge tone="warning">注意</Badge>
+              <Badge tone="danger">エラー</Badge>
+            </div>
+            <h4 className={styles.recipeSubTitle}>白粒カード＆衝突ガード</h4>
+            <p className={styles.tierDesc}>
+              状態色は装飾顔料から分離され、先頭ドット＋専用信号色で識別します。危険操作は白粒＋赤枠。
+            </p>
+            <div className={styles.row} style={{ marginTop: "auto" }}>
+              <Button size="sm" variant="danger">
+                削除する
+              </Button>
+              <Button size="sm" variant="ghost">
+                キャンセル
+              </Button>
+            </div>
+          </Card>
+        </div>
+
+        {semanticWarnings.length > 0 ? (
+          <div className={styles.semanticNotice}>
+            <Warning aria-hidden="true" size={16} weight="bold" />
+            <div>
+              {semanticWarnings.map((w) => (
+                <p className={styles.semanticNoticeLine} key={w.role}>
+                  <strong>
+                    {w.role}「{w.name}」:
+                  </strong>{" "}
+                  {SEMANTIC_NOTE[w.kind]}
+                </p>
+              ))}
             </div>
           </div>
-
-          <div className={styles.row} style={{ marginTop: 12 }}>
-            <Button size="sm" variant="primary">
-              主操作（Accent）
-            </Button>
-            <Button size="sm" variant="secondary">
-              補助粒（Secondary）
-            </Button>
-            <Button size="sm" variant="ghost">
-              無面（Ghost）
-            </Button>
-            <Button size="sm" variant="danger">
-              危険操作（白粒＋赤枠）
-            </Button>
-            <Badge tone="success">完了</Badge>
-            <Badge tone="warning">注意</Badge>
-            <Badge tone="danger">エラー</Badge>
-          </div>
-
-          {semanticWarnings.length > 0 ? (
-            <div className={styles.semanticNotice}>
-              <Warning aria-hidden="true" size={16} weight="bold" />
-              <div>
-                {semanticWarnings.map((w) => (
-                  <p className={styles.semanticNoticeLine} key={w.role}>
-                    <strong>
-                      {w.role}「{w.name}」:
-                    </strong>{" "}
-                    {SEMANTIC_NOTE[w.kind]}
-                  </p>
-                ))}
-              </div>
-            </div>
-          ) : null}
-        </Card>
+        ) : null}
       </section>
 
       {/* 03. 24 Japanese Matte Pigments */}

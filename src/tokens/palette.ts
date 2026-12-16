@@ -360,11 +360,11 @@ export const I484_TRIO_PRESETS: readonly I484TrioPresetDef[] = [
   {
     id: "mizube-jiki",
     name: "水辺の磁器",
-    ground: "nibi",
+    ground: "byakugun",
     accent: "seiji",
     spark: "toki",
-    recommendedRecipe: "both",
-    description: "澄んだ青磁に柔らかな鴇を添える現代的な和モダン",
+    recommendedRecipe: "block",
+    description: "白群の澄んだ水に青磁と柔らかな鴇が映える和モダン",
   },
   {
     id: "autumn-kyoto",
@@ -387,11 +387,11 @@ export const I484_TRIO_PRESETS: readonly I484TrioPresetDef[] = [
   {
     id: "fresh-botanical",
     name: "木陰と新芽",
-    ground: "nibi",
+    ground: "uguisu",
     accent: "fukamidori",
     spark: "moegi",
     recommendedRecipe: "quiet",
-    description: "自然・ライフスタイル。深緑の落ち着きと萌黄の軽快さ",
+    description: "鶯の穏やかな器に深緑と萌黄が響くボタニカル配色",
   },
 ] as const;
 

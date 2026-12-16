@@ -579,3 +579,63 @@
 .semanticNoticeLine + .semanticNoticeLine {
   margin-top: 4px;
 }
+
+/* --- Quiet vs Block Recipe LP / Exhibition Preview --- */
+.recipeHeaderRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.recipePreviewGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.recipeHeroCard {
+  grid-column: 1 / -1;
+  gap: 12px;
+}
+
+.recipeMetaText {
+  font-family: var(--i484-font-mono);
+  font-size: 11px;
+  opacity: 0.78;
+}
+
+.recipeHeroTitle {
+  margin: 0;
+  font-size: var(--i484-text-xl);
+  font-weight: var(--i484-weight-bold);
+  line-height: 1.35;
+}
+
+.recipeHeroDesc {
+  max-width: 64ch;
+  margin: 0;
+  font-size: var(--i484-text-sm);
+  line-height: 1.65;
+  opacity: 0.88;
+}
+
+.recipeSubTitle {
+  margin: 8px 0 4px;
+  font-size: var(--i484-text-md);
+  font-weight: var(--i484-weight-bold);
+}
+
+.recipeSubDesc {
+  margin: 0 0 12px;
+  font-size: var(--i484-text-xs);
+  line-height: 1.6;
+  opacity: 0.86;
+}
+
+@media (max-width: 720px) {
+  .recipePreviewGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

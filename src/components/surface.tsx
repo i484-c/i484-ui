@@ -11,6 +11,7 @@ import styles from "./surface.module.css";
 
 /* --- Card --- */
 export type CardSurface = "grain" | "ground" | "accent" | "spark";
+export type CardSurfaceFill = "tint" | "solid";
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   /** Local primary pigment override */
@@ -28,8 +29,10 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   span?: 1 | 2;
   /** Local spark pigment override */
   spark?: I484AccentId;
-  /** Tinted role surface for 3-color compositions (Release 1: subtle tint) */
+  /** Role surface for 3-color compositions */
   surface?: CardSurface;
+  /** Surface fill density: "tint" (Quiet recipe, default) or "solid" (Block recipe matte pigment) */
+  surfaceFill?: CardSurfaceFill;
   tone?: "surface" | "bg" | "tinted";
   /** Optional View Transitions pull-out identifier (sets view-transition-name: i484-card-${id}) */
   transitionId?: string;
@@ -42,6 +45,7 @@ export function Card({
   ground,
   spark,
   surface = "grain",
+  surfaceFill = "tint",
   variant = "plain",
   tone = "surface",
   accentEdge = false,
@@ -62,6 +66,9 @@ export function Card({
       } as CSSProperties)
     : style;
 
+  const isRoleSurface = surface !== "grain";
+  const isSolidSurface = isRoleSurface && surfaceFill === "solid";
+
   return (
     <div
       className={cn(
@@ -69,7 +76,11 @@ export function Card({
         variant === "package" && styles.cardPackage,
         variant === "plain" && tone === "bg" && styles.cardBg,
         variant === "plain" && tone === "tinted" && styles.cardTinted,
-        variant === "plain" && surface !== "grain" && styles.cardSurfaceTint,
+        variant === "plain" &&
+          isRoleSurface &&
+          !isSolidSurface &&
+          styles.cardSurfaceTint,
+        variant === "plain" && isSolidSurface && styles.cardSurfaceSolid,
         variant === "plain" && accentEdge && styles.cardAccentEdge,
         elevated && styles.cardElevated,
         interactive && styles.cardInteractive,
@@ -80,7 +91,8 @@ export function Card({
       data-i484-accent={accent}
       data-i484-ground={ground}
       data-i484-spark={spark}
-      data-i484-surface={surface === "grain" ? undefined : surface}
+      data-i484-surface={isRoleSurface ? surface : undefined}
+      data-i484-surface-fill={isSolidSurface ? "solid" : undefined}
       data-selected={selected ? "true" : undefined}
       style={cardStyle}
       {...props}
