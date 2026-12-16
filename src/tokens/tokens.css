@@ -155,22 +155,22 @@
     --i484-pigment-tsuyukusa-ink: #ffffff;
     --i484-pigment-koubai: #d13267;
     --i484-pigment-koubai-ink: #ffffff;
-    --i484-pigment-toki: #d47a86;
-    --i484-pigment-toki-ink: #161616;
-    --i484-pigment-sango: #e87a64;
-    --i484-pigment-sango-ink: #161616;
+    --i484-pigment-toki: #c44e63;
+    --i484-pigment-toki-ink: #ffffff;
+    --i484-pigment-sango: #c84c36;
+    --i484-pigment-sango-ink: #ffffff;
     --i484-pigment-moegi: #8cb33e;
     --i484-pigment-moegi-ink: #161616;
-    --i484-pigment-wakatake: #1aa882;
-    --i484-pigment-wakatake-ink: #161616;
+    --i484-pigment-wakatake: #0e8568;
+    --i484-pigment-wakatake-ink: #ffffff;
     --i484-pigment-nando: #164b5e;
     --i484-pigment-nando-ink: #ffffff;
-    --i484-pigment-byakugun: #5a9ab8;
-    --i484-pigment-byakugun-ink: #161616;
+    --i484-pigment-byakugun: #327d9e;
+    --i484-pigment-byakugun-ink: #ffffff;
     --i484-pigment-ebizome: #7a3e65;
     --i484-pigment-ebizome-ink: #ffffff;
-    --i484-pigment-fuji: #9b8bc7;
-    --i484-pigment-fuji-ink: #161616;
+    --i484-pigment-fuji: #7d69b8;
+    --i484-pigment-fuji-ink: #ffffff;
   }
 
   @media (pointer: coarse) {
@@ -591,14 +591,12 @@
   [data-i484-accent="toki"] {
     --_i484-accent-src: var(--i484-pigment-toki);
     --_i484-accent-ink-src: var(--i484-pigment-toki-ink);
-    --_i484-accent-hl: 1;
-    --i484-accent-hover-target: #ffffff;
+    --_i484-accent-hl: 0;
   }
   [data-i484-accent="sango"] {
     --_i484-accent-src: var(--i484-pigment-sango);
     --_i484-accent-ink-src: var(--i484-pigment-sango-ink);
-    --_i484-accent-hl: 1;
-    --i484-accent-hover-target: #ffffff;
+    --_i484-accent-hl: 0;
   }
   [data-i484-accent="moegi"] {
     --_i484-accent-src: var(--i484-pigment-moegi);
@@ -609,8 +607,7 @@
   [data-i484-accent="wakatake"] {
     --_i484-accent-src: var(--i484-pigment-wakatake);
     --_i484-accent-ink-src: var(--i484-pigment-wakatake-ink);
-    --_i484-accent-hl: 1;
-    --i484-accent-hover-target: #ffffff;
+    --_i484-accent-hl: 0;
   }
   [data-i484-accent="nando"] {
     --_i484-accent-src: var(--i484-pigment-nando);
@@ -620,8 +617,7 @@
   [data-i484-accent="byakugun"] {
     --_i484-accent-src: var(--i484-pigment-byakugun);
     --_i484-accent-ink-src: var(--i484-pigment-byakugun-ink);
-    --_i484-accent-hl: 1;
-    --i484-accent-hover-target: #ffffff;
+    --_i484-accent-hl: 0;
   }
   [data-i484-accent="ebizome"] {
     --_i484-accent-src: var(--i484-pigment-ebizome);
@@ -631,8 +627,7 @@
   [data-i484-accent="fuji"] {
     --_i484-accent-src: var(--i484-pigment-fuji);
     --_i484-accent-ink-src: var(--i484-pigment-fuji-ink);
-    --_i484-accent-hl: 1;
-    --i484-accent-hover-target: #ffffff;
+    --_i484-accent-hl: 0;
   }
 
   /* --- Ground Role (24 pigments) --- */
@@ -719,12 +714,12 @@
   [data-i484-ground="toki"] {
     --_i484-ground-src: var(--i484-pigment-toki);
     --_i484-ground-ink-src: var(--i484-pigment-toki-ink);
-    --_i484-ground-hl: 1;
+    --_i484-ground-hl: 0;
   }
   [data-i484-ground="sango"] {
     --_i484-ground-src: var(--i484-pigment-sango);
     --_i484-ground-ink-src: var(--i484-pigment-sango-ink);
-    --_i484-ground-hl: 1;
+    --_i484-ground-hl: 0;
   }
   [data-i484-ground="moegi"] {
     --_i484-ground-src: var(--i484-pigment-moegi);
@@ -734,7 +729,7 @@
   [data-i484-ground="wakatake"] {
     --_i484-ground-src: var(--i484-pigment-wakatake);
     --_i484-ground-ink-src: var(--i484-pigment-wakatake-ink);
-    --_i484-ground-hl: 1;
+    --_i484-ground-hl: 0;
   }
   [data-i484-ground="nando"] {
     --_i484-ground-src: var(--i484-pigment-nando);
@@ -744,7 +739,7 @@
   [data-i484-ground="byakugun"] {
     --_i484-ground-src: var(--i484-pigment-byakugun);
     --_i484-ground-ink-src: var(--i484-pigment-byakugun-ink);
-    --_i484-ground-hl: 1;
+    --_i484-ground-hl: 0;
   }
   [data-i484-ground="ebizome"] {
     --_i484-ground-src: var(--i484-pigment-ebizome);
@@ -754,7 +749,7 @@
   [data-i484-ground="fuji"] {
     --_i484-ground-src: var(--i484-pigment-fuji);
     --_i484-ground-ink-src: var(--i484-pigment-fuji-ink);
-    --_i484-ground-hl: 1;
+    --_i484-ground-hl: 0;
   }
 
   /* --- Spark Role (24 pigments) --- */
@@ -841,12 +836,12 @@
   [data-i484-spark="toki"] {
     --_i484-spark-src: var(--i484-pigment-toki);
     --_i484-spark-ink-src: var(--i484-pigment-toki-ink);
-    --_i484-spark-hl: 1;
+    --_i484-spark-hl: 0;
   }
   [data-i484-spark="sango"] {
     --_i484-spark-src: var(--i484-pigment-sango);
     --_i484-spark-ink-src: var(--i484-pigment-sango-ink);
-    --_i484-spark-hl: 1;
+    --_i484-spark-hl: 0;
   }
   [data-i484-spark="moegi"] {
     --_i484-spark-src: var(--i484-pigment-moegi);
@@ -856,7 +851,7 @@
   [data-i484-spark="wakatake"] {
     --_i484-spark-src: var(--i484-pigment-wakatake);
     --_i484-spark-ink-src: var(--i484-pigment-wakatake-ink);
-    --_i484-spark-hl: 1;
+    --_i484-spark-hl: 0;
   }
   [data-i484-spark="nando"] {
     --_i484-spark-src: var(--i484-pigment-nando);
@@ -866,7 +861,7 @@
   [data-i484-spark="byakugun"] {
     --_i484-spark-src: var(--i484-pigment-byakugun);
     --_i484-spark-ink-src: var(--i484-pigment-byakugun-ink);
-    --_i484-spark-hl: 1;
+    --_i484-spark-hl: 0;
   }
   [data-i484-spark="ebizome"] {
     --_i484-spark-src: var(--i484-pigment-ebizome);
@@ -876,7 +871,7 @@
   [data-i484-spark="fuji"] {
     --_i484-spark-src: var(--i484-pigment-fuji);
     --_i484-spark-ink-src: var(--i484-pigment-fuji-ink);
-    --_i484-spark-hl: 1;
+    --_i484-spark-hl: 0;
   }
 }
 

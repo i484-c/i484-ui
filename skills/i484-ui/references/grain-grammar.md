@@ -56,14 +56,14 @@
 | `enji` | 臙脂 | `#B0334B` | `#FFFFFF` | 主・差 | `nibi` | 鈍 | `#525860` | `#FFFFFF` | 器・主 |
 | `kaki` | 柿 | `#B8542C` | `#FFFFFF` | 主・差 | `tsuyukusa` | 露草 | `#1E5FD9` | `#FFFFFF` | 主・差（鮮青） |
 | `oudo` | 黄土 | `#D6941E` | `#161616` | 差（Warning 近接） | `koubai` | 紅梅 | `#D13267` | `#FFFFFF` | 主・差（鮮ピンク） |
-| `kihada` | 黄蘗 | `#DFDF24` | `#161616` | 差（高明度） | `toki` | 鴇 | `#D47A86` | `#161616` | 差（高明度） |
-| `wakakusa` | 若草 | `#537D25` | `#FFFFFF` | 主・差 | `sango` | 珊瑚 | `#E87A64` | `#161616` | 差（高明度） |
+| `kihada` | 黄蘗 | `#DFDF24` | `#161616` | 差（高明度） | `toki` | 鴇 | `#C44E63` | `#FFFFFF` | 主・差（桜ピンク） |
+| `wakakusa` | 若草 | `#537D25` | `#FFFFFF` | 主・差 | `sango` | 珊瑚 | `#C84C36` | `#FFFFFF` | 主・差（コーラル） |
 | `fukamidori` | 深緑 | `#22734E` | `#FFFFFF` | 主・器（Success 近接） | `moegi` | 萌黄 | `#8CB33E` | `#161616` | 差（高明度） |
-| `seiji` | 青磁 | `#1F7578` | `#FFFFFF` | 主・器 | `wakatake` | 若竹 | `#1AA882` | `#161616` | 主・差（高明度・鮮緑） |
+| `seiji` | 青磁 | `#1F7578` | `#FFFFFF` | 主・器 | `wakatake` | 若竹 | `#0E8568` | `#FFFFFF` | 主・差（鮮緑） |
 | `asagi` | 浅葱 | `#2C749E` | `#FFFFFF` | 主・差 | `nando` | 納戸 | `#164B5E` | `#FFFFFF` | 主・器 |
-| `ai` | 藍 | `#255091` | `#FFFFFF` | **既定の主色** | `byakugun` | 白群 | `#5A9AB8` | `#161616` | 器・差（高明度） |
+| `ai` | 藍 | `#255091` | `#FFFFFF` | **既定の主色** | `byakugun` | 白群 | `#327D9E` | `#FFFFFF` | 器・差（水色） |
 | `fujizumi` | 藤墨 | `#5F518A` | `#FFFFFF` | 主・器 | `ebizome` | 葡萄 | `#7A3E65` | `#FFFFFF` | 主・差 |
-| `haicha` | 灰茶 | `#6B6054` | `#FFFFFF` | 器・主 | `fuji` | 藤 | `#9B8BC7` | `#161616` | 差（高明度） |
+| `haicha` | 灰茶 | `#6B6054` | `#FFFFFF` | 器・主 | `fuji` | 藤 | `#7D69B8` | `#FFFFFF` | 器・差（藤紫） |
 
 ### 公式 Trio プリセット（`I484_TRIO_PRESETS`）
 和の顔料パレットで現代グラフィックを描く 9 組：
