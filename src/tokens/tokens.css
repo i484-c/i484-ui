@@ -151,18 +151,18 @@
     --i484-pigment-suna-ink: #161616;
     --i484-pigment-nibi: #525860;
     --i484-pigment-nibi-ink: #ffffff;
-    --i484-pigment-kurumi: #583b28;
-    --i484-pigment-kurumi-ink: #ffffff;
-    --i484-pigment-bengara: #7d3226;
-    --i484-pigment-bengara-ink: #ffffff;
+    --i484-pigment-tsuyukusa: #1e5fd9;
+    --i484-pigment-tsuyukusa-ink: #ffffff;
+    --i484-pigment-koubai: #d13267;
+    --i484-pigment-koubai-ink: #ffffff;
     --i484-pigment-toki: #d47a86;
     --i484-pigment-toki-ink: #161616;
     --i484-pigment-sango: #e87a64;
     --i484-pigment-sango-ink: #161616;
     --i484-pigment-moegi: #8cb33e;
     --i484-pigment-moegi-ink: #161616;
-    --i484-pigment-uguisu: #6a703f;
-    --i484-pigment-uguisu-ink: #ffffff;
+    --i484-pigment-wakatake: #1aa882;
+    --i484-pigment-wakatake-ink: #161616;
     --i484-pigment-nando: #164b5e;
     --i484-pigment-nando-ink: #ffffff;
     --i484-pigment-byakugun: #5a9ab8;
@@ -526,14 +526,14 @@
     --_i484-accent-ink-src: var(--i484-pigment-nibi-ink);
     --_i484-accent-hl: 0;
   }
-  [data-i484-accent="kurumi"] {
-    --_i484-accent-src: var(--i484-pigment-kurumi);
-    --_i484-accent-ink-src: var(--i484-pigment-kurumi-ink);
+  [data-i484-accent="tsuyukusa"] {
+    --_i484-accent-src: var(--i484-pigment-tsuyukusa);
+    --_i484-accent-ink-src: var(--i484-pigment-tsuyukusa-ink);
     --_i484-accent-hl: 0;
   }
-  [data-i484-accent="bengara"] {
-    --_i484-accent-src: var(--i484-pigment-bengara);
-    --_i484-accent-ink-src: var(--i484-pigment-bengara-ink);
+  [data-i484-accent="koubai"] {
+    --_i484-accent-src: var(--i484-pigment-koubai);
+    --_i484-accent-ink-src: var(--i484-pigment-koubai-ink);
     --_i484-accent-hl: 0;
   }
   [data-i484-accent="toki"] {
@@ -554,10 +554,11 @@
     --_i484-accent-hl: 1;
     --i484-accent-hover-target: #ffffff;
   }
-  [data-i484-accent="uguisu"] {
-    --_i484-accent-src: var(--i484-pigment-uguisu);
-    --_i484-accent-ink-src: var(--i484-pigment-uguisu-ink);
-    --_i484-accent-hl: 0;
+  [data-i484-accent="wakatake"] {
+    --_i484-accent-src: var(--i484-pigment-wakatake);
+    --_i484-accent-ink-src: var(--i484-pigment-wakatake-ink);
+    --_i484-accent-hl: 1;
+    --i484-accent-hover-target: #ffffff;
   }
   [data-i484-accent="nando"] {
     --_i484-accent-src: var(--i484-pigment-nando);
@@ -653,14 +654,14 @@
     --_i484-ground-ink-src: var(--i484-pigment-nibi-ink);
     --_i484-ground-hl: 0;
   }
-  [data-i484-ground="kurumi"] {
-    --_i484-ground-src: var(--i484-pigment-kurumi);
-    --_i484-ground-ink-src: var(--i484-pigment-kurumi-ink);
+  [data-i484-ground="tsuyukusa"] {
+    --_i484-ground-src: var(--i484-pigment-tsuyukusa);
+    --_i484-ground-ink-src: var(--i484-pigment-tsuyukusa-ink);
     --_i484-ground-hl: 0;
   }
-  [data-i484-ground="bengara"] {
-    --_i484-ground-src: var(--i484-pigment-bengara);
-    --_i484-ground-ink-src: var(--i484-pigment-bengara-ink);
+  [data-i484-ground="koubai"] {
+    --_i484-ground-src: var(--i484-pigment-koubai);
+    --_i484-ground-ink-src: var(--i484-pigment-koubai-ink);
     --_i484-ground-hl: 0;
   }
   [data-i484-ground="toki"] {
@@ -678,10 +679,10 @@
     --_i484-ground-ink-src: var(--i484-pigment-moegi-ink);
     --_i484-ground-hl: 1;
   }
-  [data-i484-ground="uguisu"] {
-    --_i484-ground-src: var(--i484-pigment-uguisu);
-    --_i484-ground-ink-src: var(--i484-pigment-uguisu-ink);
-    --_i484-ground-hl: 0;
+  [data-i484-ground="wakatake"] {
+    --_i484-ground-src: var(--i484-pigment-wakatake);
+    --_i484-ground-ink-src: var(--i484-pigment-wakatake-ink);
+    --_i484-ground-hl: 1;
   }
   [data-i484-ground="nando"] {
     --_i484-ground-src: var(--i484-pigment-nando);
@@ -775,14 +776,14 @@
     --_i484-spark-ink-src: var(--i484-pigment-nibi-ink);
     --_i484-spark-hl: 0;
   }
-  [data-i484-spark="kurumi"] {
-    --_i484-spark-src: var(--i484-pigment-kurumi);
-    --_i484-spark-ink-src: var(--i484-pigment-kurumi-ink);
+  [data-i484-spark="tsuyukusa"] {
+    --_i484-spark-src: var(--i484-pigment-tsuyukusa);
+    --_i484-spark-ink-src: var(--i484-pigment-tsuyukusa-ink);
     --_i484-spark-hl: 0;
   }
-  [data-i484-spark="bengara"] {
-    --_i484-spark-src: var(--i484-pigment-bengara);
-    --_i484-spark-ink-src: var(--i484-pigment-bengara-ink);
+  [data-i484-spark="koubai"] {
+    --_i484-spark-src: var(--i484-pigment-koubai);
+    --_i484-spark-ink-src: var(--i484-pigment-koubai-ink);
     --_i484-spark-hl: 0;
   }
   [data-i484-spark="toki"] {
@@ -800,10 +801,10 @@
     --_i484-spark-ink-src: var(--i484-pigment-moegi-ink);
     --_i484-spark-hl: 1;
   }
-  [data-i484-spark="uguisu"] {
-    --_i484-spark-src: var(--i484-pigment-uguisu);
-    --_i484-spark-ink-src: var(--i484-pigment-uguisu-ink);
-    --_i484-spark-hl: 0;
+  [data-i484-spark="wakatake"] {
+    --_i484-spark-src: var(--i484-pigment-wakatake);
+    --_i484-spark-ink-src: var(--i484-pigment-wakatake-ink);
+    --_i484-spark-hl: 1;
   }
   [data-i484-spark="nando"] {
     --_i484-spark-src: var(--i484-pigment-nando);

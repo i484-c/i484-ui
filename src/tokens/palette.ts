@@ -14,37 +14,37 @@ export type I484AccentId =
   | "shu"
   | "enji"
   | "kaki"
-  | "bengara"
+  | "koubai"
   | "toki"
   | "sango"
   | "oudo"
   | "kihada"
   | "wakakusa"
   | "moegi"
-  | "uguisu"
+  | "wakatake"
   | "fukamidori"
   | "seiji"
   | "nando"
   | "asagi"
   | "byakugun"
+  | "tsuyukusa"
   | "ai"
   | "fujizumi"
   | "ebizome"
   | "fuji"
   | "haicha"
-  | "kurumi"
   | "suna"
   | "nibi";
 
 export type I484TrioPresetId =
-  | "washi-rakkan"
-  | "blueprint-light"
-  | "chashitsu-doki"
-  | "night-study"
-  | "mizube-jiki"
-  | "autumn-kyoto"
-  | "midcentury-studio"
-  | "fresh-botanical";
+  | "acid-botanical"
+  | "riso-zine"
+  | "terracotta-club"
+  | "midnight-vinyl"
+  | "pop-bauhaus"
+  | "cyber-moss"
+  | "retro-diner"
+  | "neon-concrete";
 
 export interface I484AccentDef {
   group: I484PigmentGroup;
@@ -228,23 +228,22 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     roles: ["ground", "primary"],
   },
   {
-    id: "kurumi",
-    name: "胡桃",
-    hex: "#583B28",
+    id: "tsuyukusa",
+    name: "露草",
+    hex: "#1E5FD9",
     ink: "#FFFFFF",
     highLightness: false,
-    group: "earth",
-    roles: ["ground", "primary"],
+    group: "blue",
+    roles: ["primary", "spark"],
   },
   {
-    id: "bengara",
-    name: "弁柄",
-    hex: "#7D3226",
+    id: "koubai",
+    name: "紅梅",
+    hex: "#D13267",
     ink: "#FFFFFF",
     highLightness: false,
     group: "warm",
-    roles: ["primary"],
-    semanticProximity: "danger",
+    roles: ["primary", "spark"],
   },
   {
     id: "toki",
@@ -274,13 +273,13 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     roles: ["spark"],
   },
   {
-    id: "uguisu",
-    name: "鶯",
-    hex: "#6A703F",
-    ink: "#FFFFFF",
-    highLightness: false,
+    id: "wakatake",
+    name: "若竹",
+    hex: "#1AA882",
+    ink: "#161616",
+    highLightness: true,
     group: "green",
-    roles: ["ground", "primary"],
+    roles: ["primary", "spark"],
   },
   {
     id: "nando",
@@ -322,76 +321,78 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
 
 export const I484_TRIO_PRESETS: readonly I484TrioPresetDef[] = [
   {
-    id: "washi-rakkan",
-    name: "和紙と落款",
-    ground: "suna",
-    accent: "haicha",
-    spark: "shu",
-    recommendedRecipe: "both",
-    description: "建築・工芸・ギャラリーの静けさに一滴の朱印（装飾限定）",
-  },
-  {
-    id: "blueprint-light",
-    name: "設計図と光",
-    ground: "nibi",
-    accent: "ai",
+    id: "acid-botanical",
+    name: "Acid Botanical",
+    ground: "fukamidori",
+    accent: "koubai",
     spark: "kihada",
-    recommendedRecipe: "quiet",
-    description: "実験室・東京モダン。冷たい知性に黄蘗の鋭い火花",
+    recommendedRecipe: "block",
+    description: "深い森にマゼンタピンクと蛍光黄をぶつける現代エディトリアル",
   },
   {
-    id: "chashitsu-doki",
-    name: "茶室と土器",
-    ground: "suna",
-    accent: "uguisu",
-    spark: "kaki",
-    recommendedRecipe: "quiet",
-    description: "ボタニカル・民藝・穏やかな暮らしの温もり",
-  },
-  {
-    id: "night-study",
-    name: "夜の書斎",
-    ground: "nibi",
-    accent: "fujizumi",
-    spark: "oudo",
-    recommendedRecipe: "quiet",
-    description: "編集・思索・真鍮のような鈍い黄金アクセント",
-  },
-  {
-    id: "mizube-jiki",
-    name: "水辺の磁器",
+    id: "riso-zine",
+    name: "Riso Zine",
     ground: "byakugun",
-    accent: "seiji",
-    spark: "toki",
-    recommendedRecipe: "block",
-    description: "白群の澄んだ水に青磁と柔らかな鴇が映える和モダン",
-  },
-  {
-    id: "autumn-kyoto",
-    name: "秋の京都",
-    ground: "haicha",
     accent: "ebizome",
-    spark: "oudo",
-    recommendedRecipe: "block",
-    description: "雑誌・食・クラシカルで豊かな奥行き",
-  },
-  {
-    id: "midcentury-studio",
-    name: "工房とポスター",
-    ground: "suna",
-    accent: "nando",
     spark: "sango",
     recommendedRecipe: "block",
-    description: "リソグラフ・展示。深い納戸と珊瑚の鮮烈な対比",
+    description: "水色×プラム×珊瑚。インクを重ね刷りする現代リソグラフ ZINE",
   },
   {
-    id: "fresh-botanical",
-    name: "木陰と新芽",
-    ground: "uguisu",
-    accent: "fukamidori",
-    spark: "moegi",
+    id: "terracotta-club",
+    name: "Terracotta Club",
+    ground: "fuji",
+    accent: "kaki",
+    spark: "nando",
+    recommendedRecipe: "both",
+    description: "淡紫の空気に焼けたテラコッタと鉄青緑。海外建築誌の表紙感",
+  },
+  {
+    id: "midnight-vinyl",
+    name: "Midnight Vinyl",
+    ground: "seiji",
+    accent: "enji",
+    spark: "kihada",
+    recommendedRecipe: "block",
+    description:
+      "ティール×ワインレッド×レモンの夜のレコード屋・レトロフューチャー",
+  },
+  {
+    id: "pop-bauhaus",
+    name: "Pop Bauhaus",
+    ground: "oudo",
+    accent: "tsuyukusa",
+    spark: "shu",
+    recommendedRecipe: "block",
+    description:
+      "マスタードの面にエレクトリックブルーと朱をぶつける三原色ポスター",
+  },
+  {
+    id: "cyber-moss",
+    name: "Cyber Moss",
+    ground: "fujizumi",
+    accent: "wakatake",
+    spark: "sango",
+    recommendedRecipe: "both",
+    description: "暗紫×ビビッドエメラルド×珊瑚。ストリート＆カルチャーの緊張感",
+  },
+  {
+    id: "retro-diner",
+    name: "Retro Diner",
+    ground: "suna",
+    accent: "nando",
+    spark: "shu",
+    recommendedRecipe: "block",
+    description: "クリーム紙に深いティールとチェリーレッド。ダイナー看板のキレ",
+  },
+  {
+    id: "neon-concrete",
+    name: "Neon Concrete",
+    ground: "nibi",
+    accent: "tsuyukusa",
+    spark: "kihada",
     recommendedRecipe: "quiet",
-    description: "鶯の穏やかな器に深緑と萌黄が響くボタニカル配色",
+    description: "コンクリートに抜ける青と鋭い光の火花。攻めたツール画面",
   },
 ] as const;
 
@@ -422,13 +423,13 @@ const DEFAULT_ACCENT_DEF: I484AccentDef = {
 };
 
 const DEFAULT_TRIO_DEF: I484TrioPresetDef = {
-  id: "washi-rakkan",
-  name: "和紙と落款",
-  ground: "suna",
-  accent: "haicha",
-  spark: "shu",
-  recommendedRecipe: "both",
-  description: "建築・工芸・ギャラリーの静けさに一滴の朱印（装飾限定）",
+  id: "acid-botanical",
+  name: "Acid Botanical",
+  ground: "fukamidori",
+  accent: "koubai",
+  spark: "kihada",
+  recommendedRecipe: "block",
+  description: "深い森にマゼンタピンクと蛍光黄をぶつける現代エディトリアル",
 };
 
 export function getI484AccentDef(id: I484AccentId): I484AccentDef {

@@ -54,19 +54,20 @@
 | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :---: | :---: | :--- |
 | `shu` | 朱 | `#C23B2B` | `#FFFFFF` | 主・差（Danger 近接） | `suna` | 砂 | `#C7B698` | `#161616` | 器（高明度） |
 | `enji` | 臙脂 | `#B0334B` | `#FFFFFF` | 主・差 | `nibi` | 鈍 | `#525860` | `#FFFFFF` | 器・主 |
-| `kaki` | 柿 | `#B8542C` | `#FFFFFF` | 主・差 | `kurumi` | 胡桃 | `#583B28` | `#FFFFFF` | 器・主 |
-| `oudo` | 黄土 | `#D6941E` | `#161616` | 差（Warning 近接） | `bengara` | 弁柄 | `#7D3226` | `#FFFFFF` | 主（Danger 近接） |
+| `kaki` | 柿 | `#B8542C` | `#FFFFFF` | 主・差 | `tsuyukusa` | 露草 | `#1E5FD9` | `#FFFFFF` | 主・差（鮮青） |
+| `oudo` | 黄土 | `#D6941E` | `#161616` | 差（Warning 近接） | `koubai` | 紅梅 | `#D13267` | `#FFFFFF` | 主・差（鮮ピンク） |
 | `kihada` | 黄蘗 | `#DFDF24` | `#161616` | 差（高明度） | `toki` | 鴇 | `#D47A86` | `#161616` | 差（高明度） |
 | `wakakusa` | 若草 | `#537D25` | `#FFFFFF` | 主・差 | `sango` | 珊瑚 | `#E87A64` | `#161616` | 差（高明度） |
 | `fukamidori` | 深緑 | `#22734E` | `#FFFFFF` | 主・器（Success 近接） | `moegi` | 萌黄 | `#8CB33E` | `#161616` | 差（高明度） |
-| `seiji` | 青磁 | `#1F7578` | `#FFFFFF` | 主・器 | `uguisu` | 鶯 | `#6A703F` | `#FFFFFF` | 器・主 |
+| `seiji` | 青磁 | `#1F7578` | `#FFFFFF` | 主・器 | `wakatake` | 若竹 | `#1AA882` | `#161616` | 主・差（高明度・鮮緑） |
 | `asagi` | 浅葱 | `#2C749E` | `#FFFFFF` | 主・差 | `nando` | 納戸 | `#164B5E` | `#FFFFFF` | 主・器 |
 | `ai` | 藍 | `#255091` | `#FFFFFF` | **既定の主色** | `byakugun` | 白群 | `#5A9AB8` | `#161616` | 器・差（高明度） |
 | `fujizumi` | 藤墨 | `#5F518A` | `#FFFFFF` | 主・器 | `ebizome` | 葡萄 | `#7A3E65` | `#FFFFFF` | 主・差 |
 | `haicha` | 灰茶 | `#6B6054` | `#FFFFFF` | 器・主 | `fuji` | 藤 | `#9B8BC7` | `#161616` | 差（高明度） |
 
 ### 公式 8 Trio プリセット（`I484_TRIO_PRESETS`）
-`washi-rakkan`（和紙と落款: `suna/haicha/shu`）・`blueprint-light`（設計図と光: `nibi/ai/kihada`）・`chashitsu-doki`（茶室と土器: `suna/uguisu/kaki`）・`night-study`（夜の書斎: `nibi/fujizumi/oudo`）・`mizube-jiki`（水辺の磁器: `byakugun/seiji/toki`）・`autumn-kyoto`（秋の京都: `haicha/ebizome/oudo`）・`midcentury-studio`（工房とポスター: `suna/nando/sango`）・`fresh-botanical`（木陰と新芽: `uguisu/fukamidori/moegi`）。
+和の顔料パレットで現代グラフィックを描く 8 組：
+`acid-botanical`（`fukamidori/koubai/kihada`）・`riso-zine`（`byakugun/ebizome/sango`）・`terracotta-club`（`fuji/kaki/nando`）・`midnight-vinyl`（`seiji/enji/kihada`）・`pop-bauhaus`（`oudo/tsuyukusa/shu`）・`cyber-moss`（`fujizumi/wakatake/sango`）・`retro-diner`（`suna/nando/shu`）・`neon-concrete`（`nibi/tsuyukusa/kihada`）。
 
 ### Quiet / Block 面積比レシピとベタ面トークン反転（`surfaceFill="solid"`）
 - **Quiet レシピ（70:20:7:3）**: `Card surface="ground | accent | spark"`（既定 `surfaceFill="tint"`）の淡ティント面＋白粒中心。ツール・管理画面向き。
