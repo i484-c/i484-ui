@@ -339,7 +339,6 @@
   cursor: pointer;
   background-color: var(--i484-well);
   border-radius: var(--i484-radius-control);
-  box-shadow: var(--i484-track-shadow);
 }
 
 .detentRail {
@@ -650,10 +649,9 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   cursor: pointer;
-  background-color: var(--i484-well-scrim);
+  background-color: transparent;
   border: 0;
   border-radius: var(--i484-radius-sm);
-  box-shadow: var(--i484-dimple-shadow);
   transition:
     transform var(--i484-dur-press) var(--i484-ease-muni),
     color var(--i484-dur-fast) ease,
@@ -662,6 +660,7 @@
 
 .swipeDismissBtn:hover {
   color: var(--i484-ink);
+  background-color: var(--i484-well);
 }
 
 .swipeDismissBtn:active {
@@ -1058,11 +1057,19 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  color: var(--i484-ink);
+  color: var(--i484-muted);
   cursor: pointer;
-  background-color: var(--i484-well);
+  background-color: transparent;
   border: 0;
   border-radius: var(--i484-radius-control);
+  transition:
+    background-color var(--i484-dur-fast) var(--i484-ease-glide),
+    color var(--i484-dur-fast) var(--i484-ease-glide);
+}
+
+.sheetCloseBtn:hover {
+  color: var(--i484-ink);
+  background-color: var(--i484-well);
 }
 
 .sheetBody {

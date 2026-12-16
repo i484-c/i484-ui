@@ -193,10 +193,9 @@
   padding: 0;
   color: var(--i484-muted);
   cursor: pointer;
-  background-color: var(--i484-well-scrim);
+  background-color: transparent;
   border: 0;
   border-radius: var(--i484-radius-sm);
-  box-shadow: var(--i484-dimple-shadow);
   transition:
     transform calc(var(--i484-dur-purun) * var(--i484-dur-scale))
     var(--i484-ease-purun),
@@ -215,7 +214,7 @@
 
 .dialogCloseBtn:hover {
   color: var(--i484-ink);
-  background-color: var(--i484-well-scrim-hover);
+  background-color: var(--i484-well);
 }
 
 .dialogHeader {

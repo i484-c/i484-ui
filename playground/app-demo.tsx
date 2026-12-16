@@ -111,7 +111,7 @@ function GuideTag({
         kind === "convex" ? styles.guideBadgeConvex : styles.guideBadgeConcave
       }
     >
-      {kind === "convex" ? "凸" : "凹"}
+      {kind === "convex" ? "有粒" : "無面"}
     </span>
   );
 }
@@ -304,15 +304,15 @@ export function AppDemoSection({
           <div className={styles.appTitleGroup}>
             <h2 className={styles.appTitle}>Kobo Note</h2>
             <p className={styles.appSubtitle}>
-              個人制作スタジオのノート＆進行ボード（凸＝前・確定 ／
-              凹＝戻・閉じる）
+              個人制作スタジオのノート＆進行ボード（有粒＝前・確定 ／
+              無面＝戻・閉じる）
             </p>
           </div>
         </div>
         <div className={styles.appBarActions}>
           <Switch
             checked={showGuide}
-            label="凸／凹ガイド"
+            label="有粒／無面ガイド"
             onCheckedChange={setShowGuide}
           />
           <Button
@@ -330,15 +330,15 @@ export function AppDemoSection({
       {showGuide ? (
         <div className={styles.guideLegend}>
           <span className={styles.guideLegendItem}>
-            <span className={styles.guideBadgeConvex}>凸</span>
+            <span className={styles.guideBadgeConvex}>有粒</span>
             <span>
               1px 枠＋接地影 ＝ 前に進める・立ち上げる・確定・選択中の粒
             </span>
           </span>
           <span className={styles.guideLegendItem}>
-            <span className={styles.guideBadgeConcave}>凹</span>
+            <span className={styles.guideBadgeConcave}>無面</span>
             <span>
-              枠なし淡面（--i484-well） ＝ 戻る・閉じる・解除・未選択の受け皿
+              面なし（ホバー時のみ淡面） ＝ 戻る・閉じる・後回し・解除
             </span>
           </span>
         </div>
@@ -394,7 +394,7 @@ export function AppDemoSection({
             })}
           </div>
           {hasFilters ? (
-            <Button onClick={resetFilters} size="sm" variant="soft">
+            <Button onClick={resetFilters} size="sm" variant="ghost">
               <ArrowCounterClockwise
                 aria-hidden="true"
                 size={14}
@@ -419,7 +419,7 @@ export function AppDemoSection({
               </p>
               <div className={styles.actionGroup}>
                 {hasFilters ? (
-                  <Button onClick={resetFilters} size="sm" variant="soft">
+                  <Button onClick={resetFilters} size="sm" variant="ghost">
                     条件を戻す
                   </Button>
                 ) : null}
@@ -456,7 +456,7 @@ export function AppDemoSection({
                       aria-label={`${note.title} をアーカイブ`}
                       className={styles.archiveBtn}
                       onClick={() => handleArchive(note)}
-                      title="アーカイブ（凹：閉じる・引く）"
+                      title="アーカイブ（無面：閉じる・引く）"
                       type="button"
                     >
                       <X aria-hidden="true" size={15} weight="bold" />
@@ -471,7 +471,7 @@ export function AppDemoSection({
                     <Button
                       onClick={() => handleArchive(note)}
                       size="sm"
-                      variant="soft"
+                      variant="ghost"
                     >
                       後回し
                       <GuideTag kind="concave" show={showGuide} />
@@ -488,7 +488,7 @@ export function AppDemoSection({
                       <Button
                         onClick={() => handleToggleStatus(note)}
                         size="sm"
-                        variant={note.status === "done" ? "soft" : "primary"}
+                        variant={note.status === "done" ? "ghost" : "primary"}
                       >
                         <Check aria-hidden="true" size={14} weight="bold" />
                         {note.status === "done" ? "進行中へ戻す" : "完了にする"}
@@ -562,7 +562,7 @@ export function AppDemoSection({
             </div>
 
             <div className={styles.editorFooter}>
-              <Button onClick={handleRevertDraft} size="sm" variant="soft">
+              <Button onClick={handleRevertDraft} size="sm" variant="ghost">
                 変更を戻す
                 <GuideTag kind="concave" show={showGuide} />
               </Button>
@@ -586,7 +586,7 @@ export function AppDemoSection({
             <div className={styles.dangerWell}>
               <div className={styles.dangerCopy}>
                 <strong>ノートの破棄</strong>
-                <span>不可逆な確定操作は視認性のため凸（1px 枠）で明示</span>
+                <span>不可逆な確定操作は視認性のため有粒（1px 枠）で明示</span>
               </div>
               <Button onClick={handleDeleteSelected} size="sm" variant="danger">
                 <Trash aria-hidden="true" size={14} weight="bold" />
@@ -601,13 +601,13 @@ export function AppDemoSection({
       {/* Create Note Dialog */}
       <Dialog
         bandCode="NW"
-        description="進める操作（作成する）は凸、引く操作（閉じる・キャンセル）は凹で対比されます。"
+        description="進める操作（作成する）は有粒、引く操作（閉じる・キャンセル）は無面で対比されます。"
         footer={
           <div className={styles.modalFooter}>
             <Button
               onClick={() => setCreateOpen(false)}
               size="sm"
-              variant="soft"
+              variant="ghost"
             >
               キャンセル
             </Button>
@@ -642,7 +642,7 @@ export function AppDemoSection({
             />
           </div>
           <div className={styles.fieldLabel}>
-            <span>カテゴリ（未選択＝凹 ／ 選択＝凸）</span>
+            <span>カテゴリ（未選択＝待機淡面 ／ 選択＝有粒）</span>
             <div className={styles.chipRow}>
               {ALL_TAGS.map((tag) => (
                 <FilterChip
@@ -661,13 +661,13 @@ export function AppDemoSection({
       {/* Preview Dialog */}
       <Dialog
         bandCode="PV"
-        description="右上 × と下部の「閉じる」は凹（引く操作）、公開ボタンは凸（進める操作）です。"
+        description="右上 × と下部の「閉じる」は無面（引く操作）、保存ボタンは有粒（進める操作）です。"
         footer={
           <div className={styles.modalFooter}>
             <Button
               onClick={() => setPreviewOpen(false)}
               size="sm"
-              variant="soft"
+              variant="ghost"
             >
               閉じる
             </Button>

@@ -105,10 +105,9 @@
   font-family: var(--i484-font-mono);
   font-size: 10.5px;
   font-weight: var(--i484-weight-bold);
-  color: var(--i484-recess-ink);
-  background-color: var(--i484-well-scrim);
+  color: var(--i484-muted);
+  background-color: transparent;
   border-radius: var(--i484-radius-sm);
-  box-shadow: var(--i484-dimple-shadow);
 }
 
 /* Toolbar grain */
@@ -233,10 +232,9 @@
   padding: 0;
   color: var(--i484-muted);
   cursor: pointer;
-  background-color: var(--i484-well-scrim);
+  background-color: transparent;
   border: 0;
   border-radius: var(--i484-radius-sm);
-  box-shadow: var(--i484-dimple-shadow);
   transition:
     transform var(--i484-dur-press) var(--i484-ease-muni),
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
@@ -245,7 +243,7 @@
 
 .archiveBtn:hover {
   color: var(--i484-ink);
-  background-color: var(--i484-well-scrim-hover);
+  background-color: var(--i484-well);
 }
 
 .archiveBtn:active {
@@ -333,7 +331,6 @@
   padding: 12px 14px;
   background-color: var(--i484-well);
   border-radius: var(--i484-radius-control);
-  box-shadow: var(--i484-track-shadow);
 }
 
 .dangerCopy {

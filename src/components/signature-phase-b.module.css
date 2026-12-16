@@ -541,13 +541,20 @@
   font-family: inherit;
   font-size: var(--i484-text-xs);
   font-weight: var(--i484-weight-bold);
-  color: var(--i484-recess-ink);
+  color: var(--i484-muted);
   touch-action: manipulation;
   cursor: pointer;
-  background-color: var(--i484-well-scrim);
+  background-color: transparent;
   border: 0;
   border-radius: var(--i484-radius-control);
-  box-shadow: var(--i484-dimple-shadow);
+  transition:
+    background-color var(--i484-dur-fast) var(--i484-ease-glide),
+    color var(--i484-dur-fast) var(--i484-ease-glide);
+}
+
+.snapBtn:hover {
+  color: var(--i484-ink);
+  background-color: var(--i484-well);
 }
 
 .snapBody {
