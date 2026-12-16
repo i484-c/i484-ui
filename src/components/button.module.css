@@ -128,9 +128,8 @@
   }
 }
 
-/* Release 2: 3-tier contrast shift inside solid matte pigment surfaces */
-:global([data-i484-surface="accent"][data-i484-surface-fill="solid"]) .primary,
-:global([data-i484-surface="spark"][data-i484-surface-fill="solid"]) .primary {
+/* 3-tier contrast shift inside solid matte pigment surfaces */
+:global([data-i484-surface="accent"][data-i484-surface-fill="solid"]) .primary {
   color: var(--i484-surface-bg);
   background-color: var(--i484-surface-ink);
   border-color: var(--i484-surface-ink);
@@ -138,8 +137,6 @@
 
 @media (hover: hover) and (pointer: fine) {
   :global([data-i484-surface="accent"][data-i484-surface-fill="solid"])
-    .primary:hover:not(:disabled),
-  :global([data-i484-surface="spark"][data-i484-surface-fill="solid"])
     .primary:hover:not(:disabled) {
     background-color: color-mix(
       in oklch,

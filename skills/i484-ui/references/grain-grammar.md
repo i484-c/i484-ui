@@ -34,59 +34,53 @@
 
 ---
 
-## 3. 2 土台 × 24 和顔料 × 3 色軸（Trio）× 3 濃度
+## 3. 2 土台 × 24 和顔料 × 5 段階シロップ ＋ 局所多色・ベタ面表現
 
 ### 2 土台（`data-i484-theme`）
 - `light`（ライト）
 - `dark`（ダーク）
 （※旧 `paper` テーマは廃止。必要な場合は `archive/p3-product-package` ブランチ／`v0-p3-archive` タグを参照）
 
-### 3 色軸（器 Ground / 主 Accent / 差 Spark）— 単方向 CSS DAG
+### 配色アーキテクチャ（単方向 CSS DAG × 局所 `accent` の自由構成）
 `tokens.css` は `@layer i484.catalog, i484.theme, i484.roles, i484.derived, i484.surface;` の単方向 DAG で構築されています。
-- **`data-i484-ground`（第 1 色：器）**：背景シロップ（`--i484-syrup`）・ウェル（`--i484-well`）・枠線・インクティントを担う。省略時は `--i484-accent` にフォールバック（既存単色 API と 100% 互換）。
-- **`data-i484-accent`（第 2 色：主）**：主操作（`Button primary`）・選択状態・フォーカスリングを担う。
-- **`data-i484-spark`（第 3 色：差）**：注目バッジ（`Badge tone="spark"`）・新着ドット・`I484Art` 焦点を担う。操作階層の純度を守るため `Button variant="spark"` は設けない。
+- グローバル軸は **`data-i484-theme` × `data-i484-accent` × `data-i484-tint`** の 3 軸だけにシンプル化。
+- 固定のカラーテンプレートには縛らず、複数色を使いたいプロダクトでは **カード・セクション・バッジ単位で `data-i484-accent="..."`（React では `accent` prop）を局所上書き** して、エージェントや制作者がその都度自由に配色を組み立てます。
 
-### 24 和顔料（全色 WCAG AA >= 4.5:1 検証済み）
-`ink === "#161616"` の 8 色はすべて `highLightness: true` として機械統一され、`oklch(from ...)` による明度クランプとダーク時 Ground 彩度抑制（$C \le 0.015$）が自動適用されます。
+### 24 和顔料（全色 WCAG AA >= 4.55:1 検証済み）
+黒文字（`#161616`）は本当に黒が映える 4 色（`oudo / kihada / suna / moegi`）のみを `highLightness: true` とし、ピンク・珊瑚・若竹・白群・藤を含む残り 20 色はすべて白文字（`#FFFFFF`）で 4.55:1 以上を確保しています。
 
-| ID | 和名 | HEX | Ink | 主な適性ロール | ID | 和名 | HEX | Ink | 主な適性ロール |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- | :---: | :---: | :--- |
-| `shu` | 朱 | `#C23B2B` | `#FFFFFF` | 主・差（Danger 近接） | `suna` | 砂 | `#C7B698` | `#161616` | 器（高明度） |
-| `enji` | 臙脂 | `#B0334B` | `#FFFFFF` | 主・差 | `nibi` | 鈍 | `#525860` | `#FFFFFF` | 器・主 |
-| `kaki` | 柿 | `#B8542C` | `#FFFFFF` | 主・差 | `tsuyukusa` | 露草 | `#1E5FD9` | `#FFFFFF` | 主・差（鮮青） |
-| `oudo` | 黄土 | `#D6941E` | `#161616` | 差（Warning 近接） | `koubai` | 紅梅 | `#D13267` | `#FFFFFF` | 主・差（鮮ピンク） |
-| `kihada` | 黄蘗 | `#DFDF24` | `#161616` | 差（高明度） | `toki` | 鴇 | `#C44E63` | `#FFFFFF` | 主・差（桜ピンク） |
-| `wakakusa` | 若草 | `#537D25` | `#FFFFFF` | 主・差 | `sango` | 珊瑚 | `#C84C36` | `#FFFFFF` | 主・差（コーラル） |
-| `fukamidori` | 深緑 | `#22734E` | `#FFFFFF` | 主・器（Success 近接） | `moegi` | 萌黄 | `#8CB33E` | `#161616` | 差（高明度） |
-| `seiji` | 青磁 | `#1F7578` | `#FFFFFF` | 主・器 | `wakatake` | 若竹 | `#0E8568` | `#FFFFFF` | 主・差（鮮緑） |
-| `asagi` | 浅葱 | `#2C749E` | `#FFFFFF` | 主・差 | `nando` | 納戸 | `#164B5E` | `#FFFFFF` | 主・器 |
-| `ai` | 藍 | `#255091` | `#FFFFFF` | **既定の主色** | `byakugun` | 白群 | `#327D9E` | `#FFFFFF` | 器・差（水色） |
-| `fujizumi` | 藤墨 | `#5F518A` | `#FFFFFF` | 主・器 | `ebizome` | 葡萄 | `#7A3E65` | `#FFFFFF` | 主・差 |
-| `haicha` | 灰茶 | `#6B6054` | `#FFFFFF` | 器・主 | `fuji` | 藤 | `#7D69B8` | `#FFFFFF` | 器・差（藤紫） |
+| ID | 和名 | HEX | Ink | ID | 和名 | HEX | Ink |
+| :--- | :--- | :---: | :---: | :--- | :--- | :---: | :---: |
+| `shu` | 朱 | `#C23B2B` | `#FFFFFF` | `suna` | 砂 | `#C7B698` | `#161616` |
+| `enji` | 臙脂 | `#B0334B` | `#FFFFFF` | `nibi` | 鈍 | `#525860` | `#FFFFFF` |
+| `kaki` | 柿 | `#B8542C` | `#FFFFFF` | `tsuyukusa` | 露草 | `#1E5FD9` | `#FFFFFF` |
+| `oudo` | 黄土 | `#D6941E` | `#161616` | `koubai` | 紅梅 | `#D13267` | `#FFFFFF` |
+| `kihada` | 黄蘗 | `#DFDF24` | `#161616` | `toki` | 鴇 | `#C44E63` | `#FFFFFF` |
+| `wakakusa` | 若草 | `#537D25` | `#FFFFFF` | `sango` | 珊瑚 | `#C84C36` | `#FFFFFF` |
+| `fukamidori` | 深緑 | `#22734E` | `#FFFFFF` | `moegi` | 萌黄 | `#8CB33E` | `#161616` |
+| `seiji` | 青磁 | `#1F7578` | `#FFFFFF` | `wakatake` | 若竹 | `#0E8568` | `#FFFFFF` |
+| `asagi` | 浅葱 | `#2C749E` | `#FFFFFF` | `nando` | 納戸 | `#164B5E` | `#FFFFFF` |
+| `ai` | 藍（**既定**） | `#255091` | `#FFFFFF` | `byakugun` | 白群 | `#327D9E` | `#FFFFFF` |
+| `fujizumi` | 藤墨 | `#5F518A` | `#FFFFFF` | `ebizome` | 葡萄 | `#7A3E65` | `#FFFFFF` |
+| `haicha` | 灰茶 | `#6B6054` | `#FFFFFF` | `fuji` | 藤 | `#7D69B8` | `#FFFFFF` |
 
-### 公式 Trio プリセット（`I484_TRIO_PRESETS`）
-和の顔料パレットで現代グラフィックを描く 9 組：
-`acid-botanical`（毒と森: `fukamidori/koubai/kihada`）・`riso-zine`（重ね刷りZINE: `byakugun/ebizome/sango`）・`terracotta-club`（テラコッタ倶楽部: `fuji/kaki/nando`）・`midnight-vinyl`（深夜のレコード屋: `seiji/enji/kihada`）・`pop-bauhaus`（三原色ポスター: `oudo/tsuyukusa/shu`）・`cyber-moss`（電脳と苔: `fujizumi/wakatake/sango`）・`retro-diner`（レトロダイナー: `suna/nando/shu`）・`neon-concrete`（ネオン・コンクリート: `nibi/tsuyukusa/kihada`）・`fuji-sakura`（富士と桜: `ai/toki/kihada`）。
+### 5 段階の OKLCH 色寄せ濃度（`data-i484-tint`）と黒／白自動文字色切替
+- `minimal`: シロップ 4%、ウェル 7% の極淡ニュートラル。
+- `standard`（既定）: シロップ 10%、ウェル 13% の澄んだパステル。
+- `deep`: シロップ 18%、ウェル 19% の豊かなパステル。
+- `rich`（色画用紙）: シロップ 46%（ダーク 22%）。ライトは純黒 `#161616`、ダークは純白 `#FFFFFF` のシロップ文字色を自動適用。
+- `full`（フル顔料）: シロップ 100%（ダーク 48%）。背景にマット顔料そのものを敷き、シロップ直置き文字は `--i484-syrup-ink` / `--i484-syrup-muted`（`.i484-on-syrup`）で自動黒／白切替しつつ、粒（カード）内は白地＋墨文字＋`1px` 外枠で独立させる。
 
-### Quiet / Block 面積比レシピとベタ面トークン反転（`surfaceFill="solid"`）
-- **Quiet レシピ（70:20:7:3）**: `Card surface="ground | accent | spark"`（既定 `surfaceFill="tint"`）の淡ティント面＋白粒中心。ツール・管理画面向き。
-- **Block レシピ（55:25:15:5）**: ヒーローや強調ブロックに `surfaceFill="solid"` を適用。コンテナ内部で `--i484-ink / --i484-muted / --i484-grain-outline / --i484-ghost-hover-bg` を `--i484-surface-ink` ベースへ極性独立で自動反転し、`surface="accent" | "spark"` ベタ面上の `.primary` は面インクベタ粒・`.secondary` は半透明ティント粒へ 3 段シフトする。
+### ベタ面トークン反転（`Card surface="accent" surfaceFill="solid"`）
+- ヒーローや強調ブロックに `surface="accent" surfaceFill="solid"`（任意で局所 `accent` 併用）を指定すると、コンテナ内部で文字色・`1px` 輪郭線・透過ホバースクリムを `--i484-surface-ink` ベースへ極性独立で自動反転し、`.primary` は面インクベタ粒・`.secondary` は半透明ティント粒へ 3 段シフトします。
 
 ### 3 層セマンティック衝突ガード
 - **専用信号トークン分離**: `--i484-danger-fg` (`#C8232C`) / `--i484-success-fg` (`#166E43`) / `--i484-warning-fg` (`#9A5B00`) と対応 `*-bg` を装飾顔料から独立定義。
 - **非色覚構造区別**: `Button variant="danger"` は既定を **白粒＋赤枠＋赤文字** とし、`AlertDialog` の最終確定ボタンのみ赤ベタ面（`data-i484-danger-solid="true"`）。状態 `Badge`（`success / warning / danger`）は先頭 6px ドットを既定表示。
-- **検証スクリプト**: `pnpm run check:contrast`（`scripts/check-contrast.mjs`）で全 24 色・8 Trio・信号色の WCAG AA を自動検査。
-
-### 5 段階の OKLCH 色寄せ濃度（`data-i484-tint`）
-- `minimal`: シロップ 4%、ウェル 7% の極淡ニュートラル。
-- `standard`（既定）: シロップ 10%、ウェル 13% の澄んだパステル。
-- `deep`: シロップ 18%、ウェル 19% の豊かなパステル。
-- `rich`（色画用紙）: シロップ 46%（ダーク 22%）。しっかり色付いた画用紙キャンバス上に真っ白な粒が浮かぶ。
-- `full`（フル顔料）: シロップ 100%（ダーク 48%）。器のマット顔料そのものを背景に敷き、シロップ直置き文字は `--i484-syrup-ink` / `--i484-syrup-muted` へ自動反転しつつ、粒（カード）内は白地＋墨文字＋`1px` 外枠で独立させる。
+- **検証スクリプト**: `pnpm run check:contrast`（`scripts/check-contrast.mjs`）で全 24 色・信号色・`rich`/`full` シロップ文字色の WCAG AA を自動検査。
 
 ### 視認保証色 `--i484-accent-ui` と高明度保護
-- フォーカスリングや文字強調・アイコンには `--i484-accent` ではなく必ず **`--i484-accent-ui`**（器は `--i484-ground-ui`、差は `--i484-spark-ui`）を使う。
+- フォーカスリングや文字強調・アイコンには `--i484-accent` ではなく必ず **`--i484-accent-ui`** を使う。
 - 任意の `#RRGGBB` カスタムカラー指定時、`I484Provider` が相対輝度 `getRelativeLuminance()` から高明度フラグと対インクを自動判定する。
 
 ---

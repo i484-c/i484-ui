@@ -17,14 +17,11 @@ import {
   CommandPalette,
   CopyButton,
   Drawer,
-  getI484TrioPreset,
   I484_PALETTE,
   I484_THEMES,
-  I484_TRIO_PRESETS,
   I484Provider,
   IndexRail,
   isI484AccentId,
-  isI484TrioPresetId,
   Kbd,
   ThemeBar,
   ToastBanner,
@@ -108,51 +105,25 @@ function readInitialTab(): PlaygroundTab {
   return "components";
 }
 
-function parseAccentParam(raw: string | null): I484AccentValue | undefined {
-  if (!raw) {
-    return undefined;
-  }
-  if (isI484AccentId(raw)) {
-    return raw;
-  }
-  if (HEX_COLOR_RE.test(raw)) {
-    return raw as `#${string}`;
-  }
-  return undefined;
-}
-
 function readInitialQueryParams(): {
   accent: I484AccentValue;
-  ground: I484AccentValue | undefined;
-  spark: I484AccentValue | undefined;
   theme: I484ThemeId;
   tint: I484TintStrength;
 } {
   if (typeof window === "undefined") {
-    return {
-      theme: "light",
-      accent: "ai",
-      ground: undefined,
-      spark: undefined,
-      tint: "standard",
-    };
+    return { theme: "light", accent: "ai", tint: "standard" };
   }
   const params = new URLSearchParams(window.location.search);
   const rawTheme = params.get("theme");
   const theme: I484ThemeId =
     rawTheme === "light" || rawTheme === "dark" ? rawTheme : "light";
-
-  const rawTrio = params.get("trio");
-  const trioDef =
-    rawTrio && isI484TrioPresetId(rawTrio)
-      ? getI484TrioPreset(rawTrio)
-      : undefined;
-
-  const accent: I484AccentValue =
-    parseAccentParam(params.get("accent")) ?? trioDef?.accent ?? "ai";
-  const ground = parseAccentParam(params.get("ground")) ?? trioDef?.ground;
-  const spark = parseAccentParam(params.get("spark")) ?? trioDef?.spark;
-
+  const rawAccent = params.get("accent");
+  let accent: I484AccentValue = "ai";
+  if (rawAccent && isI484AccentId(rawAccent)) {
+    accent = rawAccent;
+  } else if (rawAccent && HEX_COLOR_RE.test(rawAccent)) {
+    accent = rawAccent as `#${string}`;
+  }
   const rawTint = params.get("tint");
   const tint: I484TintStrength =
     rawTint === "minimal" ||
@@ -162,15 +133,13 @@ function readInitialQueryParams(): {
     rawTint === "full"
       ? rawTint
       : "standard";
-  return { theme, accent, ground, spark, tint };
+  return { theme, accent, tint };
 }
 
 function syncPlaygroundUrl(
   activeTab: PlaygroundTab,
   theme: I484ThemeId,
   accent: I484AccentValue,
-  ground: I484AccentValue | undefined,
-  spark: I484AccentValue | undefined,
   tint: I484TintStrength
 ) {
   if (typeof window === "undefined") {
@@ -180,18 +149,10 @@ function syncPlaygroundUrl(
   url.searchParams.set("tab", activeTab);
   url.searchParams.set("theme", theme);
   url.searchParams.set("accent", accent);
-  if (ground && ground !== accent) {
-    url.searchParams.set("ground", ground);
-  } else {
-    url.searchParams.delete("ground");
-  }
-  if (spark && spark !== accent) {
-    url.searchParams.set("spark", spark);
-  } else {
-    url.searchParams.delete("spark");
-  }
-  url.searchParams.delete("trio");
   url.searchParams.set("tint", tint);
+  url.searchParams.delete("ground");
+  url.searchParams.delete("spark");
+  url.searchParams.delete("trio");
   const nextRelativeUrl = `${url.pathname}${url.search}${url.hash}`;
   const currentRelativeUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
   if (nextRelativeUrl !== currentRelativeUrl) {
@@ -420,12 +381,6 @@ function PlaygroundContent() {
   const [activeTab, setActiveTab] = useState<PlaygroundTab>(readInitialTab);
   const [theme, setTheme] = useState<I484ThemeId>(initialQuery.theme);
   const [accent, setAccent] = useState<I484AccentValue>(initialQuery.accent);
-  const [ground, setGround] = useState<I484AccentValue | undefined>(
-    initialQuery.ground
-  );
-  const [spark, setSpark] = useState<I484AccentValue | undefined>(
-    initialQuery.spark
-  );
   const [tint, setTint] = useState<I484TintStrength>(initialQuery.tint);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
@@ -438,8 +393,8 @@ function PlaygroundContent() {
   >(null);
 
   useEffect(() => {
-    syncPlaygroundUrl(activeTab, theme, accent, ground, spark, tint);
-  }, [activeTab, theme, accent, ground, spark, tint]);
+    syncPlaygroundUrl(activeTab, theme, accent, tint);
+  }, [activeTab, theme, accent, tint]);
 
   const notify = useCallback((msg: string) => {
     setToast(msg);
@@ -450,19 +405,17 @@ function PlaygroundContent() {
 
   const runShuffleVibe = useCallback(() => {
     const nextTheme = pickRandomItem(I484_THEMES);
-    const nextTrio = pickRandomItem(I484_TRIO_PRESETS);
+    const nextSwatch = pickRandomItem(I484_PALETTE);
     const nextTint = pickRandomItem(TINT_CHOICES);
-    if (!(nextTheme && nextTrio && nextTint)) {
+    if (!(nextTheme && nextSwatch && nextTint)) {
       return;
     }
     setTheme(nextTheme.id);
-    setGround(nextTrio.ground);
-    setAccent(nextTrio.accent);
-    setSpark(nextTrio.spark);
+    setAccent(nextSwatch.id);
     setTint(nextTint);
     pushToast({
       code: "R",
-      message: `${nextTheme.name} × ${nextTrio.name}（${nextTint}）`,
+      message: `${nextTheme.name} × ${nextSwatch.name}（${nextTint}）`,
       tone: "accent",
     });
   }, [pushToast]);
@@ -483,14 +436,7 @@ function PlaygroundContent() {
     I484_THEMES.find((t) => t.id === theme) ?? I484_THEMES[0];
   const presetAccent: I484AccentId = accentMeta.def?.id ?? "ai";
 
-  const effGround = ground ?? accent;
-  const effSpark = spark ?? accent;
-  const isTrioMode = effGround !== accent || effSpark !== accent;
-  const htmlAttrs = isTrioMode
-    ? `data-i484-theme="${theme}" data-i484-ground="${effGround}" data-i484-accent="${presetAccent}" data-i484-spark="${effSpark}" data-i484-tint="${tint}"`
-    : `data-i484-theme="${theme}" data-i484-accent="${presetAccent}" data-i484-tint="${tint}"`;
-
-  const exportSnippet = `<html ${htmlAttrs}>
+  const exportSnippet = `<html data-i484-theme="${theme}" data-i484-accent="${presetAccent}" data-i484-tint="${tint}">
   <head>
     <link rel="stylesheet" href="@ishibashi/i484-ui/tokens.css" />
     <link rel="stylesheet" href="@ishibashi/i484-ui/fonts.css" />
@@ -532,18 +478,6 @@ function PlaygroundContent() {
         notify(`土台を ${t.name} に変更`);
       },
     })),
-    ...I484_TRIO_PRESETS.map((preset) => ({
-      id: `trio-${preset.id}`,
-      group: `公式 3 色トリオ（${I484_TRIO_PRESETS.length}組）`,
-      label: `${preset.name}（${preset.ground} / ${preset.accent} / ${preset.spark}）`,
-      keywords: `${preset.id} ${preset.name} ${preset.ground} ${preset.accent} ${preset.spark} trio トリオ`,
-      onSelect: () => {
-        setGround(preset.ground);
-        setAccent(preset.accent);
-        setSpark(preset.spark);
-        notify(`3色トリオ「${preset.name}」を適用`);
-      },
-    })),
     ...I484_PALETTE.map((swatch) => ({
       id: `accent-${swatch.id}`,
       group: "和顔料（24色）",
@@ -560,15 +494,11 @@ function PlaygroundContent() {
     <I484Provider
       accent={accent}
       className={styles.page}
-      ground={ground}
       onAccentChange={setAccent}
-      onGroundChange={setGround}
       onReducedMotionChange={setReducedMotion}
-      onSparkChange={setSpark}
       onThemeChange={setTheme}
       onTintChange={setTint}
       reducedMotion={reducedMotion}
-      spark={spark}
       theme={theme}
       tint={tint}
     >

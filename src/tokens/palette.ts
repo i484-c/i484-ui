@@ -12,7 +12,6 @@ export type I484PigmentGroup =
   | "blue"
   | "purple"
   | "neutral";
-export type I484PigmentRole = "ground" | "primary" | "spark";
 export type I484SemanticProximity = "danger" | "warning" | "success";
 
 export type I484AccentId =
@@ -41,17 +40,6 @@ export type I484AccentId =
   | "suna"
   | "nibi";
 
-export type I484TrioPresetId =
-  | "acid-botanical"
-  | "riso-zine"
-  | "terracotta-club"
-  | "midnight-vinyl"
-  | "pop-bauhaus"
-  | "cyber-moss"
-  | "retro-diner"
-  | "neon-concrete"
-  | "fuji-sakura";
-
 export interface I484AccentDef {
   group: I484PigmentGroup;
   hex: string;
@@ -60,7 +48,6 @@ export interface I484AccentDef {
   id: I484AccentId;
   ink: "#FFFFFF" | "#161616";
   name: string;
-  roles: readonly I484PigmentRole[];
   semanticProximity?: I484SemanticProximity;
 }
 
@@ -68,16 +55,6 @@ export interface I484ThemeDef {
   id: I484ThemeId;
   mode: "light" | "dark";
   name: string;
-}
-
-export interface I484TrioPresetDef {
-  accent: I484AccentId;
-  description: string;
-  ground: I484AccentId;
-  id: I484TrioPresetId;
-  name: string;
-  recommendedRecipe: "quiet" | "block" | "both";
-  spark: I484AccentId;
 }
 
 export const I484_THEMES: readonly I484ThemeDef[] = [
@@ -89,7 +66,7 @@ export const I484_PIGMENT_GROUPS: readonly {
   id: I484PigmentGroup;
   label: string;
 }[] = [
-  { id: "neutral", label: "器・無彩寄り" },
+  { id: "neutral", label: "無彩寄り" },
   { id: "warm", label: "赤・暖色" },
   { id: "earth", label: "土・黄" },
   { id: "green", label: "緑・草木" },
@@ -102,7 +79,6 @@ export const I484_PIGMENT_GROUPS: readonly {
  * Every pigment meets WCAG AA (>= 4.5:1) against its paired `ink`.
  */
 export const I484_PALETTE: readonly I484AccentDef[] = [
-  // Existing 12 pigments (preserved)
   {
     id: "shu",
     name: "朱",
@@ -110,7 +86,6 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#FFFFFF",
     highLightness: false,
     group: "warm",
-    roles: ["primary", "spark"],
     semanticProximity: "danger",
   },
   {
@@ -120,7 +95,6 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#FFFFFF",
     highLightness: false,
     group: "warm",
-    roles: ["primary", "spark"],
   },
   {
     id: "kaki",
@@ -129,7 +103,6 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#FFFFFF",
     highLightness: false,
     group: "warm",
-    roles: ["primary", "spark"],
   },
   {
     id: "oudo",
@@ -138,7 +111,6 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#161616",
     highLightness: true,
     group: "earth",
-    roles: ["spark"],
     semanticProximity: "warning",
   },
   {
@@ -148,7 +120,6 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#161616",
     highLightness: true,
     group: "earth",
-    roles: ["spark"],
   },
   {
     id: "wakakusa",
@@ -157,7 +128,6 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#FFFFFF",
     highLightness: false,
     group: "green",
-    roles: ["primary", "spark"],
   },
   {
     id: "fukamidori",
@@ -166,7 +136,6 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#FFFFFF",
     highLightness: false,
     group: "green",
-    roles: ["primary", "ground"],
     semanticProximity: "success",
   },
   {
@@ -176,7 +145,6 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#FFFFFF",
     highLightness: false,
     group: "blue",
-    roles: ["primary", "ground"],
   },
   {
     id: "asagi",
@@ -185,7 +153,6 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#FFFFFF",
     highLightness: false,
     group: "blue",
-    roles: ["primary", "spark"],
   },
   {
     id: "ai",
@@ -194,7 +161,6 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#FFFFFF",
     highLightness: false,
     group: "blue",
-    roles: ["primary", "ground"],
   },
   {
     id: "fujizumi",
@@ -203,7 +169,6 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#FFFFFF",
     highLightness: false,
     group: "purple",
-    roles: ["primary", "ground"],
   },
   {
     id: "haicha",
@@ -212,9 +177,7 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#FFFFFF",
     highLightness: false,
     group: "neutral",
-    roles: ["ground", "primary"],
   },
-  // Added 12 pigments (WCAG AA verified >= 5.25:1)
   {
     id: "suna",
     name: "砂",
@@ -222,7 +185,6 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#161616",
     highLightness: true,
     group: "neutral",
-    roles: ["ground"],
   },
   {
     id: "nibi",
@@ -231,7 +193,6 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#FFFFFF",
     highLightness: false,
     group: "neutral",
-    roles: ["ground", "primary"],
   },
   {
     id: "tsuyukusa",
@@ -240,7 +201,6 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#FFFFFF",
     highLightness: false,
     group: "blue",
-    roles: ["primary", "spark"],
   },
   {
     id: "koubai",
@@ -249,7 +209,6 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#FFFFFF",
     highLightness: false,
     group: "warm",
-    roles: ["primary", "spark"],
   },
   {
     id: "toki",
@@ -258,7 +217,6 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#FFFFFF",
     highLightness: false,
     group: "warm",
-    roles: ["primary", "spark"],
   },
   {
     id: "sango",
@@ -267,7 +225,6 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#FFFFFF",
     highLightness: false,
     group: "warm",
-    roles: ["primary", "spark"],
   },
   {
     id: "moegi",
@@ -276,7 +233,6 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#161616",
     highLightness: true,
     group: "green",
-    roles: ["spark"],
   },
   {
     id: "wakatake",
@@ -285,7 +241,6 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#FFFFFF",
     highLightness: false,
     group: "green",
-    roles: ["primary", "spark"],
   },
   {
     id: "nando",
@@ -294,7 +249,6 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#FFFFFF",
     highLightness: false,
     group: "blue",
-    roles: ["primary", "ground"],
   },
   {
     id: "byakugun",
@@ -303,7 +257,6 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#FFFFFF",
     highLightness: false,
     group: "blue",
-    roles: ["ground", "spark"],
   },
   {
     id: "ebizome",
@@ -312,7 +265,6 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#FFFFFF",
     highLightness: false,
     group: "purple",
-    roles: ["primary", "spark"],
   },
   {
     id: "fuji",
@@ -321,111 +273,12 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     ink: "#FFFFFF",
     highLightness: false,
     group: "purple",
-    roles: ["ground", "spark"],
-  },
-] as const;
-
-export const I484_TRIO_PRESETS: readonly I484TrioPresetDef[] = [
-  {
-    id: "acid-botanical",
-    name: "毒と森",
-    ground: "fukamidori",
-    accent: "koubai",
-    spark: "kihada",
-    recommendedRecipe: "block",
-    description: "深い森にマゼンタピンクと蛍光黄をぶつける現代エディトリアル",
-  },
-  {
-    id: "riso-zine",
-    name: "重ね刷りZINE",
-    ground: "byakugun",
-    accent: "ebizome",
-    spark: "sango",
-    recommendedRecipe: "block",
-    description: "水色×プラム×珊瑚。インクを重ね刷りする現代リソグラフ ZINE",
-  },
-  {
-    id: "terracotta-club",
-    name: "テラコッタ倶楽部",
-    ground: "fuji",
-    accent: "kaki",
-    spark: "nando",
-    recommendedRecipe: "both",
-    description: "淡紫の空気に焼けたテラコッタと鉄青緑。海外建築誌の表紙感",
-  },
-  {
-    id: "midnight-vinyl",
-    name: "深夜のレコード屋",
-    ground: "seiji",
-    accent: "enji",
-    spark: "kihada",
-    recommendedRecipe: "block",
-    description:
-      "ティール×ワインレッド×レモンの夜のレコード屋・レトロフューチャー",
-  },
-  {
-    id: "pop-bauhaus",
-    name: "三原色ポスター",
-    ground: "oudo",
-    accent: "tsuyukusa",
-    spark: "shu",
-    recommendedRecipe: "block",
-    description:
-      "マスタードの面にエレクトリックブルーと朱をぶつける三原色ポスター",
-  },
-  {
-    id: "cyber-moss",
-    name: "電脳と苔",
-    ground: "fujizumi",
-    accent: "wakatake",
-    spark: "sango",
-    recommendedRecipe: "both",
-    description: "暗紫×ビビッドエメラルド×珊瑚。ストリート＆カルチャーの緊張感",
-  },
-  {
-    id: "retro-diner",
-    name: "レトロダイナー",
-    ground: "suna",
-    accent: "nando",
-    spark: "shu",
-    recommendedRecipe: "block",
-    description: "クリーム紙に深いティールとチェリーレッド。ダイナー看板のキレ",
-  },
-  {
-    id: "neon-concrete",
-    name: "ネオン・コンクリート",
-    ground: "nibi",
-    accent: "tsuyukusa",
-    spark: "kihada",
-    recommendedRecipe: "quiet",
-    description: "コンクリートに抜ける青と鋭い光の火花。攻めたツール画面",
-  },
-  {
-    id: "fuji-sakura",
-    name: "富士と桜",
-    ground: "ai",
-    accent: "toki",
-    spark: "kihada",
-    recommendedRecipe: "block",
-    description: "藍の富士と満開の鴇桜、春の陽射しのような黄蘗を差す現代浮世絵",
   },
 ] as const;
 
 const ACCENT_MAP = new Map<string, I484AccentDef>(
   I484_PALETTE.map((item) => [item.id, item])
 );
-
-const TRIO_MAP = new Map<string, I484TrioPresetDef>(
-  I484_TRIO_PRESETS.map((item) => [item.id, item])
-);
-
-export function isI484AccentId(value: string): value is I484AccentId {
-  return ACCENT_MAP.has(value);
-}
-
-export function isI484TrioPresetId(value: string): value is I484TrioPresetId {
-  return TRIO_MAP.has(value);
-}
 
 const DEFAULT_ACCENT_DEF: I484AccentDef = {
   id: "ai",
@@ -434,42 +287,14 @@ const DEFAULT_ACCENT_DEF: I484AccentDef = {
   ink: "#FFFFFF",
   highLightness: false,
   group: "blue",
-  roles: ["primary", "ground"],
 };
 
-const DEFAULT_TRIO_DEF: I484TrioPresetDef = {
-  id: "acid-botanical",
-  name: "毒と森",
-  ground: "fukamidori",
-  accent: "koubai",
-  spark: "kihada",
-  recommendedRecipe: "block",
-  description: "深い森にマゼンタピンクと蛍光黄をぶつける現代エディトリアル",
-};
+export function isI484AccentId(value: string): value is I484AccentId {
+  return ACCENT_MAP.has(value);
+}
 
 export function getI484AccentDef(id: I484AccentId): I484AccentDef {
   return ACCENT_MAP.get(id) ?? DEFAULT_ACCENT_DEF;
-}
-
-export function getI484TrioPreset(id: I484TrioPresetId): I484TrioPresetDef {
-  return TRIO_MAP.get(id) ?? DEFAULT_TRIO_DEF;
-}
-
-export function findMatchingI484Trio(
-  ground: string,
-  accent: string,
-  spark: string
-): I484TrioPresetDef | null {
-  for (const preset of I484_TRIO_PRESETS) {
-    if (
-      preset.ground === ground &&
-      preset.accent === accent &&
-      preset.spark === spark
-    ) {
-      return preset;
-    }
-  }
-  return null;
 }
 
 function linearize(channel255: number): number {

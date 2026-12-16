@@ -87,8 +87,6 @@ for (const p of pigments) {
   for (const needle of [
     `--i484-pigment-${p.id}:`,
     `[data-i484-accent="${p.id}"]`,
-    `[data-i484-ground="${p.id}"]`,
-    `[data-i484-spark="${p.id}"]`,
   ]) {
     if (!tokensCss.includes(needle)) {
       failures.push(`tokens.css missing selector/token: ${needle}`);
@@ -115,36 +113,6 @@ for (const pair of semanticPairs) {
   }
 }
 
-// Verify I484_TRIO_PRESETS reference valid IDs
-const idSet = new Set(pigments.map((p) => p.id));
-const trioBlock = paletteSrc.match(
-  /export const I484_TRIO_PRESETS[\s\S]*?=\s*\[([\s\S]*?)\]\s*as const;/
-);
-let trioCount = 0;
-if (!trioBlock) {
-  failures.push("Could not locate I484_TRIO_PRESETS in src/tokens/palette.ts");
-} else {
-  const trioRegex =
-    /id:\s*"([^"]+)"[\s\S]*?ground:\s*"([^"]+)",\s*accent:\s*"([^"]+)",\s*spark:\s*"([^"]+)"/g;
-  const trios = [...trioBlock[1].matchAll(trioRegex)];
-  trioCount = trios.length;
-  if (trios.length < 8) {
-    failures.push(`Expected at least 8 trio presets, found ${trios.length}`);
-  }
-  for (const t of trios) {
-    const [, tid, g, a, s] = t;
-    for (const [role, val] of [
-      ["ground", g],
-      ["accent", a],
-      ["spark", s],
-    ]) {
-      if (!idSet.has(val)) {
-        failures.push(`Trio "${tid}" has invalid ${role}="${val}"`);
-      }
-    }
-  }
-}
-
 function hexToRgb(hex) {
   const clean = hex.replace("#", "");
   return [
@@ -158,9 +126,15 @@ function rgbToOklab([r, g, b]) {
   const lr = linearize(r);
   const lg = linearize(g);
   const lb = linearize(b);
-  const l = Math.cbrt(0.412_221_470_8 * lr + 0.536_332_536_3 * lg + 0.051_445_992_9 * lb);
-  const m = Math.cbrt(0.211_903_498_2 * lr + 0.680_699_545_1 * lg + 0.107_396_956_6 * lb);
-  const s = Math.cbrt(0.088_302_461_9 * lr + 0.281_718_837_6 * lg + 0.629_978_700_5 * lb);
+  const l = Math.cbrt(
+    0.412_221_470_8 * lr + 0.536_332_536_3 * lg + 0.051_445_992_9 * lb
+  );
+  const m = Math.cbrt(
+    0.211_903_498_2 * lr + 0.680_699_545_1 * lg + 0.107_396_956_6 * lb
+  );
+  const s = Math.cbrt(
+    0.088_302_461_9 * lr + 0.281_718_837_6 * lg + 0.629_978_700_5 * lb
+  );
   return [
     0.210_454_255_3 * l + 0.793_617_785 * m - 0.004_072_046_8 * s,
     1.977_998_495_1 * l - 2.428_592_205 * m + 0.450_593_709_9 * s,
@@ -178,9 +152,18 @@ function mixOklabLuminance(baseHex, pigmentHex, pct) {
   const l = (L + 0.396_337_777_4 * A + 0.215_803_757_3 * B) ** 3;
   const m = (L - 0.105_561_345_8 * A - 0.063_854_172_8 * B) ** 3;
   const s = (L - 0.089_484_177_5 * A - 1.291_485_548 * B) ** 3;
-  const lr = Math.max(0, Math.min(1, 4.076_741_662_1 * l - 3.307_711_591_3 * m + 0.230_969_929_2 * s));
-  const lg = Math.max(0, Math.min(1, -1.268_438_004_6 * l + 2.609_757_401_1 * m - 0.341_319_396_5 * s));
-  const lb = Math.max(0, Math.min(1, -0.004_196_086_3 * l - 0.703_418_614_7 * m + 1.707_614_701 * s));
+  const lr = Math.max(
+    0,
+    Math.min(1, 4.076_741_662_1 * l - 3.307_711_591_3 * m + 0.230_969_929_2 * s)
+  );
+  const lg = Math.max(
+    0,
+    Math.min(1, -1.268_438_004_6 * l + 2.609_757_401_1 * m - 0.341_319_396_5 * s)
+  );
+  const lb = Math.max(
+    0,
+    Math.min(1, -0.004_196_086_3 * l - 0.703_418_614_7 * m + 1.707_614_701 * s)
+  );
   return 0.2126 * lr + 0.7152 * lg + 0.0722 * lb;
 }
 
@@ -233,5 +216,5 @@ const minPigmentRatio = Math.min(
   ...pigments.map((p) => contrastRatio(p.hex, p.ink))
 );
 console.log(
-  `PASS: ${pigments.length} pigments (min contrast ${minPigmentRatio.toFixed(2)}:1 >= 4.5:1), ${trioCount} trio presets, 6 semantic pairs, and tokens.css DAG verified.`
+  `PASS: ${pigments.length} pigments (min contrast ${minPigmentRatio.toFixed(2)}:1 >= 4.5:1), 6 semantic pairs, rich/full syrup ink, and tokens.css DAG verified.`
 );

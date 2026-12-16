@@ -21,7 +21,6 @@ import {
   Select,
   Switch,
   Textarea,
-  TrioPicker,
   UndoToastGrain,
 } from "../src/index.ts";
 import styles from "./app-demo.module.css";
@@ -328,9 +327,6 @@ export function AppDemoSection({
         </div>
       </div>
 
-      {/* Quick 3-Color Trio Bar */}
-      <TrioPicker ariaLabel="Kobo Note の 3 色トリオ切替" />
-
       {showGuide ? (
         <div className={styles.guideLegend}>
           <span className={styles.guideLegendItem}>
@@ -451,7 +447,9 @@ export function AppDemoSection({
                         <span className={styles.noteCode}>{note.code}</span>
                         <Badge tone="neutral">{note.tag}</Badge>
                         {note.priority === "high" ? (
-                          <Badge tone="spark">注目</Badge>
+                          <Badge accent="kihada" tone="accent">
+                            注目
+                          </Badge>
                         ) : null}
                         {note.status === "done" ? (
                           <Badge tone="success">完了</Badge>

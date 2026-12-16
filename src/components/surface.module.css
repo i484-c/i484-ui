@@ -456,18 +456,6 @@
   border-color: var(--i484-grain-outline);
 }
 
-.badge_ground {
-  color: var(--i484-ground-ui);
-  background-color: var(--i484-ground-soft);
-  border-color: color-mix(in oklch, var(--i484-ground-ui) 24%, transparent);
-}
-
-.badge_spark {
-  color: var(--i484-spark-ink);
-  background-color: var(--i484-spark);
-  border-color: var(--i484-grain-outline);
-}
-
 .badge_success {
   color: var(--i484-success-fg);
   background-color: var(--i484-success-bg);

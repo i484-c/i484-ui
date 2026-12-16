@@ -7,18 +7,11 @@ import {
   I484_SPRING_GLIDE,
   I484_VARIANTS,
 } from "../tokens/motion.ts";
-import type {
-  I484PigmentRole,
-  I484ThemeId,
-  I484TintStrength,
-  I484TrioPresetId,
-} from "../tokens/palette.ts";
+import type { I484ThemeId, I484TintStrength } from "../tokens/palette.ts";
 import {
-  getI484AccentDef,
   getRelativeLuminance,
   I484_PALETTE,
   I484_THEMES,
-  I484_TRIO_PRESETS,
   isI484AccentId,
 } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
@@ -68,8 +61,6 @@ export interface PigmentPickerProps {
     accent: I484AccentValue,
     origin?: { clientX: number; clientY: number }
   ) => void;
-  /** Optional role filter hint: puts role-recommended pigments first */
-  role?: I484PigmentRole;
   value?: I484AccentValue;
 }
 
@@ -77,7 +68,6 @@ export function PigmentPicker({
   value,
   onChange,
   layout = "row",
-  role,
   allowCustom = false,
   ariaLabel = "和顔料アクセント選択",
   className,
@@ -93,13 +83,6 @@ export function PigmentPicker({
       getRelativeLuminance(activeAccent) >= 0.42 ? "#161616" : "#ffffff";
   }
 
-  const orderedPalette = role
-    ? [
-        ...I484_PALETTE.filter((s) => s.roles.includes(role)),
-        ...I484_PALETTE.filter((s) => !s.roles.includes(role)),
-      ]
-    : I484_PALETTE;
-
   return (
     <fieldset
       aria-label={ariaLabel}
@@ -108,9 +91,8 @@ export function PigmentPicker({
         className
       )}
     >
-      {orderedPalette.map((swatch) => {
+      {I484_PALETTE.map((swatch) => {
         const active = activeAccent === swatch.id;
-        const isRecommended = role ? swatch.roles.includes(role) : true;
         const chipStyle: CSSProperties = {
           ["--chip-hex" as string]: swatch.hex,
           ["--chip-ink" as string]: swatch.ink,
@@ -119,10 +101,7 @@ export function PigmentPicker({
           <button
             aria-label={`${swatch.name}（${swatch.hex}）`}
             aria-pressed={active}
-            className={cn(
-              styles.pigmentChip,
-              !isRecommended && styles.pigmentChipMuted
-            )}
+            className={styles.pigmentChip}
             key={swatch.id}
             onClick={(e) => {
               const origin = { clientX: e.clientX, clientY: e.clientY };
@@ -373,77 +352,5 @@ export function ThemeBar({
         </>
       ) : null}
     </section>
-  );
-}
-
-/* --- TrioPicker (Official 8 3-Color Trio Presets) --- */
-export interface TrioPickerProps {
-  ariaLabel?: string;
-  className?: string;
-  onChange?: (
-    presetId: I484TrioPresetId,
-    origin?: { clientX: number; clientY: number }
-  ) => void;
-  value?: I484TrioPresetId | null;
-}
-
-export function TrioPicker({
-  value,
-  onChange,
-  ariaLabel = "公式3色トリオ選択",
-  className,
-}: TrioPickerProps) {
-  const ctx = useOptionalI484Theme();
-  const activeTrio = value === undefined ? (ctx?.activeTrio ?? null) : value;
-
-  return (
-    <fieldset
-      aria-label={ariaLabel}
-      className={cn(styles.trioPicker, className)}
-    >
-      {I484_TRIO_PRESETS.map((preset) => {
-        const active = activeTrio === preset.id;
-        const gDef = getI484AccentDef(preset.ground);
-        const aDef = getI484AccentDef(preset.accent);
-        const sDef = getI484AccentDef(preset.spark);
-        return (
-          <button
-            aria-pressed={active}
-            className={cn(styles.trioBtn, active && styles.trioBtnActive)}
-            key={preset.id}
-            onClick={(e) => {
-              const origin = { clientX: e.clientX, clientY: e.clientY };
-              if (onChange) {
-                onChange(preset.id, origin);
-              } else if (ctx) {
-                ctx.startTransition(
-                  "pigment",
-                  () => ctx.applyTrio(preset.id),
-                  origin
-                );
-              }
-            }}
-            title={`${preset.name}（器:${gDef.name} / 主:${aDef.name} / 差:${sDef.name}）`}
-            type="button"
-          >
-            <span aria-hidden="true" className={styles.trioDots}>
-              <span
-                className={styles.trioDot}
-                style={{ backgroundColor: gDef.hex }}
-              />
-              <span
-                className={styles.trioDot}
-                style={{ backgroundColor: aDef.hex }}
-              />
-              <span
-                className={styles.trioDot}
-                style={{ backgroundColor: sDef.hex }}
-              />
-            </span>
-            <span className={styles.trioName}>{preset.name}</span>
-          </button>
-        );
-      })}
-    </fieldset>
   );
 }

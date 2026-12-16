@@ -1,6 +1,5 @@
 import { Warning } from "@phosphor-icons/react";
 import { useState } from "react";
-import type { I484PigmentRole } from "../src/index.ts";
 import {
   Badge,
   Button,
@@ -10,7 +9,6 @@ import {
   DetentSlider,
   getI484AccentDef,
   I484_PALETTE,
-  I484_TRIO_PRESETS,
   Input,
   isI484AccentId,
   SegmentedControl,
@@ -22,7 +20,7 @@ const SURFACE_TIERS = [
   {
     token: "--i484-syrup",
     name: "シロップ（背景）",
-    desc: "第1色（器 Ground）を OKLCH で淡く溶かしたキャンバスの土台。",
+    desc: "和顔料を OKLCH で溶かしたキャンバスの土台。色画用紙（46%）やフル（100%）時は文字色が黒／白に自動切替。",
     swatchClass: "tierSyrup" as const,
   },
   {
@@ -52,15 +50,9 @@ const FONT_WEIGHTS = [
   { weight: 700, label: "700 Bold" },
 ] as const;
 
-const ROLE_LABELS: Record<I484PigmentRole, string> = {
-  ground: "器（Ground）",
-  primary: "主（Accent）",
-  spark: "差（Spark）",
-};
-
 const SEMANTIC_NOTE: Record<"danger" | "warning" | "success", string> = {
   danger:
-    "危険色（Danger）に近い赤系です。装飾や注目印（Spark）に留め、削除操作は白粒＋赤枠・アイコンで区別します。",
+    "危険色（Danger）に近い赤系です。削除操作は白粒＋赤枠・アイコンで区別されます。",
   warning:
     "警告色（Warning）に近い黄系です。状態バッジには先頭ドット＋専用信号色（#9A5B00）で明確に分離されます。",
   success:
@@ -68,132 +60,41 @@ const SEMANTIC_NOTE: Record<"danger" | "warning" | "success", string> = {
 };
 
 export function TokensStudioSection() {
-  const {
-    theme,
-    ground,
-    accent,
-    spark,
-    activeTrio,
-    tint,
-    setGround,
-    setAccent,
-    setSpark,
-    applyTrio,
-    setTheme,
-    setTint,
-    startTransition,
-  } = useI484Theme();
+  const { theme, accent, tint, setAccent, setTheme, setTint, startTransition } =
+    useI484Theme();
   const [sampleText, setSampleText] = useState(
     "← 前のカード / 粒立ちで分ける和顔料デザイン →"
   );
   const [snippetTab, setSnippetTab] = useState<"html" | "react">("html");
   const [xraySpread, setXraySpread] = useState(50);
-  const [editSlot, setEditSlot] = useState<I484PigmentRole>("primary");
   const [recipeMode, setRecipeMode] = useState<"quiet" | "block">("block");
 
-  const activeGroundId = isI484AccentId(ground) ? ground : "ai";
   const activeAccentId = isI484AccentId(accent) ? accent : "ai";
-  const activeSparkId = isI484AccentId(spark) ? spark : "ai";
-  const groundDef = getI484AccentDef(activeGroundId);
   const accentDef = getI484AccentDef(activeAccentId);
-  const sparkDef = getI484AccentDef(activeSparkId);
 
-  const isTrioMode =
-    activeGroundId !== activeAccentId || activeSparkId !== activeAccentId;
-
-  const semanticWarnings = [
-    groundDef.semanticProximity
-      ? {
-          role: "器（Ground）",
-          name: groundDef.name,
-          kind: groundDef.semanticProximity,
-        }
-      : null,
-    accentDef.semanticProximity
-      ? {
-          role: "主（Accent）",
-          name: accentDef.name,
-          kind: accentDef.semanticProximity,
-        }
-      : null,
-    sparkDef.semanticProximity
-      ? {
-          role: "差（Spark）",
-          name: sparkDef.name,
-          kind: sparkDef.semanticProximity,
-        }
-      : null,
-  ].filter((item): item is NonNullable<typeof item> => item !== null);
-
-  const htmlAttrs = isTrioMode
-    ? `data-i484-theme="${theme}" data-i484-ground="${activeGroundId}" data-i484-accent="${activeAccentId}" data-i484-spark="${activeSparkId}" data-i484-tint="${tint}"`
-    : `data-i484-theme="${theme}" data-i484-accent="${activeAccentId}" data-i484-tint="${tint}"`;
-
-  const htmlSnippet = `<html ${htmlAttrs}>
+  const htmlSnippet = `<html data-i484-theme="${theme}" data-i484-accent="${activeAccentId}" data-i484-tint="${tint}">
   <head>
     <link rel="stylesheet" href="@ishibashi/i484-ui/tokens.css" />
     <link rel="stylesheet" href="@ishibashi/i484-ui/fonts.css" />
   </head>
 </html>`;
 
-  let reactProviderProps = `theme="${theme}" accent="${activeAccentId}" tint="${tint}"`;
-  if (activeTrio) {
-    reactProviderProps = `theme="${theme}" trio="${activeTrio}" tint="${tint}"`;
-  } else if (isTrioMode) {
-    reactProviderProps = `theme="${theme}" ground="${activeGroundId}" accent="${activeAccentId}" spark="${activeSparkId}" tint="${tint}"`;
-  }
-
   const reactSnippet = `import "@ishibashi/i484-ui/styles.css";
 import "@ishibashi/i484-ui/fonts.css";
-import { I484Provider, Button, Badge } from "@ishibashi/i484-ui";
+import { I484Provider, Card, Button, Badge } from "@ishibashi/i484-ui";
 
 export function App() {
   return (
-    <I484Provider ${reactProviderProps}>
-      <Badge tone="spark">注目</Badge>
-      <Button variant="primary">保存する</Button>
+    <I484Provider theme="${theme}" accent="${activeAccentId}" tint="${tint}">
+      <Card accent="toki" surface="accent" surfaceFill="${recipeMode === "block" ? "solid" : "tint"}">
+        <Badge accent="kihada" tone="accent">注目</Badge>
+        <Button variant="primary">保存する</Button>
+      </Card>
     </I484Provider>
   );
 }`;
 
   const activeSnippet = snippetTab === "html" ? htmlSnippet : reactSnippet;
-
-  function handlePigmentClick(
-    pigmentId: (typeof I484_PALETTE)[number]["id"],
-    origin: { clientX: number; clientY: number }
-  ) {
-    startTransition(
-      "pigment",
-      () => {
-        if (editSlot === "ground") {
-          setGround(pigmentId);
-        } else if (editSlot === "spark") {
-          setSpark(pigmentId);
-        } else {
-          setAccent(pigmentId);
-        }
-      },
-      origin
-    );
-  }
-
-  function unifyToSingleColor(origin: { clientX: number; clientY: number }) {
-    startTransition(
-      "pigment",
-      () => {
-        setGround(activeAccentId);
-        setSpark(activeAccentId);
-      },
-      origin
-    );
-  }
-
-  const slotActiveMap: Record<I484PigmentRole, string> = {
-    ground: activeGroundId,
-    primary: activeAccentId,
-    spark: activeSparkId,
-  };
-  const slotActiveId = slotActiveMap[editSlot];
 
   return (
     <div className={styles.wrap}>
@@ -202,7 +103,7 @@ export function App() {
         <header className={styles.sectionHead}>
           <h2 className={styles.sectionTitle}>
             <span aria-hidden="true" className={styles.titleDot} />
-            01. 4層サーフェス分解（2土台 × 24和顔料 × 3色軸）
+            01. 4層サーフェス分解（2土台 × 24和顔料 × 5段階シロップ）
           </h2>
           <div className={styles.row}>
             <SegmentedControl
@@ -322,239 +223,31 @@ export function App() {
         </div>
       </section>
 
-      {/* 02. Official 8 Trio Presets & 3-Slot Fitting Room */}
+      {/* 02. 24 Japanese Matte Pigments */}
       <section className={styles.section}>
         <header className={styles.sectionHead}>
           <h2 className={styles.sectionTitle}>
             <span aria-hidden="true" className={styles.titleDot} />
-            02. 3色トリオ試着室（公式 {I484_TRIO_PRESETS.length} プリセット ×
-            器・主・差）
+            02. 24 和顔料パレット（全色 WCAG AA 検証済み）
           </h2>
-          <div className={styles.row}>
-            <Button
-              disabled={!isTrioMode}
-              onClick={(e) =>
-                unifyToSingleColor({ clientX: e.clientX, clientY: e.clientY })
-              }
-              size="sm"
-              variant="soft"
-            >
-              単色に戻す（主色で統一）
-            </Button>
-          </div>
-        </header>
-
-        <div className={styles.trioGrid}>
-          {I484_TRIO_PRESETS.map((preset) => {
-            const isSelected = activeTrio === preset.id;
-            const gDef = getI484AccentDef(preset.ground);
-            const aDef = getI484AccentDef(preset.accent);
-            const sDef = getI484AccentDef(preset.spark);
-            return (
-              <button
-                aria-pressed={isSelected}
-                className={`${styles.trioCard} ${
-                  isSelected ? styles.trioCardActive : ""
-                }`}
-                key={preset.id}
-                onClick={(e) =>
-                  startTransition("pigment", () => applyTrio(preset.id), {
-                    clientX: e.clientX,
-                    clientY: e.clientY,
-                  })
-                }
-                type="button"
-              >
-                <div className={styles.trioBar}>
-                  <span
-                    className={styles.trioBarSeg}
-                    style={{ backgroundColor: gDef.hex, flex: 7 }}
-                  />
-                  <span
-                    className={styles.trioBarSeg}
-                    style={{ backgroundColor: aDef.hex, flex: 2.2 }}
-                  />
-                  <span
-                    className={styles.trioBarSeg}
-                    style={{ backgroundColor: sDef.hex, flex: 0.8 }}
-                  />
-                </div>
-                <div className={styles.pigmentHeadRow}>
-                  <strong className={styles.pigmentName}>{preset.name}</strong>
-                  {isSelected ? <Badge tone="accent">適用中</Badge> : null}
-                </div>
-                <span className={styles.monoMeta}>
-                  器:{gDef.name} / 主:{aDef.name} / 差:{sDef.name}
-                </span>
-                <span className={styles.trioDesc}>{preset.description}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Live 3-Role Composition Preview (Quiet vs Block Recipe) */}
-        <div className={styles.recipeHeaderRow}>
-          <div>
-            <h3 className={styles.cardTitle}>
-              3色ロール面積比プレビュー（
-              {recipeMode === "block"
-                ? "Block レシピ：ベース55 / 大面25 / 対比面15 / 差5"
-                : "Quiet レシピ：器70 / 白粒20 / 主7 / 差3"}
-              ）
-            </h3>
-            <p className={styles.tierDesc}>
-              器（{groundDef.name}）× 主（{accentDef.name}）× 差（
-              {sparkDef.name}）のまま、<code>surfaceFill</code> で Quiet と
-              Block を切り替えて比較できます。
-            </p>
-          </div>
-          <SegmentedControl
-            ariaLabel="面積比レシピ切替"
-            onValueChange={(v) => setRecipeMode(v as "quiet" | "block")}
-            options={[
-              { value: "quiet", label: "Quiet（静謐な器）" },
-              { value: "block", label: "Block（ベタ面展示）" },
-            ]}
-            size="sm"
-            value={recipeMode}
-          />
-        </div>
-
-        <div className={styles.recipePreviewGrid}>
-          {/* 25% Hero Solid / Tint Block (Primary Accent Surface) */}
-          <Card
-            className={styles.recipeHeroCard}
-            surface="accent"
-            surfaceFill={recipeMode === "block" ? "solid" : "tint"}
-          >
-            <div className={styles.row}>
-              <Badge tone="spark">差: {sparkDef.name} 5%</Badge>
-              <span className={styles.recipeMetaText}>
-                surface=&quot;accent&quot; surfaceFill=&quot;
-                {recipeMode === "block" ? "solid" : "tint"}&quot;
-              </span>
-            </div>
-            <h4 className={styles.recipeHeroTitle}>
-              配色で世界観を立ち上げる、3色トリオの面構成
-            </h4>
-            <p className={styles.recipeHeroDesc}>
-              {recipeMode === "block"
-                ? "マット顔料のベタ面内では、文字・1px 輪郭線・ホバースクリム・主ボタンが自動で極性反転し、有粒／無面のヒエラルキーを保ちます。"
-                : "Quiet レシピでは淡いティント面と真っ白な粒を中心に据え、情報を静かに読ませます。"}
-            </p>
-            <div className={styles.row}>
-              <Button size="sm" variant="primary">
-                はじめる（主操作）
-              </Button>
-              <Button size="sm" variant="secondary">
-                仕様を見る
-              </Button>
-              <Button size="sm" variant="ghost">
-                あとで
-              </Button>
-            </div>
-          </Card>
-
-          {/* 15% Contrast Block (Ground Surface) */}
-          <Card
-            surface="ground"
-            surfaceFill={recipeMode === "block" ? "solid" : "tint"}
-          >
-            <div className={styles.row}>
-              <Badge tone="accent">器: {groundDef.name}</Badge>
-              <Badge tone="spark">注目</Badge>
-            </div>
-            <h4 className={styles.recipeSubTitle}>対比ブロック（15%）</h4>
-            <p className={styles.recipeSubDesc}>
-              器（{groundDef.name}
-              ）のマット面。ダークテーマでも高明度顔料の極性（墨文字＋1px
-              枠）が独立して保たれます。
-            </p>
-            <div className={styles.row} style={{ marginTop: "auto" }}>
-              <Button size="sm" variant="primary">
-                詳細へ
-              </Button>
-              <Button size="sm" variant="ghost">
-                閉じる
-              </Button>
-            </div>
-          </Card>
-
-          {/* Pure Grain Card (55% Base + Semantic Collision Guard) */}
-          <Card surface="grain">
-            <div className={styles.row}>
-              <Badge tone="success">完了</Badge>
-              <Badge tone="warning">注意</Badge>
-              <Badge tone="danger">エラー</Badge>
-            </div>
-            <h4 className={styles.recipeSubTitle}>白粒カード＆衝突ガード</h4>
-            <p className={styles.tierDesc}>
-              状態色は装飾顔料から分離され、先頭ドット＋専用信号色で識別します。危険操作は白粒＋赤枠。
-            </p>
-            <div className={styles.row} style={{ marginTop: "auto" }}>
-              <Button size="sm" variant="danger">
-                削除する
-              </Button>
-              <Button size="sm" variant="ghost">
-                キャンセル
-              </Button>
-            </div>
-          </Card>
-        </div>
-
-        {semanticWarnings.length > 0 ? (
-          <div className={styles.semanticNotice}>
-            <Warning aria-hidden="true" size={16} weight="bold" />
-            <div>
-              {semanticWarnings.map((w) => (
-                <p className={styles.semanticNoticeLine} key={w.role}>
-                  <strong>
-                    {w.role}「{w.name}」:
-                  </strong>{" "}
-                  {SEMANTIC_NOTE[w.kind]}
-                </p>
-              ))}
-            </div>
-          </div>
-        ) : null}
-      </section>
-
-      {/* 03. 24 Japanese Matte Pigments */}
-      <section className={styles.section}>
-        <header className={styles.sectionHead}>
-          <h2 className={styles.sectionTitle}>
-            <span aria-hidden="true" className={styles.titleDot} />
-            03. 24 和顔料パレット（全色 WCAG AA 検証済み）
-          </h2>
-          <div className={styles.row}>
-            <span className={styles.sectionNote}>編集スロット:</span>
-            <SegmentedControl
-              ariaLabel="編集中の顔料スロット"
-              onValueChange={(v) => setEditSlot(v as I484PigmentRole)}
-              options={[
-                { value: "ground", label: `器: ${groundDef.name}` },
-                { value: "primary", label: `主: ${accentDef.name}` },
-                { value: "spark", label: `差: ${sparkDef.name}` },
-              ]}
-              size="sm"
-              value={editSlot}
-            />
-          </div>
+          <span className={styles.sectionNote}>
+            クリックで画面全体を着色。複数色にしたい箇所は個別に{" "}
+            <code>accent=&quot;...&quot;</code> を指定できます
+          </span>
         </header>
 
         <div className={styles.pigmentGrid}>
           {I484_PALETTE.map((pigment) => {
-            const isSlotActive = slotActiveId === pigment.id;
-            const isRecommended = pigment.roles.includes(editSlot);
+            const isActive = activeAccentId === pigment.id;
             return (
               <button
-                aria-pressed={isSlotActive}
+                aria-pressed={isActive}
                 className={`${styles.pigmentCard} ${
-                  isSlotActive ? styles.pigmentCardActive : ""
+                  isActive ? styles.pigmentCardActive : ""
                 }`}
                 key={pigment.id}
                 onClick={(e) =>
-                  handlePigmentClick(pigment.id, {
+                  startTransition("pigment", () => setAccent(pigment.id), {
                     clientX: e.clientX,
                     clientY: e.clientY,
                   })
@@ -573,23 +266,138 @@ export function App() {
                 </span>
                 <div className={styles.pigmentHeadRow}>
                   <span className={styles.pigmentName}>{pigment.name}</span>
-                  {isSlotActive && (
-                    <Badge tone={editSlot === "spark" ? "spark" : "accent"}>
-                      {ROLE_LABELS[editSlot].slice(0, 1)}
-                    </Badge>
-                  )}
-                  {!isSlotActive && isRecommended && (
-                    <Badge tone="neutral">推奨</Badge>
-                  )}
+                  {isActive ? <Badge tone="accent">選択中</Badge> : null}
                 </div>
                 <span className={styles.pigmentSub}>
                   {pigment.highLightness
-                    ? "高明度・暗インク"
+                    ? "高明度・墨インク"
                     : "マット顔料・白インク"}
                 </span>
               </button>
             );
           })}
+        </div>
+
+        {accentDef.semanticProximity ? (
+          <div className={styles.semanticNotice}>
+            <Warning aria-hidden="true" size={16} weight="bold" />
+            <p className={styles.semanticNoticeLine}>
+              <strong>選択中「{accentDef.name}」:</strong>{" "}
+              {SEMANTIC_NOTE[accentDef.semanticProximity]}
+            </p>
+          </div>
+        ) : null}
+      </section>
+
+      {/* 03. Local Multi-Color & Solid Surface Preview */}
+      <section className={styles.section}>
+        <div className={styles.recipeHeaderRow}>
+          <div>
+            <h2 className={styles.sectionTitle}>
+              <span aria-hidden="true" className={styles.titleDot} />
+              03. 局所アクセント＆ベタ面プレビュー（Quiet ⇄ Block）
+            </h2>
+            <p className={styles.tierDesc}>
+              ページ全体の顔料（{accentDef.name}
+              ）とは別に、カードやバッジへ個別に <code>accent</code> や{" "}
+              <code>surfaceFill=&quot;solid&quot;</code>{" "}
+              を当てて自由に多色構成できます。
+            </p>
+          </div>
+          <SegmentedControl
+            ariaLabel="面表現切替"
+            onValueChange={(v) => setRecipeMode(v as "quiet" | "block")}
+            options={[
+              { value: "quiet", label: "淡ティント（Quiet）" },
+              { value: "block", label: "マットベタ面（Solid）" },
+            ]}
+            size="sm"
+            value={recipeMode}
+          />
+        </div>
+
+        <div className={styles.recipePreviewGrid}>
+          <Card
+            className={styles.recipeHeroCard}
+            surface="accent"
+            surfaceFill={recipeMode === "block" ? "solid" : "tint"}
+          >
+            <div className={styles.row}>
+              <Badge accent="kihada" tone="accent">
+                局所 accent=&quot;kihada&quot;
+              </Badge>
+              <span className={styles.recipeMetaText}>
+                surface=&quot;accent&quot; surfaceFill=&quot;
+                {recipeMode === "block" ? "solid" : "tint"}&quot;
+              </span>
+            </div>
+            <h4 className={styles.recipeHeroTitle}>
+              24 顔料 × 局所上書きで、プロダクトごとに自在に配色する
+            </h4>
+            <p className={styles.recipeHeroDesc}>
+              ベタ面（<code>surfaceFill=&quot;solid&quot;</code>
+              ）では文字・1px
+              輪郭線・ホバースクリム・主ボタンが自動で極性反転し、有粒／無面のヒエラルキーを保ちます。
+            </p>
+            <div className={styles.row}>
+              <Button size="sm" variant="primary">
+                はじめる（主操作）
+              </Button>
+              <Button size="sm" variant="secondary">
+                仕様を見る
+              </Button>
+              <Button size="sm" variant="ghost">
+                あとで
+              </Button>
+            </div>
+          </Card>
+
+          <Card
+            accent="toki"
+            surface="accent"
+            surfaceFill={recipeMode === "block" ? "solid" : "tint"}
+          >
+            <div className={styles.row}>
+              <Badge accent="ai" tone="accent">
+                局所 accent=&quot;toki&quot;
+              </Badge>
+            </div>
+            <h4 className={styles.recipeSubTitle}>別色の対比ブロック例</h4>
+            <p className={styles.recipeSubDesc}>
+              親の顔料に干渉せず、この粒だけ鴇（<code>#C44E63</code>
+              ）＋白文字へ独立して切り替わります。
+            </p>
+            <div className={styles.row} style={{ marginTop: "auto" }}>
+              <Button size="sm" variant="primary">
+                詳細へ
+              </Button>
+              <Button size="sm" variant="ghost">
+                閉じる
+              </Button>
+            </div>
+          </Card>
+
+          <Card surface="grain">
+            <div className={styles.row}>
+              <Badge tone="success">完了</Badge>
+              <Badge tone="warning">注意</Badge>
+              <Badge tone="danger">エラー</Badge>
+            </div>
+            <h4 className={styles.recipeSubTitle}>
+              白粒カード＆セマンティック衝突ガード
+            </h4>
+            <p className={styles.tierDesc}>
+              状態色は装飾顔料から分離され、先頭ドット＋専用信号色で識別します。危険操作は白粒＋赤枠。
+            </p>
+            <div className={styles.row} style={{ marginTop: "auto" }}>
+              <Button size="sm" variant="danger">
+                削除する
+              </Button>
+              <Button size="sm" variant="ghost">
+                キャンセル
+              </Button>
+            </div>
+          </Card>
         </div>
       </section>
 

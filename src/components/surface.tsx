@@ -10,28 +10,24 @@ import { cn } from "../utils/cn.ts";
 import styles from "./surface.module.css";
 
 /* --- Card --- */
-export type CardSurface = "grain" | "ground" | "accent" | "spark";
+export type CardSurface = "grain" | "accent";
 export type CardSurfaceFill = "tint" | "solid";
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
-  /** Local primary pigment override */
+  /** Local pigment override (freely mix any of the 24 pigments per card/section) */
   accent?: I484AccentId;
   /** Add a crisp 3px left geometric accent bar (for plain cards) */
   accentEdge?: boolean;
   elevated?: boolean;
-  /** Local ground pigment override */
-  ground?: I484AccentId;
   /** Quiet interactive hover state (border tightens + bottom-right action cell ink-wipes) */
   interactive?: boolean;
   /** Selected state (diagonal rule: top-left index cell ink-wipes to solid ink + strong border) */
   selected?: boolean;
   /** Column span inside CardDeck (2 = 2:1 wide featured plate) */
   span?: 1 | 2;
-  /** Local spark pigment override */
-  spark?: I484AccentId;
-  /** Role surface for 3-color compositions */
+  /** Surface mode: "grain" (default white/charcoal grain) or "accent" (tinted or solid pigment) */
   surface?: CardSurface;
-  /** Surface fill density: "tint" (Quiet recipe, default) or "solid" (Block recipe matte pigment) */
+  /** Surface fill density when surface="accent": "tint" (default) or "solid" (matte pigment with auto contrast inversion) */
   surfaceFill?: CardSurfaceFill;
   tone?: "surface" | "bg" | "tinted";
   /** Optional View Transitions pull-out identifier (sets view-transition-name: i484-card-${id}) */
@@ -42,8 +38,6 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
 
 export function Card({
   accent,
-  ground,
-  spark,
   surface = "grain",
   surfaceFill = "tint",
   variant = "plain",
@@ -89,8 +83,6 @@ export function Card({
         className
       )}
       data-i484-accent={accent}
-      data-i484-ground={ground}
-      data-i484-spark={spark}
       data-i484-surface={isRoleSurface ? surface : undefined}
       data-i484-surface-fill={isSolidSurface ? "solid" : undefined}
       data-selected={selected ? "true" : undefined}
@@ -284,8 +276,6 @@ export type BadgeTone =
   | "neutral"
   | "soft"
   | "accent"
-  | "ground"
-  | "spark"
   | "success"
   | "warning"
   | "danger";

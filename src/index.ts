@@ -264,8 +264,6 @@ export {
   type PigmentPickerProps,
   ThemeBar,
   type ThemeBarProps,
-  TrioPicker,
-  type TrioPickerProps,
 } from "./components/theme-controls.tsx";
 export {
   Alert,
@@ -312,27 +310,20 @@ export {
   I484_VARIANTS,
 } from "./tokens/motion.ts";
 export {
-  findMatchingI484Trio,
   getContrastRatio,
   getI484AccentDef,
-  getI484TrioPreset,
   getRelativeLuminance,
   I484_PALETTE,
   I484_PIGMENT_GROUPS,
   I484_THEMES,
-  I484_TRIO_PRESETS,
   type I484AccentDef,
   type I484AccentId,
   type I484PigmentGroup,
-  type I484PigmentRole,
   type I484SemanticProximity,
   type I484ThemeDef,
   type I484ThemeId,
   type I484TintStrength,
-  type I484TrioPresetDef,
-  type I484TrioPresetId,
   isI484AccentId,
-  isI484TrioPresetId,
 } from "./tokens/palette.ts";
 export {
   type DeckNavDirection,
