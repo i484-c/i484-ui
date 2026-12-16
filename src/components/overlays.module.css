@@ -204,11 +204,6 @@
     color var(--i484-dur-fast) var(--i484-ease-glide);
 }
 
-.dialogCloseBtn svg {
-  transition: transform calc(var(--i484-dur-purun) * var(--i484-dur-scale))
-    var(--i484-ease-purun);
-}
-
 .dialogCloseBtn:focus-visible {
   outline: 2px solid var(--i484-accent-ui);
   outline-offset: 2px;
@@ -227,10 +222,6 @@
     background-color: var(--i484-well);
     box-shadow: inset 0 0 0 1px
       color-mix(in oklch, var(--i484-ink) 6%, transparent);
-  }
-
-  .dialogCloseBtn:hover svg {
-    transform: rotate(90deg);
   }
 }
 
