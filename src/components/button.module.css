@@ -129,14 +129,16 @@
 }
 
 .soft {
-  color: var(--i484-ink);
-  background-color: var(--i484-well);
-  box-shadow: var(--i484-well-shadow);
+  font-weight: 500;
+  color: var(--i484-recess-ink);
+  background-color: var(--i484-well-scrim);
+  box-shadow: var(--i484-dimple-shadow);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .soft:hover:not(:disabled) {
-    background-color: var(--i484-well-hover);
+    color: var(--i484-ink);
+    background-color: var(--i484-well-scrim-hover);
   }
 }
 

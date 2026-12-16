@@ -8,12 +8,12 @@
   overflow: hidden;
   font-size: var(--i484-text-xs);
   font-weight: var(--i484-weight-medium);
-  color: var(--i484-stock-ink);
-  background-color: var(--i484-well);
+  color: var(--i484-recess-ink);
+  background-color: var(--i484-well-scrim);
   background-clip: padding-box;
   border: 0;
   border-radius: var(--i484-radius-outer);
-  box-shadow: var(--i484-well-shadow);
+  box-shadow: var(--i484-dimple-shadow);
   transition:
     transform var(--i484-dur-kyupon) var(--i484-ease-kyupon),
     background-color var(--i484-dur-fast) ease,

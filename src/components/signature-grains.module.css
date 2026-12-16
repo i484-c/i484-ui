@@ -339,7 +339,7 @@
   cursor: pointer;
   background-color: var(--i484-well);
   border-radius: var(--i484-radius-control);
-  box-shadow: var(--i484-well-shadow);
+  box-shadow: var(--i484-track-shadow);
 }
 
 .detentRail {
@@ -650,10 +650,10 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   cursor: pointer;
-  background-color: var(--i484-well);
+  background-color: var(--i484-well-scrim);
   border: 0;
   border-radius: var(--i484-radius-sm);
-  box-shadow: var(--i484-well-shadow);
+  box-shadow: var(--i484-dimple-shadow);
   transition:
     transform var(--i484-dur-press) var(--i484-ease-muni),
     color var(--i484-dur-fast) ease,

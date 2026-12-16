@@ -191,12 +191,12 @@
   width: 30px;
   height: 30px;
   padding: 0;
-  color: var(--i484-ink);
+  color: var(--i484-muted);
   cursor: pointer;
-  background-color: var(--i484-well);
+  background-color: var(--i484-well-scrim);
   border: 0;
   border-radius: var(--i484-radius-sm);
-  box-shadow: var(--i484-well-shadow);
+  box-shadow: var(--i484-dimple-shadow);
   transition:
     transform calc(var(--i484-dur-purun) * var(--i484-dur-scale))
     var(--i484-ease-purun),
@@ -214,7 +214,8 @@
 }
 
 .dialogCloseBtn:hover {
-  background-color: var(--i484-well-hover);
+  color: var(--i484-ink);
+  background-color: var(--i484-well-scrim-hover);
 }
 
 .dialogHeader {
