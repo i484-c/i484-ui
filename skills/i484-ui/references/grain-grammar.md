@@ -67,7 +67,7 @@
 
 ### 公式 8 Trio プリセット（`I484_TRIO_PRESETS`）
 和の顔料パレットで現代グラフィックを描く 8 組：
-`acid-botanical`（`fukamidori/koubai/kihada`）・`riso-zine`（`byakugun/ebizome/sango`）・`terracotta-club`（`fuji/kaki/nando`）・`midnight-vinyl`（`seiji/enji/kihada`）・`pop-bauhaus`（`oudo/tsuyukusa/shu`）・`cyber-moss`（`fujizumi/wakatake/sango`）・`retro-diner`（`suna/nando/shu`）・`neon-concrete`（`nibi/tsuyukusa/kihada`）。
+`acid-botanical`（毒と森: `fukamidori/koubai/kihada`）・`riso-zine`（重ね刷りZINE: `byakugun/ebizome/sango`）・`terracotta-club`（テラコッタ倶楽部: `fuji/kaki/nando`）・`midnight-vinyl`（深夜のレコード屋: `seiji/enji/kihada`）・`pop-bauhaus`（三原色ポスター: `oudo/tsuyukusa/shu`）・`cyber-moss`（電脳と苔: `fujizumi/wakatake/sango`）・`retro-diner`（レトロダイナー: `suna/nando/shu`）・`neon-concrete`（ネオン・コンクリート: `nibi/tsuyukusa/kihada`）。
 
 ### Quiet / Block 面積比レシピとベタ面トークン反転（`surfaceFill="solid"`）
 - **Quiet レシピ（70:20:7:3）**: `Card surface="ground | accent | spark"`（既定 `surfaceFill="tint"`）の淡ティント面＋白粒中心。ツール・管理画面向き。

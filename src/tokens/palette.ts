@@ -322,7 +322,7 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
 export const I484_TRIO_PRESETS: readonly I484TrioPresetDef[] = [
   {
     id: "acid-botanical",
-    name: "Acid Botanical",
+    name: "毒と森",
     ground: "fukamidori",
     accent: "koubai",
     spark: "kihada",
@@ -331,7 +331,7 @@ export const I484_TRIO_PRESETS: readonly I484TrioPresetDef[] = [
   },
   {
     id: "riso-zine",
-    name: "Riso Zine",
+    name: "重ね刷りZINE",
     ground: "byakugun",
     accent: "ebizome",
     spark: "sango",
@@ -340,7 +340,7 @@ export const I484_TRIO_PRESETS: readonly I484TrioPresetDef[] = [
   },
   {
     id: "terracotta-club",
-    name: "Terracotta Club",
+    name: "テラコッタ倶楽部",
     ground: "fuji",
     accent: "kaki",
     spark: "nando",
@@ -349,7 +349,7 @@ export const I484_TRIO_PRESETS: readonly I484TrioPresetDef[] = [
   },
   {
     id: "midnight-vinyl",
-    name: "Midnight Vinyl",
+    name: "深夜のレコード屋",
     ground: "seiji",
     accent: "enji",
     spark: "kihada",
@@ -359,7 +359,7 @@ export const I484_TRIO_PRESETS: readonly I484TrioPresetDef[] = [
   },
   {
     id: "pop-bauhaus",
-    name: "Pop Bauhaus",
+    name: "三原色ポスター",
     ground: "oudo",
     accent: "tsuyukusa",
     spark: "shu",
@@ -369,7 +369,7 @@ export const I484_TRIO_PRESETS: readonly I484TrioPresetDef[] = [
   },
   {
     id: "cyber-moss",
-    name: "Cyber Moss",
+    name: "電脳と苔",
     ground: "fujizumi",
     accent: "wakatake",
     spark: "sango",
@@ -378,7 +378,7 @@ export const I484_TRIO_PRESETS: readonly I484TrioPresetDef[] = [
   },
   {
     id: "retro-diner",
-    name: "Retro Diner",
+    name: "レトロダイナー",
     ground: "suna",
     accent: "nando",
     spark: "shu",
@@ -387,7 +387,7 @@ export const I484_TRIO_PRESETS: readonly I484TrioPresetDef[] = [
   },
   {
     id: "neon-concrete",
-    name: "Neon Concrete",
+    name: "ネオン・コンクリート",
     ground: "nibi",
     accent: "tsuyukusa",
     spark: "kihada",
@@ -424,7 +424,7 @@ const DEFAULT_ACCENT_DEF: I484AccentDef = {
 
 const DEFAULT_TRIO_DEF: I484TrioPresetDef = {
   id: "acid-botanical",
-  name: "Acid Botanical",
+  name: "毒と森",
   ground: "fukamidori",
   accent: "koubai",
   spark: "kihada",
