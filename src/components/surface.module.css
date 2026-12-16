@@ -46,6 +46,10 @@
   background-color: var(--i484-grain-selected);
 }
 
+.cardSurfaceTint {
+  background-color: var(--i484-surface-bg, var(--i484-grain));
+}
+
 .cardAccentEdge {
   background-color: var(--i484-grain-selected);
 }
@@ -443,25 +447,37 @@
 .badge_accent {
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
-  border-color: var(--i484-accent);
+  border-color: var(--i484-grain-outline);
+}
+
+.badge_ground {
+  color: var(--i484-ground-ui);
+  background-color: var(--i484-ground-soft);
+  border-color: color-mix(in oklch, var(--i484-ground-ui) 24%, transparent);
+}
+
+.badge_spark {
+  color: var(--i484-spark-ink);
+  background-color: var(--i484-spark);
+  border-color: var(--i484-grain-outline);
 }
 
 .badge_success {
-  color: var(--i484-status-ink);
-  background-color: var(--i484-success);
-  border-color: var(--i484-success);
+  color: var(--i484-success-fg);
+  background-color: var(--i484-success-bg);
+  border-color: color-mix(in oklch, var(--i484-success-fg) 38%, transparent);
 }
 
 .badge_warning {
-  color: var(--i484-warning-ink);
-  background-color: var(--i484-warning);
-  border-color: var(--i484-warning);
+  color: var(--i484-warning-fg);
+  background-color: var(--i484-warning-bg);
+  border-color: color-mix(in oklch, var(--i484-warning-fg) 38%, transparent);
 }
 
 .badge_danger {
-  color: var(--i484-status-ink);
-  background-color: var(--i484-danger);
-  border-color: var(--i484-danger);
+  color: var(--i484-danger-fg);
+  background-color: var(--i484-danger-bg);
+  border-color: color-mix(in oklch, var(--i484-danger-fg) 38%, transparent);
 }
 
 /* --- Skeleton --- */

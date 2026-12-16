@@ -180,15 +180,27 @@
 }
 
 .danger {
-  color: var(--i484-status-ink);
-  background-color: var(--i484-danger);
-  border-color: var(--i484-grain-outline);
+  color: var(--i484-danger-fg);
+  background-color: var(--i484-grain);
+  border-color: var(--i484-danger-fg);
   box-shadow: var(--i484-control-shadow);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .danger:hover:not(:disabled) {
-    background-color: color-mix(in oklch, var(--i484-danger), #ffffff 12%);
+    background-color: var(--i484-danger-bg);
+  }
+}
+
+.danger[data-i484-danger-solid="true"] {
+  color: var(--i484-status-ink);
+  background-color: var(--i484-danger-fg);
+  border-color: var(--i484-grain-outline);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .danger[data-i484-danger-solid="true"]:hover:not(:disabled) {
+    background-color: color-mix(in oklch, var(--i484-danger-fg), #ffffff 12%);
   }
 }
 

@@ -1,721 +1,1393 @@
 /* ============================================================================
  * i484-ui / tokens.css (Framework-Agnostic Design Tokens — Grain & Dense Elasticity)
- * Usage (any stack):
+ * Unidirectional CSS DAG:
+ *   @layer i484.catalog, i484.theme, i484.roles, i484.derived, i484.surface;
+ *
+ * Usage (single-color — 100% backwards compatible):
  *   <html data-i484-theme="light" data-i484-accent="ai" data-i484-tint="standard">
+ *
+ * Usage (3-color trio — Ground / Primary Accent / Spark):
+ *   <html data-i484-theme="light" data-i484-ground="suna" data-i484-accent="ai"
+ *         data-i484-spark="kihada" data-i484-tint="standard">
  * ============================================================================ */
 
-:root {
-  /* --- Typography (MOBO Patched + Recursive Patched; customizable on :root) --- */
-  --i484-font-sans:
-    "MOBO Patched", "Hiragino Kaku Gothic ProN", "Hiragino Sans",
-    "Yu Gothic UI", sans-serif;
-  --i484-font-heading: var(--i484-font-sans);
-  --i484-font-mono:
-    "Recursive Patched", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    monospace;
+@layer i484.catalog, i484.theme, i484.roles, i484.derived, i484.surface;
 
-  --i484-text-xs: 0.75rem;
-  --i484-text-sm: 0.8125rem;
-  --i484-text-md: 0.875rem;
-  --i484-text-lg: 1rem;
-  --i484-text-xl: 1.25rem;
-  --i484-text-2xl: 1.5rem;
-  --i484-weight-extralight: 200;
-  --i484-weight-body: 400;
-  --i484-weight-medium: 600;
-  --i484-weight-semibold: 600;
-  --i484-weight-bold: 700;
-  --i484-tracking-tight: -0.015em;
-  --i484-tracking-wide: 0.03em;
+/* ============================================================================
+ * 1. Catalog Layer: Typography, Spacing, Shape, Motion, 24 Matte Pigments
+ * ============================================================================ */
 
-  /* --- Spacing (4px base; minimum 12px grain separation) --- */
-  --i484-space-1: 4px;
-  --i484-space-2: 8px;
-  --i484-space-3: 12px;
-  --i484-space-4: 16px;
-  --i484-space-5: 20px;
-  --i484-space-6: 24px;
-  --i484-space-8: 32px;
-  --i484-grain-gap: 20px;
-
-  /* --- Density & Control Heights --- */
-  --i484-ctrl-h-sm: 34px;
-  --i484-ctrl-h-md: 40px;
-  --i484-ctrl-h-lg: 46px;
-  --i484-card-pad: 20px;
-  --i484-band-h: 44px;
-  --i484-band-h-slim: 36px;
-  --i484-cell-w: 48px;
-  --i484-cell-w-slim: 40px;
-  --i484-foot-h: 38px;
-
-  /* --- Shape: Firm Rounded Cube (no pill buttons) --- */
-  --i484-radius-none: 0px;
-  --i484-radius-sm: 4px;
-  --i484-radius-control: 6px;
-  --i484-radius-card: 8px;
-  --i484-radius-inner: var(--i484-radius-sm);
-  --i484-radius-outer: var(--i484-radius-control);
-
-  /* --- Motion: 5-Vocabulary Dense Elasticity (むにっ / すーっ / ぷるん / きゅぽんっ / ポロロン) --- */
-  --i484-ease-glide: cubic-bezier(0.2, 0.9, 0.3, 1);
-  --i484-ease-purun: cubic-bezier(0.22, 1.14, 0.36, 1);
-  --i484-ease-kyupon: cubic-bezier(0.32, 1.28, 0.4, 1);
-  --i484-ease: var(--i484-ease-glide);
-  --i484-ease-pop: var(--i484-ease-purun);
-  --i484-ease-pop-modal: var(--i484-ease-glide);
-  --i484-dur-fade: 70ms;
-  --i484-dur-press: 80ms;
-  --i484-dur-exit: 110ms;
-  --i484-dur-fast: 140ms;
-  --i484-dur-pop: 180ms;
-  --i484-dur-pop-modal: 190ms;
-  --i484-dur-kyupon: 210ms;
-  --i484-dur-base: 220ms;
-  --i484-dur-purun: 240ms;
-  --i484-dur-panel: 260ms;
-  --i484-dur-camera: 400ms;
-  --i484-pororon-step: 30ms;
-  --i484-pororon-drop-step: 22ms;
-  --i484-pororon-max: 5;
-  --i484-dur-scale: 1;
-  --i484-press-y: 0px;
-  --i484-press-scale: 0.98;
-  --i484-accent-hover-target: #000000;
-
-  /* --- Spatial Layout Scale --- */
-  --i484-container-max: 1120px;
-  --i484-section-gap: clamp(48px, 6vw, 80px);
-  --i484-gutter: clamp(16px, 3vw, 32px);
-
-  /* --- Semantic status colors (from Clarified 12 Matte Pigments) --- */
-  --i484-success: #22734e;
-  --i484-success-ui: #22734e;
-  --i484-warning: #d6941e;
-  --i484-warning-ink: #161616;
-  --i484-danger: #c23b2b;
-  --i484-danger-ui: #c23b2b;
-  --i484-status-ink: #ffffff;
-}
-
-@media (pointer: coarse) {
+@layer i484.catalog {
   :root {
-    --i484-ctrl-h-md: 44px;
+    /* --- Typography (MOBO Patched + Recursive Patched; customizable on :root) --- */
+    --i484-font-sans:
+      "MOBO Patched", "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+      "Yu Gothic UI", sans-serif;
+    --i484-font-heading: var(--i484-font-sans);
+    --i484-font-mono:
+      "Recursive Patched", ui-monospace, SFMono-Regular, Menlo, Monaco,
+      Consolas, monospace;
+
+    --i484-text-xs: 0.75rem;
+    --i484-text-sm: 0.8125rem;
+    --i484-text-md: 0.875rem;
+    --i484-text-lg: 1rem;
+    --i484-text-xl: 1.25rem;
+    --i484-text-2xl: 1.5rem;
+    --i484-weight-extralight: 200;
+    --i484-weight-body: 400;
+    --i484-weight-medium: 600;
+    --i484-weight-semibold: 600;
+    --i484-weight-bold: 700;
+    --i484-tracking-tight: -0.015em;
+    --i484-tracking-wide: 0.03em;
+
+    /* --- Spacing (4px base; minimum 12px grain separation) --- */
+    --i484-space-1: 4px;
+    --i484-space-2: 8px;
+    --i484-space-3: 12px;
+    --i484-space-4: 16px;
+    --i484-space-5: 20px;
+    --i484-space-6: 24px;
+    --i484-space-8: 32px;
+    --i484-grain-gap: 20px;
+
+    /* --- Density & Control Heights --- */
+    --i484-ctrl-h-sm: 34px;
+    --i484-ctrl-h-md: 40px;
+    --i484-ctrl-h-lg: 46px;
+    --i484-card-pad: 20px;
+    --i484-band-h: 44px;
+    --i484-band-h-slim: 36px;
+    --i484-cell-w: 48px;
+    --i484-cell-w-slim: 40px;
+    --i484-foot-h: 38px;
+
+    /* --- Shape: Firm Rounded Cube (no pill buttons) --- */
+    --i484-radius-none: 0px;
+    --i484-radius-sm: 4px;
+    --i484-radius-control: 6px;
+    --i484-radius-card: 8px;
+    --i484-radius-inner: var(--i484-radius-sm);
+    --i484-radius-outer: var(--i484-radius-control);
+
+    /* --- Motion: 5-Vocabulary Dense Elasticity (むにっ / すーっ / ぷるん / きゅぽんっ / ポロロン) --- */
+    --i484-ease-glide: cubic-bezier(0.2, 0.9, 0.3, 1);
+    --i484-ease-purun: cubic-bezier(0.22, 1.14, 0.36, 1);
+    --i484-ease-kyupon: cubic-bezier(0.32, 1.28, 0.4, 1);
+    --i484-ease: var(--i484-ease-glide);
+    --i484-ease-pop: var(--i484-ease-purun);
+    --i484-ease-pop-modal: var(--i484-ease-glide);
+    --i484-dur-fade: 70ms;
+    --i484-dur-press: 80ms;
+    --i484-dur-exit: 110ms;
+    --i484-dur-fast: 140ms;
+    --i484-dur-pop: 180ms;
+    --i484-dur-pop-modal: 190ms;
+    --i484-dur-kyupon: 210ms;
+    --i484-dur-base: 220ms;
+    --i484-dur-purun: 240ms;
+    --i484-dur-panel: 260ms;
+    --i484-dur-camera: 400ms;
+    --i484-pororon-step: 30ms;
+    --i484-pororon-drop-step: 22ms;
+    --i484-pororon-max: 5;
+    --i484-dur-scale: 1;
+    --i484-press-y: 0px;
+    --i484-press-scale: 0.98;
+    --i484-accent-hover-target: #000000;
+
+    /* --- Spatial Layout Scale --- */
+    --i484-container-max: 1120px;
+    --i484-section-gap: clamp(48px, 6vw, 80px);
+    --i484-gutter: clamp(16px, 3vw, 32px);
+
+    /* --- Dedicated Semantic Signal Colors (decoupled from decorative pigments; WCAG AA >= 5.4:1 vs white) --- */
+    --i484-success-fg: #166e43;
+    --i484-success-bg: color-mix(in oklch, #166e43 11%, var(--i484-base-grain));
+    --i484-warning-fg: #9a5b00;
+    --i484-warning-bg: color-mix(in oklch, #d6941e 16%, var(--i484-base-grain));
+    --i484-danger-fg: #c8232c;
+    --i484-danger-bg: color-mix(in oklch, #c8232c 10%, var(--i484-base-grain));
+
+    /* Legacy semantic aliases */
+    --i484-success: var(--i484-success-fg);
+    --i484-success-ui: var(--i484-success-fg);
+    --i484-warning: #d6941e;
+    --i484-warning-ui: var(--i484-warning-fg);
+    --i484-warning-ink: #161616;
+    --i484-danger: var(--i484-danger-fg);
+    --i484-danger-ui: var(--i484-danger-fg);
+    --i484-status-ink: #ffffff;
+
+    /* --- 24 Matte Pigments Catalog (WCAG AA >= 4.5:1 verified against paired ink) --- */
+    /* Existing 12 */
+    --i484-pigment-shu: #c23b2b;
+    --i484-pigment-shu-ink: #ffffff;
+    --i484-pigment-enji: #b0334b;
+    --i484-pigment-enji-ink: #ffffff;
+    --i484-pigment-kaki: #b8542c;
+    --i484-pigment-kaki-ink: #ffffff;
+    --i484-pigment-oudo: #d6941e;
+    --i484-pigment-oudo-ink: #161616;
+    --i484-pigment-kihada: #dfdf24;
+    --i484-pigment-kihada-ink: #161616;
+    --i484-pigment-wakakusa: #537d25;
+    --i484-pigment-wakakusa-ink: #ffffff;
+    --i484-pigment-fukamidori: #22734e;
+    --i484-pigment-fukamidori-ink: #ffffff;
+    --i484-pigment-seiji: #1f7578;
+    --i484-pigment-seiji-ink: #ffffff;
+    --i484-pigment-asagi: #2c749e;
+    --i484-pigment-asagi-ink: #ffffff;
+    --i484-pigment-ai: #255091;
+    --i484-pigment-ai-ink: #ffffff;
+    --i484-pigment-fujizumi: #5f518a;
+    --i484-pigment-fujizumi-ink: #ffffff;
+    --i484-pigment-haicha: #6b6054;
+    --i484-pigment-haicha-ink: #ffffff;
+    /* Added 12 */
+    --i484-pigment-suna: #c7b698;
+    --i484-pigment-suna-ink: #161616;
+    --i484-pigment-nibi: #525860;
+    --i484-pigment-nibi-ink: #ffffff;
+    --i484-pigment-kurumi: #583b28;
+    --i484-pigment-kurumi-ink: #ffffff;
+    --i484-pigment-bengara: #7d3226;
+    --i484-pigment-bengara-ink: #ffffff;
+    --i484-pigment-toki: #d47a86;
+    --i484-pigment-toki-ink: #161616;
+    --i484-pigment-sango: #e87a64;
+    --i484-pigment-sango-ink: #161616;
+    --i484-pigment-moegi: #8cb33e;
+    --i484-pigment-moegi-ink: #161616;
+    --i484-pigment-uguisu: #6a703f;
+    --i484-pigment-uguisu-ink: #ffffff;
+    --i484-pigment-nando: #164b5e;
+    --i484-pigment-nando-ink: #ffffff;
+    --i484-pigment-byakugun: #5a9ab8;
+    --i484-pigment-byakugun-ink: #161616;
+    --i484-pigment-ebizome: #7a3e65;
+    --i484-pigment-ebizome-ink: #ffffff;
+    --i484-pigment-fuji: #9b8bc7;
+    --i484-pigment-fuji-ink: #161616;
+  }
+
+  @media (pointer: coarse) {
+    :root {
+      --i484-ctrl-h-md: 44px;
+    }
   }
 }
 
-:root,
-[data-i484-theme] {
-  /* --- Default Base Theme: light (澄んだ淡色シロップ × 真っ白な粒) --- */
-  --i484-base-syrup: #ffffff;
-  --i484-base-grain: #ffffff;
-  --i484-base-well: #ffffff;
-  --i484-base-float: #ffffff;
-  --i484-base-bg: var(--i484-base-syrup);
-  --i484-base-surface: var(--i484-base-grain);
-  --i484-base-border: #dce0dc;
-  --i484-base-border-strong: #17181a;
-  --i484-grain-outline: #17181a;
-  --i484-base-muted: #525760;
-  --i484-base-ink: #17181a;
-  --i484-border-width: 1px;
-  --i484-border-strong-width: 2px;
-  --i484-grain-shadow:
-    0 1px 2px rgba(16, 18, 22, 0.05), 0 6px 18px -4px rgba(16, 18, 22, 0.08),
-    inset 0 -2px 0 rgba(16, 18, 22, 0.03);
-  --i484-grain-shadow-selected:
-    0 2px 6px rgba(16, 18, 22, 0.07), 0 12px 24px -6px rgba(16, 18, 22, 0.12),
-    inset 0 -2px 0 rgba(16, 18, 22, 0.045);
-  --i484-control-shadow:
-    0 1px 2px rgba(16, 18, 22, 0.07), 0 2px 6px -2px rgba(16, 18, 22, 0.05),
-    inset 0 -1.5px 0 rgba(16, 18, 22, 0.04);
-  --i484-recess-ink: color-mix(in oklch, var(--i484-ink) 72%, transparent);
-  --i484-track-shadow:
-    inset 0 1.5px 3px color-mix(in oklch, var(--i484-ink) 7%, transparent),
-    inset 0 0 0 1px color-mix(in oklch, var(--i484-ink) 5%, transparent);
-  --i484-press-recess-shadow:
-    inset 0 1.5px 2.5px color-mix(in oklch, var(--i484-ink) 11%, transparent),
-    inset 0 0 0 1px color-mix(in oklch, var(--i484-ink) 7%, transparent);
-  --i484-well-dash: color-mix(in oklch, var(--i484-ink) 20%, transparent);
-  --i484-ghost-hover-bg: color-mix(in oklch, var(--i484-ink) 10%, transparent);
-  --i484-ghost-active-bg: color-mix(in oklch, var(--i484-ink) 15%, transparent);
-  --i484-ghost-hover-ring: inset 0 0 0 1px
-    color-mix(in oklch, var(--i484-ink) 16%, transparent);
-  --i484-well-shadow: none;
-  --i484-float-shadow:
-    0 14px 36px rgba(16, 18, 22, 0.14), 0 2px 8px rgba(16, 18, 22, 0.06);
-  --i484-overlay-shadow: var(--i484-float-shadow);
-  --i484-backdrop: rgba(16, 18, 22, 0.34);
-  --i484-sheen: none;
-  --i484-surface-sheen: none;
-  --i484-hover-lift-target: var(--i484-accent);
-  --i484-hover-lift-pct: 4%;
+/* ============================================================================
+ * 2. Theme & Tint Layer: Base Polarity (light / dark) & Space Humidity (tint)
+ * ============================================================================ */
 
-  /* --- Default Accent: ai (藍) --- */
-  --i484-accent: #255091;
-  --i484-accent-ink: #ffffff;
+@layer i484.theme {
+  :where(:root, [data-i484-theme="light"]) {
+    --_is-dark: 0;
+    --_ui-l-floor: 0.25;
+    --_ui-l-cap: 0.5;
+    --_ui-c-cap: 0.22;
 
-  /* --- Default Tint Weights (Standard: pastel syrup + pure white grain + tinted well) --- */
-  --i484-tint-syrup: 10%;
-  --i484-tint-grain: 0%;
-  --i484-tint-grain-selected: 14%;
-  --i484-tint-well: 13%;
-  --i484-tint-float: 0%;
-  --i484-tint-bg: var(--i484-tint-syrup);
-  --i484-tint-surface: var(--i484-tint-grain);
-  --i484-tint-border: 12%;
-  --i484-tint-muted: 14%;
-  --i484-tint-ink: 12%;
+    --i484-base-syrup: #ffffff;
+    --i484-base-grain: #ffffff;
+    --i484-base-well: #ffffff;
+    --i484-base-float: #ffffff;
+    --i484-base-bg: var(--i484-base-syrup);
+    --i484-base-surface: var(--i484-base-grain);
+    --i484-base-border: #dce0dc;
+    --i484-base-border-strong: #17181a;
+    --i484-grain-outline: #17181a;
+    --i484-base-muted: #525760;
+    --i484-base-ink: #17181a;
+    --i484-border-width: 1px;
+    --i484-border-strong-width: 2px;
 
-  /* --- Legacy / Bridge Parameters --- */
-  --i484-stock-pct: 6%;
-  --i484-stock-hover-pct: 10%;
-  --i484-foot-pct: 8%;
-  --i484-foot-act-pct: 12%;
-  --i484-stock-line-pct: 20%;
-  --i484-stock-line-sub-pct: 10%;
-  --i484-stock-ink-mix: 24%;
-  --i484-stock-ink-base: var(--i484-base-ink);
-  --i484-stock-muted-base: var(--i484-base-muted);
-  --i484-stock-strong-mix: 50%;
-  --i484-stock-strong-target: var(--i484-base-ink);
-  --i484-cell-mix: 82%;
+    --i484-success-fg: #166e43;
+    --i484-success-bg: color-mix(in oklch, #166e43 11%, #ffffff);
+    --i484-warning-fg: #9a5b00;
+    --i484-warning-bg: color-mix(in oklch, #d6941e 16%, #ffffff);
+    --i484-danger-fg: #c8232c;
+    --i484-danger-bg: color-mix(in oklch, #c8232c 10%, #ffffff);
+    --i484-success-ui: var(--i484-success-fg);
+    --i484-warning-ui: var(--i484-warning-fg);
+    --i484-danger-ui: var(--i484-danger-fg);
 
-  --i484-accent-tint-pct: 8%;
-  --i484-accent-soft-pct: 15%;
-  --i484-accent-mid-pct: 32%;
-  --i484-accent-deep-mix: 32%;
-  --i484-accent-deep-target: var(--i484-base-ink);
-}
+    --i484-grain-shadow:
+      0 1px 2px rgba(16, 18, 22, 0.05), 0 6px 18px -4px rgba(16, 18, 22, 0.08),
+      inset 0 -2px 0 rgba(16, 18, 22, 0.03);
+    --i484-grain-shadow-selected:
+      0 2px 6px rgba(16, 18, 22, 0.07), 0 12px 24px -6px rgba(16, 18, 22, 0.12),
+      inset 0 -2px 0 rgba(16, 18, 22, 0.045);
+    --i484-control-shadow:
+      0 1px 2px rgba(16, 18, 22, 0.07), 0 2px 6px -2px rgba(16, 18, 22, 0.05),
+      inset 0 -1.5px 0 rgba(16, 18, 22, 0.04);
+    --i484-recess-ink: color-mix(in oklch, var(--i484-ink) 72%, transparent);
+    --i484-track-shadow:
+      inset 0 1.5px 3px color-mix(in oklch, var(--i484-ink) 7%, transparent),
+      inset 0 0 0 1px color-mix(in oklch, var(--i484-ink) 5%, transparent);
+    --i484-press-recess-shadow:
+      inset 0 1.5px 2.5px color-mix(in oklch, var(--i484-ink) 11%, transparent),
+      inset 0 0 0 1px color-mix(in oklch, var(--i484-ink) 7%, transparent);
+    --i484-well-dash: color-mix(in oklch, var(--i484-ink) 20%, transparent);
+    --i484-ghost-hover-bg: color-mix(
+      in oklch,
+      var(--i484-ink) 10%,
+      transparent
+    );
+    --i484-ghost-active-bg: color-mix(
+      in oklch,
+      var(--i484-ink) 15%,
+      transparent
+    );
+    --i484-ghost-hover-ring: inset 0 0 0 1px
+      color-mix(in oklch, var(--i484-ink) 16%, transparent);
+    --i484-well-shadow: none;
+    --i484-float-shadow:
+      0 14px 36px rgba(16, 18, 22, 0.14), 0 2px 8px rgba(16, 18, 22, 0.06);
+    --i484-overlay-shadow: var(--i484-float-shadow);
+    --i484-backdrop: rgba(16, 18, 22, 0.34);
+    --i484-sheen: none;
+    --i484-surface-sheen: none;
+    --i484-hover-lift-target: var(--i484-accent);
+    --i484-hover-lift-pct: 4%;
 
-/* Compute 4-tier surfaces (syrup / grain / well / float) & accent scale from pure base tokens so local [data-i484-accent] never cross-contaminates hues */
-:root,
-[data-i484-theme],
-[data-i484-accent],
-[data-i484-tint] {
-  --i484-stock-tint-source: var(--i484-accent);
-  --i484-accent-ui: color-mix(
-    in oklch,
-    var(--i484-accent) 88%,
-    var(--i484-base-ink)
-  );
-  --i484-accent-companion: color-mix(
-    in oklch,
-    var(--i484-accent) 82%,
-    var(--i484-base-grain)
-  );
+    /* Default Tint Weights (standard) */
+    --i484-tint-syrup: 10%;
+    --i484-tint-grain: 0%;
+    --i484-tint-grain-selected: 14%;
+    --i484-tint-well: 13%;
+    --i484-tint-float: 0%;
+    --i484-tint-bg: var(--i484-tint-syrup);
+    --i484-tint-surface: var(--i484-tint-grain);
+    --i484-tint-border: 12%;
+    --i484-tint-muted: 14%;
+    --i484-tint-ink: 12%;
 
-  /* --- 4-Tier Surface Tokens --- */
-  --i484-syrup: color-mix(
-    in oklch,
-    var(--i484-base-syrup),
-    var(--i484-accent) var(--i484-tint-syrup)
-  );
-  --i484-grain: color-mix(
-    in oklch,
-    var(--i484-base-grain),
-    var(--i484-stock-tint-source) var(--i484-tint-grain)
-  );
-  --i484-grain-hover: color-mix(
-    in oklch,
-    var(--i484-grain),
-    var(--i484-hover-lift-target) var(--i484-hover-lift-pct)
-  );
-  --i484-grain-selected: color-mix(
-    in oklch,
-    var(--i484-base-grain),
-    var(--i484-stock-tint-source) var(--i484-tint-grain-selected)
-  );
-  --i484-well: color-mix(
-    in oklch,
-    var(--i484-base-well),
-    var(--i484-stock-tint-source) var(--i484-tint-well)
-  );
-  --i484-well-hover: color-mix(
-    in oklch,
-    var(--i484-well),
-    var(--i484-hover-lift-target) 28%
-  );
-  --i484-float: color-mix(
-    in oklch,
-    var(--i484-base-float),
-    var(--i484-stock-tint-source) var(--i484-tint-float)
-  );
+    /* Legacy / Bridge Parameters */
+    --i484-stock-pct: 6%;
+    --i484-stock-hover-pct: 10%;
+    --i484-foot-pct: 8%;
+    --i484-foot-act-pct: 12%;
+    --i484-stock-line-pct: 20%;
+    --i484-stock-line-sub-pct: 10%;
+    --i484-stock-ink-mix: 24%;
+    --i484-stock-ink-base: var(--i484-base-ink);
+    --i484-stock-muted-base: var(--i484-base-muted);
+    --i484-stock-strong-mix: 50%;
+    --i484-stock-strong-target: var(--i484-base-ink);
+    --i484-cell-mix: 82%;
 
-  /* --- Semantic Aliases for Existing Components --- */
-  --i484-bg: var(--i484-syrup);
-  --i484-surface: var(--i484-grain);
-  --i484-border: color-mix(
-    in oklch,
-    var(--i484-base-border),
-    var(--i484-accent) var(--i484-tint-border)
-  );
-  --i484-border-strong: color-mix(
-    in oklch,
-    var(--i484-base-border-strong),
-    var(--i484-accent) var(--i484-tint-ink)
-  );
-  --i484-muted: color-mix(
-    in oklch,
-    var(--i484-base-muted),
-    var(--i484-accent) var(--i484-tint-muted)
-  );
-  --i484-ink: color-mix(
-    in oklch,
-    var(--i484-base-ink),
-    var(--i484-accent) var(--i484-tint-ink)
-  );
+    --i484-accent-tint-pct: 8%;
+    --i484-accent-soft-pct: 15%;
+    --i484-accent-mid-pct: 32%;
+    --i484-accent-deep-mix: 32%;
+    --i484-accent-deep-target: var(--i484-base-ink);
+    --art-chroma-scale: 1;
+    color-scheme: light;
+  }
 
-  --i484-stock-bg: var(--i484-grain);
-  --i484-stock-hover: var(--i484-grain-hover);
-  --i484-foot-bg: var(--i484-well);
-  --i484-foot-act-bg: var(--i484-well-hover);
-  --i484-stock-ink: color-mix(
-    in oklch,
-    var(--i484-stock-ink-base),
-    var(--i484-accent) var(--i484-stock-ink-mix)
-  );
-  --i484-stock-muted: color-mix(
-    in oklch,
-    var(--i484-stock-muted-base),
-    var(--i484-accent) var(--i484-stock-ink-mix)
-  );
-  --i484-stock-line: var(--i484-grain-outline);
-  --i484-stock-line-sub: color-mix(
-    in oklch,
-    var(--i484-grain-outline) 14%,
-    transparent
-  );
-  --i484-stock-line-strong: var(--i484-grain-outline);
-  --i484-cell-bg: color-mix(
-    in oklch,
-    var(--i484-accent) var(--i484-cell-mix),
-    #000000
-  );
-  --i484-band-div: color-mix(in srgb, var(--i484-accent-ink) 24%, transparent);
+  [data-i484-theme="dark"] {
+    --_is-dark: 1;
+    --_ui-l-floor: 0.74;
+    --_ui-l-cap: 0.9;
+    --_ui-c-cap: 0.16;
 
-  --i484-accent-tint: color-mix(
-    in oklch,
-    var(--i484-base-grain),
-    var(--i484-accent) var(--i484-accent-tint-pct)
-  );
-  --i484-accent-soft: color-mix(
-    in oklch,
-    var(--i484-base-grain),
-    var(--i484-accent) var(--i484-accent-soft-pct)
-  );
-  --i484-accent-mid: color-mix(
-    in oklch,
-    var(--i484-base-grain),
-    var(--i484-accent) var(--i484-accent-mid-pct)
-  );
-  --i484-accent-deep: color-mix(
-    in oklch,
-    var(--i484-accent),
-    var(--i484-accent-deep-target) var(--i484-accent-deep-mix)
-  );
-  --i484-scrollbar-thumb: color-mix(
-    in oklch,
-    var(--i484-accent) 68%,
-    var(--i484-base-muted) 32%
-  );
-  --i484-scrollbar-thumb-hover: var(--i484-accent);
-  --i484-scrollbar-track: transparent;
+    --i484-base-syrup: #0e1014;
+    --i484-base-grain: #22252d;
+    --i484-base-well: #14161c;
+    --i484-base-float: #2c303a;
+    --i484-base-bg: var(--i484-base-syrup);
+    --i484-base-surface: var(--i484-base-grain);
+    --i484-base-border: #323640;
+    --i484-base-border-strong: #f2f3f0;
+    --i484-grain-outline: rgba(242, 243, 240, 0.44);
+    --i484-base-muted: #a2a6b0;
+    --i484-base-ink: #f2f3f0;
 
-  /* i484-svg-art Native Bridge */
-  --art-bg: var(--i484-syrup);
-  --art-light: var(--i484-grain);
-  --art-seed: var(--i484-accent);
-  --art-chroma-scale: 1;
+    --i484-success-fg: #5ec996;
+    --i484-success-bg: color-mix(in oklch, #5ec996 16%, #22252d);
+    --i484-warning-fg: #f0b94d;
+    --i484-warning-bg: color-mix(in oklch, #f0b94d 18%, #22252d);
+    --i484-danger-fg: #f0786c;
+    --i484-danger-bg: color-mix(in oklch, #f0786c 16%, #22252d);
+    --i484-success-ui: var(--i484-success-fg);
+    --i484-warning-ui: var(--i484-warning-fg);
+    --i484-danger-ui: var(--i484-danger-fg);
+
+    --i484-grain-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.36), 0 4px 12px -3px rgba(0, 0, 0, 0.42),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.28);
+    --i484-grain-shadow-selected:
+      0 2px 6px rgba(0, 0, 0, 0.44), 0 10px 22px -4px rgba(0, 0, 0, 0.5),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.32);
+    --i484-control-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.34), inset 0 -1.5px 0 rgba(0, 0, 0, 0.28);
+    --i484-recess-ink: color-mix(in oklch, var(--i484-ink) 74%, transparent);
+    --i484-track-shadow:
+      inset 0 1.5px 3.5px rgba(0, 0, 0, 0.36),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    --i484-press-recess-shadow:
+      inset 0 1.5px 3px rgba(0, 0, 0, 0.44),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    --i484-well-dash: rgba(242, 243, 240, 0.22);
+    --i484-ghost-hover-bg: rgba(255, 255, 255, 0.11);
+    --i484-ghost-active-bg: rgba(255, 255, 255, 0.17);
+    --i484-ghost-hover-ring: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+    --i484-well-shadow: none;
+    --i484-float-shadow:
+      0 18px 44px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.36);
+    --i484-overlay-shadow: var(--i484-float-shadow);
+    --i484-backdrop: rgba(0, 0, 0, 0.58);
+    --i484-sheen: none;
+    --i484-surface-sheen: none;
+    --i484-hover-lift-target: #ffffff;
+    --i484-hover-lift-pct: 7%;
+
+    --i484-tint-syrup: 10%;
+    --i484-tint-grain: 4%;
+    --i484-tint-grain-selected: 22%;
+    --i484-tint-well: 14%;
+    --i484-tint-float: 5%;
+    --i484-tint-bg: var(--i484-tint-syrup);
+    --i484-tint-surface: var(--i484-tint-grain);
+    --i484-tint-border: 18%;
+    --i484-tint-muted: 14%;
+    --i484-tint-ink: 5%;
+
+    --i484-stock-pct: 10%;
+    --i484-stock-hover-pct: 16%;
+    --i484-foot-pct: 8%;
+    --i484-foot-act-pct: 12%;
+    --i484-stock-line-pct: 32%;
+    --i484-stock-line-sub-pct: 18%;
+    --i484-stock-ink-mix: 16%;
+    --i484-stock-ink-base: #ffffff;
+    --i484-stock-muted-base: #c8cbd2;
+    --i484-stock-strong-mix: 68%;
+    --i484-stock-strong-target: #ffffff;
+    --i484-cell-mix: 76%;
+
+    --i484-accent-tint-pct: 12%;
+    --i484-accent-soft-pct: 22%;
+    --i484-accent-mid-pct: 48%;
+    --i484-accent-deep-mix: 44%;
+    --i484-accent-deep-target: #ffffff;
+    color-scheme: dark;
+  }
+
+  /* Tint Density Presets (minimal / standard / deep) */
+  [data-i484-tint="minimal"] {
+    --i484-tint-syrup: 4%;
+    --i484-tint-grain: 0%;
+    --i484-tint-grain-selected: 10%;
+    --i484-tint-well: 7%;
+    --i484-tint-float: 0%;
+    --i484-tint-border: 6%;
+    --i484-tint-muted: 4%;
+    --i484-tint-ink: 0%;
+    --i484-stock-ink-mix: 6%;
+    --art-chroma-scale: 0.35;
+  }
+
+  [data-i484-tint="deep"] {
+    --i484-tint-syrup: 16%;
+    --i484-tint-grain: 0%;
+    --i484-tint-grain-selected: 20%;
+    --i484-tint-well: 19%;
+    --i484-tint-float: 0%;
+    --i484-tint-border: 20%;
+    --i484-tint-muted: 20%;
+    --i484-tint-ink: 18%;
+    --i484-stock-ink-mix: 34%;
+    --art-chroma-scale: 1.25;
+  }
+
+  [data-i484-theme="dark"][data-i484-tint="minimal"] {
+    --i484-tint-syrup: 0%;
+    --i484-tint-grain: 0%;
+    --i484-tint-grain-selected: 16%;
+    --i484-tint-well: 0%;
+    --i484-tint-float: 0%;
+    --i484-stock-ink-mix: 6%;
+  }
+
+  [data-i484-theme="dark"][data-i484-tint="deep"] {
+    --i484-tint-syrup: 2.5%;
+    --i484-tint-grain: 16%;
+    --i484-tint-grain-selected: 30%;
+    --i484-tint-well: 14%;
+    --i484-tint-float: 14%;
+    --i484-tint-border: 28%;
+    --i484-tint-muted: 20%;
+    --i484-tint-ink: 8%;
+    --i484-stock-ink-mix: 22%;
+  }
 }
 
 /* ============================================================================
- * Base Themes (2 presets: light / dark)
+ * 3. Roles Layer: Input Slots Only (--_i484-*-src & --_i484-*-hl)
+ *    Ground / Accent / Spark are completely independent input slots.
  * ============================================================================ */
 
-[data-i484-theme="light"] {
-  --i484-base-syrup: #ffffff;
-  --i484-base-grain: #ffffff;
-  --i484-base-well: #ffffff;
-  --i484-base-float: #ffffff;
-  --i484-base-bg: var(--i484-base-syrup);
-  --i484-base-surface: var(--i484-base-grain);
-  --i484-base-border: #dce0dc;
-  --i484-base-border-strong: #17181a;
-  --i484-grain-outline: #17181a;
-  --i484-base-muted: #525760;
-  --i484-base-ink: #17181a;
-  --i484-grain-shadow:
-    0 1px 2px rgba(16, 18, 22, 0.05), 0 6px 18px -4px rgba(16, 18, 22, 0.08),
-    inset 0 -2px 0 rgba(16, 18, 22, 0.03);
-  --i484-grain-shadow-selected:
-    0 2px 6px rgba(16, 18, 22, 0.07), 0 12px 24px -6px rgba(16, 18, 22, 0.12),
-    inset 0 -2px 0 rgba(16, 18, 22, 0.045);
-  --i484-control-shadow:
-    0 1px 2px rgba(16, 18, 22, 0.07), 0 2px 6px -2px rgba(16, 18, 22, 0.05),
-    inset 0 -1.5px 0 rgba(16, 18, 22, 0.04);
-  --i484-recess-ink: color-mix(in oklch, var(--i484-ink) 72%, transparent);
-  --i484-track-shadow:
-    inset 0 1.5px 3px color-mix(in oklch, var(--i484-ink) 7%, transparent),
-    inset 0 0 0 1px color-mix(in oklch, var(--i484-ink) 5%, transparent);
-  --i484-press-recess-shadow:
-    inset 0 1.5px 2.5px color-mix(in oklch, var(--i484-ink) 11%, transparent),
-    inset 0 0 0 1px color-mix(in oklch, var(--i484-ink) 7%, transparent);
-  --i484-well-dash: color-mix(in oklch, var(--i484-ink) 20%, transparent);
-  --i484-ghost-hover-bg: color-mix(in oklch, var(--i484-ink) 10%, transparent);
-  --i484-ghost-active-bg: color-mix(in oklch, var(--i484-ink) 15%, transparent);
-  --i484-ghost-hover-ring: inset 0 0 0 1px
-    color-mix(in oklch, var(--i484-ink) 16%, transparent);
-  --i484-well-shadow: none;
-  --i484-float-shadow:
-    0 14px 36px rgba(16, 18, 22, 0.14), 0 2px 8px rgba(16, 18, 22, 0.06);
-  --i484-overlay-shadow: var(--i484-float-shadow);
-  --i484-sheen: none;
-  --i484-surface-sheen: none;
-  --i484-hover-lift-target: var(--i484-accent);
-  --i484-hover-lift-pct: 4%;
-  color-scheme: light;
-}
+@layer i484.roles {
+  :where(:root, [data-i484-theme]) {
+    --_i484-ground-src: initial;
+    --_i484-ground-ink-src: initial;
+    --_i484-ground-hl: initial;
 
-[data-i484-theme="dark"] {
-  --i484-base-syrup: #0e1014;
-  --i484-base-grain: #22252d;
-  --i484-base-well: #14161c;
-  --i484-base-float: #2c303a;
-  --i484-base-bg: var(--i484-base-syrup);
-  --i484-base-surface: var(--i484-base-grain);
-  --i484-base-border: #323640;
-  --i484-base-border-strong: #f2f3f0;
-  --i484-grain-outline: rgba(242, 243, 240, 0.44);
-  --i484-danger-ui: #ef7467;
-  --i484-success-ui: #5ec996;
-  --i484-base-muted: #a2a6b0;
-  --i484-base-ink: #f2f3f0;
-  --i484-grain-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.36), 0 4px 12px -3px rgba(0, 0, 0, 0.42),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.28);
-  --i484-grain-shadow-selected:
-    0 2px 6px rgba(0, 0, 0, 0.44), 0 10px 22px -4px rgba(0, 0, 0, 0.5),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.32);
-  --i484-control-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.34), inset 0 -1.5px 0 rgba(0, 0, 0, 0.28);
-  --i484-recess-ink: color-mix(in oklch, var(--i484-ink) 74%, transparent);
-  --i484-track-shadow:
-    inset 0 1.5px 3.5px rgba(0, 0, 0, 0.36),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-  --i484-press-recess-shadow:
-    inset 0 1.5px 3px rgba(0, 0, 0, 0.44),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-  --i484-well-dash: rgba(242, 243, 240, 0.22);
-  --i484-ghost-hover-bg: rgba(255, 255, 255, 0.11);
-  --i484-ghost-active-bg: rgba(255, 255, 255, 0.17);
-  --i484-ghost-hover-ring: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
-  --i484-well-shadow: none;
-  --i484-float-shadow:
-    0 18px 44px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.36);
-  --i484-overlay-shadow: var(--i484-float-shadow);
-  --i484-backdrop: rgba(0, 0, 0, 0.58);
-  --i484-sheen: none;
-  --i484-surface-sheen: none;
-  --i484-hover-lift-target: #ffffff;
-  --i484-hover-lift-pct: 7%;
-  --i484-tint-syrup: 10%;
-  --i484-tint-grain: 4%;
-  --i484-tint-grain-selected: 22%;
-  --i484-tint-well: 14%;
-  --i484-tint-float: 5%;
-  --i484-tint-bg: var(--i484-tint-syrup);
-  --i484-tint-surface: var(--i484-tint-grain);
-  --i484-tint-border: 18%;
-  --i484-tint-muted: 14%;
-  --i484-tint-ink: 5%;
-  --i484-stock-pct: 10%;
-  --i484-stock-hover-pct: 16%;
-  --i484-foot-pct: 8%;
-  --i484-foot-act-pct: 12%;
-  --i484-stock-line-pct: 32%;
-  --i484-stock-line-sub-pct: 18%;
-  --i484-stock-ink-mix: 16%;
-  --i484-stock-ink-base: #ffffff;
-  --i484-stock-muted-base: #c8cbd2;
-  --i484-stock-strong-mix: 68%;
-  --i484-stock-strong-target: #ffffff;
-  --i484-cell-mix: 76%;
-  --i484-accent-tint-pct: 12%;
-  --i484-accent-soft-pct: 22%;
-  --i484-accent-mid-pct: 48%;
-  --i484-accent-deep-mix: 44%;
-  --i484-accent-deep-target: #ffffff;
-  --i484-accent-ui: color-mix(in oklch, var(--i484-accent) 72%, #ffffff);
-  color-scheme: dark;
-}
+    --_i484-accent-src: var(--i484-pigment-ai);
+    --_i484-accent-ink-src: var(--i484-pigment-ai-ink);
+    --_i484-accent-hl: 0;
 
-/* Ensure dark-theme local [data-i484-accent] scopes inherit dark surface math */
-[data-i484-theme="dark"] [data-i484-accent] {
-  --i484-accent-ui: color-mix(in oklch, var(--i484-accent) 72%, #ffffff);
-  --i484-tint-grain: 4%;
-  --i484-tint-grain-selected: 22%;
-  --i484-tint-well: 14%;
-  --i484-tint-float: 5%;
-  --i484-stock-ink-mix: 16%;
-  --i484-stock-ink-base: #ffffff;
-  --i484-stock-muted-base: #c8cbd2;
-  --i484-stock-strong-mix: 68%;
-  --i484-stock-strong-target: #ffffff;
-  --i484-cell-mix: 76%;
-  --i484-accent-tint-pct: 12%;
-  --i484-accent-soft-pct: 22%;
-  --i484-accent-mid-pct: 48%;
-  --i484-accent-deep-mix: 44%;
-  --i484-accent-deep-target: #ffffff;
-}
+    --_i484-spark-src: initial;
+    --_i484-spark-ink-src: initial;
+    --_i484-spark-hl: initial;
+  }
 
-/* Reset light math when nested inside a dark-theme ancestor */
-[data-i484-theme="dark"] [data-i484-theme="light"] {
-  --i484-tint-syrup: 1%;
-  --i484-tint-grain: 5%;
-  --i484-tint-grain-selected: 15%;
-  --i484-tint-well: 7%;
-  --i484-tint-float: 3%;
-  --i484-tint-border: 12%;
-  --i484-tint-muted: 14%;
-  --i484-tint-ink: 10%;
-  --i484-stock-ink-mix: 24%;
-  --i484-stock-ink-base: var(--i484-base-ink);
-  --i484-stock-muted-base: var(--i484-base-muted);
-  --i484-stock-strong-mix: 56%;
-  --i484-stock-strong-target: var(--i484-base-ink);
-  --i484-cell-mix: 86%;
-  --i484-accent-tint-pct: 8%;
-  --i484-accent-soft-pct: 15%;
-  --i484-accent-mid-pct: 32%;
-  --i484-accent-deep-mix: 32%;
-  --i484-accent-deep-target: var(--i484-base-ink);
-  --i484-accent-ui: var(--i484-accent);
-  --i484-sheen: none;
-  --i484-surface-sheen: none;
-  --i484-hover-lift-pct: 55%;
+  /* Custom hex high-lightness flag (used by I484Provider for arbitrary #RRGGBB) */
+  [data-i484-high-lightness="true"] {
+    --_i484-accent-hl: 1;
+  }
+
+  /* --- Primary Accent Role (24 pigments) --- */
+  [data-i484-accent="shu"] {
+    --_i484-accent-src: var(--i484-pigment-shu);
+    --_i484-accent-ink-src: var(--i484-pigment-shu-ink);
+    --_i484-accent-hl: 0;
+  }
+  [data-i484-accent="enji"] {
+    --_i484-accent-src: var(--i484-pigment-enji);
+    --_i484-accent-ink-src: var(--i484-pigment-enji-ink);
+    --_i484-accent-hl: 0;
+  }
+  [data-i484-accent="kaki"] {
+    --_i484-accent-src: var(--i484-pigment-kaki);
+    --_i484-accent-ink-src: var(--i484-pigment-kaki-ink);
+    --_i484-accent-hl: 0;
+  }
+  [data-i484-accent="oudo"] {
+    --_i484-accent-src: var(--i484-pigment-oudo);
+    --_i484-accent-ink-src: var(--i484-pigment-oudo-ink);
+    --_i484-accent-hl: 1;
+    --i484-accent-hover-target: #ffffff;
+  }
+  [data-i484-accent="kihada"] {
+    --_i484-accent-src: var(--i484-pigment-kihada);
+    --_i484-accent-ink-src: var(--i484-pigment-kihada-ink);
+    --_i484-accent-hl: 1;
+    --i484-accent-hover-target: #ffffff;
+  }
+  [data-i484-accent="wakakusa"] {
+    --_i484-accent-src: var(--i484-pigment-wakakusa);
+    --_i484-accent-ink-src: var(--i484-pigment-wakakusa-ink);
+    --_i484-accent-hl: 0;
+  }
+  [data-i484-accent="fukamidori"] {
+    --_i484-accent-src: var(--i484-pigment-fukamidori);
+    --_i484-accent-ink-src: var(--i484-pigment-fukamidori-ink);
+    --_i484-accent-hl: 0;
+  }
+  [data-i484-accent="seiji"] {
+    --_i484-accent-src: var(--i484-pigment-seiji);
+    --_i484-accent-ink-src: var(--i484-pigment-seiji-ink);
+    --_i484-accent-hl: 0;
+  }
+  [data-i484-accent="asagi"] {
+    --_i484-accent-src: var(--i484-pigment-asagi);
+    --_i484-accent-ink-src: var(--i484-pigment-asagi-ink);
+    --_i484-accent-hl: 0;
+  }
+  [data-i484-accent="ai"] {
+    --_i484-accent-src: var(--i484-pigment-ai);
+    --_i484-accent-ink-src: var(--i484-pigment-ai-ink);
+    --_i484-accent-hl: 0;
+  }
+  [data-i484-accent="fujizumi"] {
+    --_i484-accent-src: var(--i484-pigment-fujizumi);
+    --_i484-accent-ink-src: var(--i484-pigment-fujizumi-ink);
+    --_i484-accent-hl: 0;
+  }
+  [data-i484-accent="haicha"] {
+    --_i484-accent-src: var(--i484-pigment-haicha);
+    --_i484-accent-ink-src: var(--i484-pigment-haicha-ink);
+    --_i484-accent-hl: 0;
+  }
+  [data-i484-accent="suna"] {
+    --_i484-accent-src: var(--i484-pigment-suna);
+    --_i484-accent-ink-src: var(--i484-pigment-suna-ink);
+    --_i484-accent-hl: 1;
+    --i484-accent-hover-target: #ffffff;
+  }
+  [data-i484-accent="nibi"] {
+    --_i484-accent-src: var(--i484-pigment-nibi);
+    --_i484-accent-ink-src: var(--i484-pigment-nibi-ink);
+    --_i484-accent-hl: 0;
+  }
+  [data-i484-accent="kurumi"] {
+    --_i484-accent-src: var(--i484-pigment-kurumi);
+    --_i484-accent-ink-src: var(--i484-pigment-kurumi-ink);
+    --_i484-accent-hl: 0;
+  }
+  [data-i484-accent="bengara"] {
+    --_i484-accent-src: var(--i484-pigment-bengara);
+    --_i484-accent-ink-src: var(--i484-pigment-bengara-ink);
+    --_i484-accent-hl: 0;
+  }
+  [data-i484-accent="toki"] {
+    --_i484-accent-src: var(--i484-pigment-toki);
+    --_i484-accent-ink-src: var(--i484-pigment-toki-ink);
+    --_i484-accent-hl: 1;
+    --i484-accent-hover-target: #ffffff;
+  }
+  [data-i484-accent="sango"] {
+    --_i484-accent-src: var(--i484-pigment-sango);
+    --_i484-accent-ink-src: var(--i484-pigment-sango-ink);
+    --_i484-accent-hl: 1;
+    --i484-accent-hover-target: #ffffff;
+  }
+  [data-i484-accent="moegi"] {
+    --_i484-accent-src: var(--i484-pigment-moegi);
+    --_i484-accent-ink-src: var(--i484-pigment-moegi-ink);
+    --_i484-accent-hl: 1;
+    --i484-accent-hover-target: #ffffff;
+  }
+  [data-i484-accent="uguisu"] {
+    --_i484-accent-src: var(--i484-pigment-uguisu);
+    --_i484-accent-ink-src: var(--i484-pigment-uguisu-ink);
+    --_i484-accent-hl: 0;
+  }
+  [data-i484-accent="nando"] {
+    --_i484-accent-src: var(--i484-pigment-nando);
+    --_i484-accent-ink-src: var(--i484-pigment-nando-ink);
+    --_i484-accent-hl: 0;
+  }
+  [data-i484-accent="byakugun"] {
+    --_i484-accent-src: var(--i484-pigment-byakugun);
+    --_i484-accent-ink-src: var(--i484-pigment-byakugun-ink);
+    --_i484-accent-hl: 1;
+    --i484-accent-hover-target: #ffffff;
+  }
+  [data-i484-accent="ebizome"] {
+    --_i484-accent-src: var(--i484-pigment-ebizome);
+    --_i484-accent-ink-src: var(--i484-pigment-ebizome-ink);
+    --_i484-accent-hl: 0;
+  }
+  [data-i484-accent="fuji"] {
+    --_i484-accent-src: var(--i484-pigment-fuji);
+    --_i484-accent-ink-src: var(--i484-pigment-fuji-ink);
+    --_i484-accent-hl: 1;
+    --i484-accent-hover-target: #ffffff;
+  }
+
+  /* --- Ground Role (24 pigments) --- */
+  [data-i484-ground="shu"] {
+    --_i484-ground-src: var(--i484-pigment-shu);
+    --_i484-ground-ink-src: var(--i484-pigment-shu-ink);
+    --_i484-ground-hl: 0;
+  }
+  [data-i484-ground="enji"] {
+    --_i484-ground-src: var(--i484-pigment-enji);
+    --_i484-ground-ink-src: var(--i484-pigment-enji-ink);
+    --_i484-ground-hl: 0;
+  }
+  [data-i484-ground="kaki"] {
+    --_i484-ground-src: var(--i484-pigment-kaki);
+    --_i484-ground-ink-src: var(--i484-pigment-kaki-ink);
+    --_i484-ground-hl: 0;
+  }
+  [data-i484-ground="oudo"] {
+    --_i484-ground-src: var(--i484-pigment-oudo);
+    --_i484-ground-ink-src: var(--i484-pigment-oudo-ink);
+    --_i484-ground-hl: 1;
+  }
+  [data-i484-ground="kihada"] {
+    --_i484-ground-src: var(--i484-pigment-kihada);
+    --_i484-ground-ink-src: var(--i484-pigment-kihada-ink);
+    --_i484-ground-hl: 1;
+  }
+  [data-i484-ground="wakakusa"] {
+    --_i484-ground-src: var(--i484-pigment-wakakusa);
+    --_i484-ground-ink-src: var(--i484-pigment-wakakusa-ink);
+    --_i484-ground-hl: 0;
+  }
+  [data-i484-ground="fukamidori"] {
+    --_i484-ground-src: var(--i484-pigment-fukamidori);
+    --_i484-ground-ink-src: var(--i484-pigment-fukamidori-ink);
+    --_i484-ground-hl: 0;
+  }
+  [data-i484-ground="seiji"] {
+    --_i484-ground-src: var(--i484-pigment-seiji);
+    --_i484-ground-ink-src: var(--i484-pigment-seiji-ink);
+    --_i484-ground-hl: 0;
+  }
+  [data-i484-ground="asagi"] {
+    --_i484-ground-src: var(--i484-pigment-asagi);
+    --_i484-ground-ink-src: var(--i484-pigment-asagi-ink);
+    --_i484-ground-hl: 0;
+  }
+  [data-i484-ground="ai"] {
+    --_i484-ground-src: var(--i484-pigment-ai);
+    --_i484-ground-ink-src: var(--i484-pigment-ai-ink);
+    --_i484-ground-hl: 0;
+  }
+  [data-i484-ground="fujizumi"] {
+    --_i484-ground-src: var(--i484-pigment-fujizumi);
+    --_i484-ground-ink-src: var(--i484-pigment-fujizumi-ink);
+    --_i484-ground-hl: 0;
+  }
+  [data-i484-ground="haicha"] {
+    --_i484-ground-src: var(--i484-pigment-haicha);
+    --_i484-ground-ink-src: var(--i484-pigment-haicha-ink);
+    --_i484-ground-hl: 0;
+  }
+  [data-i484-ground="suna"] {
+    --_i484-ground-src: var(--i484-pigment-suna);
+    --_i484-ground-ink-src: var(--i484-pigment-suna-ink);
+    --_i484-ground-hl: 1;
+  }
+  [data-i484-ground="nibi"] {
+    --_i484-ground-src: var(--i484-pigment-nibi);
+    --_i484-ground-ink-src: var(--i484-pigment-nibi-ink);
+    --_i484-ground-hl: 0;
+  }
+  [data-i484-ground="kurumi"] {
+    --_i484-ground-src: var(--i484-pigment-kurumi);
+    --_i484-ground-ink-src: var(--i484-pigment-kurumi-ink);
+    --_i484-ground-hl: 0;
+  }
+  [data-i484-ground="bengara"] {
+    --_i484-ground-src: var(--i484-pigment-bengara);
+    --_i484-ground-ink-src: var(--i484-pigment-bengara-ink);
+    --_i484-ground-hl: 0;
+  }
+  [data-i484-ground="toki"] {
+    --_i484-ground-src: var(--i484-pigment-toki);
+    --_i484-ground-ink-src: var(--i484-pigment-toki-ink);
+    --_i484-ground-hl: 1;
+  }
+  [data-i484-ground="sango"] {
+    --_i484-ground-src: var(--i484-pigment-sango);
+    --_i484-ground-ink-src: var(--i484-pigment-sango-ink);
+    --_i484-ground-hl: 1;
+  }
+  [data-i484-ground="moegi"] {
+    --_i484-ground-src: var(--i484-pigment-moegi);
+    --_i484-ground-ink-src: var(--i484-pigment-moegi-ink);
+    --_i484-ground-hl: 1;
+  }
+  [data-i484-ground="uguisu"] {
+    --_i484-ground-src: var(--i484-pigment-uguisu);
+    --_i484-ground-ink-src: var(--i484-pigment-uguisu-ink);
+    --_i484-ground-hl: 0;
+  }
+  [data-i484-ground="nando"] {
+    --_i484-ground-src: var(--i484-pigment-nando);
+    --_i484-ground-ink-src: var(--i484-pigment-nando-ink);
+    --_i484-ground-hl: 0;
+  }
+  [data-i484-ground="byakugun"] {
+    --_i484-ground-src: var(--i484-pigment-byakugun);
+    --_i484-ground-ink-src: var(--i484-pigment-byakugun-ink);
+    --_i484-ground-hl: 1;
+  }
+  [data-i484-ground="ebizome"] {
+    --_i484-ground-src: var(--i484-pigment-ebizome);
+    --_i484-ground-ink-src: var(--i484-pigment-ebizome-ink);
+    --_i484-ground-hl: 0;
+  }
+  [data-i484-ground="fuji"] {
+    --_i484-ground-src: var(--i484-pigment-fuji);
+    --_i484-ground-ink-src: var(--i484-pigment-fuji-ink);
+    --_i484-ground-hl: 1;
+  }
+
+  /* --- Spark Role (24 pigments) --- */
+  [data-i484-spark="shu"] {
+    --_i484-spark-src: var(--i484-pigment-shu);
+    --_i484-spark-ink-src: var(--i484-pigment-shu-ink);
+    --_i484-spark-hl: 0;
+  }
+  [data-i484-spark="enji"] {
+    --_i484-spark-src: var(--i484-pigment-enji);
+    --_i484-spark-ink-src: var(--i484-pigment-enji-ink);
+    --_i484-spark-hl: 0;
+  }
+  [data-i484-spark="kaki"] {
+    --_i484-spark-src: var(--i484-pigment-kaki);
+    --_i484-spark-ink-src: var(--i484-pigment-kaki-ink);
+    --_i484-spark-hl: 0;
+  }
+  [data-i484-spark="oudo"] {
+    --_i484-spark-src: var(--i484-pigment-oudo);
+    --_i484-spark-ink-src: var(--i484-pigment-oudo-ink);
+    --_i484-spark-hl: 1;
+  }
+  [data-i484-spark="kihada"] {
+    --_i484-spark-src: var(--i484-pigment-kihada);
+    --_i484-spark-ink-src: var(--i484-pigment-kihada-ink);
+    --_i484-spark-hl: 1;
+  }
+  [data-i484-spark="wakakusa"] {
+    --_i484-spark-src: var(--i484-pigment-wakakusa);
+    --_i484-spark-ink-src: var(--i484-pigment-wakakusa-ink);
+    --_i484-spark-hl: 0;
+  }
+  [data-i484-spark="fukamidori"] {
+    --_i484-spark-src: var(--i484-pigment-fukamidori);
+    --_i484-spark-ink-src: var(--i484-pigment-fukamidori-ink);
+    --_i484-spark-hl: 0;
+  }
+  [data-i484-spark="seiji"] {
+    --_i484-spark-src: var(--i484-pigment-seiji);
+    --_i484-spark-ink-src: var(--i484-pigment-seiji-ink);
+    --_i484-spark-hl: 0;
+  }
+  [data-i484-spark="asagi"] {
+    --_i484-spark-src: var(--i484-pigment-asagi);
+    --_i484-spark-ink-src: var(--i484-pigment-asagi-ink);
+    --_i484-spark-hl: 0;
+  }
+  [data-i484-spark="ai"] {
+    --_i484-spark-src: var(--i484-pigment-ai);
+    --_i484-spark-ink-src: var(--i484-pigment-ai-ink);
+    --_i484-spark-hl: 0;
+  }
+  [data-i484-spark="fujizumi"] {
+    --_i484-spark-src: var(--i484-pigment-fujizumi);
+    --_i484-spark-ink-src: var(--i484-pigment-fujizumi-ink);
+    --_i484-spark-hl: 0;
+  }
+  [data-i484-spark="haicha"] {
+    --_i484-spark-src: var(--i484-pigment-haicha);
+    --_i484-spark-ink-src: var(--i484-pigment-haicha-ink);
+    --_i484-spark-hl: 0;
+  }
+  [data-i484-spark="suna"] {
+    --_i484-spark-src: var(--i484-pigment-suna);
+    --_i484-spark-ink-src: var(--i484-pigment-suna-ink);
+    --_i484-spark-hl: 1;
+  }
+  [data-i484-spark="nibi"] {
+    --_i484-spark-src: var(--i484-pigment-nibi);
+    --_i484-spark-ink-src: var(--i484-pigment-nibi-ink);
+    --_i484-spark-hl: 0;
+  }
+  [data-i484-spark="kurumi"] {
+    --_i484-spark-src: var(--i484-pigment-kurumi);
+    --_i484-spark-ink-src: var(--i484-pigment-kurumi-ink);
+    --_i484-spark-hl: 0;
+  }
+  [data-i484-spark="bengara"] {
+    --_i484-spark-src: var(--i484-pigment-bengara);
+    --_i484-spark-ink-src: var(--i484-pigment-bengara-ink);
+    --_i484-spark-hl: 0;
+  }
+  [data-i484-spark="toki"] {
+    --_i484-spark-src: var(--i484-pigment-toki);
+    --_i484-spark-ink-src: var(--i484-pigment-toki-ink);
+    --_i484-spark-hl: 1;
+  }
+  [data-i484-spark="sango"] {
+    --_i484-spark-src: var(--i484-pigment-sango);
+    --_i484-spark-ink-src: var(--i484-pigment-sango-ink);
+    --_i484-spark-hl: 1;
+  }
+  [data-i484-spark="moegi"] {
+    --_i484-spark-src: var(--i484-pigment-moegi);
+    --_i484-spark-ink-src: var(--i484-pigment-moegi-ink);
+    --_i484-spark-hl: 1;
+  }
+  [data-i484-spark="uguisu"] {
+    --_i484-spark-src: var(--i484-pigment-uguisu);
+    --_i484-spark-ink-src: var(--i484-pigment-uguisu-ink);
+    --_i484-spark-hl: 0;
+  }
+  [data-i484-spark="nando"] {
+    --_i484-spark-src: var(--i484-pigment-nando);
+    --_i484-spark-ink-src: var(--i484-pigment-nando-ink);
+    --_i484-spark-hl: 0;
+  }
+  [data-i484-spark="byakugun"] {
+    --_i484-spark-src: var(--i484-pigment-byakugun);
+    --_i484-spark-ink-src: var(--i484-pigment-byakugun-ink);
+    --_i484-spark-hl: 1;
+  }
+  [data-i484-spark="ebizome"] {
+    --_i484-spark-src: var(--i484-pigment-ebizome);
+    --_i484-spark-ink-src: var(--i484-pigment-ebizome-ink);
+    --_i484-spark-hl: 0;
+  }
+  [data-i484-spark="fuji"] {
+    --_i484-spark-src: var(--i484-pigment-fuji);
+    --_i484-spark-ink-src: var(--i484-pigment-fuji-ink);
+    --_i484-spark-hl: 1;
+  }
 }
 
 /* ============================================================================
- * Practical 12 Matte Pigments (Clarified Japanese & Architectural Pigments)
+ * 4. Derived Layer: 3 Independent Calculation Branches (Accent / Ground / Spark)
+ *    - When data-i484-ground is omitted, Ground falls back to --i484-accent.
+ *    - When parent sets data-i484-ground="suna", child [data-i484-accent="kaki"]
+ *      preserves parent's --_i484-ground-src without cross-contaminating hues.
  * ============================================================================ */
 
-[data-i484-accent="shu"] {
-  --i484-accent: #c23b2b;
-  --i484-accent-ink: #ffffff;
-}
-[data-i484-accent="enji"] {
-  --i484-accent: #b0334b;
-  --i484-accent-ink: #ffffff;
-}
-[data-i484-accent="kaki"] {
-  --i484-accent: #b8542c;
-  --i484-accent-ink: #ffffff;
-}
-[data-i484-accent="oudo"] {
-  --i484-accent: #d6941e;
-  --i484-accent-ink: #161616;
-  --i484-accent-hover-target: #ffffff;
-  --i484-accent-deep-mix: 46%;
-  --i484-cell-mix: 90%;
-}
-[data-i484-accent="kihada"] {
-  --i484-accent: #dfdf24;
-  --i484-accent-ink: #161616;
-  --i484-accent-hover-target: #ffffff;
-}
-[data-i484-accent="wakakusa"] {
-  --i484-accent: #537d25;
-  --i484-accent-ink: #ffffff;
-}
-[data-i484-accent="fukamidori"] {
-  --i484-accent: #22734e;
-  --i484-accent-ink: #ffffff;
-}
-[data-i484-accent="seiji"] {
-  --i484-accent: #1f7578;
-  --i484-accent-ink: #ffffff;
-}
-[data-i484-accent="asagi"] {
-  --i484-accent: #2c749e;
-  --i484-accent-ink: #ffffff;
-}
-[data-i484-accent="ai"] {
-  --i484-accent: #255091;
-  --i484-accent-ink: #ffffff;
-}
-[data-i484-accent="fujizumi"] {
-  --i484-accent: #5f518a;
-  --i484-accent-ink: #ffffff;
-}
-[data-i484-accent="haicha"] {
-  --i484-accent: #6b6054;
-  --i484-accent-ink: #ffffff;
-}
+@layer i484.derived {
+  /* --- Branch A: Accent (Primary Actions, Selection, Focus, Active Controls) --- */
+  :where(:root, [data-i484-theme], [data-i484-accent], [data-i484-tint]) {
+    --i484-accent: var(--_i484-accent-src);
+    --i484-accent-ink: var(--_i484-accent-ink-src);
 
-/* High-lightness light-mode suppression (e.g. kihada) */
-[data-i484-accent="kihada"]:not([data-i484-theme="dark"]),
-[data-i484-high-lightness="true"]:not([data-i484-theme="dark"]) {
-  --i484-base-syrup: #f5f6f1;
-  --i484-base-well: #f2f3ee;
-  --i484-tint-grain: 7%;
-  --i484-tint-grain-selected: 22%;
-  --i484-tint-well: 10%;
-  --i484-tint-border: 10%;
-  --i484-tint-muted: 8%;
-  --i484-tint-ink: 5%;
-  --i484-stock-ink-mix: 16%;
-  --i484-cell-mix: 88%;
-  --i484-accent-tint-pct: 12%;
-  --i484-accent-soft-pct: 24%;
-  --i484-accent-deep-mix: 64%;
-  --i484-scrollbar-thumb: color-mix(
-    in oklch,
-    var(--i484-accent) 52%,
-    var(--i484-base-muted) 48%
-  );
-  --i484-scrollbar-thumb-hover: color-mix(
-    in oklch,
-    var(--i484-accent) 68%,
-    var(--i484-base-muted) 32%
-  );
-  --art-seed: color-mix(in oklch, var(--i484-accent) 78%, var(--i484-base-ink));
-}
+    /* Fallback UI text contrast for browsers without oklch(from ...) */
+    --i484-accent-ui: color-mix(
+      in oklch,
+      var(--i484-accent),
+      var(--i484-base-ink)
+        calc(
+          (12% + var(--_i484-accent-hl, 0) * 32%) *
+          (1 - var(--_is-dark)) +
+          var(--_is-dark) *
+          28%
+        )
+    );
+    --i484-accent-companion: color-mix(
+      in oklch,
+      var(--i484-accent) 82%,
+      var(--i484-base-grain)
+    );
 
-/* Prevent light-mode kihada suppression from leaking onto dark-theme descendants */
-[data-i484-theme="dark"] [data-i484-accent="kihada"],
-[data-i484-theme="dark"] [data-i484-high-lightness="true"] {
-  --i484-tint-grain: 10%;
-  --i484-tint-grain-selected: 24%;
-  --i484-tint-well: 8%;
-  --i484-tint-border: 18%;
-  --i484-tint-muted: 14%;
-  --i484-tint-ink: 5%;
-  --i484-stock-ink-mix: 16%;
-  --i484-cell-mix: 76%;
-  --i484-accent-tint-pct: 12%;
-  --i484-accent-soft-pct: 22%;
-  --i484-accent-deep-mix: 44%;
-  --art-seed: var(--i484-accent);
+    --i484-grain-selected: color-mix(
+      in oklch,
+      var(--i484-base-grain),
+      var(--i484-accent) var(--i484-tint-grain-selected)
+    );
+    --i484-cell-bg: color-mix(
+      in oklch,
+      var(--i484-accent) var(--i484-cell-mix),
+      #000000
+    );
+    --i484-band-div: color-mix(
+      in srgb,
+      var(--i484-accent-ink) 24%,
+      transparent
+    );
+
+    --i484-accent-tint: color-mix(
+      in oklch,
+      var(--i484-base-grain),
+      var(--i484-accent) var(--i484-accent-tint-pct)
+    );
+    --i484-accent-soft: color-mix(
+      in oklch,
+      var(--i484-base-grain),
+      var(--i484-accent) var(--i484-accent-soft-pct)
+    );
+    --i484-accent-mid: color-mix(
+      in oklch,
+      var(--i484-base-grain),
+      var(--i484-accent) var(--i484-accent-mid-pct)
+    );
+    --i484-accent-deep: color-mix(
+      in oklch,
+      var(--i484-accent),
+      var(--i484-accent-deep-target) var(--i484-accent-deep-mix)
+    );
+
+    /* i484-svg-art primary bridge */
+    --art-seed: var(--i484-accent);
+  }
+
+  /* --- Branch B: Ground (Syrup, Grain, Well, Float, Borders, Ink Tint) --- */
+  :where(
+    :root,
+    [data-i484-theme],
+    [data-i484-ground],
+    [data-i484-accent],
+    [data-i484-tint]
+  ) {
+    --i484-ground: var(--_i484-ground-src, var(--i484-accent));
+    --i484-ground-ink: var(--_i484-ground-ink-src, var(--i484-accent-ink));
+    --_ground-hl-eff: var(--_i484-ground-hl, var(--_i484-accent-hl, 0));
+    --_ground-tint-source: var(--i484-ground);
+    --i484-stock-tint-source: var(--_ground-tint-source);
+
+    --i484-ground-ui: color-mix(
+      in oklch,
+      var(--i484-ground),
+      var(--i484-base-ink)
+        calc(
+          (12% + var(--_ground-hl-eff) * 32%) *
+          (1 - var(--_is-dark)) +
+          var(--_is-dark) *
+          28%
+        )
+    );
+
+    --_syrup-mix: calc(
+      var(--i484-tint-syrup) *
+      (1 - var(--_ground-hl-eff) * (1 - var(--_is-dark)) * 0.35)
+    );
+
+    /* 4-Tier Surface Tokens */
+    --i484-syrup: color-mix(
+      in oklch,
+      var(--i484-base-syrup),
+      var(--_ground-tint-source) var(--_syrup-mix)
+    );
+    --i484-grain: color-mix(
+      in oklch,
+      var(--i484-base-grain),
+      var(--_ground-tint-source) var(--i484-tint-grain)
+    );
+    --i484-grain-hover: color-mix(
+      in oklch,
+      var(--i484-grain),
+      var(--i484-hover-lift-target) var(--i484-hover-lift-pct)
+    );
+    --i484-well: color-mix(
+      in oklch,
+      var(--i484-base-well),
+      var(--_ground-tint-source) var(--i484-tint-well)
+    );
+    --i484-well-hover: color-mix(
+      in oklch,
+      var(--i484-well),
+      var(--i484-hover-lift-target) 28%
+    );
+    --i484-float: color-mix(
+      in oklch,
+      var(--i484-base-float),
+      var(--_ground-tint-source) var(--i484-tint-float)
+    );
+
+    --i484-ground-tint: color-mix(
+      in oklch,
+      var(--i484-base-grain),
+      var(--_ground-tint-source) var(--i484-accent-tint-pct)
+    );
+    --i484-ground-soft: color-mix(
+      in oklch,
+      var(--i484-base-grain),
+      var(--_ground-tint-source) var(--i484-accent-soft-pct)
+    );
+
+    /* Semantic Surface & Ink Aliases */
+    --i484-bg: var(--i484-syrup);
+    --i484-surface: var(--i484-grain);
+    --i484-border: color-mix(
+      in oklch,
+      var(--i484-base-border),
+      var(--_ground-tint-source) var(--i484-tint-border)
+    );
+    --i484-border-strong: color-mix(
+      in oklch,
+      var(--i484-base-border-strong),
+      var(--_ground-tint-source) var(--i484-tint-ink)
+    );
+    --i484-muted: color-mix(
+      in oklch,
+      var(--i484-base-muted),
+      var(--_ground-tint-source) var(--i484-tint-muted)
+    );
+    --i484-ink: color-mix(
+      in oklch,
+      var(--i484-base-ink),
+      var(--_ground-tint-source) var(--i484-tint-ink)
+    );
+
+    --i484-stock-bg: var(--i484-grain);
+    --i484-stock-hover: var(--i484-grain-hover);
+    --i484-foot-bg: var(--i484-well);
+    --i484-foot-act-bg: var(--i484-well-hover);
+    --i484-stock-ink: color-mix(
+      in oklch,
+      var(--i484-stock-ink-base),
+      var(--_ground-tint-source) var(--i484-stock-ink-mix)
+    );
+    --i484-stock-muted: color-mix(
+      in oklch,
+      var(--i484-stock-muted-base),
+      var(--_ground-tint-source) var(--i484-stock-ink-mix)
+    );
+    --i484-stock-line: var(--i484-grain-outline);
+    --i484-stock-line-sub: color-mix(
+      in oklch,
+      var(--i484-grain-outline) 14%,
+      transparent
+    );
+    --i484-stock-line-strong: var(--i484-grain-outline);
+
+    --i484-scrollbar-thumb: color-mix(
+      in oklch,
+      var(--i484-ground) 64%,
+      var(--i484-base-muted) 36%
+    );
+    --i484-scrollbar-thumb-hover: var(--i484-accent);
+    --i484-scrollbar-track: transparent;
+
+    /* i484-svg-art ground bridge */
+    --art-bg: var(--i484-syrup);
+    --art-light: var(--i484-grain);
+    --art-ground: var(--i484-ground);
+  }
+
+  /* --- Branch C: Spark (Attention Badges, Highlights, Signifiers, Art Focal) --- */
+  :where(
+    :root,
+    [data-i484-theme],
+    [data-i484-spark],
+    [data-i484-accent],
+    [data-i484-tint]
+  ) {
+    --i484-spark: var(--_i484-spark-src, var(--i484-accent));
+    --i484-spark-ink: var(--_i484-spark-ink-src, var(--i484-accent-ink));
+    --_spark-hl-eff: var(--_i484-spark-hl, var(--_i484-accent-hl, 0));
+
+    --i484-spark-ui: color-mix(
+      in oklch,
+      var(--i484-spark),
+      var(--i484-base-ink)
+        calc(
+          (12% + var(--_spark-hl-eff) * 32%) *
+          (1 - var(--_is-dark)) +
+          var(--_is-dark) *
+          28%
+        )
+    );
+    --i484-spark-tint: color-mix(
+      in oklch,
+      var(--i484-base-grain),
+      var(--i484-spark) var(--i484-accent-tint-pct)
+    );
+    --i484-spark-soft: color-mix(
+      in oklch,
+      var(--i484-base-grain),
+      var(--i484-spark) var(--i484-accent-soft-pct)
+    );
+
+    /* i484-svg-art spark bridge */
+    --art-spark: var(--i484-spark);
+  }
+
+  /* --- Progressive OKLCH Relative Color Contrast Clamp & Dark Mud Prevention --- */
+  @supports (color: oklch(from red l c h)) {
+    :where(:root, [data-i484-theme], [data-i484-accent], [data-i484-tint]) {
+      --i484-accent-ui: oklch(
+        from var(--i484-accent) clamp(var(--_ui-l-floor), l, var(--_ui-l-cap))
+          min(c, var(--_ui-c-cap)) h
+      );
+      --i484-accent-companion: oklch(
+        from var(--i484-accent) l calc(c * 0.88) calc(h + 22)
+      );
+    }
+
+    :where(
+        :root,
+        [data-i484-theme],
+        [data-i484-ground],
+        [data-i484-accent],
+        [data-i484-tint]
+      ) {
+      /* Clamp chroma to <= 0.015 when highLightness pigment enters dark ground */
+      --_ground-tint-source: oklch(
+        from var(--i484-ground) l
+          min(c, calc(0.22 - var(--_ground-hl-eff) * var(--_is-dark) * 0.205)) h
+      );
+      --i484-ground-ui: oklch(
+        from var(--i484-ground) clamp(var(--_ui-l-floor), l, var(--_ui-l-cap))
+          min(c, var(--_ui-c-cap)) h
+      );
+    }
+
+    :where(
+        :root,
+        [data-i484-theme],
+        [data-i484-spark],
+        [data-i484-accent],
+        [data-i484-tint]
+      ) {
+      --i484-spark-ui: oklch(
+        from var(--i484-spark) clamp(var(--_ui-l-floor), l, var(--_ui-l-cap))
+          min(c, var(--_ui-c-cap)) h
+      );
+    }
+
+    @media (color-gamut: p3) {
+      [data-i484-accent] {
+        --i484-accent-p3: oklch(
+          from var(--i484-accent) l min(calc(c * 1.08), 0.22) h
+        );
+      }
+    }
+  }
 }
 
 /* ============================================================================
- * Tint Density Presets (minimal / standard / deep)
- * - minimal:  nearly pure achromatic syrup & grain; pigment on accents only
- * - standard: soft pigment soaked into grain (5% light / 10% dark) & well
- * - deep:     richer pigment in grain (10% light / 16% dark) while syrup stays calm
+ * 5. Surface Layer: Component Surface Tints, Root Helpers, Transitions, A11y, Print
  * ============================================================================ */
 
-[data-i484-tint="minimal"],
-[data-i484-tint="minimal"] [data-i484-accent] {
-  --i484-tint-syrup: 4%;
-  --i484-tint-grain: 0%;
-  --i484-tint-grain-selected: 10%;
-  --i484-tint-well: 7%;
-  --i484-tint-float: 0%;
-  --i484-tint-border: 6%;
-  --i484-tint-muted: 4%;
-  --i484-tint-ink: 0%;
-  --i484-stock-ink-mix: 6%;
-  --art-chroma-scale: 0.35;
-}
+@layer i484.surface {
+  /* Release 1: Subtle tinted Card / Section surfaces (ground / accent / spark) */
+  [data-i484-surface="ground"] {
+    --i484-surface-bg: var(--i484-ground-tint);
+  }
+  [data-i484-surface="accent"] {
+    --i484-surface-bg: var(--i484-accent-tint);
+  }
+  [data-i484-surface="spark"] {
+    --i484-surface-bg: var(--i484-spark-tint);
+  }
 
-[data-i484-tint="deep"],
-[data-i484-tint="deep"] [data-i484-accent] {
-  --i484-tint-syrup: 16%;
-  --i484-tint-grain: 0%;
-  --i484-tint-grain-selected: 20%;
-  --i484-tint-well: 19%;
-  --i484-tint-float: 0%;
-  --i484-tint-border: 20%;
-  --i484-tint-muted: 20%;
-  --i484-tint-ink: 18%;
-  --i484-stock-ink-mix: 34%;
-  --art-chroma-scale: 1.25;
-}
+  @supports (scrollbar-color: auto) and (scrollbar-width: thin) {
+    :root,
+    .i484-root {
+      scrollbar-color: var(--i484-scrollbar-thumb) var(--i484-scrollbar-track);
+      scrollbar-width: thin;
+    }
+  }
 
-[data-i484-theme="dark"][data-i484-tint="minimal"],
-[data-i484-theme="dark"][data-i484-tint="minimal"] [data-i484-accent] {
-  --i484-tint-syrup: 0%;
-  --i484-tint-grain: 0%;
-  --i484-tint-grain-selected: 16%;
-  --i484-tint-well: 0%;
-  --i484-tint-float: 0%;
-  --i484-stock-ink-mix: 6%;
-}
-
-[data-i484-theme="dark"][data-i484-tint="deep"],
-[data-i484-theme="dark"][data-i484-tint="deep"] [data-i484-accent] {
-  --i484-tint-syrup: 2.5%;
-  --i484-tint-grain: 16%;
-  --i484-tint-grain-selected: 30%;
-  --i484-tint-well: 14%;
-  --i484-tint-float: 14%;
-  --i484-tint-border: 28%;
-  --i484-tint-muted: 20%;
-  --i484-tint-ink: 8%;
-  --i484-stock-ink-mix: 22%;
-}
-
-[data-i484-accent="kihada"][data-i484-tint="deep"]:not(
-  [data-i484-theme="dark"]
-),
-[data-i484-high-lightness="true"][data-i484-tint="deep"]:not(
-  [data-i484-theme="dark"]
-) {
-  --i484-tint-border: 14%;
-  --i484-tint-muted: 12%;
-  --i484-tint-ink: 8%;
-  --i484-stock-ink-mix: 18%;
-}
-
-/* ============================================================================
- * Base Root Surface Helper, Scrollbar & Reduced Motion
- * ============================================================================ */
-
-@supports (scrollbar-color: auto) and (scrollbar-width: thin) {
-  :root,
   .i484-root {
-    scrollbar-color: var(--i484-scrollbar-thumb) var(--i484-scrollbar-track);
-    scrollbar-width: thin;
+    font-family: var(--i484-font-sans);
+    font-weight: var(--i484-weight-body);
+    -webkit-font-smoothing: antialiased;
+    color: var(--i484-ink);
+    background-color: var(--i484-syrup);
+  }
+
+  /* Smooth Glide (すーっ) opt-in theme/color surface transition */
+  .i484-theme-transition,
+  .i484-theme-transition * {
+    transition:
+      background-color calc(var(--i484-dur-base) * var(--i484-dur-scale))
+      var(--i484-ease-glide),
+      color calc(var(--i484-dur-base) * var(--i484-dur-scale))
+      var(--i484-ease-glide),
+      border-color calc(var(--i484-dur-base) * var(--i484-dur-scale))
+      var(--i484-ease-glide),
+      fill calc(var(--i484-dur-base) * var(--i484-dur-scale))
+      var(--i484-ease-glide),
+      stroke calc(var(--i484-dur-base) * var(--i484-dur-scale))
+      var(--i484-ease-glide);
+  }
+
+  /* 4-Stage Pigment Soak (active for 400ms only during theme switches) */
+  [data-i484-soaking="true"] .i484-root {
+    transition:
+      background-color calc(var(--i484-dur-base) * var(--i484-dur-scale))
+      var(--i484-ease-glide) 135ms,
+      color calc(var(--i484-dur-base) * var(--i484-dur-scale))
+      var(--i484-ease-glide) 45ms;
+  }
+
+  @media (prefers-contrast: more) {
+    :root,
+    [data-i484-theme],
+    [data-i484-ground],
+    [data-i484-accent],
+    [data-i484-spark],
+    [data-i484-tint] {
+      --i484-scrollbar-thumb: var(--i484-ink);
+      --i484-scrollbar-thumb-hover: var(--i484-ink);
+      --i484-scrollbar-track: var(--i484-syrup);
+    }
+  }
+
+  /* biome-ignore lint/suspicious/useBaseline: intentional legacy WebKit fallback gated by @supports not */
+  @supports not (scrollbar-color: auto) {
+    :root,
+    .i484-root {
+      scrollbar-width: auto;
+    }
+
+    :root::-webkit-scrollbar,
+    .i484-root::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    :root::-webkit-scrollbar-thumb,
+    .i484-root::-webkit-scrollbar-thumb {
+      background-color: var(--i484-scrollbar-thumb);
+      border-radius: var(--i484-radius-sm);
+    }
+
+    :root::-webkit-scrollbar-thumb:hover,
+    .i484-root::-webkit-scrollbar-thumb:hover {
+      background-color: var(--i484-scrollbar-thumb-hover);
+    }
+
+    :root::-webkit-scrollbar-track,
+    .i484-root::-webkit-scrollbar-track {
+      background-color: var(--i484-scrollbar-track);
+    }
+  }
+
+  [data-i484-reduced-motion="true"] {
+    --i484-dur-fast: 0ms;
+    --i484-dur-base: 0ms;
+    --i484-dur-purun: 0ms;
+    --i484-dur-kyupon: 0ms;
+    --i484-dur-panel: 0ms;
+    --i484-dur-pop: 0ms;
+    --i484-dur-pop-modal: 0ms;
+    --i484-dur-exit: 0ms;
+    --i484-dur-fade: 0ms;
+    --i484-dur-press: 0ms;
+    --i484-dur-camera: 0ms;
+    --i484-pororon-step: 0ms;
+    --i484-pororon-drop-step: 0ms;
+    --i484-press-y: 0px;
+    --i484-press-scale: 1;
+  }
+
+  [data-i484-reduced-motion="true"] *,
+  [data-i484-reduced-motion="true"] *::before,
+  [data-i484-reduced-motion="true"] *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root,
+    [data-i484-theme] {
+      --i484-dur-fast: 0ms;
+      --i484-dur-base: 0ms;
+      --i484-dur-purun: 0ms;
+      --i484-dur-kyupon: 0ms;
+      --i484-dur-panel: 0ms;
+      --i484-dur-pop: 0ms;
+      --i484-dur-pop-modal: 0ms;
+      --i484-dur-exit: 0ms;
+      --i484-dur-fade: 0ms;
+      --i484-dur-press: 0ms;
+      --i484-dur-camera: 0ms;
+      --i484-pororon-step: 0ms;
+      --i484-pororon-drop-step: 0ms;
+      --i484-press-y: 0px;
+      --i484-press-scale: 1;
+    }
+  }
+
+  /* Print-Ready Foundation (@media print) */
+  @media print {
+    :root,
+    [data-i484-theme],
+    .i484-root {
+      --i484-grain-shadow: none;
+      --i484-grain-shadow-selected: none;
+      --i484-control-shadow: none;
+      --i484-float-shadow: none;
+      --i484-overlay-shadow: none;
+      --i484-sheen: none;
+      --i484-dur-fast: 0ms;
+      --i484-dur-base: 0ms;
+      --i484-dur-purun: 0ms;
+      --i484-dur-panel: 0ms;
+      --i484-dur-pop: 0ms;
+      --i484-dur-pop-modal: 0ms;
+      --i484-dur-exit: 0ms;
+      --i484-dur-fade: 0ms;
+      --i484-dur-press: 0ms;
+      --i484-press-y: 0px;
+      --i484-press-scale: 1;
+      -webkit-print-color-adjust: exact;
+    }
+
+    @supports (print-color-adjust: exact) {
+      :root,
+      [data-i484-theme],
+      .i484-root {
+        print-color-adjust: exact;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-shadow: none !important;
+      transition: none !important;
+      animation: none !important;
+    }
+
+    @supports (scrollbar-width: none) {
+      *,
+      *::before,
+      *::after {
+        scrollbar-width: none !important;
+      }
+    }
+
+    .i484-print-hide,
+    .i484-screen-only,
+    .art-grain {
+      display: none !important;
+    }
+
+    .i484-print-avoid-break {
+      break-inside: avoid;
+    }
+
+    [data-i484-print="paper-safe"] {
+      --i484-base-syrup: #ffffff;
+      --i484-base-grain: #ffffff;
+      --i484-base-well: #f2f2f0;
+      --i484-base-float: #ffffff;
+      --i484-base-bg: #ffffff;
+      --i484-base-surface: #ffffff;
+      --i484-base-border: #d4d4d0;
+      --i484-base-border-strong: #17181a;
+      --i484-base-muted: #4a4a48;
+      --i484-base-ink: #17181a;
+      --i484-stock-ink-base: #17181a;
+      --i484-stock-muted-base: #4a4a48;
+      color-scheme: light;
+    }
+  }
+
+  /* Mobile-First Touch Hygiene for Interactive Controls */
+  [data-i484-theme]
+    :is(
+      button,
+      [role="button"],
+      [role="tab"],
+      [role="switch"],
+      [role="checkbox"],
+      [role="radio"],
+      [role="menuitem"],
+      [role="option"],
+      [role="slider"],
+      summary
+    ) {
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @supports (user-select: none) {
+    [data-i484-theme]
+      :is(
+        button,
+        [role="button"],
+        [role="tab"],
+        [role="switch"],
+        [role="checkbox"],
+        [role="radio"],
+        [role="menuitem"],
+        [role="option"],
+        [role="slider"],
+        summary
+      ) {
+      -webkit-user-select: none;
+      user-select: none;
+    }
   }
 }
 
-.i484-root {
-  font-family: var(--i484-font-sans);
-  font-weight: var(--i484-weight-body);
-  -webkit-font-smoothing: antialiased;
-  color: var(--i484-ink);
-  background-color: var(--i484-syrup);
-}
+/* ============================================================================
+ * View Transitions & GPU-Composited 5-Vocabulary Motion Keyframes
+ * ============================================================================ */
 
-/* Smooth Glide (すーっ) opt-in theme/color surface transition */
-.i484-theme-transition,
-.i484-theme-transition * {
-  transition:
-    background-color calc(var(--i484-dur-base) * var(--i484-dur-scale))
-    var(--i484-ease-glide),
-    color calc(var(--i484-dur-base) * var(--i484-dur-scale))
-    var(--i484-ease-glide),
-    border-color calc(var(--i484-dur-base) * var(--i484-dur-scale))
-    var(--i484-ease-glide),
-    fill calc(var(--i484-dur-base) * var(--i484-dur-scale))
-    var(--i484-ease-glide),
-    stroke calc(var(--i484-dur-base) * var(--i484-dur-scale))
-    var(--i484-ease-glide);
-}
-
-/* 4-Stage Pigment Soak (active for 400ms only during theme switches) */
-[data-i484-soaking="true"] .i484-root {
-  transition:
-    background-color calc(var(--i484-dur-base) * var(--i484-dur-scale))
-    var(--i484-ease-glide) 135ms,
-    color calc(var(--i484-dur-base) * var(--i484-dur-scale))
-    var(--i484-ease-glide) 45ms;
-}
-
-/* Click-origin circular ink ripple & base theme wipe View Transitions */
 @keyframes i484-vt-circle {
   from {
     clip-path: circle(0px at var(--i484-vt-x, 50%) var(--i484-vt-y, 50%));
@@ -750,215 +1422,6 @@
   animation: i484-vt-wipe calc(320ms * var(--i484-dur-scale))
     var(--i484-ease-glide) both;
 }
-
-@media (prefers-contrast: more) {
-  :root,
-  [data-i484-theme],
-  [data-i484-accent],
-  [data-i484-tint] {
-    --i484-scrollbar-thumb: var(--i484-ink);
-    --i484-scrollbar-thumb-hover: var(--i484-ink);
-    --i484-scrollbar-track: var(--i484-syrup);
-  }
-}
-
-/* biome-ignore lint/suspicious/useBaseline: intentional legacy WebKit fallback gated by @supports not */
-@supports not (scrollbar-color: auto) {
-  :root,
-  .i484-root {
-    scrollbar-width: auto;
-  }
-
-  :root::-webkit-scrollbar,
-  .i484-root::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-
-  :root::-webkit-scrollbar-thumb,
-  .i484-root::-webkit-scrollbar-thumb {
-    background-color: var(--i484-scrollbar-thumb);
-    border-radius: var(--i484-radius-sm);
-  }
-
-  :root::-webkit-scrollbar-thumb:hover,
-  .i484-root::-webkit-scrollbar-thumb:hover {
-    background-color: var(--i484-scrollbar-thumb-hover);
-  }
-
-  :root::-webkit-scrollbar-track,
-  .i484-root::-webkit-scrollbar-track {
-    background-color: var(--i484-scrollbar-track);
-  }
-}
-
-[data-i484-reduced-motion="true"] {
-  --i484-dur-fast: 0ms;
-  --i484-dur-base: 0ms;
-  --i484-dur-purun: 0ms;
-  --i484-dur-kyupon: 0ms;
-  --i484-dur-panel: 0ms;
-  --i484-dur-pop: 0ms;
-  --i484-dur-pop-modal: 0ms;
-  --i484-dur-exit: 0ms;
-  --i484-dur-fade: 0ms;
-  --i484-dur-press: 0ms;
-  --i484-dur-camera: 0ms;
-  --i484-pororon-step: 0ms;
-  --i484-pororon-drop-step: 0ms;
-  --i484-press-y: 0px;
-  --i484-press-scale: 1;
-}
-
-[data-i484-reduced-motion="true"] *,
-[data-i484-reduced-motion="true"] *::before,
-[data-i484-reduced-motion="true"] *::after {
-  transition-duration: 0ms !important;
-  animation-duration: 0ms !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root,
-  [data-i484-theme] {
-    --i484-dur-fast: 0ms;
-    --i484-dur-base: 0ms;
-    --i484-dur-purun: 0ms;
-    --i484-dur-kyupon: 0ms;
-    --i484-dur-panel: 0ms;
-    --i484-dur-pop: 0ms;
-    --i484-dur-pop-modal: 0ms;
-    --i484-dur-exit: 0ms;
-    --i484-dur-fade: 0ms;
-    --i484-dur-press: 0ms;
-    --i484-dur-camera: 0ms;
-    --i484-pororon-step: 0ms;
-    --i484-pororon-drop-step: 0ms;
-    --i484-press-y: 0px;
-    --i484-press-scale: 1;
-  }
-}
-
-/* ============================================================================
- * Print-Ready Foundation (@media print)
- * ============================================================================ */
-
-@media print {
-  :root,
-  [data-i484-theme],
-  .i484-root {
-    --i484-grain-shadow: none;
-    --i484-grain-shadow-selected: none;
-    --i484-control-shadow: none;
-    --i484-float-shadow: none;
-    --i484-overlay-shadow: none;
-    --i484-sheen: none;
-    --i484-dur-fast: 0ms;
-    --i484-dur-base: 0ms;
-    --i484-dur-purun: 0ms;
-    --i484-dur-panel: 0ms;
-    --i484-dur-pop: 0ms;
-    --i484-dur-pop-modal: 0ms;
-    --i484-dur-exit: 0ms;
-    --i484-dur-fade: 0ms;
-    --i484-dur-press: 0ms;
-    --i484-press-y: 0px;
-    --i484-press-scale: 1;
-    -webkit-print-color-adjust: exact;
-  }
-
-  @supports (print-color-adjust: exact) {
-    :root,
-    [data-i484-theme],
-    .i484-root {
-      print-color-adjust: exact;
-    }
-  }
-
-  *,
-  *::before,
-  *::after {
-    box-shadow: none !important;
-    transition: none !important;
-    animation: none !important;
-  }
-
-  @supports (scrollbar-width: none) {
-    *,
-    *::before,
-    *::after {
-      scrollbar-width: none !important;
-    }
-  }
-
-  .i484-print-hide,
-  .i484-screen-only,
-  .art-grain {
-    display: none !important;
-  }
-
-  .i484-print-avoid-break {
-    break-inside: avoid;
-  }
-
-  [data-i484-print="paper-safe"] {
-    --i484-base-syrup: #ffffff;
-    --i484-base-grain: #ffffff;
-    --i484-base-well: #f2f2f0;
-    --i484-base-float: #ffffff;
-    --i484-base-bg: #ffffff;
-    --i484-base-surface: #ffffff;
-    --i484-base-border: #d4d4d0;
-    --i484-base-border-strong: #17181a;
-    --i484-base-muted: #4a4a48;
-    --i484-base-ink: #17181a;
-    --i484-stock-ink-base: #17181a;
-    --i484-stock-muted-base: #4a4a48;
-    color-scheme: light;
-  }
-}
-
-/* ============================================================================
- * Progressive OKLCH Relative Color & Display-P3 Gamut Enhancement
- * ============================================================================ */
-
-@supports (color: oklch(from red l c h)) {
-  :root,
-  [data-i484-theme],
-  [data-i484-accent],
-  [data-i484-tint] {
-    --i484-accent-ui: oklch(from var(--i484-accent) min(l, 0.56) c h);
-    --i484-accent-companion: oklch(
-      from var(--i484-accent) l calc(c * 0.88) calc(h + 22)
-    );
-  }
-
-  [data-i484-theme="dark"],
-  [data-i484-theme="dark"] [data-i484-accent] {
-    --i484-accent-ui: oklch(
-      from var(--i484-accent) clamp(0.7, calc(l + 0.18), 0.86)
-        clamp(0.05, calc(c * 1.15), 0.2) h
-    );
-  }
-
-  [data-i484-theme="dark"][data-i484-accent="kihada"],
-  [data-i484-theme="dark"] [data-i484-accent="kihada"] {
-    --i484-stock-tint-source: oklch(
-      from var(--i484-accent) l calc(c * 0.72) calc(h - 18)
-    );
-  }
-
-  @media (color-gamut: p3) {
-    [data-i484-accent] {
-      --i484-accent-p3: oklch(
-        from var(--i484-accent) l min(calc(c * 1.08), 0.22) h
-      );
-    }
-  }
-}
-
-/* ============================================================================
- * GPU-Composited 5-Vocabulary Motion Keyframes (transform + opacity only)
- * ============================================================================ */
 
 @keyframes i484-pororon-in {
   0% {
@@ -998,54 +1461,5 @@
   }
   100% {
     transform: scale(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --i484-pororon-step: 0ms;
-    --i484-pororon-drop-step: 0ms;
-  }
-}
-
-/* ============================================================================
- * Mobile-First Touch Hygiene for Interactive Controls
- * Prevents accidental text selection, iOS callouts, and tap flash on buttons,
- * tabs, toggles, menus, sliders, and summaries while keeping prose selectable.
- * ============================================================================ */
-
-[data-i484-theme]
-  :is(
-    button,
-    [role="button"],
-    [role="tab"],
-    [role="switch"],
-    [role="checkbox"],
-    [role="radio"],
-    [role="menuitem"],
-    [role="option"],
-    [role="slider"],
-    summary
-  ) {
-  -webkit-touch-callout: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-@supports (user-select: none) {
-  [data-i484-theme]
-    :is(
-      button,
-      [role="button"],
-      [role="tab"],
-      [role="switch"],
-      [role="checkbox"],
-      [role="radio"],
-      [role="menuitem"],
-      [role="option"],
-      [role="slider"],
-      summary
-    ) {
-    -webkit-user-select: none;
-    user-select: none;
   }
 }

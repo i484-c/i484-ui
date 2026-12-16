@@ -1,6 +1,6 @@
 ---
 name: i484-ui
-description: Build clean, modular React or framework-agnostic UIs using @ishibashi/i484-ui (Grain & Dense Elasticity / ナタデココ粒立ち design system, 2 base themes × 12 Japanese matte pigments × 3 OKLCH tint densities, 8/6/4px rounded-cube geometry with 1px outer grain outline, Grained vs Unsurfaced action grammar, MOBO Patched + Recursive Patched, @phosphor-icons/react, and 5-vocabulary crisp blended motion: むにっ / すーっ / ぷるん / きゅぽんっ / ポロロン). Use when building or extending personal web apps, dashboards, portfolios, or design-system surfaces aligned with the i484 trilogy (i484-ui / i484-svg-art / i484-slides).
+description: Build clean, modular React or framework-agnostic UIs using @ishibashi/i484-ui (Grain & Dense Elasticity / ナタデココ粒立ち design system, 2 base themes × 24 Japanese matte pigments × 3-color Trio roles [Ground / Accent / Spark] + 8 official Trio presets × 3 OKLCH tint densities, 8/6/4px rounded-cube geometry with 1px outer grain outline, Grained vs Unsurfaced action grammar, MOBO Patched + Recursive Patched, @phosphor-icons/react, and 5-vocabulary crisp blended motion: むにっ / すーっ / ぷるん / きゅぽんっ / ポロロン). Use when building or extending personal web apps, dashboards, portfolios, or design-system surfaces aligned with the i484 trilogy (i484-ui / i484-svg-art / i484-slides).
 ---
 
 # i484-ui
@@ -34,7 +34,7 @@ description: Build clean, modular React or framework-agnostic UIs using @ishibas
 
 1. **`transition: all` / `ease-in` / 回転スピナー / 5語彙外モーション禁止**：対象プロパティを `transform` / `opacity` 中心に明示する。待機表示には回転スピナーではなく `PororonLoader` を使い、バウンスは 5 語彙（`すーっ: 0` / `ぷるん: 0.07–0.14` / `きゅぽんっ: 0.24` / `ポロロン: 30ms刻み・上限6粒`）に収める。`×` ボタンのホバー回転も入れない。
 2. **ピル型ボタン・多層装飾シャドウ・単独ボタンの常時凹み禁止**：角丸は硬めの丸角キューブ体系（カード `8px` / コントロール `6px` / 小要素 `4px`、対応ブラウザでは `corner-shape: squircle`）を守る。単独ボタンに常時の内影をつけない（継続・ON 状態と誤認されるため、内影は構造レールと `:active` 押下時のみ）。
-3. **目的のない多色使い禁止**：画面やカード内で意味なく複数顔料を混ぜない。並列カードでは 1 カード＝1 顔料（`[data-i484-accent]`）を守る。
+3. **役割のない多色使い・`Button variant="spark"` 禁止**：複数色は必ず 3 色軸（器 `ground` / 主 `accent` / 差 `spark`）または公式 8 Trio プリセットで役割を分ける。操作階層の純度を守るため `spark` は注目バッジ・ドット・アート焦点に限定し、ボタンを増やさない。
 4. **`CardMedia` / `ArtFrame` のホバーズーム禁止**：情報ファーストと静止感を守るため、サムネイルや `<I484Art>` を `:hover` で拡大させない。
 5. **飾りだけの ALL-CAPS 英語キッカー＆`font-feature-settings: "zero" 1` 禁止**：`Recursive Patched` は日付・連番・ID・数値・HEX・コード等の実データのみに使い、`MOBO Patched` 環境で `0` が欠落する `"zero" 1` は指定しない。
 6. **Shadow DOM 封じ込め・レイアウトシフト・モバイル誤選択の放置禁止**：`<I484Art>` は Light DOM 展開。ボタンや進捗セルは状態遷移で幅を変えない。アイコンは `@phosphor-icons/react`（`weight="bold"`）に統一。操作部品はテキスト選択・長押しメニュー・タップ発光を抑止し、本文・表・コード・入力欄は選択可能のまま保つ。
@@ -43,7 +43,7 @@ description: Build clean, modular React or framework-agnostic UIs using @ishibas
 
 ## 3. 5 ステップ制作手順
 
-1. **基盤・テーマ設計**：React Mode / Token-Only Mode を決め、2 土台（`light` / `dark`）・既定和顔料（`ai` 等 12 色）・濃度（`minimal` / `standard` / `deep`）を確定する。4 面階層（`--i484-syrup` / `--i484-grain` / `--i484-well` / `--i484-float`）と「有粒（前・確定）／無面（戻・閉じる）／破線スロット（待機）／構造の溝（レール）」のアクション文法を徹底する。詳細は [references/grain-grammar.md](references/grain-grammar.md)。
+1. **基盤・テーマ設計**：React Mode / Token-Only Mode を決め、2 土台（`light` / `dark`）・24 和顔料の単色または 3 色軸（`ground` / `accent` / `spark` あるいは公式 8 `trio` プリセット）・濃度（`minimal` / `standard` / `deep`）を確定する。4 面階層（`--i484-syrup` / `--i484-grain` / `--i484-well` / `--i484-float`）と「有粒（前・確定）／無面（戻・閉じる）／破線スロット（待機）／構造の溝（レール）」のアクション文法を徹底する。詳細は [references/grain-grammar.md](references/grain-grammar.md)。
 2. **粒立ち骨格の組み立て**：`Card` + `CardWell`、`CardDeck`、`Button`（`primary` / `secondary` / `soft` / `ghost` / `danger`）、`StatusButton`、`PororonLoader`、`SegmentedControl`、浮遊粒パネル型の `Dialog` / `Drawer` / `CardDetailSheet`、および 20 種のシグネチャー粒から目的に合う規格品を選ぶ。詳細は [references/component-catalog.md](references/component-catalog.md)。
 3. **色と視認性の検証**：フォーカスリング・エッジ強調には `--i484-accent` ではなく視認保証色 `--i484-accent-ui` を使う。`kihada`（黄蘗）や `oudo`（黄土）、`dark` テーマ、選択中カード（`--i484-grain-selected`）上でのホバー視認性（`--i484-ghost-hover-bg`）を確認する。
 4. **5 語彙モーションと 3 部作連携**：1 つの操作の中で「触れる（**むにっ**）→ 運ぶ（**すーっ**）→ 収まる（**ぷるん**）／決まる（**きゅぽんっ**）／連なる（**ポロロン**）」を組み合わせる。ドラッグ・スワイプ・骨格詰めは DOM ref + WAAPI で 60fps+ ゼロジャンクに保つ。詳細は [references/motion-spec.md](references/motion-spec.md) および [references/trilogy-bridges.md](references/trilogy-bridges.md)。
@@ -64,7 +64,7 @@ description: Build clean, modular React or framework-agnostic UIs using @ishibas
 ## 5. リファレンス＆スクリプト一覧
 
 ### References
-- [references/grain-grammar.md](references/grain-grammar.md) — 粒立ち 4 面階層、2 土台 × 12 和顔料 × 3 濃度（72 通り）、有粒／無面／破線スロット／構造の溝ルール、`MOBO Patched` + `Recursive Patched` 書体設計、モバイルタッチ衛生
+- [references/grain-grammar.md](references/grain-grammar.md) — 粒立ち 4 面階層、2 土台 × 24 和顔料 × 3 色軸（器・主・差）× 公式 8 Trio プリセット、3 層セマンティック衝突ガード、有粒／無面アクション文法、`MOBO Patched` + `Recursive Patched` 書体設計、モバイルタッチ衛生
 - [references/component-catalog.md](references/component-catalog.md) — 全エクスポートコンポーネント（基本部品＋シグネチャー粒 20 種）・フック・サブパス一覧
 - [references/motion-spec.md](references/motion-spec.md) — 5 語彙ブレンド（むにっ / すーっ / ぷるん / きゅぽんっ / ポロロン）、WAAPI ドラッグ／スワイプ／吸着パターン、`PororonLoader`、View Transitions、Pigment Soak、Reduced Motion / Print
 - [references/trilogy-bridges.md](references/trilogy-bridges.md) — `i484-ui` × `bridges/svg-art.css` × `bridges/slides.css` × `i484-svg-art` × `i484-slides` 72 通り同期ブリッジ仕様

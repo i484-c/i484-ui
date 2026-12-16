@@ -34,29 +34,44 @@
 
 ---
 
-## 3. 2 土台 × 12 和顔料 × 3 濃度（72 通り）
+## 3. 2 土台 × 24 和顔料 × 3 色軸（Trio）× 3 濃度
 
 ### 2 土台（`data-i484-theme`）
 - `light`（ライト）
 - `dark`（ダーク）
 （※旧 `paper` テーマは廃止。必要な場合は `archive/p3-product-package` ブランチ／`v0-p3-archive` タグを参照）
 
-### 12 和顔料（`data-i484-accent`）
+### 3 色軸（器 Ground / 主 Accent / 差 Spark）— 単方向 CSS DAG
+`tokens.css` は `@layer i484.catalog, i484.theme, i484.roles, i484.derived, i484.surface;` の単方向 DAG で構築されています。
+- **`data-i484-ground`（第 1 色：器）**：背景シロップ（`--i484-syrup`）・ウェル（`--i484-well`）・枠線・インクティントを担う。省略時は `--i484-accent` にフォールバック（既存単色 API と 100% 互換）。
+- **`data-i484-accent`（第 2 色：主）**：主操作（`Button primary`）・選択状態・フォーカスリングを担う。
+- **`data-i484-spark`（第 3 色：差）**：注目バッジ（`Badge tone="spark"`）・新着ドット・`I484Art` 焦点を担う。操作階層の純度を守るため `Button variant="spark"` は設けない。
 
-| ID | 和名 | HEX | `--i484-accent-ink` | 備考 |
-| :--- | :--- | :---: | :---: | :--- |
-| `shu` | 朱 | `#C23B2B` | `#FFFFFF` | 危険状態色（`--i484-danger`）と共通 |
-| `enji` | 臙脂 | `#B0334B` | `#FFFFFF` | 深い赤紫系 |
-| `kaki` | 柿 | `#B8542C` | `#FFFFFF` | AA コントラスト調整済み暖色系 |
-| `oudo` | 黄土 | `#D6941E` | `#161616` | 警告状態色（`--i484-warning`）と共通 |
-| `kihada` | 黄蘗 | `#DFDF24` | `#161616` | 高明度（`highLightness: true`）。明暗別コントラスト保護あり |
-| `wakakusa` | 若草 | `#537D25` | `#FFFFFF` | AA コントラスト調整済み黄緑系 |
-| `fukamidori` | 深緑 | `#22734E` | `#FFFFFF` | 成功状態色（`--i484-success`）と共通 |
-| `seiji` | 青磁 | `#1F7578` | `#FFFFFF` | 青緑系 |
-| `asagi` | 浅葱 | `#2C749E` | `#FFFFFF` | 明快な青系 |
-| `ai` | 藍 | `#255091` | `#FFFFFF` | **既定の基準色** |
-| `fujizumi` | 藤墨 | `#5F518A` | `#FFFFFF` | 紫系 |
-| `haicha` | 灰茶 | `#6B6054` | `#FFFFFF` | 無彩色寄りアースカラー |
+### 24 和顔料（全色 WCAG AA >= 4.5:1 検証済み）
+`ink === "#161616"` の 8 色はすべて `highLightness: true` として機械統一され、`oklch(from ...)` による明度クランプとダーク時 Ground 彩度抑制（$C \le 0.015$）が自動適用されます。
+
+| ID | 和名 | HEX | Ink | 主な適性ロール | ID | 和名 | HEX | Ink | 主な適性ロール |
+| :--- | :--- | :---: | :---: | :--- | :--- | :--- | :---: | :---: | :--- |
+| `shu` | 朱 | `#C23B2B` | `#FFFFFF` | 主・差（Danger 近接） | `suna` | 砂 | `#C7B698` | `#161616` | 器（高明度） |
+| `enji` | 臙脂 | `#B0334B` | `#FFFFFF` | 主・差 | `nibi` | 鈍 | `#525860` | `#FFFFFF` | 器・主 |
+| `kaki` | 柿 | `#B8542C` | `#FFFFFF` | 主・差 | `kurumi` | 胡桃 | `#583B28` | `#FFFFFF` | 器・主 |
+| `oudo` | 黄土 | `#D6941E` | `#161616` | 差（Warning 近接） | `bengara` | 弁柄 | `#7D3226` | `#FFFFFF` | 主（Danger 近接） |
+| `kihada` | 黄蘗 | `#DFDF24` | `#161616` | 差（高明度） | `toki` | 鴇 | `#D47A86` | `#161616` | 差（高明度） |
+| `wakakusa` | 若草 | `#537D25` | `#FFFFFF` | 主・差 | `sango` | 珊瑚 | `#E87A64` | `#161616` | 差（高明度） |
+| `fukamidori` | 深緑 | `#22734E` | `#FFFFFF` | 主・器（Success 近接） | `moegi` | 萌黄 | `#8CB33E` | `#161616` | 差（高明度） |
+| `seiji` | 青磁 | `#1F7578` | `#FFFFFF` | 主・器 | `uguisu` | 鶯 | `#6A703F` | `#FFFFFF` | 器・主 |
+| `asagi` | 浅葱 | `#2C749E` | `#FFFFFF` | 主・差 | `nando` | 納戸 | `#164B5E` | `#FFFFFF` | 主・器 |
+| `ai` | 藍 | `#255091` | `#FFFFFF` | **既定の主色** | `byakugun` | 白群 | `#5A9AB8` | `#161616` | 器・差（高明度） |
+| `fujizumi` | 藤墨 | `#5F518A` | `#FFFFFF` | 主・器 | `ebizome` | 葡萄 | `#7A3E65` | `#FFFFFF` | 主・差 |
+| `haicha` | 灰茶 | `#6B6054` | `#FFFFFF` | 器・主 | `fuji` | 藤 | `#9B8BC7` | `#161616` | 差（高明度） |
+
+### 公式 8 Trio プリセット（`I484_TRIO_PRESETS`）
+`washi-rakkan`（和紙と落款: `suna/haicha/shu`）・`blueprint-light`（設計図と光: `nibi/ai/kihada`）・`chashitsu-doki`（茶室と土器: `suna/uguisu/kaki`）・`night-study`（夜の書斎: `nibi/fujizumi/oudo`）・`mizube-jiki`（水辺の磁器: `nibi/seiji/toki`）・`autumn-kyoto`（秋の京都: `haicha/ebizome/oudo`）・`midcentury-studio`（工房とポスター: `suna/nando/sango`）・`fresh-botanical`（木陰と新芽: `nibi/fukamidori/moegi`）。
+
+### 3 層セマンティック衝突ガード
+- **専用信号トークン分離**: `--i484-danger-fg` (`#C8232C`) / `--i484-success-fg` (`#166E43`) / `--i484-warning-fg` (`#9A5B00`) と対応 `*-bg` を装飾顔料から独立定義。
+- **非色覚構造区別**: `Button variant="danger"` は既定を **白粒＋赤枠＋赤文字** とし、`AlertDialog` の最終確定ボタンのみ赤ベタ面（`data-i484-danger-solid="true"`）。状態 `Badge`（`success / warning / danger`）は先頭 6px ドットを既定表示。
+- **検証スクリプト**: `pnpm run check:contrast`（`scripts/check-contrast.mjs`）で全 24 色・8 Trio・信号色の WCAG AA を自動検査。
 
 ### 3 段階の OKLCH 色寄せ濃度（`data-i484-tint`）
 - `minimal`: シロップ 4%、ウェル 7% の極淡ニュートラル。
@@ -64,8 +79,8 @@
 - `deep`: シロップ 16%、ウェル 19% の豊かな和顔料。
 
 ### 視認保証色 `--i484-accent-ui` と高明度保護
-- フォーカスリングや文字強調・アイコンには `--i484-accent` ではなく必ず **`--i484-accent-ui`** を使う。
-- 任意の `#RRGGBB` カスタムカラー指定時、`I484Provider` が相対輝度 `getRelativeLuminance()` から `data-i484-high-lightness="true"` と `--i484-accent-ink` を自動判定する。
+- フォーカスリングや文字強調・アイコンには `--i484-accent` ではなく必ず **`--i484-accent-ui`**（器は `--i484-ground-ui`、差は `--i484-spark-ui`）を使う。
+- 任意の `#RRGGBB` カスタムカラー指定時、`I484Provider` が相対輝度 `getRelativeLuminance()` から高明度フラグと対インクを自動判定する。
 
 ---
 

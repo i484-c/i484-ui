@@ -229,3 +229,74 @@
     display: none !important;
   }
 }
+
+.pigmentChipMuted {
+  opacity: 0.56;
+}
+
+.pigmentChipMuted:hover,
+.pigmentChipMuted[aria-pressed="true"] {
+  opacity: 1;
+}
+
+/* --- TrioPicker --- */
+.trioPicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.trioBtn {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+  transition:
+    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale))
+    var(--i484-ease-purun),
+    background-color var(--i484-dur-fast) var(--i484-ease-glide);
+}
+
+.trioBtn:active {
+  transform: scale(var(--i484-press-scale));
+}
+
+.trioBtn:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
+}
+
+.trioBtnActive {
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+}
+
+.trioDots {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+}
+
+.trioDot {
+  width: 9px;
+  height: 9px;
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  border-radius: 2px;
+}
+
+.trioName {
+  white-space: nowrap;
+}

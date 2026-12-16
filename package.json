@@ -43,7 +43,8 @@
     "copy:tokens": "node -e \"const fs=require('node:fs'); fs.mkdirSync('dist/bridges',{recursive:true}); fs.copyFileSync('src/tokens/tokens.css','dist/tokens.css'); fs.copyFileSync('src/tokens/print.css','dist/print.css'); fs.copyFileSync('src/bridges/svg-art.css','dist/bridges/svg-art.css'); fs.copyFileSync('src/bridges/slides.css','dist/bridges/slides.css'); fs.cpSync('src/fonts','dist/fonts',{recursive:true});\"",
     "typecheck": "tsc --noEmit",
     "lint": "ultracite check src/ playground/",
-    "format": "ultracite fix src/ playground/"
+    "format": "ultracite fix src/ playground/",
+    "check:contrast": "node scripts/check-contrast.mjs"
   },
   "peerDependencies": {
     "@base-ui/react": "^1.0.0",

@@ -10,18 +10,26 @@ import { cn } from "../utils/cn.ts";
 import styles from "./surface.module.css";
 
 /* --- Card --- */
+export type CardSurface = "grain" | "ground" | "accent" | "spark";
+
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
-  /** Local semantic genre color (recalculates P3 stock, 2-tier diagram lines, and 5-step accent scale) */
+  /** Local primary pigment override */
   accent?: I484AccentId;
   /** Add a crisp 3px left geometric accent bar (for plain cards) */
   accentEdge?: boolean;
   elevated?: boolean;
+  /** Local ground pigment override */
+  ground?: I484AccentId;
   /** Quiet interactive hover state (border tightens + bottom-right action cell ink-wipes) */
   interactive?: boolean;
   /** Selected state (diagonal rule: top-left index cell ink-wipes to solid ink + strong border) */
   selected?: boolean;
   /** Column span inside CardDeck (2 = 2:1 wide featured plate) */
   span?: 1 | 2;
+  /** Local spark pigment override */
+  spark?: I484AccentId;
+  /** Tinted role surface for 3-color compositions (Release 1: subtle tint) */
+  surface?: CardSurface;
   tone?: "surface" | "bg" | "tinted";
   /** Optional View Transitions pull-out identifier (sets view-transition-name: i484-card-${id}) */
   transitionId?: string;
@@ -31,6 +39,9 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
 
 export function Card({
   accent,
+  ground,
+  spark,
+  surface = "grain",
   variant = "plain",
   tone = "surface",
   accentEdge = false,
@@ -58,6 +69,7 @@ export function Card({
         variant === "package" && styles.cardPackage,
         variant === "plain" && tone === "bg" && styles.cardBg,
         variant === "plain" && tone === "tinted" && styles.cardTinted,
+        variant === "plain" && surface !== "grain" && styles.cardSurfaceTint,
         variant === "plain" && accentEdge && styles.cardAccentEdge,
         elevated && styles.cardElevated,
         interactive && styles.cardInteractive,
@@ -66,6 +78,9 @@ export function Card({
         className
       )}
       data-i484-accent={accent}
+      data-i484-ground={ground}
+      data-i484-spark={spark}
+      data-i484-surface={surface === "grain" ? undefined : surface}
       data-selected={selected ? "true" : undefined}
       style={cardStyle}
       {...props}
@@ -257,6 +272,8 @@ export type BadgeTone =
   | "neutral"
   | "soft"
   | "accent"
+  | "ground"
+  | "spark"
   | "success"
   | "warning"
   | "danger";
@@ -264,7 +281,7 @@ export type BadgeTone =
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   /** Optional local semantic genre color for standalone badges */
   accent?: I484AccentId;
-  /** Show a crisp 6px geometric square marker */
+  /** Show a crisp 6px geometric square marker (defaults to true for semantic status tones) */
   dot?: boolean;
   tone?: BadgeTone;
 }
@@ -272,18 +289,22 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 export function Badge({
   accent,
   tone = "neutral",
-  dot = false,
+  dot,
   className,
   children,
   ...props
 }: BadgeProps) {
+  const isSemantic =
+    tone === "success" || tone === "warning" || tone === "danger";
+  const showDot = dot ?? isSemantic;
+
   return (
     <span
       className={cn(styles.badge, styles[`badge_${tone}`], className)}
       data-i484-accent={accent}
       {...props}
     >
-      {dot ? <span aria-hidden="true" className={styles.badgeDot} /> : null}
+      {showDot ? <span aria-hidden="true" className={styles.badgeDot} /> : null}
       {children}
     </span>
   );

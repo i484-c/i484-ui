@@ -136,7 +136,11 @@ export function AlertDialog({
             />
             <BaseAlertDialog.Close
               render={
-                <Button onClick={onConfirm} variant="danger">
+                <Button
+                  data-i484-danger-solid="true"
+                  onClick={onConfirm}
+                  variant="danger"
+                >
                   {confirmLabel}
                 </Button>
               }

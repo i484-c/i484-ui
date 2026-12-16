@@ -1,11 +1,18 @@
+import { Warning } from "@phosphor-icons/react";
 import { useState } from "react";
+import type { I484PigmentRole } from "../src/index.ts";
 import {
   Badge,
+  Button,
+  Card,
   CompareCurtain,
   CopyButton,
   DetentSlider,
+  getI484AccentDef,
   I484_PALETTE,
+  I484_TRIO_PRESETS,
   Input,
+  isI484AccentId,
   SegmentedControl,
   useI484Theme,
 } from "../src/index.ts";
@@ -15,7 +22,7 @@ const SURFACE_TIERS = [
   {
     token: "--i484-syrup",
     name: "シロップ（背景）",
-    desc: "和顔料を OKLCH で淡く溶かしたキャンバスの土台。",
+    desc: "第1色（器 Ground）を OKLCH で淡く溶かしたキャンバスの土台。",
     swatchClass: "tierSyrup" as const,
   },
   {
@@ -45,36 +52,147 @@ const FONT_WEIGHTS = [
   { weight: 700, label: "700 Bold" },
 ] as const;
 
+const ROLE_LABELS: Record<I484PigmentRole, string> = {
+  ground: "器（Ground）",
+  primary: "主（Accent）",
+  spark: "差（Spark）",
+};
+
+const SEMANTIC_NOTE: Record<"danger" | "warning" | "success", string> = {
+  danger:
+    "危険色（Danger）に近い赤系です。装飾や注目印（Spark）に留め、削除操作は白粒＋赤枠・アイコンで区別します。",
+  warning:
+    "警告色（Warning）に近い黄系です。状態バッジには先頭ドット＋専用信号色（#9A5B00）で明確に分離されます。",
+  success:
+    "成功色（Success）に近い緑系です。完了フィードバックは専用信号色（#166E43）＋アイコンで区別されます。",
+};
+
 export function TokensStudioSection() {
-  const { theme, accent, tint, setAccent, setTheme, setTint } = useI484Theme();
+  const {
+    theme,
+    ground,
+    accent,
+    spark,
+    activeTrio,
+    tint,
+    setGround,
+    setAccent,
+    setSpark,
+    applyTrio,
+    setTheme,
+    setTint,
+    startTransition,
+  } = useI484Theme();
   const [sampleText, setSampleText] = useState(
     "← 前のカード / 粒立ちで分ける和顔料デザイン →"
   );
   const [snippetTab, setSnippetTab] = useState<"html" | "react">("html");
   const [xraySpread, setXraySpread] = useState(50);
+  const [editSlot, setEditSlot] = useState<I484PigmentRole>("primary");
 
-  const activeAccentId = typeof accent === "string" ? accent : "ai";
+  const activeGroundId = isI484AccentId(ground) ? ground : "ai";
+  const activeAccentId = isI484AccentId(accent) ? accent : "ai";
+  const activeSparkId = isI484AccentId(spark) ? spark : "ai";
+  const groundDef = getI484AccentDef(activeGroundId);
+  const accentDef = getI484AccentDef(activeAccentId);
+  const sparkDef = getI484AccentDef(activeSparkId);
 
-  const htmlSnippet = `<html data-i484-theme="${theme}" data-i484-accent="${activeAccentId}" data-i484-tint="${tint}">
+  const isTrioMode =
+    activeGroundId !== activeAccentId || activeSparkId !== activeAccentId;
+
+  const semanticWarnings = [
+    groundDef.semanticProximity
+      ? {
+          role: "器（Ground）",
+          name: groundDef.name,
+          kind: groundDef.semanticProximity,
+        }
+      : null,
+    accentDef.semanticProximity
+      ? {
+          role: "主（Accent）",
+          name: accentDef.name,
+          kind: accentDef.semanticProximity,
+        }
+      : null,
+    sparkDef.semanticProximity
+      ? {
+          role: "差（Spark）",
+          name: sparkDef.name,
+          kind: sparkDef.semanticProximity,
+        }
+      : null,
+  ].filter((item): item is NonNullable<typeof item> => item !== null);
+
+  const htmlAttrs = isTrioMode
+    ? `data-i484-theme="${theme}" data-i484-ground="${activeGroundId}" data-i484-accent="${activeAccentId}" data-i484-spark="${activeSparkId}" data-i484-tint="${tint}"`
+    : `data-i484-theme="${theme}" data-i484-accent="${activeAccentId}" data-i484-tint="${tint}"`;
+
+  const htmlSnippet = `<html ${htmlAttrs}>
   <head>
     <link rel="stylesheet" href="@ishibashi/i484-ui/tokens.css" />
     <link rel="stylesheet" href="@ishibashi/i484-ui/fonts.css" />
   </head>
 </html>`;
 
+  let reactProviderProps = `theme="${theme}" accent="${activeAccentId}" tint="${tint}"`;
+  if (activeTrio) {
+    reactProviderProps = `theme="${theme}" trio="${activeTrio}" tint="${tint}"`;
+  } else if (isTrioMode) {
+    reactProviderProps = `theme="${theme}" ground="${activeGroundId}" accent="${activeAccentId}" spark="${activeSparkId}" tint="${tint}"`;
+  }
+
   const reactSnippet = `import "@ishibashi/i484-ui/styles.css";
 import "@ishibashi/i484-ui/fonts.css";
-import { I484Provider, Button } from "@ishibashi/i484-ui";
+import { I484Provider, Button, Badge } from "@ishibashi/i484-ui";
 
 export function App() {
   return (
-    <I484Provider theme="${theme}" accent="${activeAccentId}" tint="${tint}">
+    <I484Provider ${reactProviderProps}>
+      <Badge tone="spark">注目</Badge>
       <Button variant="primary">保存する</Button>
     </I484Provider>
   );
 }`;
 
   const activeSnippet = snippetTab === "html" ? htmlSnippet : reactSnippet;
+
+  function handlePigmentClick(
+    pigmentId: (typeof I484_PALETTE)[number]["id"],
+    origin: { clientX: number; clientY: number }
+  ) {
+    startTransition(
+      "pigment",
+      () => {
+        if (editSlot === "ground") {
+          setGround(pigmentId);
+        } else if (editSlot === "spark") {
+          setSpark(pigmentId);
+        } else {
+          setAccent(pigmentId);
+        }
+      },
+      origin
+    );
+  }
+
+  function unifyToSingleColor(origin: { clientX: number; clientY: number }) {
+    startTransition(
+      "pigment",
+      () => {
+        setGround(activeAccentId);
+        setSpark(activeAccentId);
+      },
+      origin
+    );
+  }
+
+  const slotActiveMap: Record<I484PigmentRole, string> = {
+    ground: activeGroundId,
+    primary: activeAccentId,
+    spark: activeSparkId,
+  };
+  const slotActiveId = slotActiveMap[editSlot];
 
   return (
     <div className={styles.wrap}>
@@ -83,7 +201,7 @@ export function App() {
         <header className={styles.sectionHead}>
           <h2 className={styles.sectionTitle}>
             <span aria-hidden="true" className={styles.titleDot} />
-            01. 4層サーフェス分解（2土台 × 12和顔料 × 3色寄せ ＝ 72通り）
+            01. 4層サーフェス分解（2土台 × 24和顔料 × 3色軸）
           </h2>
           <div className={styles.row}>
             <SegmentedControl
@@ -201,29 +319,172 @@ export function App() {
         </div>
       </section>
 
-      {/* 02. 12 Japanese Matte Pigments */}
+      {/* 02. Official 8 Trio Presets & 3-Slot Fitting Room */}
       <section className={styles.section}>
         <header className={styles.sectionHead}>
           <h2 className={styles.sectionTitle}>
             <span aria-hidden="true" className={styles.titleDot} />
-            02. 12 和顔料パレット（クリックで画面全体の空気を切替）
+            02. 3色トリオ試着室（公式 8 プリセット × 器・主・差）
           </h2>
-          <span className={styles.sectionNote}>
-            すべて OKLCH color-mix() で背景・溝・文字色まで自動調和
-          </span>
+          <div className={styles.row}>
+            <Button
+              disabled={!isTrioMode}
+              onClick={(e) =>
+                unifyToSingleColor({ clientX: e.clientX, clientY: e.clientY })
+              }
+              size="sm"
+              variant="soft"
+            >
+              単色に戻す（主色で統一）
+            </Button>
+          </div>
+        </header>
+
+        <div className={styles.trioGrid}>
+          {I484_TRIO_PRESETS.map((preset) => {
+            const isSelected = activeTrio === preset.id;
+            const gDef = getI484AccentDef(preset.ground);
+            const aDef = getI484AccentDef(preset.accent);
+            const sDef = getI484AccentDef(preset.spark);
+            return (
+              <button
+                aria-pressed={isSelected}
+                className={`${styles.trioCard} ${
+                  isSelected ? styles.trioCardActive : ""
+                }`}
+                key={preset.id}
+                onClick={(e) =>
+                  startTransition("pigment", () => applyTrio(preset.id), {
+                    clientX: e.clientX,
+                    clientY: e.clientY,
+                  })
+                }
+                type="button"
+              >
+                <div className={styles.trioBar}>
+                  <span
+                    className={styles.trioBarSeg}
+                    style={{ backgroundColor: gDef.hex, flex: 7 }}
+                  />
+                  <span
+                    className={styles.trioBarSeg}
+                    style={{ backgroundColor: aDef.hex, flex: 2.2 }}
+                  />
+                  <span
+                    className={styles.trioBarSeg}
+                    style={{ backgroundColor: sDef.hex, flex: 0.8 }}
+                  />
+                </div>
+                <div className={styles.pigmentHeadRow}>
+                  <strong className={styles.pigmentName}>{preset.name}</strong>
+                  {isSelected ? <Badge tone="accent">適用中</Badge> : null}
+                </div>
+                <span className={styles.monoMeta}>
+                  器:{gDef.name} / 主:{aDef.name} / 差:{sDef.name}
+                </span>
+                <span className={styles.trioDesc}>{preset.description}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Live 3-Role Balance Preview */}
+        <Card surface="ground">
+          <div className={styles.cardHead}>
+            <div>
+              <h3 className={styles.cardTitle}>
+                3色ロールの役割プレビュー（Quiet レシピ：器70 / 粒20 / 主7 /
+                差3）
+              </h3>
+              <p className={styles.tierDesc}>
+                器（{groundDef.name}）＝シロップ・溝・淡面 ／ 主（
+                {accentDef.name}）＝主操作・選択 ／ 差（{sparkDef.name}
+                ）＝注目バッジ・印
+              </p>
+            </div>
+            <div className={styles.row}>
+              <Badge tone="ground">器: {groundDef.name}</Badge>
+              <Badge tone="accent">主: {accentDef.name}</Badge>
+              <Badge tone="spark">差: {sparkDef.name}</Badge>
+            </div>
+          </div>
+
+          <div className={styles.row} style={{ marginTop: 12 }}>
+            <Button size="sm" variant="primary">
+              主操作（Accent）
+            </Button>
+            <Button size="sm" variant="secondary">
+              補助粒（Secondary）
+            </Button>
+            <Button size="sm" variant="ghost">
+              無面（Ghost）
+            </Button>
+            <Button size="sm" variant="danger">
+              危険操作（白粒＋赤枠）
+            </Button>
+            <Badge tone="success">完了</Badge>
+            <Badge tone="warning">注意</Badge>
+            <Badge tone="danger">エラー</Badge>
+          </div>
+
+          {semanticWarnings.length > 0 ? (
+            <div className={styles.semanticNotice}>
+              <Warning aria-hidden="true" size={16} weight="bold" />
+              <div>
+                {semanticWarnings.map((w) => (
+                  <p className={styles.semanticNoticeLine} key={w.role}>
+                    <strong>
+                      {w.role}「{w.name}」:
+                    </strong>{" "}
+                    {SEMANTIC_NOTE[w.kind]}
+                  </p>
+                ))}
+              </div>
+            </div>
+          ) : null}
+        </Card>
+      </section>
+
+      {/* 03. 24 Japanese Matte Pigments */}
+      <section className={styles.section}>
+        <header className={styles.sectionHead}>
+          <h2 className={styles.sectionTitle}>
+            <span aria-hidden="true" className={styles.titleDot} />
+            03. 24 和顔料パレット（全色 WCAG AA 検証済み）
+          </h2>
+          <div className={styles.row}>
+            <span className={styles.sectionNote}>編集スロット:</span>
+            <SegmentedControl
+              ariaLabel="編集中の顔料スロット"
+              onValueChange={(v) => setEditSlot(v as I484PigmentRole)}
+              options={[
+                { value: "ground", label: `器: ${groundDef.name}` },
+                { value: "primary", label: `主: ${accentDef.name}` },
+                { value: "spark", label: `差: ${sparkDef.name}` },
+              ]}
+              size="sm"
+              value={editSlot}
+            />
+          </div>
         </header>
 
         <div className={styles.pigmentGrid}>
           {I484_PALETTE.map((pigment) => {
-            const isActive = accent === pigment.id;
+            const isSlotActive = slotActiveId === pigment.id;
+            const isRecommended = pigment.roles.includes(editSlot);
             return (
               <button
-                aria-pressed={isActive}
+                aria-pressed={isSlotActive}
                 className={`${styles.pigmentCard} ${
-                  isActive ? styles.pigmentCardActive : ""
+                  isSlotActive ? styles.pigmentCardActive : ""
                 }`}
                 key={pigment.id}
-                onClick={() => setAccent(pigment.id)}
+                onClick={(e) =>
+                  handlePigmentClick(pigment.id, {
+                    clientX: e.clientX,
+                    clientY: e.clientY,
+                  })
+                }
                 type="button"
               >
                 <span
@@ -238,7 +499,14 @@ export function App() {
                 </span>
                 <div className={styles.pigmentHeadRow}>
                   <span className={styles.pigmentName}>{pigment.name}</span>
-                  {isActive ? <Badge tone="accent">選択中</Badge> : null}
+                  {isSlotActive && (
+                    <Badge tone={editSlot === "spark" ? "spark" : "accent"}>
+                      {ROLE_LABELS[editSlot].slice(0, 1)}
+                    </Badge>
+                  )}
+                  {!isSlotActive && isRecommended && (
+                    <Badge tone="neutral">推奨</Badge>
+                  )}
                 </div>
                 <span className={styles.pigmentSub}>
                   {pigment.highLightness
@@ -251,12 +519,12 @@ export function App() {
         </div>
       </section>
 
-      {/* 03. Typography Lab */}
+      {/* 04. Typography Lab */}
       <section className={styles.section}>
         <header className={styles.sectionHead}>
           <h2 className={styles.sectionTitle}>
             <span aria-hidden="true" className={styles.titleDot} />
-            03. 同梱書体テスター（MOBO Patched × Recursive Patched）
+            04. 同梱書体テスター（MOBO Patched × Recursive Patched）
           </h2>
           <span className={styles.sectionNote}>
             文字を打ち込んで 4 ウェイトと修正済み ← 矢印・等幅数字を確認できます
@@ -296,12 +564,12 @@ export function App() {
         </article>
       </section>
 
-      {/* 04. Copyable Setup Snippet */}
+      {/* 05. Copyable Setup Snippet */}
       <section className={styles.section}>
         <header className={styles.sectionHead}>
           <h2 className={styles.sectionTitle}>
             <span aria-hidden="true" className={styles.titleDot} />
-            04. いまの配色をそのまま持ち帰る
+            05. いまの配色をそのまま持ち帰る
           </h2>
           <div className={styles.row}>
             <SegmentedControl

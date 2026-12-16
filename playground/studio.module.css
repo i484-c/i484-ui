@@ -495,3 +495,87 @@
   border-radius: var(--i484-radius-control);
   box-shadow: var(--i484-grain-shadow);
 }
+
+/* --- 3-Color Trio Fitting Room --- */
+.trioGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.trioCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px;
+  font-family: inherit;
+  color: var(--i484-ink);
+  text-align: left;
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+  transition:
+    transform var(--i484-dur-purun) var(--i484-ease-purun),
+    background-color var(--i484-dur-fast) var(--i484-ease-glide);
+}
+
+.trioCard:active {
+  transform: scale(0.98);
+  transition: transform var(--i484-dur-press) ease-out;
+}
+
+.trioCard:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
+}
+
+.trioCardActive {
+  background-color: var(--i484-grain-selected);
+  box-shadow: var(--i484-grain-shadow-selected);
+}
+
+.trioBar {
+  display: flex;
+  gap: 3px;
+  width: 100%;
+  height: 18px;
+  overflow: hidden;
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-sm);
+}
+
+.trioBarSeg {
+  display: block;
+  height: 100%;
+}
+
+.trioDesc {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--i484-muted);
+}
+
+.semanticNotice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  margin-top: 12px;
+  font-size: var(--i484-text-xs);
+  color: var(--i484-warning-fg);
+  background-color: var(--i484-warning-bg);
+  border: 1px solid color-mix(in oklch, var(--i484-warning-fg) 36%, transparent);
+  border-radius: var(--i484-radius-control);
+}
+
+.semanticNoticeLine {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.semanticNoticeLine + .semanticNoticeLine {
+  margin-top: 4px;
+}
