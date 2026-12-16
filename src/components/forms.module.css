@@ -145,6 +145,15 @@
   gap: 10px;
   align-items: center;
   cursor: pointer;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@supports (user-select: none) {
+  .checkRow {
+    -webkit-user-select: none;
+    user-select: none;
+  }
 }
 
 .disabledRow {

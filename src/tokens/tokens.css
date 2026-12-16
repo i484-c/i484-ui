@@ -969,3 +969,45 @@
     --i484-pororon-drop-step: 0ms;
   }
 }
+
+/* ============================================================================
+ * Mobile-First Touch Hygiene for Interactive Controls
+ * Prevents accidental text selection, iOS callouts, and tap flash on buttons,
+ * tabs, toggles, menus, sliders, and summaries while keeping prose selectable.
+ * ============================================================================ */
+
+[data-i484-theme]
+  :is(
+    button,
+    [role="button"],
+    [role="tab"],
+    [role="switch"],
+    [role="checkbox"],
+    [role="radio"],
+    [role="menuitem"],
+    [role="option"],
+    [role="slider"],
+    summary
+  ) {
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@supports (user-select: none) {
+  [data-i484-theme]
+    :is(
+      button,
+      [role="button"],
+      [role="tab"],
+      [role="switch"],
+      [role="checkbox"],
+      [role="radio"],
+      [role="menuitem"],
+      [role="option"],
+      [role="slider"],
+      summary
+    ) {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}

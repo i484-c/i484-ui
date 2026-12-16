@@ -625,6 +625,7 @@
   border-radius: inherit;
   box-shadow: var(--i484-control-shadow);
   will-change: transform, opacity;
+  -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
 }
 
