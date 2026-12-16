@@ -4,10 +4,10 @@
 
 ### 粒立ちで分ける。同じ構造に、色で違う顔を。
 
-澄んだ淡色シロップ、角の取れた純白の一粒、1px の輪郭線、密度のある弾力。<br>
+澄んだ淡色シロップ、角の取れた純白の一粒、`1px` の輪郭線、密度のある弾力。<br>
 日常のツールからポートフォリオまで、静かな統一感と心地よい手触りをもたらす個人用 UI コンポーネント＆デザインシステムです。
 
-**[▶ ライブカタログを見る（GitHub Pages）](https://i484-c.github.io/i484-ui/)**　｜　**[シグネチャー粒＆モーション辞典](https://i484-c.github.io/i484-ui/?tab=motion-catalog)**　｜　**[3部作ショーケース](https://i484-c.github.io/i484-ui/?tab=showcase)**
+**[▶ ライブカタログ（GitHub Pages）](https://i484-c.github.io/i484-ui/)**　｜　**[モーション辞典](https://i484-c.github.io/i484-ui/?tab=motion-catalog)**　｜　**[3部作ショーケース](https://i484-c.github.io/i484-ui/?tab=showcase)**　｜　**[アプリデモ](https://i484-c.github.io/i484-ui/?tab=app-demo)**
 
 </div>
 
@@ -23,11 +23,9 @@
 
 `i484-ui` は、ナタデココのように**一粒一粒がくっきり独立していながら、触れると密度のある弾力で応えてくれる**インターフェースを目指して設計されました。
 
-- ページ全体の土台は、濁りのない澄んだパステルシロップ（`--i484-syrup`）。
-- 情報のかたまりは、純白の粒（`--i484-grain`）に crisp な `1px` の輪郭線と接地シャドウ、そして `20px` の粒間余白。
-- 粒の内側は、罫線で切り刻まずに**枠線なしの凹みウェル（`--i484-well`）**の面差だけでやさしく仕切る。
-
-色や装飾をすべて剥がしても構造がひと目で伝わり、和顔料をひとしずく流すだけで、まったく違う表情に仕立て上がります。
+- **4面階層**：濁りのないパステルシロップ（`--i484-syrup`）の上に、純白の粒（`--i484-grain`：`1px` 外枠＋接地影＋`20px` 粒間余白）、内側の枠なしウェル（`--i484-well`）、浮遊パネル（`--i484-float`）を配置します。
+- **動作ベースの「有粒／無面」文法**：前に進める・確定する操作は `1px` 枠＋接地影の**有粒**に、閉じる・戻る・後回しは静止時**無面**（ホバーで透過減光＋内周リング、押下時のみ動的凹み）に統一し、視線誘導を澄ませます。
+- **待機スロットと構造の溝**：未選択の `FilterChip` は破線 `1px` スロット（選択で実線有粒へ変身）、タブやセグメントの外側レールには静かな彫り込み（`--i484-track-shadow`）を与えます。
 
 ---
 
@@ -35,7 +33,7 @@
 
 ### 01. 2土台 × 12和顔料 × 3濃度 — 72通りの表情
 
-ベースとなる **ライト / ダーク** の2つの土台に、日本の伝統色から選んだ **12色のマットな和顔料** と **3段階の OKLCH 色寄せ濃度**（ミニマル / スタンダード / ディープ）を掛け合わせられます。
+ベースとなる **ライト / ダーク** の2土台に、日本の伝統色から選んだ **12色のマットな和顔料** と **3段階の OKLCH 色寄せ濃度**（ミニマル / スタンダード / ディープ）を掛け合わせられます。
 
 ![i484-ui ダーク × 黄蘗 コントラスト保護](./docs/assets/03-dark-kihada.png)
 
@@ -52,19 +50,19 @@
 
 ---
 
-### 02. 5語彙が溶け合う、締まりのある弾力モーション＆20種のシグネチャー粒
+### 02. 5語彙の弾力モーション＆20種のシグネチャー粒＋15レシピ
 
-ナタデココのような密度のある弾力を、**短い時間・最大1回の跳ね・GPU合成専用**で引き締めた5語彙体系です。そのまま `import` できるモバイル優先の **シグネチャー粒 20 コンポーネント**（`AutoHeightGrain`, `BottomSheet`, `ThumbSnapSheet`, `ConfirmSwapButton`, `HoldConfirmButton`, `CollapseGrain`, `StatusPill`, `UndoToastGrain`, `CompareCurtain`, `ElasticOtpInput`, `BatchActionTray`, `PororonStack`, `KyuponReaction`, `PororonRating`, `DetentSlider`, `FlipGrainCard`, `SwipeDismissCard`, `KineticCounter`, `ThumbBloomAction`, `PeelRevealCard`）と、14 種の実験レシピを [**モーション辞典**](https://i484-c.github.io/i484-ui/?tab=motion-catalog) で触って試せます。
+ナタデココのような密度のある弾力を、**短い時間・最大1回の跳ね・GPU合成優先**で引き締めた 5 語彙体系（＋キーボード `0ms` 即応）です。そのまま `import` できるモバイル優先の **シグネチャー粒 20 コンポーネント**と **15 種の実験レシピ**を [**モーション辞典**](https://i484-c.github.io/i484-ui/?tab=motion-catalog) で触って試せます。回転スピナーは使わず、3 粒カスケードの `PororonLoader` で待機状態を表します。
 
-![i484-ui モーション辞典（5語彙・20シグネチャー粒＋14レシピ）](./docs/assets/02-motion-catalog.png)
+![i484-ui モーション辞典](./docs/assets/02-motion-catalog.png)
 
-| 語彙 | 体感 | 物理設定（代表値） | 役割 |
+| 語彙 | 体感 | 代表設定 | 主な役割 |
 | :--- | :--- | :--- | :--- |
-| **むにっ** | 指に吸い付く密度のある沈み込み | `scale: 0.98` / `80ms ease-out` | すべての押せる粒の始点（入力の受け止め） |
-| **すーっ** | 摩擦ゼロで滑り、ピタッと収まる | `bounce: 0` / 退場 `110ms` | ドロワー・モーダル・タブ選択帯・退場全般 |
-| **ぷるん** | 1回だけ返って止まる歯切れのよい弾力 | `bounce: 0.07–0.14` | 通常ボタン復帰・カード着地・トースト浮上 |
-| **きゅぽんっ** | 短い溜めから小気味よく抜ける2拍子 | `0.88× → 1.06×` / `bounce: 0.24` | 日常トグル（スイッチ・チェック）＋保存完了・スター |
-| **ポロロン** | 能動操作で複数の粒が連なる・こぼれる | `30ms` 刻み（上限6粒 / `150ms`） | メニュー展開・フィルタ切替・レーティング波及・一括クリア |
+| **むにっ** | 指に吸い付く密度のある沈み込み | `scale: 0.98` / `80ms` | すべての押せる粒の始点（入力の受け止め） |
+| **すーっ** | 摩擦ゼロで滑り、ピタッと収まる | `bounce: 0` / 退場 `110ms` | ドロワー・モーダル・タブ帯・骨格詰め・退場全般 |
+| **ぷるん** | 1回だけ返って止まる歯切れのよい弾力 | `bounce: 0.07–0.14` | ボタン復帰・カード着地・目盛り吸着着地・トースト浮上 |
+| **きゅぽんっ** | 短い溜めから小気味よく抜ける2拍子 | `0.88× → 1.06×` / `bounce: 0.24` | 日常トグル・チェック・保存完了・スワイプ閾値到達 |
+| **ポロロン** | 能動操作で複数の粒が連なる・こぼれる | `30ms` 刻み（上限 6 粒 / `150ms`） | メニュー展開・ローディング（`PororonLoader`）・レーティング波及 |
 
 ---
 
@@ -94,11 +92,12 @@
 | 項目 | 仕様 |
 | :--- | :--- |
 | **パッケージ名** | `@ishibashi/i484-ui` |
-| **提供形態（2層構成）** | **React Mode**：React 19 + TypeScript + CSS Modules（`@base-ui/react` / `motion` / `@phosphor-icons/react`）<br>**Token-Only Mode**：`@ishibashi/i484-ui/tokens.css` 単体（フレームワーク非依存・JS ゼロ） |
-| **4面階層** | `--i484-syrup`（土台） / `--i484-grain`（純白粒） / `--i484-well`（枠なし凹み面） / `--i484-float`（浮遊パネル） |
+| **提供形態（2層構成）** | **React Mode**：React 19 + TypeScript + CSS Modules（`@base-ui/react` / `motion` (`LazyMotion` + `domMax`) / `@phosphor-icons/react`）<br>**Token-Only Mode**：`@ishibashi/i484-ui/tokens.css` 単体（フレームワーク非依存・JS ゼロ） |
+| **4面階層** | `--i484-syrup`（土台） / `--i484-grain`（純白粒） / `--i484-well`（内側ウェル・溝） / `--i484-float`（浮遊パネル） |
 | **形状規格** | カード `8px` / コントロール `6px` / 小要素 `4px`（対応ブラウザでは `corner-shape: squircle` 漸進強化）・粒間余白 `20px` |
-| **アクセシビリティ＆印刷** | `prefers-reduced-motion: reduce` 完全対応・`@media print` 自動最適化（`printMode="paper-safe"` 搭載） |
+| **モバイル＆アクセシビリティ** | `44px` タッチ領域・操作要素の誤選択／長押しメニュー／タップ発光をベース層で一括抑止（本文・表・コード・入力欄は選択可）・`prefers-reduced-motion: reduce` & `@media print` 完全対応 |
 | **同梱エントリポイント** | `.` / `./tokens` / `./motion` / `./styles.css` / `./tokens.css` / `./fonts.css` / `./print.css` / `./bridges/svg-art.css` / `./bridges/slides.css` |
+| **詳細リファレンス** | [粒立ち＆色彩文法](./skills/i484-ui/references/grain-grammar.md) ・ [モーション仕様](./skills/i484-ui/references/motion-spec.md) ・ [全コンポーネント一覧](./skills/i484-ui/references/component-catalog.md) ・ [3部作ブリッジ](./skills/i484-ui/references/trilogy-bridges.md) |
 | **旧版アーカイブ** | リデザイン前の P3 Product-Package 版は [`archive/p3-product-package`](https://github.com/i484-c/i484-ui/tree/archive/p3-product-package) ブランチおよびタグ `v0-p3-archive` に保全 |
 
 ---
@@ -106,10 +105,11 @@
 ## 同梱内容（収録コンポーネント）
 
 - **土台・粒レイアウト**：`I484Provider`, `Card`（`CardBand` / `CardMedia` / `CardBody` / `CardWell` / `CardSpecFooter`）, `CardDeck`, `SplitHero`, `SpecGrid`, `Separator`, `ScrollArea`
-- **アクション・状態**：`Button`（`primary` / `secondary` / `soft` / `ghost` / `danger`）, `IconButton`, `StatusButton`, `CopyButton`, `ToggleGroup`, `SegmentedControl`
-- **フォーム**：`Field`, `Input`, `Textarea`, `Select`, `Combobox`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`
+- **アクション・状態**：`Button`（`primary` / `secondary` / `soft` / `ghost` / `danger`）, `IconButton`, `StatusButton`, `PororonLoader`, `CopyButton`, `ToggleGroup`, `SegmentedControl`
+- **フォーム・入力**：`Field`, `Input`, `Textarea`, `SearchInput`, `NumberInput`, `Select`, `Combobox`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `FilterChip`, `FileDropzone`
 - **ナビゲーション・浮遊粒オーバーレイ**：`Tabs`, `IndexRail`, `Accordion`, `Breadcrumb`, `Pagination`, `Dialog`, `AlertDialog`, `Drawer`, `CardDetailSheet`, `Popover`, `Menu`, `Tooltip`, `CommandPalette`
-- **テーマ・プレゼン・フィードバック**：`ThemeControls`, `SwatchStrip`, `PersistentSlideStage`（全画面 16:9 プレゼン対応）, `ArtFrame`, `Alert`, `Badge`, `Stamp`, `Table`, `Progress`, `Skeleton`, `EmptyState`, `Avatar`, `Kbd`, `ToastProvider` / `ToastBanner`
+- **シグネチャー粒（20種）**：`HoldConfirmButton`, `ConfirmSwapButton`, `CollapseGrain`, `BottomSheet`, `StatusPill`, `PororonStack`, `KyuponReaction`, `PororonRating`, `DetentSlider`, `FlipGrainCard`, `SwipeDismissCard`, `KineticCounter`, `ThumbBloomAction`, `PeelRevealCard`, `UndoToastGrain`, `CompareCurtain`, `ElasticOtpInput`, `BatchActionTray`, `ThumbSnapSheet`, `AutoHeightGrain`
+- **テーマ・プレゼン・フィードバック**：`ThemeBar`, `ThemeControls`, `PigmentPicker`, `AccentPicker`, `SwatchStrip`, `SlideEmbed`, `CameraStage`, `ArtFrame`, `I484Art`, `Alert`, `Badge`, `Stamp`, `Table`, `Progress`, `ScaleProgress`, `RollingValue`, `Skeleton`, `EmptyState`, `Avatar`, `Kbd`, `ToastProvider` / `ToastBanner`
 
 ---
 
@@ -139,9 +139,9 @@ export function App() {
     <I484Provider theme="light" accent="ai" tint="standard">
       <Card>
         <CardBody>
-          <CardWell>枠線なしの凹み面で、粒の中をやさしく整えます。</CardWell>
+          <CardWell>枠線なしのウェルで、粒の中をやさしく整えます。</CardWell>
+          <Button variant="ghost">キャンセル</Button>
           <Button variant="primary">保存する</Button>
-          <Button variant="soft">下書き</Button>
         </CardBody>
       </Card>
     </I484Provider>
