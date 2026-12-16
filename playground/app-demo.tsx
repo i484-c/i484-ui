@@ -394,7 +394,7 @@ export function AppDemoSection({
             })}
           </div>
           {hasFilters ? (
-            <Button onClick={resetFilters} size="sm" variant="ghost">
+            <Button onClick={resetFilters} size="sm" variant="soft">
               <ArrowCounterClockwise
                 aria-hidden="true"
                 size={14}
@@ -419,7 +419,7 @@ export function AppDemoSection({
               </p>
               <div className={styles.actionGroup}>
                 {hasFilters ? (
-                  <Button onClick={resetFilters} size="sm" variant="ghost">
+                  <Button onClick={resetFilters} size="sm" variant="soft">
                     条件を戻す
                   </Button>
                 ) : null}
@@ -488,7 +488,7 @@ export function AppDemoSection({
                       <Button
                         onClick={() => handleToggleStatus(note)}
                         size="sm"
-                        variant={note.status === "done" ? "ghost" : "primary"}
+                        variant={note.status === "done" ? "soft" : "primary"}
                       >
                         <Check aria-hidden="true" size={14} weight="bold" />
                         {note.status === "done" ? "進行中へ戻す" : "完了にする"}
@@ -642,7 +642,7 @@ export function AppDemoSection({
             />
           </div>
           <div className={styles.fieldLabel}>
-            <span>カテゴリ（未選択＝待機淡面 ／ 選択＝有粒）</span>
+            <span>カテゴリ（未選択＝破線スロット ／ 選択＝有粒）</span>
             <div className={styles.chipRow}>
               {ALL_TAGS.map((tag) => (
                 <FilterChip

@@ -193,13 +193,20 @@
   padding: 0;
   color: var(--i484-muted);
   cursor: pointer;
-  background-color: transparent;
+  background-color: color-mix(in oklch, var(--i484-well) 65%, transparent);
   border: 0;
   border-radius: var(--i484-radius-sm);
   transition:
     transform calc(var(--i484-dur-purun) * var(--i484-dur-scale))
     var(--i484-ease-purun),
-    background-color var(--i484-dur-fast) var(--i484-ease-glide);
+    background-color var(--i484-dur-fast) var(--i484-ease-glide),
+    box-shadow var(--i484-dur-fast) var(--i484-ease-glide),
+    color var(--i484-dur-fast) var(--i484-ease-glide);
+}
+
+.dialogCloseBtn svg {
+  transition: transform calc(var(--i484-dur-purun) * var(--i484-dur-scale))
+    var(--i484-ease-purun);
 }
 
 .dialogCloseBtn:focus-visible {
@@ -208,13 +215,23 @@
 }
 
 .dialogCloseBtn:active {
-  transform: scale(var(--i484-press-scale));
+  background-color: var(--i484-well-hover);
+  box-shadow: var(--i484-press-recess-shadow);
+  transform: scale(0.95);
   transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
-.dialogCloseBtn:hover {
-  color: var(--i484-ink);
-  background-color: var(--i484-well);
+@media (hover: hover) and (pointer: fine) {
+  .dialogCloseBtn:hover {
+    color: var(--i484-ink);
+    background-color: var(--i484-well);
+    box-shadow: inset 0 0 0 1px
+      color-mix(in oklch, var(--i484-ink) 6%, transparent);
+  }
+
+  .dialogCloseBtn:hover svg {
+    transform: rotate(90deg);
+  }
 }
 
 .dialogHeader {

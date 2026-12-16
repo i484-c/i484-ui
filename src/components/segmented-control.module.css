@@ -11,6 +11,7 @@
   background-color: var(--i484-well);
   border: 0;
   border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-track-shadow);
 }
 
 @supports (corner-shape: squircle) {

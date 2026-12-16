@@ -1,6 +1,6 @@
-/* --- FilterChip / Tag (凹: 未選択は枠なし well / 凸: 選択時は 1px 外枠＋接地影で立ち上がる) --- */
+/* --- FilterChip / Tag (待機: 破線1px淡面 / 選択: 実線1px外枠＋接地影で立ち上がる) --- */
 .chip {
-  --_chip-border: transparent;
+  --_chip-border: var(--i484-well-dash);
   position: relative;
   display: inline-flex;
   align-items: stretch;
@@ -31,7 +31,7 @@
   z-index: 3;
   pointer-events: none;
   content: "";
-  border: 1px solid var(--_chip-border);
+  border: 1px dashed var(--_chip-border);
   border-radius: inherit;
   transition: border-color var(--i484-dur-fast) ease;
 }
@@ -41,6 +41,10 @@
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
   box-shadow: var(--i484-control-shadow);
+}
+
+.chipSelected::after {
+  border-style: solid;
 }
 
 .chipDisabled {
