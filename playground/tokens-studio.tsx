@@ -325,7 +325,8 @@ export function App() {
         <header className={styles.sectionHead}>
           <h2 className={styles.sectionTitle}>
             <span aria-hidden="true" className={styles.titleDot} />
-            02. 3色トリオ試着室（公式 8 プリセット × 器・主・差）
+            02. 3色トリオ試着室（公式 {I484_TRIO_PRESETS.length} プリセット ×
+            器・主・差）
           </h2>
           <div className={styles.row}>
             <Button

@@ -528,7 +528,7 @@ function PlaygroundContent() {
     })),
     ...I484_TRIO_PRESETS.map((preset) => ({
       id: `trio-${preset.id}`,
-      group: "公式 3 色トリオ（8組）",
+      group: `公式 3 色トリオ（${I484_TRIO_PRESETS.length}組）`,
       label: `${preset.name}（${preset.ground} / ${preset.accent} / ${preset.spark}）`,
       keywords: `${preset.id} ${preset.name} ${preset.ground} ${preset.accent} ${preset.spark} trio トリオ`,
       onSelect: () => {

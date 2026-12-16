@@ -44,7 +44,8 @@ export type I484TrioPresetId =
   | "pop-bauhaus"
   | "cyber-moss"
   | "retro-diner"
-  | "neon-concrete";
+  | "neon-concrete"
+  | "fuji-sakura";
 
 export interface I484AccentDef {
   group: I484PigmentGroup;
@@ -393,6 +394,15 @@ export const I484_TRIO_PRESETS: readonly I484TrioPresetDef[] = [
     spark: "kihada",
     recommendedRecipe: "quiet",
     description: "コンクリートに抜ける青と鋭い光の火花。攻めたツール画面",
+  },
+  {
+    id: "fuji-sakura",
+    name: "富士と桜",
+    ground: "ai",
+    accent: "toki",
+    spark: "kihada",
+    recommendedRecipe: "block",
+    description: "藍の富士と満開の鴇桜、春の陽射しのような黄蘗を差す現代浮世絵",
   },
 ] as const;
 

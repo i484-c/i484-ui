@@ -120,14 +120,16 @@ const idSet = new Set(pigments.map((p) => p.id));
 const trioBlock = paletteSrc.match(
   /export const I484_TRIO_PRESETS[\s\S]*?=\s*\[([\s\S]*?)\]\s*as const;/
 );
+let trioCount = 0;
 if (!trioBlock) {
   failures.push("Could not locate I484_TRIO_PRESETS in src/tokens/palette.ts");
 } else {
   const trioRegex =
     /id:\s*"([^"]+)"[\s\S]*?ground:\s*"([^"]+)",\s*accent:\s*"([^"]+)",\s*spark:\s*"([^"]+)"/g;
   const trios = [...trioBlock[1].matchAll(trioRegex)];
-  if (trios.length !== 8) {
-    failures.push(`Expected 8 trio presets, found ${trios.length}`);
+  trioCount = trios.length;
+  if (trios.length < 8) {
+    failures.push(`Expected at least 8 trio presets, found ${trios.length}`);
   }
   for (const t of trios) {
     const [, tid, g, a, s] = t;
@@ -155,5 +157,5 @@ const minPigmentRatio = Math.min(
   ...pigments.map((p) => contrastRatio(p.hex, p.ink))
 );
 console.log(
-  `PASS: ${pigments.length} pigments (min contrast ${minPigmentRatio.toFixed(2)}:1 >= 4.5:1), 8 trio presets, 6 semantic pairs, and tokens.css DAG verified.`
+  `PASS: ${pigments.length} pigments (min contrast ${minPigmentRatio.toFixed(2)}:1 >= 4.5:1), ${trioCount} trio presets, 6 semantic pairs, and tokens.css DAG verified.`
 );

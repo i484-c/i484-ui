@@ -65,9 +65,9 @@
 | `fujizumi` | 藤墨 | `#5F518A` | `#FFFFFF` | 主・器 | `ebizome` | 葡萄 | `#7A3E65` | `#FFFFFF` | 主・差 |
 | `haicha` | 灰茶 | `#6B6054` | `#FFFFFF` | 器・主 | `fuji` | 藤 | `#9B8BC7` | `#161616` | 差（高明度） |
 
-### 公式 8 Trio プリセット（`I484_TRIO_PRESETS`）
-和の顔料パレットで現代グラフィックを描く 8 組：
-`acid-botanical`（毒と森: `fukamidori/koubai/kihada`）・`riso-zine`（重ね刷りZINE: `byakugun/ebizome/sango`）・`terracotta-club`（テラコッタ倶楽部: `fuji/kaki/nando`）・`midnight-vinyl`（深夜のレコード屋: `seiji/enji/kihada`）・`pop-bauhaus`（三原色ポスター: `oudo/tsuyukusa/shu`）・`cyber-moss`（電脳と苔: `fujizumi/wakatake/sango`）・`retro-diner`（レトロダイナー: `suna/nando/shu`）・`neon-concrete`（ネオン・コンクリート: `nibi/tsuyukusa/kihada`）。
+### 公式 Trio プリセット（`I484_TRIO_PRESETS`）
+和の顔料パレットで現代グラフィックを描く 9 組：
+`acid-botanical`（毒と森: `fukamidori/koubai/kihada`）・`riso-zine`（重ね刷りZINE: `byakugun/ebizome/sango`）・`terracotta-club`（テラコッタ倶楽部: `fuji/kaki/nando`）・`midnight-vinyl`（深夜のレコード屋: `seiji/enji/kihada`）・`pop-bauhaus`（三原色ポスター: `oudo/tsuyukusa/shu`）・`cyber-moss`（電脳と苔: `fujizumi/wakatake/sango`）・`retro-diner`（レトロダイナー: `suna/nando/shu`）・`neon-concrete`（ネオン・コンクリート: `nibi/tsuyukusa/kihada`）・`fuji-sakura`（富士と桜: `ai/toki/kihada`）。
 
 ### Quiet / Block 面積比レシピとベタ面トークン反転（`surfaceFill="solid"`）
 - **Quiet レシピ（70:20:7:3）**: `Card surface="ground | accent | spark"`（既定 `surfaceFill="tint"`）の淡ティント面＋白粒中心。ツール・管理画面向き。
