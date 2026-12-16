@@ -478,15 +478,23 @@ export function ComponentsStudioSection({
                 bandCode="DL"
                 description="大きな器は跳ねさせず、すーっと静かに開きます。"
                 footer={
-                  <Button
-                    onClick={() => {
-                      setDialogOpen(false);
-                      onNotify("ダイアログ確定");
-                    }}
-                    variant="primary"
-                  >
-                    了解
-                  </Button>
+                  <>
+                    <Button
+                      onClick={() => setDialogOpen(false)}
+                      variant="ghost"
+                    >
+                      閉じる
+                    </Button>
+                    <Button
+                      onClick={() => {
+                        setDialogOpen(false);
+                        onNotify("ダイアログ確定");
+                      }}
+                      variant="primary"
+                    >
+                      了解
+                    </Button>
+                  </>
                 }
                 onOpenChange={setDialogOpen}
                 open={dialogOpen}
@@ -515,7 +523,7 @@ export function ComponentsStudioSection({
                 <span className={styles.monoMeta}>
                   キーボード操作は思考を遮らない 0ms 即応
                 </span>
-                <Button onClick={onOpenCmd} size="sm" variant="soft">
+                <Button onClick={onOpenCmd} size="sm" variant="secondary">
                   ⌘K を開く
                 </Button>
               </div>
@@ -769,7 +777,7 @@ export function ComponentsStudioSection({
       <Drawer
         bandCode="DR"
         footer={
-          <Button onClick={() => setDrawerOpen(false)} variant="primary">
+          <Button onClick={() => setDrawerOpen(false)} variant="soft">
             閉じる
           </Button>
         }

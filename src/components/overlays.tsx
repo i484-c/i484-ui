@@ -132,7 +132,7 @@ export function AlertDialog({
           </div>
           <div className={styles.dialogFooter}>
             <BaseAlertDialog.Close
-              render={<Button variant="secondary">{cancelLabel}</Button>}
+              render={<Button variant="ghost">{cancelLabel}</Button>}
             />
             <BaseAlertDialog.Close
               render={

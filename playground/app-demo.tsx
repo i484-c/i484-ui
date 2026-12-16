@@ -52,9 +52,9 @@ const INITIAL_NOTES: readonly StudioNote[] = [
   {
     id: "n-1",
     code: "KN-01",
-    title: "凸と凹のアクション文法を仕上げる",
+    title: "有粒と無面のアクション文法を仕上げる",
     summary:
-      "前に進める・確定する操作は 1px 枠の凸粒に、閉じる・戻る・解除する操作は枠なしの凹面に統一して視線誘導を整える。",
+      "前に進める・確定する操作は 1px 枠の有粒に、閉じる・戻る・後回しは静止時無面（押下時のみ動的凹み）に統一して視線誘導を整える。",
     tag: "UI設計",
     status: "active",
     priority: "high",

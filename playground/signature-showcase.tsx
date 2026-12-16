@@ -282,7 +282,7 @@ function SignatureGrainsSectionImpl() {
               <Button onClick={replayPororon} size="sm" variant="primary">
                 ポロロン展開
               </Button>
-              <Button onClick={dropPororon} size="sm" variant="secondary">
+              <Button onClick={dropPororon} size="sm" variant="ghost">
                 粒こぼれ
               </Button>
             </div>
@@ -404,7 +404,7 @@ function SignatureGrainsSectionImpl() {
               <Button
                 onClick={() => setSwipeItems(SWIPE_SEED)}
                 size="sm"
-                variant="secondary"
+                variant="soft"
               >
                 カードを戻す
               </Button>
@@ -656,7 +656,11 @@ function SignatureGrainsSectionImpl() {
               >
                 +1 選択
               </Button>
-              <Button onClick={() => setBatchCount(0)} size="sm" variant="soft">
+              <Button
+                onClick={() => setBatchCount(0)}
+                size="sm"
+                variant="ghost"
+              >
                 0件にする
               </Button>
             </div>
