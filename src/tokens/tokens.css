@@ -137,6 +137,10 @@
     inset 0 1.5px 2.5px color-mix(in oklch, var(--i484-ink) 11%, transparent),
     inset 0 0 0 1px color-mix(in oklch, var(--i484-ink) 7%, transparent);
   --i484-well-dash: color-mix(in oklch, var(--i484-ink) 20%, transparent);
+  --i484-ghost-hover-bg: color-mix(in oklch, var(--i484-ink) 10%, transparent);
+  --i484-ghost-active-bg: color-mix(in oklch, var(--i484-ink) 15%, transparent);
+  --i484-ghost-hover-ring: inset 0 0 0 1px
+    color-mix(in oklch, var(--i484-ink) 16%, transparent);
   --i484-well-shadow: none;
   --i484-float-shadow:
     0 14px 36px rgba(16, 18, 22, 0.14), 0 2px 8px rgba(16, 18, 22, 0.06);
@@ -358,6 +362,10 @@
     inset 0 1.5px 2.5px color-mix(in oklch, var(--i484-ink) 11%, transparent),
     inset 0 0 0 1px color-mix(in oklch, var(--i484-ink) 7%, transparent);
   --i484-well-dash: color-mix(in oklch, var(--i484-ink) 20%, transparent);
+  --i484-ghost-hover-bg: color-mix(in oklch, var(--i484-ink) 10%, transparent);
+  --i484-ghost-active-bg: color-mix(in oklch, var(--i484-ink) 15%, transparent);
+  --i484-ghost-hover-ring: inset 0 0 0 1px
+    color-mix(in oklch, var(--i484-ink) 16%, transparent);
   --i484-well-shadow: none;
   --i484-float-shadow:
     0 14px 36px rgba(16, 18, 22, 0.14), 0 2px 8px rgba(16, 18, 22, 0.06);
@@ -399,6 +407,9 @@
     inset 0 1.5px 3px rgba(0, 0, 0, 0.44),
     inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   --i484-well-dash: rgba(242, 243, 240, 0.22);
+  --i484-ghost-hover-bg: rgba(255, 255, 255, 0.11);
+  --i484-ghost-active-bg: rgba(255, 255, 255, 0.17);
+  --i484-ghost-hover-ring: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
   --i484-well-shadow: none;
   --i484-float-shadow:
     0 18px 44px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.36);
