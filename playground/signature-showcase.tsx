@@ -581,14 +581,15 @@ function SignatureGrainsSectionImpl() {
               <div
                 data-i484-theme="dark"
                 style={{
-                  padding: "36px 14px 14px",
+                  padding: "40px 10px 12px 54px",
+                  textAlign: "right",
                   background: "var(--i484-syrup)",
                   color: "var(--i484-ink)",
-                  fontSize: "12px",
+                  fontSize: "11px",
                 }}
               >
                 <strong>ダーク土台</strong>
-                <div>濃いシロップ × 1px 淡枠</div>
+                <div>濃シロップ</div>
               </div>
             }
             afterLabel="DARK"
@@ -596,14 +597,14 @@ function SignatureGrainsSectionImpl() {
               <div
                 data-i484-theme="light"
                 style={{
-                  padding: "36px 14px 14px",
+                  padding: "40px 54px 12px 10px",
                   background: "var(--i484-syrup)",
                   color: "var(--i484-ink)",
-                  fontSize: "12px",
+                  fontSize: "11px",
                 }}
               >
                 <strong>ライト土台</strong>
-                <div>澄んだシロップ × 1px 墨枠</div>
+                <div>澄シロップ</div>
               </div>
             }
             beforeLabel="LIGHT"

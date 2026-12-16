@@ -249,10 +249,12 @@
  * ============================================================================ */
 .otpWrap {
   position: relative;
-  display: inline-flex;
+  display: flex;
   gap: 6px;
   align-items: center;
-  max-width: 100%;
+  justify-content: center;
+  width: 100%;
+  max-width: 270px;
   cursor: text;
 }
 
@@ -300,9 +302,11 @@
 
 .otpCell {
   display: inline-flex;
+  flex: 1 1 0;
   align-items: center;
   justify-content: center;
-  width: 40px;
+  min-width: 0;
+  max-width: 40px;
   height: 46px;
   font-family: var(--i484-font-mono);
   font-size: var(--i484-text-lg);
