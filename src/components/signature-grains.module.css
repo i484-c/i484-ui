@@ -339,6 +339,7 @@
   cursor: pointer;
   background-color: var(--i484-well);
   border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-well-shadow);
 }
 
 .detentRail {
@@ -652,6 +653,7 @@
   background-color: var(--i484-well);
   border: 0;
   border-radius: var(--i484-radius-sm);
+  box-shadow: var(--i484-well-shadow);
   transition:
     transform var(--i484-dur-press) var(--i484-ease-muni),
     color var(--i484-dur-fast) ease,

@@ -196,6 +196,7 @@
   background-color: var(--i484-well);
   border: 0;
   border-radius: var(--i484-radius-sm);
+  box-shadow: var(--i484-well-shadow);
   transition:
     transform calc(var(--i484-dur-purun) * var(--i484-dur-scale))
     var(--i484-ease-purun),

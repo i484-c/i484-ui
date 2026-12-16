@@ -129,6 +129,10 @@
   --i484-control-shadow:
     0 1px 2px rgba(16, 18, 22, 0.07), 0 2px 6px -2px rgba(16, 18, 22, 0.05),
     inset 0 -1.5px 0 rgba(16, 18, 22, 0.04);
+  --i484-well-shadow:
+    inset 0 1.5px 3px rgba(16, 18, 22, 0.09),
+    inset 0 0 0 1px rgba(16, 18, 22, 0.06),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.72);
   --i484-float-shadow:
     0 14px 36px rgba(16, 18, 22, 0.14), 0 2px 8px rgba(16, 18, 22, 0.06);
   --i484-overlay-shadow: var(--i484-float-shadow);
@@ -341,6 +345,10 @@
   --i484-control-shadow:
     0 1px 2px rgba(16, 18, 22, 0.07), 0 2px 6px -2px rgba(16, 18, 22, 0.05),
     inset 0 -1.5px 0 rgba(16, 18, 22, 0.04);
+  --i484-well-shadow:
+    inset 0 1.5px 3px rgba(16, 18, 22, 0.09),
+    inset 0 0 0 1px rgba(16, 18, 22, 0.06),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.72);
   --i484-float-shadow:
     0 14px 36px rgba(16, 18, 22, 0.14), 0 2px 8px rgba(16, 18, 22, 0.06);
   --i484-overlay-shadow: var(--i484-float-shadow);
@@ -373,6 +381,9 @@
     inset 0 -2px 0 rgba(0, 0, 0, 0.32);
   --i484-control-shadow:
     0 1px 2px rgba(0, 0, 0, 0.34), inset 0 -1.5px 0 rgba(0, 0, 0, 0.28);
+  --i484-well-shadow:
+    inset 0 1.5px 4px rgba(0, 0, 0, 0.44), inset 0 0 0 1px rgba(0, 0, 0, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.07);
   --i484-float-shadow:
     0 18px 44px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.36);
   --i484-overlay-shadow: var(--i484-float-shadow);

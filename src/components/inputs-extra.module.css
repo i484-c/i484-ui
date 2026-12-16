@@ -13,6 +13,7 @@
   background-clip: padding-box;
   border: 0;
   border-radius: var(--i484-radius-outer);
+  box-shadow: var(--i484-well-shadow);
   transition:
     transform var(--i484-dur-kyupon) var(--i484-ease-kyupon),
     background-color var(--i484-dur-fast) ease,
@@ -294,6 +295,7 @@
   background-clip: padding-box;
   border: 0;
   border-radius: var(--i484-radius-outer);
+  box-shadow: var(--i484-well-shadow);
   transition: background-color var(--i484-dur-fast) ease;
 }
 

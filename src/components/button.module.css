@@ -131,6 +131,7 @@
 .soft {
   color: var(--i484-ink);
   background-color: var(--i484-well);
+  box-shadow: var(--i484-well-shadow);
 }
 
 @media (hover: hover) and (pointer: fine) {

@@ -108,6 +108,7 @@
   color: var(--i484-muted);
   background-color: var(--i484-well);
   border-radius: var(--i484-radius-sm);
+  box-shadow: var(--i484-well-shadow);
 }
 
 /* Toolbar grain */
@@ -235,6 +236,7 @@
   background-color: var(--i484-well);
   border: 0;
   border-radius: var(--i484-radius-sm);
+  box-shadow: var(--i484-well-shadow);
   transition:
     transform var(--i484-dur-press) var(--i484-ease-muni),
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
@@ -331,6 +333,7 @@
   padding: 12px 14px;
   background-color: var(--i484-well);
   border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-well-shadow);
 }
 
 .dangerCopy {
