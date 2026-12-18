@@ -7,7 +7,7 @@ import {
   X,
 } from "@phosphor-icons/react";
 import { AnimatePresence, m } from "motion/react";
-import type { PointerEvent as ReactPointerEvent } from "react";
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
 import { useRef, useState } from "react";
 import type { I484AccentId } from "../../src/index.ts";
 import { Button } from "../../src/index.ts";
@@ -233,46 +233,51 @@ export function SharedDetailMorphDemo({ scale }: { scale: number }) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <m.button
+    <button
+      aria-expanded={expanded}
       className={
         expanded
           ? `${styles.detailMorphCard} ${styles.detailMorphExpanded}`
           : styles.detailMorphCard
       }
-      layout
       onClick={() => setExpanded((v) => !v)}
-      transition={{
-        layout: {
-          type: "spring",
-          visualDuration: 0.3 / scale,
-          bounce: 0.12,
-        },
-      }}
+      style={
+        {
+          "--morph-dur": `${Math.round(300 / scale)}ms`,
+          "--morph-fade-dur": `${Math.round(130 / scale)}ms`,
+        } as CSSProperties
+      }
       type="button"
     >
       <div className={styles.detailMorphTop}>
-        <m.span className={styles.detailMorphBadge} layout="position">
-          01
-        </m.span>
-        <m.span className={styles.detailMorphTitle} layout="position">
-          粒デザイン仕様
-        </m.span>
-        <ArrowUpRight size={14} weight="bold" />
+        <span className={styles.detailMorphBadge}>01</span>
+        <span className={styles.detailMorphTitle}>粒デザイン仕様</span>
+        <span
+          aria-hidden="true"
+          className={
+            expanded
+              ? `${styles.detailMorphIcon} ${styles.detailMorphIconOpen}`
+              : styles.detailMorphIcon
+          }
+        >
+          <ArrowUpRight size={14} weight="bold" />
+        </span>
       </div>
-      <AnimatePresence>
-        {expanded ? (
-          <m.p
-            animate={{ opacity: 1, y: 0 }}
-            className={styles.detailMorphDesc}
-            exit={{ opacity: 0, y: -4 }}
-            initial={{ opacity: 0, y: 4 }}
-            transition={{ duration: 0.18 / scale }}
-          >
+      <div
+        aria-hidden={!expanded}
+        className={
+          expanded
+            ? `${styles.detailMorphBody} ${styles.detailMorphBodyOpen}`
+            : styles.detailMorphBody
+        }
+      >
+        <div className={styles.detailMorphBodyInner}>
+          <p className={styles.detailMorphDesc}>
             同じ 1px 黒線の粒のまま詳細へ広がり、元の位置へ戻ります。
-          </m.p>
-        ) : null}
-      </AnimatePresence>
-    </m.button>
+          </p>
+        </div>
+      </div>
+    </button>
   );
 }
 

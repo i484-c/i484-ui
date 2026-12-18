@@ -1229,10 +1229,10 @@
 .detailMorphCard {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  width: auto;
-  min-width: 190px;
+  width: 196px;
+  max-width: 100%;
   padding: 10px 14px;
+  overflow: hidden;
   font-family: inherit;
   text-align: left;
   cursor: pointer;
@@ -1240,6 +1240,14 @@
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-control);
   box-shadow: var(--i484-control-shadow);
+  transition:
+    width var(--morph-dur, 300ms) var(--i484-ease-glide),
+    box-shadow var(--morph-dur, 300ms) var(--i484-ease-glide),
+    transform var(--i484-dur-press) ease-out;
+}
+
+.detailMorphCard:active {
+  transform: scale(0.985);
 }
 
 .detailMorphExpanded {
@@ -1252,10 +1260,13 @@
   gap: 8px;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
   color: var(--i484-ink);
+  white-space: nowrap;
 }
 
 .detailMorphBadge {
+  flex-shrink: 0;
   padding: 2px 6px;
   font-family: var(--i484-font-mono);
   font-size: 10px;
@@ -1267,15 +1278,66 @@
 
 .detailMorphTitle {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: var(--i484-text-xs);
   font-weight: var(--i484-weight-semibold);
 }
 
+.detailMorphIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  transition: transform var(--morph-dur, 300ms) var(--i484-ease-purun);
+}
+
+.detailMorphIconOpen {
+  transform: rotate(180deg);
+}
+
+.detailMorphBody {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    grid-template-rows var(--morph-dur, 300ms) var(--i484-ease-glide),
+    opacity var(--morph-fade-dur, 130ms) ease-out,
+    transform var(--morph-dur, 300ms) var(--i484-ease-glide);
+}
+
+.detailMorphBodyOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    grid-template-rows var(--morph-dur, 300ms) var(--i484-ease-glide),
+    opacity var(--morph-dur, 300ms) ease-out 40ms,
+    transform var(--morph-dur, 300ms) var(--i484-ease-purun);
+}
+
+.detailMorphBodyInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
 .detailMorphDesc {
+  min-width: 220px;
+  padding-top: 8px;
   margin: 0;
   font-size: 11px;
   line-height: 1.5;
   color: var(--i484-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detailMorphCard,
+  .detailMorphIcon,
+  .detailMorphBody,
+  .detailMorphBodyOpen {
+    transition-delay: 0ms;
+    transition-duration: 0.01ms;
+  }
 }
 
 /* --- M-20: Stacked Deck --- */
