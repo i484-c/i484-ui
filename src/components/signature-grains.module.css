@@ -55,8 +55,7 @@
   }
   100% {
     opacity: 0;
-    transform: translate3d(calc(var(--sx) * 1.45), calc(var(--sy) * 1.45), 0)
-      scale(0.35);
+    transform: translate3d(calc(var(--sx) * 1.45), calc(var(--sy) * 1.45), 0) scale(0.35);
   }
 }
 
@@ -67,8 +66,7 @@
   }
   70% {
     opacity: 1;
-    transform: translate3d(calc(var(--bx) * 1.05), calc(var(--by) * 1.05), 0)
-      scale(1.04);
+    transform: translate3d(calc(var(--bx) * 1.05), calc(var(--by) * 1.05), 0) scale(1.04);
   }
   100% {
     opacity: 1;
@@ -484,18 +482,14 @@
 
 .pororonStackItem {
   animation: sigPororonIn var(--i484-dur-base) var(--i484-ease-glide) both;
-  animation-delay: calc(
-    min(var(--i484-i, 0), var(--i484-pororon-max)) *
-    var(--i484-pororon-step)
-  );
+  animation-delay: calc(min(var(--i484-i, 0), var(--i484-pororon-max)) * var(--i484-pororon-step));
 }
 
 .pororonStackDropping {
   pointer-events: none;
   animation: sigPororonDrop 160ms var(--i484-ease-glide) both;
   animation-delay: calc(
-    min(var(--i484-i, 0), var(--i484-pororon-max)) *
-    var(--i484-pororon-drop-step)
+    min(var(--i484-i, 0), var(--i484-pororon-max)) * var(--i484-pororon-drop-step)
   );
 }
 

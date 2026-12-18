@@ -41,8 +41,7 @@
   border: 0;
   border-radius: var(--i484-radius-sm);
   transition:
-    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale))
-    var(--i484-ease-purun),
+    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale)) var(--i484-ease-purun),
     color var(--i484-dur-fast) var(--i484-ease-glide),
     background-color var(--i484-dur-fast) var(--i484-ease-glide);
 }

@@ -60,8 +60,7 @@
   background-color: var(--slide-laser-color, #ef4444);
   border-radius: 50%;
   box-shadow:
-    0 0 0 3px
-    color-mix(in srgb, var(--slide-laser-color, #ef4444) 30%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--slide-laser-color, #ef4444) 30%, transparent),
     0 0 12px var(--slide-laser-color, #ef4444);
   transform: translate(-50%, -50%);
 }

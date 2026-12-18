@@ -1,14 +1,9 @@
-import {
-  Check,
-  PaperPlaneTilt,
-  SealCheck,
-  Sparkle,
-  Trash,
-  X,
-} from "@phosphor-icons/react";
+import { Check, PaperPlaneTilt, SealCheck, Sparkle, Trash, X } from "@phosphor-icons/react";
 import { AnimatePresence, m } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+
 import { Button, PororonLoader } from "../../src/index.ts";
+
 import styles from "../motion-catalog.module.css";
 
 /* M-01: Submit Success Morph (むにっ -> すーっ -> きゅぽんっ) */
@@ -22,7 +17,7 @@ export function SubmitSuccessMorphDemo({ scale }: { scale: number }) {
         window.clearTimeout(timerRef.current);
       }
     },
-    []
+    [],
   );
 
   function trigger() {
@@ -38,7 +33,7 @@ export function SubmitSuccessMorphDemo({ scale }: { scale: number }) {
       () => {
         setPhase("done");
       },
-      Math.round(900 / scale)
+      Math.round(900 / scale),
     );
   }
 
@@ -53,11 +48,7 @@ export function SubmitSuccessMorphDemo({ scale }: { scale: number }) {
       whileTap={{ scale: 0.96 }}
     >
       <m.button
-        className={
-          phase === "done"
-            ? `${styles.morphBtn} ${styles.morphBtnDone}`
-            : styles.morphBtn
-        }
+        className={phase === "done" ? `${styles.morphBtn} ${styles.morphBtnDone}` : styles.morphBtn}
         layout
         onClick={trigger}
         transition={{
@@ -151,7 +142,7 @@ export function OneShapeNeverCutDemo({ scale }: { scale: number }) {
         window.clearTimeout(timerRef.current);
       }
     },
-    []
+    [],
   );
 
   function trigger() {
@@ -167,17 +158,13 @@ export function OneShapeNeverCutDemo({ scale }: { scale: number }) {
       () => {
         setStep("saved");
       },
-      Math.round(1000 / scale)
+      Math.round(1000 / scale),
     );
   }
 
   return (
     <m.div
-      className={
-        step === "saved"
-          ? `${styles.oneShape} ${styles.oneShapeSaved}`
-          : styles.oneShape
-      }
+      className={step === "saved" ? `${styles.oneShape} ${styles.oneShapeSaved}` : styles.oneShape}
       layout
       transition={{
         layout: {
@@ -240,9 +227,7 @@ export function KyuponSaveDemo({ scale }: { scale: number }) {
     <m.button
       animate={{ scale: 1 }}
       className={
-        done
-          ? `${styles.kyuponSaveBtn} ${styles.kyuponSaveBtnDone}`
-          : styles.kyuponSaveBtn
+        done ? `${styles.kyuponSaveBtn} ${styles.kyuponSaveBtnDone}` : styles.kyuponSaveBtn
       }
       onClick={() => setDone((v) => !v)}
       transition={{
@@ -294,7 +279,7 @@ export function OptimisticUpdateDemo({ scale }: { scale: number }) {
         window.clearTimeout(timerRef.current);
       }
     },
-    []
+    [],
   );
 
   function trigger() {
@@ -310,7 +295,7 @@ export function OptimisticUpdateDemo({ scale }: { scale: number }) {
       () => {
         setState("confirmed");
       },
-      Math.round(750 / scale)
+      Math.round(750 / scale),
     );
   }
 
@@ -491,11 +476,7 @@ export function TwoBeatSaveDemo({ scale }: { scale: number }) {
 
   return (
     <m.button
-      className={
-        saved
-          ? `${styles.twoBeatBox} ${styles.twoBeatBoxDone}`
-          : styles.twoBeatBox
-      }
+      className={saved ? `${styles.twoBeatBox} ${styles.twoBeatBoxDone}` : styles.twoBeatBox}
       onClick={() => setSaved((v) => !v)}
       transition={{
         type: "spring",
@@ -522,9 +503,7 @@ export function TwoBeatSaveDemo({ scale }: { scale: number }) {
           opacity: saved ? 1 : 0.4,
         }}
         className={
-          saved
-            ? `${styles.twoBeatBadge} ${styles.twoBeatBadgeDone}`
-            : styles.twoBeatBadge
+          saved ? `${styles.twoBeatBadge} ${styles.twoBeatBadgeDone}` : styles.twoBeatBadge
         }
         transition={{
           type: "spring",

@@ -1,17 +1,13 @@
 import { m } from "motion/react";
 import type { ReactNode } from "react";
+
 import { I484_SPRING_POP } from "../tokens/motion.ts";
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+
 import styles from "./stamp.module.css";
 
-export type StampTone =
-  | "accent"
-  | "neutral"
-  | "success"
-  | "warning"
-  | "danger"
-  | "ink";
+export type StampTone = "accent" | "neutral" | "success" | "warning" | "danger" | "ink";
 
 export interface StampProps {
   accent?: I484AccentId;
@@ -39,8 +35,7 @@ export function Stamp({
   className,
 }: StampProps) {
   const body = label ?? children;
-  const bodyKey =
-    typeof body === "string" || typeof body === "number" ? String(body) : "";
+  const bodyKey = typeof body === "string" || typeof body === "number" ? String(body) : "";
   const keyVal = `${tone}-${code ?? ""}-${bodyKey}`;
 
   return (
@@ -54,9 +49,7 @@ export function Stamp({
     >
       <span className={styles.inner}>
         {code ? <span className={styles.code}>{code}</span> : null}
-        {body !== undefined && body !== null ? (
-          <span className={styles.label}>{body}</span>
-        ) : null}
+        {body !== undefined && body !== null ? <span className={styles.label}>{body}</span> : null}
       </span>
     </m.span>
   );

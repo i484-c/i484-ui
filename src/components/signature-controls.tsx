@@ -1,7 +1,9 @@
 import { Check, Heart, Star, X } from "@phosphor-icons/react";
 import type { PointerEvent, ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
+
 import { cn } from "../utils/cn.ts";
+
 import styles from "./signature-grains.module.css";
 
 /* ============================================================================
@@ -16,12 +18,7 @@ export interface KineticCounterProps {
 
 const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
-export function KineticCounter({
-  value,
-  prefix,
-  suffix,
-  className,
-}: KineticCounterProps) {
+export function KineticCounter({ value, prefix, suffix, className }: KineticCounterProps) {
   const chars = String(value).split("");
 
   return (
@@ -130,12 +127,13 @@ export function HoldConfirmButton({
   return (
     <button
       aria-busy={phase === "holding"}
+      aria-label={idleLabel}
       className={cn(
         styles.holdBtn,
         tone === "danger" && styles.holdBtnDanger,
         phase === "holding" && styles.holdBtnHolding,
         phase === "confirmed" && styles.holdBtnConfirmed,
-        className
+        className,
       )}
       disabled={disabled}
       onContextMenu={(e) => e.preventDefault()}
@@ -241,11 +239,7 @@ export function KyuponReaction({
     <button
       aria-label={label}
       aria-pressed={isActive}
-      className={cn(
-        styles.reactionBtn,
-        isActive && styles.reactionBtnActive,
-        className
-      )}
+      className={cn(styles.reactionBtn, isActive && styles.reactionBtnActive, className)}
       onClick={toggle}
       type="button"
     >
@@ -282,10 +276,7 @@ export interface PororonRatingProps {
   value?: number;
 }
 
-function playRatingWave(
-  buttons: readonly (HTMLButtonElement | null)[],
-  resolved: number
-) {
+function playRatingWave(buttons: readonly (HTMLButtonElement | null)[], resolved: number) {
   if (
     resolved <= 0 ||
     typeof window === "undefined" ||
@@ -324,7 +315,7 @@ function playRatingWave(
         delay: i * 30,
         easing: "cubic-bezier(0.2, 0.9, 0.3, 1)",
         fill: "both",
-      }
+      },
     );
   }
 }
@@ -351,7 +342,7 @@ export function PororonRating({
       playRatingWave(btnRefs.current, resolved);
       onValueChange?.(resolved);
     },
-    [controlledValue, current, max, onValueChange]
+    [controlledValue, current, max, onValueChange],
   );
 
   const items = Array.from({ length: max }, (_, idx) => idx + 1);
@@ -428,7 +419,7 @@ function playThumbPurun(el: HTMLDivElement | null, strong: boolean) {
     {
       duration: 260,
       easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-    }
+    },
   );
 }
 
@@ -450,22 +441,17 @@ export function DetentSlider({
   const thumbRef = useRef<HTMLDivElement | null>(null);
   const fillRef = useRef<HTMLDivElement | null>(null);
   const draggingRef = useRef<boolean>(false);
-  const dragPctRef = useRef<number>(0);
+  const [dragPct, setDragPct] = useState<number>(0);
   const current = controlledValue ?? uncontrolled;
 
   const pct = max > min ? ((current - min) / (max - min)) * 100 : 0;
-  const shownPct = dragging ? dragPctRef.current : pct;
-  const tickCount = Math.min(
-    9,
-    Math.max(2, Math.floor((max - min) / step) + 1)
-  );
+  const shownPct = dragging ? dragPct : pct;
+  const tickCount = Math.min(9, Math.max(2, Math.floor((max - min) / step) + 1));
   const ticks = Array.from({ length: tickCount }, (_, i) => i);
 
   const commitValue = useCallback(
     (next: number, strongPurun = true) => {
-      const snapped =
-        Math.round((Math.min(max, Math.max(min, next)) - min) / step) * step +
-        min;
+      const snapped = Math.round((Math.min(max, Math.max(min, next)) - min) / step) * step + min;
       if (snapped === current) {
         return;
       }
@@ -475,11 +461,11 @@ export function DetentSlider({
       playThumbPurun(thumbRef.current, strongPurun);
       onValueChange?.(snapped);
     },
-    [controlledValue, current, max, min, onValueChange, step]
+    [controlledValue, current, max, min, onValueChange, step],
   );
 
   const applyVisualPct = useCallback((visualPct: number) => {
-    dragPctRef.current = visualPct;
+    setDragPct(visualPct);
     if (thumbRef.current) {
       thumbRef.current.style.left = `${visualPct}%`;
     }
@@ -490,28 +476,21 @@ export function DetentSlider({
 
   const updateFromPointer = useCallback(
     (e: PointerEvent<HTMLDivElement>, continuous: boolean) => {
-      const rect = (
-        railRef.current ?? trackRef.current
-      )?.getBoundingClientRect();
+      const rect = (railRef.current ?? trackRef.current)?.getBoundingClientRect();
       if (!rect || rect.width <= 0) {
         return;
       }
-      const ratio = Math.min(
-        1,
-        Math.max(0, (e.clientX - rect.left) / rect.width)
-      );
-      const nextSnapped =
-        Math.round((min + ratio * (max - min) - min) / step) * step + min;
-      const snappedPct =
-        max > min ? ((nextSnapped - min) / (max - min)) * 100 : 0;
+      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      const nextSnapped = Math.round((min + ratio * (max - min) - min) / step) * step + min;
+      const snappedPct = max > min ? ((nextSnapped - min) / (max - min)) * 100 : 0;
       if (continuous) {
         applyVisualPct(magneticDetentPct(ratio, tickCount));
       } else {
-        dragPctRef.current = snappedPct;
+        setDragPct(snappedPct);
       }
       commitValue(min + ratio * (max - min), !continuous);
     },
-    [applyVisualPct, commitValue, max, min, step, tickCount]
+    [applyVisualPct, commitValue, max, min, step, tickCount],
   );
 
   const endDrag = useCallback(() => {
@@ -540,7 +519,7 @@ export function DetentSlider({
         className={cn(
           styles.detentTrack,
           dragging && styles.detentTrackActive,
-          dragging && styles.detentTrackDragging
+          dragging && styles.detentTrackDragging,
         )}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight" || e.key === "ArrowUp") {
@@ -565,6 +544,7 @@ export function DetentSlider({
         }}
         onPointerUp={endDrag}
         ref={trackRef}
+        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- magnetic detent track uses custom pointer geometry with ARIA slider semantics
         role="slider"
         tabIndex={0}
       >
@@ -579,20 +559,13 @@ export function DetentSlider({
               const tickPct = (idx / (tickCount - 1)) * 100;
               return (
                 <span
-                  className={cn(
-                    styles.detentTick,
-                    tickPct <= pct + 0.5 && styles.detentTickActive
-                  )}
+                  className={cn(styles.detentTick, tickPct <= pct + 0.5 && styles.detentTickActive)}
                   key={idx}
                 />
               );
             })}
           </div>
-          <div
-            className={styles.detentThumb}
-            ref={thumbRef}
-            style={{ left: `${shownPct}%` }}
-          >
+          <div className={styles.detentThumb} ref={thumbRef} style={{ left: `${shownPct}%` }}>
             <span className={styles.detentFloatingVal}>
               {current}
               {unit}
@@ -633,7 +606,7 @@ export function ConfirmSwapButton({
         window.clearTimeout(timerRef.current);
       }
     },
-    []
+    [],
   );
 
   function disarm() {
@@ -648,10 +621,7 @@ export function ConfirmSwapButton({
     if (!armed) {
       setArmed(true);
       if (autoResetMs > 0) {
-        timerRef.current = window.setTimeout(
-          () => setArmed(false),
-          autoResetMs
-        );
+        timerRef.current = window.setTimeout(() => setArmed(false), autoResetMs);
       }
       return;
     }
@@ -677,12 +647,7 @@ export function ConfirmSwapButton({
           <span className={styles.stableActive}>{activeLabel}</span>
         </span>
       </button>
-      <div
-        className={cn(
-          styles.confirmCancelCol,
-          armed && styles.confirmCancelColOpen
-        )}
-      >
+      <div className={cn(styles.confirmCancelCol, armed && styles.confirmCancelColOpen)}>
         <div className={styles.confirmCancelInner}>
           <button
             aria-label={cancelAriaLabel}
@@ -711,12 +676,7 @@ export interface StatusPillProps {
   tone?: StatusPillTone;
 }
 
-export function StatusPill({
-  label,
-  detail,
-  tone = "idle",
-  className,
-}: StatusPillProps) {
+export function StatusPill({ label, detail, tone = "idle", className }: StatusPillProps) {
   const expanded = Boolean(detail) && tone !== "idle";
 
   return (
@@ -726,20 +686,13 @@ export function StatusPill({
         styles.statusPill,
         tone === "done" && styles.statusPillDone,
         tone === "error" && styles.statusPillError,
-        className
+        className,
       )}
     >
       <span aria-hidden="true" className={styles.statusDot} />
       <span>{label}</span>
-      <span
-        className={cn(
-          styles.statusDetailCol,
-          expanded && styles.statusDetailColOpen
-        )}
-      >
-        <span className={styles.statusDetailInner}>
-          {detail ? `— ${detail}` : ""}
-        </span>
+      <span className={cn(styles.statusDetailCol, expanded && styles.statusDetailColOpen)}>
+        <span className={styles.statusDetailInner}>{detail ? `— ${detail}` : ""}</span>
       </span>
     </output>
   );

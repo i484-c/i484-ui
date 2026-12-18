@@ -4,11 +4,7 @@
   position: fixed;
   inset: 0;
   z-index: 50;
-  background-color: color-mix(
-    in oklch,
-    var(--i484-backdrop) 88%,
-    var(--i484-accent) 12%
-  );
+  background-color: color-mix(in oklch, var(--i484-backdrop) 88%, var(--i484-accent) 12%);
   transition:
     opacity var(--i484-dur-pop) var(--i484-ease-glide),
     background-color var(--i484-dur-base) var(--i484-ease-glide);
@@ -161,8 +157,7 @@
   border: 0;
   border-radius: var(--i484-radius-sm);
   transition:
-    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale))
-    var(--i484-ease-purun),
+    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale)) var(--i484-ease-purun),
     background-color var(--i484-dur-fast) var(--i484-ease-glide);
 }
 

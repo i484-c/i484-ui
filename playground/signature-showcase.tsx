@@ -1,11 +1,6 @@
-import {
-  BookmarkSimple,
-  Camera,
-  Copy,
-  PaperPlaneTilt,
-  ShareNetwork,
-} from "@phosphor-icons/react";
+import { BookmarkSimple, Camera, Copy, PaperPlaneTilt, ShareNetwork } from "@phosphor-icons/react";
 import { memo, useState } from "react";
+
 import type { StatusPillTone } from "../src/index.ts";
 import {
   Badge,
@@ -31,6 +26,7 @@ import {
   ThumbSnapSheet,
   UndoToastGrain,
 } from "../src/index.ts";
+
 import styles from "./motion-catalog.module.css";
 
 interface SigCardProps {
@@ -43,15 +39,7 @@ interface SigCardProps {
   title: string;
 }
 
-function SigCard({
-  id,
-  componentName,
-  title,
-  recipe,
-  desc,
-  badge,
-  children,
-}: SigCardProps) {
+function SigCard({ id, componentName, title, recipe, desc, badge, children }: SigCardProps) {
   return (
     <article className={styles.card}>
       <div className={styles.cardHead}>
@@ -62,8 +50,7 @@ function SigCard({
             {badge ? <span className={styles.pickBadge}>{badge}</span> : null}
           </div>
           <h3 className={styles.cardTitle}>
-            {title}{" "}
-            <span className={styles.pororonHint}>({componentName})</span>
+            {title} <span className={styles.pororonHint}>({componentName})</span>
           </h3>
         </div>
         <CopyButton
@@ -140,8 +127,7 @@ function SignatureGrainsSectionImpl() {
           本体昇格済みシグネチャー粒（19 コンポーネント・import 可）
         </h2>
         <span className={styles.sectionNote}>
-          「よく使う × ちょいむず」を本体へ集約。44px
-          タップ領域・キーボード対応・GPU 合成
+          「よく使う × ちょいむず」を本体へ集約。44px タップ領域・キーボード対応・GPU 合成
         </span>
       </header>
 
@@ -164,8 +150,8 @@ function SignatureGrainsSectionImpl() {
             }
           >
             <p className={styles.cardDesc}>
-              上のバーを下方向へスワイプすると、指に 1:1
-              追従して閉じられます。iOS の safe-area と Esc キーにも対応。
+              上のバーを下方向へスワイプすると、指に 1:1 追従して閉じられます。iOS の safe-area と
+              Esc キーにも対応。
             </p>
             <PororonStack>
               <Badge tone="accent">safe-area 対応</Badge>
@@ -190,9 +176,7 @@ function SignatureGrainsSectionImpl() {
               idleLabel="項目を削除"
               onConfirm={() => setSwapCount((n) => n + 1)}
             />
-            <span className={styles.pororonFixedHint}>
-              実行回数: {swapCount}
-            </span>
+            <span className={styles.pororonFixedHint}>実行回数: {swapCount}</span>
           </div>
         </SigCard>
 
@@ -228,11 +212,7 @@ function SignatureGrainsSectionImpl() {
           title="歪まない高さ開閉コンテナ"
         >
           <div className={styles.pororonColumn}>
-            <Button
-              onClick={() => setCollapseOpen((v) => !v)}
-              size="sm"
-              variant="secondary"
-            >
+            <Button onClick={() => setCollapseOpen((v) => !v)} size="sm" variant="secondary">
               {collapseOpen ? "詳細を閉じる" : "詳細を開く"}
             </Button>
             <CollapseGrain open={collapseOpen}>
@@ -317,9 +297,7 @@ function SignatureGrainsSectionImpl() {
             />
             <KyuponReaction
               active={saved}
-              icon={
-                <BookmarkSimple size={16} weight={saved ? "fill" : "bold"} />
-              }
+              icon={<BookmarkSimple size={16} weight={saved ? "fill" : "bold"} />}
               label="保存"
               onActiveChange={setSaved}
             />
@@ -337,9 +315,7 @@ function SignatureGrainsSectionImpl() {
         >
           <div className={styles.pororonColumn}>
             <PororonRating onValueChange={setRating} value={rating} />
-            <span className={styles.pororonFixedHint}>
-              現在の評価: ★ {rating} / 5
-            </span>
+            <span className={styles.pororonFixedHint}>現在の評価: ★ {rating} / 5</span>
           </div>
         </SigCard>
 
@@ -401,11 +377,7 @@ function SignatureGrainsSectionImpl() {
         >
           <div className={styles.pororonColumn} style={{ gap: 0 }}>
             {swipeItems.length === 0 ? (
-              <Button
-                onClick={() => setSwipeItems(SWIPE_SEED)}
-                size="sm"
-                variant="soft"
-              >
+              <Button onClick={() => setSwipeItems(SWIPE_SEED)} size="sm" variant="soft">
                 カードを戻す
               </Button>
             ) : (
@@ -413,11 +385,7 @@ function SignatureGrainsSectionImpl() {
                 <SwipeDismissCard
                   dismissLabel="完了"
                   key={item.id}
-                  onDismiss={() =>
-                    setSwipeItems((prev) =>
-                      prev.filter((x) => x.id !== item.id)
-                    )
-                  }
+                  onDismiss={() => setSwipeItems((prev) => prev.filter((x) => x.id !== item.id))}
                 >
                   <span>{item.label}</span>
                 </SwipeDismissCard>
@@ -445,11 +413,7 @@ function SignatureGrainsSectionImpl() {
               >
                 -17
               </Button>
-              <Button
-                onClick={() => setCounterVal((n) => n + 23)}
-                size="sm"
-                variant="primary"
-              >
+              <Button onClick={() => setCounterVal((n) => n + 23)} size="sm" variant="primary">
                 +23
               </Button>
             </div>
@@ -632,9 +596,7 @@ function SignatureGrainsSectionImpl() {
               value={otpVal}
             />
             <span className={styles.pororonFixedHint}>
-              {otpDone
-                ? "6桁完了！（ポロロン点灯）"
-                : "数字6桁を入力 / ペースト"}
+              {otpDone ? "6桁完了！（ポロロン点灯）" : "数字6桁を入力 / ペースト"}
             </span>
           </div>
         </SigCard>
@@ -650,18 +612,10 @@ function SignatureGrainsSectionImpl() {
         >
           <div className={styles.pororonColumn}>
             <div className={styles.pororonRow}>
-              <Button
-                onClick={() => setBatchCount((n) => n + 1)}
-                size="sm"
-                variant="secondary"
-              >
+              <Button onClick={() => setBatchCount((n) => n + 1)} size="sm" variant="secondary">
                 +1 選択
               </Button>
-              <Button
-                onClick={() => setBatchCount(0)}
-                size="sm"
-                variant="ghost"
-              >
+              <Button onClick={() => setBatchCount(0)} size="sm" variant="ghost">
                 0件にする
               </Button>
             </div>

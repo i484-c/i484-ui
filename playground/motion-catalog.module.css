@@ -1822,15 +1822,13 @@
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-control);
   transition:
-    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale))
-    var(--i484-ease-purun),
+    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale)) var(--i484-ease-purun),
     background-color var(--i484-dur-fast) ease;
 }
 
 .vocabBtn:active {
   transform: scale(0.98);
-  transition: transform calc(var(--i484-dur-press) * var(--i484-dur-scale))
-    ease-out;
+  transition: transform calc(var(--i484-dur-press) * var(--i484-dur-scale)) ease-out;
 }
 
 .vocabName {
@@ -1861,18 +1859,15 @@
 }
 
 .vocabPulseMuni {
-  animation: i484-demo-muni calc(180ms * var(--i484-dur-scale))
-    var(--i484-ease-glide);
+  animation: i484-demo-muni calc(180ms * var(--i484-dur-scale)) var(--i484-ease-glide);
 }
 
 .vocabPulseGlide {
-  animation: i484-demo-glide calc(220ms * var(--i484-dur-scale))
-    var(--i484-ease-glide);
+  animation: i484-demo-glide calc(220ms * var(--i484-dur-scale)) var(--i484-ease-glide);
 }
 
 .vocabPulsePurun {
-  animation: i484-demo-purun calc(240ms * var(--i484-dur-scale))
-    var(--i484-ease-purun);
+  animation: i484-demo-purun calc(240ms * var(--i484-dur-scale)) var(--i484-ease-purun);
 }
 
 @keyframes catalogPororonIn {
@@ -1917,18 +1912,12 @@
 }
 
 .vocabPulseKyupon {
-  animation: catalogKyuponPop calc(220ms * var(--i484-dur-scale))
-    var(--i484-ease-glide);
+  animation: catalogKyuponPop calc(220ms * var(--i484-dur-scale)) var(--i484-ease-glide);
 }
 
 .vocabPulsePororon {
-  animation: catalogPororonIn calc(220ms * var(--i484-dur-scale))
-    var(--i484-ease-glide) both;
-  animation-delay: calc(
-    var(--i484-i, 0) *
-    var(--i484-pororon-step) *
-    var(--i484-dur-scale)
-  );
+  animation: catalogPororonIn calc(220ms * var(--i484-dur-scale)) var(--i484-ease-glide) both;
+  animation-delay: calc(var(--i484-i, 0) * var(--i484-pororon-step) * var(--i484-dur-scale));
 }
 
 .vocabPulseNg {
@@ -2021,8 +2010,7 @@
   border-radius: var(--i484-radius-control);
   box-shadow: var(--i484-control-shadow);
   transition:
-    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale))
-    var(--i484-ease-purun),
+    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale)) var(--i484-ease-purun),
     background-color var(--i484-dur-fast) ease;
 }
 
@@ -2045,8 +2033,7 @@
 .demoBtnPrimary:active:not(:disabled),
 .demoBtnSecondary:active:not(:disabled) {
   transform: scale(0.98);
-  transition: transform calc(var(--i484-dur-press) * var(--i484-dur-scale))
-    ease-out;
+  transition: transform calc(var(--i484-dur-press) * var(--i484-dur-scale)) ease-out;
 }
 
 .pororonHint,
@@ -2093,10 +2080,8 @@
   width: 100%;
   opacity: 0;
   transition:
-    grid-template-rows calc(var(--i484-dur-base) * var(--i484-dur-scale))
-    var(--i484-ease-glide),
-    opacity calc(var(--i484-dur-fast) * var(--i484-dur-scale))
-    var(--i484-ease-glide);
+    grid-template-rows calc(var(--i484-dur-base) * var(--i484-dur-scale)) var(--i484-ease-glide),
+    opacity calc(var(--i484-dur-fast) * var(--i484-dur-scale)) var(--i484-ease-glide);
 }
 
 .glideCollapseOpen {
@@ -2179,43 +2164,36 @@
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-sm);
   transition:
-    transform calc(var(--i484-dur-kyupon) * var(--i484-dur-scale))
-    var(--i484-ease-kyupon),
+    transform calc(var(--i484-dur-kyupon) * var(--i484-dur-scale)) var(--i484-ease-kyupon),
     background-color var(--i484-dur-fast) ease,
     color var(--i484-dur-fast) ease;
 }
 
 .pororonChip:active {
   transform: scale(0.92);
-  transition: transform calc(var(--i484-dur-press) * var(--i484-dur-scale))
-    ease-out;
+  transition: transform calc(var(--i484-dur-press) * var(--i484-dur-scale)) ease-out;
 }
 
 .pororonChipActive {
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
-  animation: catalogKyuponPop calc(220ms * var(--i484-dur-scale))
-    var(--i484-ease-glide);
+  animation: catalogKyuponPop calc(220ms * var(--i484-dur-scale)) var(--i484-ease-glide);
 }
 
 .pororonInItem {
-  animation: catalogPororonIn calc(220ms * var(--i484-dur-scale))
-    var(--i484-ease-glide) both;
+  animation: catalogPororonIn calc(220ms * var(--i484-dur-scale)) var(--i484-ease-glide) both;
   animation-delay: calc(
-    min(var(--i484-i, 0), var(--i484-pororon-max)) *
-    var(--i484-pororon-step) *
-    var(--i484-dur-scale)
+    min(var(--i484-i, 0), var(--i484-pororon-max)) * var(--i484-pororon-step) *
+      var(--i484-dur-scale)
   );
 }
 
 .pororonDropItem {
   pointer-events: none;
-  animation: catalogPororonDrop calc(160ms * var(--i484-dur-scale))
-    var(--i484-ease-glide) both;
+  animation: catalogPororonDrop calc(160ms * var(--i484-dur-scale)) var(--i484-ease-glide) both;
   animation-delay: calc(
-    min(var(--i484-i, 0), var(--i484-pororon-max)) *
-    var(--i484-pororon-drop-step) *
-    var(--i484-dur-scale)
+    min(var(--i484-i, 0), var(--i484-pororon-max)) * var(--i484-pororon-drop-step) *
+      var(--i484-dur-scale)
   );
 }
 
@@ -2243,23 +2221,13 @@
 .pororonStarLit {
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
-  animation: catalogPororonIn calc(210ms * var(--i484-dur-scale))
-    var(--i484-ease-glide) both;
-  animation-delay: calc(
-    var(--i484-i, 0) *
-    var(--i484-pororon-step) *
-    var(--i484-dur-scale)
-  );
+  animation: catalogPororonIn calc(210ms * var(--i484-dur-scale)) var(--i484-ease-glide) both;
+  animation-delay: calc(var(--i484-i, 0) * var(--i484-pororon-step) * var(--i484-dur-scale));
 }
 
 .pororonStarLead {
-  animation: catalogKyuponPop calc(220ms * var(--i484-dur-scale))
-    var(--i484-ease-glide) both;
-  animation-delay: calc(
-    var(--i484-i, 0) *
-    var(--i484-pororon-step) *
-    var(--i484-dur-scale)
-  );
+  animation: catalogKyuponPop calc(220ms * var(--i484-dur-scale)) var(--i484-ease-glide) both;
+  animation-delay: calc(var(--i484-i, 0) * var(--i484-pororon-step) * var(--i484-dur-scale));
 }
 
 .pororonMiniRows {
@@ -2370,13 +2338,8 @@
 .pororonStepDone {
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
-  animation: catalogPororonIn calc(210ms * var(--i484-dur-scale))
-    var(--i484-ease-glide) both;
-  animation-delay: calc(
-    var(--i484-i, 0) *
-    var(--i484-pororon-step) *
-    var(--i484-dur-scale)
-  );
+  animation: catalogPororonIn calc(210ms * var(--i484-dur-scale)) var(--i484-ease-glide) both;
+  animation-delay: calc(var(--i484-i, 0) * var(--i484-pororon-step) * var(--i484-dur-scale));
 }
 
 .pororonStepDone .pororonStepIcon {
@@ -2385,13 +2348,8 @@
 }
 
 .pororonStepLead {
-  animation: catalogKyuponPop calc(220ms * var(--i484-dur-scale))
-    var(--i484-ease-glide) both;
-  animation-delay: calc(
-    var(--i484-i, 0) *
-    var(--i484-pororon-step) *
-    var(--i484-dur-scale)
-  );
+  animation: catalogKyuponPop calc(220ms * var(--i484-dur-scale)) var(--i484-ease-glide) both;
+  animation-delay: calc(var(--i484-i, 0) * var(--i484-pororon-step) * var(--i484-dur-scale));
 }
 
 /* --- R-15: Drag & Drop Reorder Grain --- */
@@ -2458,8 +2416,7 @@
 }
 
 .dndRowSettled {
-  animation: catalogKyuponPop calc(220ms * var(--i484-dur-scale))
-    var(--i484-ease-glide);
+  animation: catalogKyuponPop calc(220ms * var(--i484-dur-scale)) var(--i484-ease-glide);
 }
 
 .dndGrip {

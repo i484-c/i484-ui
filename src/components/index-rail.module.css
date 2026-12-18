@@ -84,11 +84,7 @@
 
 .itemActive .itemCode {
   color: var(--i484-accent-ink);
-  background-color: color-mix(
-    in oklch,
-    var(--i484-accent) 78%,
-    var(--i484-base-ink)
-  );
+  background-color: color-mix(in oklch, var(--i484-accent) 78%, var(--i484-base-ink));
 }
 
 .itemLabel {

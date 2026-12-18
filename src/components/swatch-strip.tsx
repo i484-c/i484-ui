@@ -1,20 +1,19 @@
 import { m } from "motion/react";
 import type { KeyboardEvent, MouseEvent } from "react";
 import { useId, useMemo, useRef } from "react";
+
 import { I484_SPRING_GLIDE } from "../tokens/motion.ts";
 import type { I484AccentDef, I484AccentId } from "../tokens/palette.ts";
 import { I484_PALETTE } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+
 import styles from "./swatch-strip.module.css";
 
 export interface SwatchStripProps {
   accents?: readonly I484AccentId[];
   ariaLabel?: string;
   className?: string;
-  onValueChange: (
-    accent: I484AccentId,
-    event?: MouseEvent<HTMLButtonElement>
-  ) => void;
+  onValueChange: (accent: I484AccentId, event?: MouseEvent<HTMLButtonElement>) => void;
   showActiveName?: boolean;
   size?: "sm" | "md";
   value: I484AccentId;
@@ -52,10 +51,7 @@ export function SwatchStrip({
     I484_PALETTE.find((item) => item.id === value) ??
     items[0];
 
-  function handleKeyDown(
-    event: KeyboardEvent<HTMLButtonElement>,
-    index: number
-  ) {
+  function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     if (items.length === 0) {
       return;
     }
@@ -77,13 +73,7 @@ export function SwatchStrip({
   }
 
   return (
-    <div
-      className={cn(
-        styles.wrap,
-        size === "sm" ? styles.sizeSm : styles.sizeMd,
-        className
-      )}
-    >
+    <div className={cn(styles.wrap, size === "sm" ? styles.sizeSm : styles.sizeMd, className)}>
       <fieldset aria-label={ariaLabel} className={styles.strip}>
         {items.map((item, idx) => {
           const isActive = item.id === value;

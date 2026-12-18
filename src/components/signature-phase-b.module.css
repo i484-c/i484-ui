@@ -431,10 +431,7 @@
   border-radius: var(--i484-radius-control);
   transition: transform var(--i484-dur-purun) var(--i484-ease-purun);
   animation: pbPororonIn var(--i484-dur-base) var(--i484-ease-glide) both;
-  animation-delay: calc(
-    min(var(--i484-i, 0), var(--i484-pororon-max)) *
-    var(--i484-pororon-step)
-  );
+  animation-delay: calc(min(var(--i484-i, 0), var(--i484-pororon-max)) * var(--i484-pororon-step));
 }
 
 .batchTrayActionBtn:active {

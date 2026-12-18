@@ -49,9 +49,7 @@ const SCALE_CALL_RE = /\bscale(?:3d|X|Y)?\s*\(/i;
 const HEX_COLOR_RE = /#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/g;
 
 function stripCssComments(source) {
-  return source.replace(/\/\*[\s\S]*?\*\//g, (match) =>
-    match.replace(/[^\n]/g, " ")
-  );
+  return source.replace(/\/\*[\s\S]*?\*\//g, (match) => match.replace(/[^\n]/g, " "));
 }
 
 function getLineNumber(source, index) {
@@ -174,7 +172,7 @@ function main() {
   const strictHex = args.includes("--strict-hex");
   const targets = args.filter((arg) => !arg.startsWith("--"));
   const resolvedTargets = (targets.length > 0 ? targets : ["."]).map((t) =>
-    path.resolve(process.cwd(), t)
+    path.resolve(process.cwd(), t),
   );
 
   const files = [];
@@ -211,13 +209,13 @@ function main() {
       console.error(`        ${e.snippet}`);
     }
     console.error(
-      `\n[i484-ui audit] FAIL — scanned ${files.length} files, found ${allErrors.length} violation(s), ${allWarnings.length} warning(s).`
+      `\n[i484-ui audit] FAIL — scanned ${files.length} files, found ${allErrors.length} violation(s), ${allWarnings.length} warning(s).`,
     );
     process.exit(1);
   }
 
   console.log(
-    `[i484-ui audit] PASS — scanned ${files.length} files, 0 violations (${allWarnings.length} warning(s)).`
+    `[i484-ui audit] PASS — scanned ${files.length} files, 0 violations (${allWarnings.length} warning(s)).`,
   );
   process.exit(0);
 }

@@ -1,13 +1,9 @@
-import {
-  Bell,
-  Check,
-  PushPin,
-  Sparkle,
-  WarningCircle,
-} from "@phosphor-icons/react";
+import { Bell, Check, PushPin, Sparkle, WarningCircle } from "@phosphor-icons/react";
 import { AnimatePresence, m } from "motion/react";
 import { useState } from "react";
+
 import { Button } from "../../src/index.ts";
+
 import styles from "../motion-catalog.module.css";
 
 /* Dynamic Island Status Pill (むにっ -> すーっ + ぷるん) */
@@ -69,11 +65,7 @@ export function NumberTickerDemo({ scale }: { scale: number }) {
           </span>
         ))}
       </div>
-      <Button
-        onClick={() => setCount((c) => c + 17)}
-        size="sm"
-        variant="secondary"
-      >
+      <Button onClick={() => setCount((c) => c + 17)} size="sm" variant="secondary">
         +17
       </Button>
     </div>
@@ -89,11 +81,7 @@ export function ShakeAndBadgeDemo({ scale }: { scale: number }) {
     <div className={styles.emphasisRow}>
       <m.button
         animate={shakeKey > 0 ? { x: [0, -6, 5, -3, 2, 0] } : { x: 0 }}
-        className={
-          shakeKey > 0
-            ? `${styles.shakeBtn} ${styles.shakeBtnError}`
-            : styles.shakeBtn
-        }
+        className={shakeKey > 0 ? `${styles.shakeBtn} ${styles.shakeBtnError}` : styles.shakeBtn}
         key={shakeKey}
         onClick={() => setShakeKey((k) => k + 1)}
         transition={{ duration: 0.32 / scale, ease: "easeInOut" }}
@@ -186,10 +174,7 @@ export function MiniToastStackDemo({ scale }: { scale: number }) {
   const [seq, setSeq] = useState(2);
 
   function pushToast() {
-    setItems((prev) => [
-      ...prev.slice(-1),
-      { id: seq, text: `保存しました #${seq}` },
-    ]);
+    setItems((prev) => [...prev.slice(-1), { id: seq, text: `保存しました #${seq}` }]);
     setSeq((n) => n + 1);
   }
 
@@ -245,9 +230,7 @@ export function StepDotsDemo({ scale }: { scale: number }) {
               }}
               aria-label={`ステップ ${idx + 1}`}
               className={
-                isCurrent || isPast
-                  ? `${styles.stepDot} ${styles.stepDotActive}`
-                  : styles.stepDot
+                isCurrent || isPast ? `${styles.stepDot} ${styles.stepDotActive}` : styles.stepDot
               }
               key={idx}
               onClick={() => setStep(idx)}
@@ -277,11 +260,7 @@ export function SkeletonResolveDemo({ scale }: { scale: number }) {
   const [loaded, setLoaded] = useState(false);
 
   return (
-    <button
-      className={styles.resolveBtn}
-      onClick={() => setLoaded((v) => !v)}
-      type="button"
-    >
+    <button className={styles.resolveBtn} onClick={() => setLoaded((v) => !v)} type="button">
       <AnimatePresence initial={false} mode="wait">
         {loaded ? (
           <m.div

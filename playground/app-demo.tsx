@@ -1,13 +1,6 @@
-import {
-  ArrowCounterClockwise,
-  Check,
-  Eye,
-  Notebook,
-  Plus,
-  Trash,
-  X,
-} from "@phosphor-icons/react";
+import { ArrowCounterClockwise, Check, Eye, Notebook, Plus, Trash, X } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
+
 import {
   Badge,
   Button,
@@ -23,6 +16,7 @@ import {
   Textarea,
   UndoToastGrain,
 } from "../src/index.ts";
+
 import styles from "./app-demo.module.css";
 
 type NoteStatus = "active" | "done";
@@ -95,36 +89,20 @@ const INITIAL_NOTES: readonly StudioNote[] = [
   },
 ];
 
-function GuideTag({
-  kind,
-  show,
-}: {
-  kind: "convex" | "concave";
-  show: boolean;
-}) {
+function GuideTag({ kind, show }: { kind: "convex" | "concave"; show: boolean }) {
   if (!show) {
     return null;
   }
   return (
-    <span
-      className={
-        kind === "convex" ? styles.guideBadgeConvex : styles.guideBadgeConcave
-      }
-    >
+    <span className={kind === "convex" ? styles.guideBadgeConvex : styles.guideBadgeConcave}>
       {kind === "convex" ? "有粒" : "無面"}
     </span>
   );
 }
 
-export function AppDemoSection({
-  onNotify,
-}: {
-  onNotify: (msg: string) => void;
-}) {
+export function AppDemoSection({ onNotify }: { onNotify: (msg: string) => void }) {
   const [notes, setNotes] = useState<readonly StudioNote[]>(INITIAL_NOTES);
-  const [selectedId, setSelectedId] = useState<string>(
-    INITIAL_NOTES[0]?.id ?? ""
-  );
+  const [selectedId, setSelectedId] = useState<string>(INITIAL_NOTES[0]?.id ?? "");
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [selectedTags, setSelectedTags] = useState<readonly string[]>([]);
@@ -135,11 +113,9 @@ export function AppDemoSection({
   const [draftTitle, setDraftTitle] = useState(selectedNote?.title ?? "");
   const [draftSummary, setDraftSummary] = useState(selectedNote?.summary ?? "");
   const [draftPriority, setDraftPriority] = useState<NotePriority>(
-    selectedNote?.priority ?? "normal"
+    selectedNote?.priority ?? "normal",
   );
-  const [draftProgress, setDraftProgress] = useState(
-    selectedNote?.progress ?? 50
-  );
+  const [draftProgress, setDraftProgress] = useState(selectedNote?.progress ?? 50);
 
   // Modals & undo toast
   const [createOpen, setCreateOpen] = useState(false);
@@ -159,7 +135,7 @@ export function AppDemoSection({
 
   function toggleTag(tag: string) {
     setSelectedTags((prev) =>
-      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag],
     );
   }
 
@@ -196,10 +172,8 @@ export function AppDemoSection({
     const nextProgress = nextStatus === "done" ? 100 : 50;
     setNotes((prev) =>
       prev.map((n) =>
-        n.id === note.id
-          ? { ...n, status: nextStatus, progress: nextProgress }
-          : n
-      )
+        n.id === note.id ? { ...n, status: nextStatus, progress: nextProgress } : n,
+      ),
     );
     if (selectedNote?.id === note.id) {
       setDraftProgress(nextProgress);
@@ -207,7 +181,7 @@ export function AppDemoSection({
     onNotify(
       nextStatus === "done"
         ? `「${note.title}」を完了にしました`
-        : `「${note.title}」を進行中へ戻しました`
+        : `「${note.title}」を進行中へ戻しました`,
     );
   }
 
@@ -227,8 +201,8 @@ export function AppDemoSection({
               progress: draftProgress,
               status: draftProgress === 100 ? "done" : "active",
             }
-          : n
-      )
+          : n,
+      ),
     );
     onNotify(`「${trimmed}」を保存しました`);
   }
@@ -256,8 +230,7 @@ export function AppDemoSection({
       code: `KN-0${nextNum}`,
       title,
       summary:
-        newSummary.trim() ||
-        "新規作成した制作ノートです。右のパネルから詳細と進捗を更新できます。",
+        newSummary.trim() || "新規作成した制作ノートです。右のパネルから詳細と進捗を更新できます。",
       tag: newTag,
       status: "active",
       priority: "normal",
@@ -288,10 +261,7 @@ export function AppDemoSection({
     });
   }, [notes, query, selectedTags, statusFilter]);
 
-  const hasFilters =
-    query.trim().length > 0 ||
-    statusFilter !== "all" ||
-    selectedTags.length > 0;
+  const hasFilters = query.trim().length > 0 || statusFilter !== "all" || selectedTags.length > 0;
 
   return (
     <section aria-label="Kobo Note デモアプリ" className={styles.appShell}>
@@ -304,22 +274,13 @@ export function AppDemoSection({
           <div className={styles.appTitleGroup}>
             <h2 className={styles.appTitle}>Kobo Note</h2>
             <p className={styles.appSubtitle}>
-              個人制作スタジオのノート＆進行ボード（有粒＝前・確定 ／
-              無面＝戻・閉じる）
+              個人制作スタジオのノート＆進行ボード（有粒＝前・確定 ／ 無面＝戻・閉じる）
             </p>
           </div>
         </div>
         <div className={styles.appBarActions}>
-          <Switch
-            checked={showGuide}
-            label="有粒／無面ガイド"
-            onCheckedChange={setShowGuide}
-          />
-          <Button
-            onClick={() => setCreateOpen(true)}
-            size="sm"
-            variant="primary"
-          >
+          <Switch checked={showGuide} label="有粒／無面ガイド" onCheckedChange={setShowGuide} />
+          <Button onClick={() => setCreateOpen(true)} size="sm" variant="primary">
             <Plus aria-hidden="true" size={14} weight="bold" />
             新規ノート
             <GuideTag kind="convex" show={showGuide} />
@@ -331,15 +292,11 @@ export function AppDemoSection({
         <div className={styles.guideLegend}>
           <span className={styles.guideLegendItem}>
             <span className={styles.guideBadgeConvex}>有粒</span>
-            <span>
-              1px 枠＋接地影 ＝ 前に進める・立ち上げる・確定・選択中の粒
-            </span>
+            <span>1px 枠＋接地影 ＝ 前に進める・立ち上げる・確定・選択中の粒</span>
           </span>
           <span className={styles.guideLegendItem}>
             <span className={styles.guideBadgeConcave}>無面</span>
-            <span>
-              面なし（ホバー時のみ淡面） ＝ 戻る・閉じる・後回し・解除
-            </span>
+            <span>面なし（ホバー時のみ淡面） ＝ 戻る・閉じる・後回し・解除</span>
           </span>
         </div>
       ) : null}
@@ -383,11 +340,7 @@ export function AppDemoSection({
             {ALL_TAGS.map((tag) => {
               const active = selectedTags.includes(tag);
               return (
-                <FilterChip
-                  key={tag}
-                  onClick={() => toggleTag(tag)}
-                  selected={active}
-                >
+                <FilterChip key={tag} onClick={() => toggleTag(tag)} selected={active}>
                   {tag}
                 </FilterChip>
               );
@@ -395,11 +348,7 @@ export function AppDemoSection({
           </div>
           {hasFilters ? (
             <Button onClick={resetFilters} size="sm" variant="soft">
-              <ArrowCounterClockwise
-                aria-hidden="true"
-                size={14}
-                weight="bold"
-              />
+              <ArrowCounterClockwise aria-hidden="true" size={14} weight="bold" />
               条件を戻す
               <GuideTag kind="concave" show={showGuide} />
             </Button>
@@ -423,11 +372,7 @@ export function AppDemoSection({
                     条件を戻す
                   </Button>
                 ) : null}
-                <Button
-                  onClick={() => setCreateOpen(true)}
-                  size="sm"
-                  variant="primary"
-                >
+                <Button onClick={() => setCreateOpen(true)} size="sm" variant="primary">
                   <Plus aria-hidden="true" size={14} weight="bold" />
                   新規ノート
                 </Button>
@@ -451,9 +396,7 @@ export function AppDemoSection({
                             注目
                           </Badge>
                         ) : null}
-                        {note.status === "done" ? (
-                          <Badge tone="success">完了</Badge>
-                        ) : null}
+                        {note.status === "done" ? <Badge tone="success">完了</Badge> : null}
                       </div>
                       <h3 className={styles.noteTitle}>{note.title}</h3>
                     </div>
@@ -473,20 +416,12 @@ export function AppDemoSection({
                   <Progress label="進捗" value={note.progress} />
 
                   <div className={styles.noteFooter}>
-                    <Button
-                      onClick={() => handleArchive(note)}
-                      size="sm"
-                      variant="ghost"
-                    >
+                    <Button onClick={() => handleArchive(note)} size="sm" variant="ghost">
                       後回し
                       <GuideTag kind="concave" show={showGuide} />
                     </Button>
                     <div className={styles.actionGroup}>
-                      <Button
-                        onClick={() => loadIntoEditor(note)}
-                        size="sm"
-                        variant="secondary"
-                      >
+                      <Button onClick={() => loadIntoEditor(note)} size="sm" variant="secondary">
                         編集する
                         <GuideTag kind="convex" show={showGuide} />
                       </Button>
@@ -518,9 +453,7 @@ export function AppDemoSection({
                 <span className={styles.noteCode}>{selectedNote.code}</span>
                 <h3 className={styles.editorHeading}>ノートを編集</h3>
               </div>
-              <Badge
-                tone={selectedNote.status === "done" ? "success" : "accent"}
-              >
+              <Badge tone={selectedNote.status === "done" ? "success" : "accent"}>
                 {selectedNote.status === "done" ? "完了" : "進行中"}
               </Badge>
             </div>
@@ -572,11 +505,7 @@ export function AppDemoSection({
                 <GuideTag kind="concave" show={showGuide} />
               </Button>
               <div className={styles.actionGroup}>
-                <Button
-                  onClick={() => setPreviewOpen(true)}
-                  size="sm"
-                  variant="secondary"
-                >
+                <Button onClick={() => setPreviewOpen(true)} size="sm" variant="secondary">
                   <Eye aria-hidden="true" size={14} weight="bold" />
                   プレビュー
                   <GuideTag kind="convex" show={showGuide} />
@@ -609,11 +538,7 @@ export function AppDemoSection({
         description="進める操作（作成する）は有粒、引く操作（閉じる・キャンセル）は無面で対比されます。"
         footer={
           <div className={styles.modalFooter}>
-            <Button
-              onClick={() => setCreateOpen(false)}
-              size="sm"
-              variant="ghost"
-            >
+            <Button onClick={() => setCreateOpen(false)} size="sm" variant="ghost">
               キャンセル
             </Button>
             <Button onClick={handleCreateNote} size="sm" variant="primary">
@@ -650,11 +575,7 @@ export function AppDemoSection({
             <span>カテゴリ（未選択＝破線スロット ／ 選択＝有粒）</span>
             <div className={styles.chipRow}>
               {ALL_TAGS.map((tag) => (
-                <FilterChip
-                  key={tag}
-                  onClick={() => setNewTag(tag)}
-                  selected={newTag === tag}
-                >
+                <FilterChip key={tag} onClick={() => setNewTag(tag)} selected={newTag === tag}>
                   {tag}
                 </FilterChip>
               ))}
@@ -669,11 +590,7 @@ export function AppDemoSection({
         description="右上 × と下部の「閉じる」は無面（引く操作）、保存ボタンは有粒（進める操作）です。"
         footer={
           <div className={styles.modalFooter}>
-            <Button
-              onClick={() => setPreviewOpen(false)}
-              size="sm"
-              variant="ghost"
-            >
+            <Button onClick={() => setPreviewOpen(false)} size="sm" variant="ghost">
               閉じる
             </Button>
             <Button
@@ -707,9 +624,7 @@ export function AppDemoSection({
       {/* Undo Toast when archiving */}
       <UndoToastGrain
         durationMs={4500}
-        message={
-          archivedNote ? `「${archivedNote.title}」をアーカイブしました` : ""
-        }
+        message={archivedNote ? `「${archivedNote.title}」をアーカイブしました` : ""}
         onDismiss={() => setArchivedNote(null)}
         onUndo={handleUndoArchive}
         open={archivedNote !== null}

@@ -2,8 +2,8 @@ import { ArrowCounterClockwise, ArrowsClockwise } from "@phosphor-icons/react";
 import { LayoutGroup, MotionConfig } from "motion/react";
 import type { ReactNode } from "react";
 import { memo, useState } from "react";
+
 import { Button, SegmentedControl } from "../src/index.ts";
-import styles from "./motion-catalog.module.css";
 import {
   OneShapeNeverCutDemo,
   OptimisticUpdateDemo,
@@ -15,10 +15,7 @@ import {
   IconSwapDemo,
   KyuponUnlockDemo,
 } from "./motion-demos/control-demos.tsx";
-import {
-  MiniToastStackDemo,
-  SkeletonResolveDemo,
-} from "./motion-demos/feedback-demos.tsx";
+import { MiniToastStackDemo, SkeletonResolveDemo } from "./motion-demos/feedback-demos.tsx";
 import {
   CardSpotlightDemo,
   DragReorderGrainDemo,
@@ -28,6 +25,8 @@ import {
   StackedDeckDemo,
 } from "./motion-demos/surface-demos.tsx";
 import { SignatureGrainsSection } from "./signature-showcase.tsx";
+
+import styles from "./motion-catalog.module.css";
 
 type CatalogView = "all" | "signature" | "recipes";
 type SpeedPreset = "0.5" | "1" | "1.5";
@@ -42,14 +41,7 @@ interface MotionCardFrameProps {
   title: string;
 }
 
-function MotionCardFrameImpl({
-  id,
-  title,
-  recipe,
-  desc,
-  badge,
-  children,
-}: MotionCardFrameProps) {
+function MotionCardFrameImpl({ id, title, recipe, desc, badge, children }: MotionCardFrameProps) {
   return (
     <LayoutGroup id={`i484-motion-card-${id}`}>
       <article className={styles.card}>
@@ -139,11 +131,7 @@ function VocabInspectorImpl() {
           >
             <span className={styles.vocabName}>{v.name}</span>
             <span className={styles.vocabRole}>{v.role}</span>
-            <span
-              aria-hidden="true"
-              className={styles.vocabSampleRow}
-              key={`${v.key}-${count}`}
-            >
+            <span aria-hidden="true" className={styles.vocabSampleRow} key={`${v.key}-${count}`}>
               {v.dots.map((dotId) => (
                 <span
                   className={`${styles.vocabDot} ${pulseClass ?? ""}`}
@@ -173,19 +161,14 @@ export function MotionCatalogSection() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div
-        className={styles.wrap}
-        style={{ ["--i484-dur-scale" as string]: cssDurScale }}
-      >
+      <div className={styles.wrap} style={{ ["--i484-dur-scale" as string]: cssDurScale }}>
         <section className={styles.heroGrain}>
           <div className={styles.heroTop}>
             <div className={styles.heroLead}>
               <span className={styles.eyebrow}>
                 I484-UI MOTION LIBRARY — 19 PROMOTED GRAINS + 15 RECIPES
               </span>
-              <h1 className={styles.heroTitle}>
-                シグネチャー粒（19種）＆ 実験レシピ集（15種）
-              </h1>
+              <h1 className={styles.heroTitle}>シグネチャー粒（19種）＆ 実験レシピ集（15種）</h1>
               <p className={styles.heroSub}>
                 「よく使う × ちょいむず」なモーションは本体コンポーネント（全 19
                 種）へ昇格し、画面固有の演出や実験アイデアは下のレシピ集に整理しました。5
@@ -204,11 +187,7 @@ export function MotionCatalogSection() {
                 size="sm"
                 value={speed}
               />
-              <Button
-                onClick={() => setReplayEpoch((n) => n + 1)}
-                size="sm"
-                variant="soft"
-              >
+              <Button onClick={() => setReplayEpoch((n) => n + 1)} size="sm" variant="soft">
                 <ArrowCounterClockwise size={14} weight="bold" />
                 状態リセット
               </Button>
@@ -378,8 +357,7 @@ export function MotionCatalogSection() {
         <footer className={styles.footerNote}>
           <ArrowsClockwise size={14} weight="bold" />
           <span>
-            速度を 0.5× に落とすと、5 語彙のバトンタッチや 1px
-            輪郭の締まりを細かく観察できます。
+            速度を 0.5× に落とすと、5 語彙のバトンタッチや 1px 輪郭の締まりを細かく観察できます。
           </span>
         </footer>
       </div>

@@ -3,7 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "description": "粒立ちで分ける。澄んだ淡色シロップ、角の取れた一粒と1px輪郭線、密度のある弾力でつくる個人用UIコンポーネントライブラリ。",
+  "files": [
+    "dist"
+  ],
   "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "src/index.ts"
+  ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -27,13 +34,6 @@
     "./bridges/svg-art.css": "./dist/bridges/svg-art.css",
     "./bridges/slides.css": "./dist/bridges/slides.css"
   },
-  "sideEffects": [
-    "**/*.css",
-    "src/index.ts"
-  ],
-  "files": [
-    "dist"
-  ],
   "scripts": {
     "prepare": "pnpm build",
     "dev": "vite --port 4320",
@@ -42,20 +42,12 @@
     "build:playground": "vite build",
     "copy:tokens": "node -e \"const fs=require('node:fs'); fs.mkdirSync('dist/bridges',{recursive:true}); fs.copyFileSync('src/tokens/tokens.css','dist/tokens.css'); fs.copyFileSync('src/tokens/print.css','dist/print.css'); fs.copyFileSync('src/bridges/svg-art.css','dist/bridges/svg-art.css'); fs.copyFileSync('src/bridges/slides.css','dist/bridges/slides.css'); fs.cpSync('src/fonts','dist/fonts',{recursive:true});\"",
     "typecheck": "tsc --noEmit",
-    "lint": "ultracite check src/ playground/",
-    "format": "ultracite fix src/ playground/",
+    "lint": "oxlint && oxfmt --check",
+    "lint:fix": "oxlint --fix && oxfmt",
     "check:contrast": "node scripts/check-contrast.mjs"
-  },
-  "peerDependencies": {
-    "@base-ui/react": "^1.0.0",
-    "@phosphor-icons/react": "^2.1.0",
-    "motion": "^12.0.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@base-ui/react": "^1.9.0",
-    "@biomejs/biome": "^2.0.0",
     "@fontsource-variable/recursive": "^5.3.1",
     "@phosphor-icons/react": "^2.1.10",
     "@types/node": "^22.0.0",
@@ -63,11 +55,19 @@
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^4.4.1",
     "motion": "^12.12.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "typescript": "^5.8.3",
-    "ultracite": "^8.3.1",
     "vite": "^6.3.5",
     "vite-plugin-dts": "^4.5.4"
+  },
+  "peerDependencies": {
+    "@base-ui/react": "^1.0.0",
+    "@phosphor-icons/react": "^2.1.0",
+    "motion": "^12.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   }
 }

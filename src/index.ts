@@ -37,10 +37,7 @@ export {
   type CardDeckRenderContext,
   type CardDeckRhythm,
 } from "./components/card-deck.tsx";
-export {
-  CardDetailSheet,
-  type CardDetailSheetProps,
-} from "./components/card-detail-sheet.tsx";
+export { CardDetailSheet, type CardDetailSheetProps } from "./components/card-detail-sheet.tsx";
 export {
   Checkbox,
   type CheckboxProps,
@@ -65,11 +62,7 @@ export {
   type ToggleGroupOption,
   type ToggleGroupProps,
 } from "./components/forms.tsx";
-export {
-  IndexRail,
-  type IndexRailItem,
-  type IndexRailProps,
-} from "./components/index-rail.tsx";
+export { IndexRail, type IndexRailItem, type IndexRailProps } from "./components/index-rail.tsx";
 export {
   FileDropzone,
   type FileDropzoneProps,
@@ -117,10 +110,7 @@ export {
   useI484Theme,
   useOptionalI484Theme,
 } from "./components/provider.tsx";
-export {
-  ScaleProgress,
-  type ScaleProgressProps,
-} from "./components/scale-progress.tsx";
+export { ScaleProgress, type ScaleProgressProps } from "./components/scale-progress.tsx";
 export {
   SegmentedControl,
   type SegmentedControlOption,
@@ -202,11 +192,7 @@ export {
   type SplitHeroProps,
   type SplitHeroRatio,
 } from "./components/split-hero.tsx";
-export {
-  Stamp,
-  type StampProps,
-  type StampTone,
-} from "./components/stamp.tsx";
+export { Stamp, type StampProps, type StampTone } from "./components/stamp.tsx";
 export {
   AccentPicker,
   type AccentPickerProps,
@@ -255,10 +241,7 @@ export {
   type SkeletonProps,
   Table,
 } from "./components/surface.tsx";
-export {
-  SwatchStrip,
-  type SwatchStripProps,
-} from "./components/swatch-strip.tsx";
+export { SwatchStrip, type SwatchStripProps } from "./components/swatch-strip.tsx";
 export {
   PigmentPicker,
   type PigmentPickerProps,

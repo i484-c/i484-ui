@@ -1,13 +1,11 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
-import {
-  ArrowCounterClockwise,
-  ArrowsLeftRight,
-  X,
-} from "@phosphor-icons/react";
+import { ArrowCounterClockwise, ArrowsLeftRight, X } from "@phosphor-icons/react";
 import type { PointerEvent, ReactElement, ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
+
 import { cn } from "../utils/cn.ts";
 import { KineticCounter } from "./signature-controls.tsx";
+
 import styles from "./signature-phase-b.module.css";
 
 /* ============================================================================
@@ -38,7 +36,9 @@ export function UndoToastGrain({
   const gaugeRef = useRef<HTMLSpanElement | null>(null);
   const animRef = useRef<Animation | null>(null);
   const onDismissRef = useRef(onDismiss);
-  onDismissRef.current = onDismiss;
+  useEffect(() => {
+    onDismissRef.current = onDismiss;
+  }, [onDismiss]);
 
   useEffect(() => {
     if (!open) {
@@ -54,10 +54,11 @@ export function UndoToastGrain({
         window.clearTimeout(id);
       };
     }
-    const anim = el.animate(
-      [{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }],
-      { duration: durationMs, easing: "linear", fill: "forwards" }
-    );
+    const anim = el.animate([{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }], {
+      duration: durationMs,
+      easing: "linear",
+      fill: "forwards",
+    });
     animRef.current = anim;
     anim.onfinish = () => {
       onDismissRef.current();
@@ -76,11 +77,7 @@ export function UndoToastGrain({
   return (
     <output
       aria-live="polite"
-      className={cn(
-        styles.undoToast,
-        !inline && styles.undoToastFixed,
-        className
-      )}
+      className={cn(styles.undoToast, !inline && styles.undoToastFixed, className)}
     >
       <span className={styles.undoToastMsg}>{message}</span>
       <button
@@ -94,11 +91,7 @@ export function UndoToastGrain({
         <ArrowCounterClockwise aria-hidden="true" size={14} weight="bold" />
         {undoLabel}
       </button>
-      <span
-        aria-hidden="true"
-        className={styles.undoToastGauge}
-        ref={gaugeRef}
-      />
+      <span aria-hidden="true" className={styles.undoToastGauge} ref={gaugeRef} />
     </output>
   );
 }
@@ -142,7 +135,7 @@ export function CompareCurtain({
       }
       onSplitChange?.(clamped);
     },
-    [controlledSplit, onSplitChange]
+    [controlledSplit, onSplitChange],
   );
 
   const updateFromPointer = useCallback(
@@ -153,7 +146,7 @@ export function CompareCurtain({
       }
       commit(((e.clientX - rect.left) / rect.width) * 100);
     },
-    [commit]
+    [commit],
   );
 
   return (
@@ -166,22 +159,15 @@ export function CompareCurtain({
       <div aria-hidden="true" className={styles.curtainTop}>
         {before}
       </div>
-      {beforeLabel ? (
-        <span className={styles.curtainLabelLeft}>{beforeLabel}</span>
-      ) : null}
-      {afterLabel ? (
-        <span className={styles.curtainLabelRight}>{afterLabel}</span>
-      ) : null}
+      {beforeLabel ? <span className={styles.curtainLabelLeft}>{beforeLabel}</span> : null}
+      {afterLabel ? <span className={styles.curtainLabelRight}>{afterLabel}</span> : null}
       <div aria-hidden="true" className={styles.curtainLine} />
       <div
         aria-label={ariaLabel}
         aria-valuemax={96}
         aria-valuemin={4}
         aria-valuenow={current}
-        className={cn(
-          styles.curtainKnob,
-          dragging && styles.curtainKnobDragging
-        )}
+        className={cn(styles.curtainKnob, dragging && styles.curtainKnobDragging)}
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") {
             e.preventDefault();
@@ -209,6 +195,7 @@ export function CompareCurtain({
           }
         }}
         onPointerUp={() => setDragging(false)}
+        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- custom pointer-capture compare curtain handle requires ARIA slider semantics
         role="slider"
         tabIndex={0}
       >
@@ -236,9 +223,7 @@ const NON_DIGIT_RE = /\D+/gu;
 
 function normalizeOtpDigits(raw: string, maxLen: number): string {
   return raw
-    .replace(FULLWIDTH_DIGIT_RE, (ch) =>
-      String.fromCharCode(ch.charCodeAt(0) - 0xfe_e0)
-    )
+    .replace(FULLWIDTH_DIGIT_RE, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfe_e0))
     .replace(NON_DIGIT_RE, "")
     .slice(0, maxLen);
 }
@@ -273,9 +258,7 @@ export function ElasticOtpInput({
   const slots = Array.from({ length: maxLen }, (_, idx) => idx);
 
   return (
-    <label
-      className={cn(styles.otpWrap, error && styles.otpWrapError, className)}
-    >
+    <label className={cn(styles.otpWrap, error && styles.otpWrapError, className)}>
       <input
         aria-label={ariaLabel}
         autoComplete="one-time-code"
@@ -296,9 +279,7 @@ export function ElasticOtpInput({
       {slots.map((idx) => {
         const char = current[idx] ?? "";
         const isCurrent =
-          focused &&
-          (idx === current.length ||
-            (idx === maxLen - 1 && current.length === maxLen));
+          focused && (idx === current.length || (idx === maxLen - 1 && current.length === maxLen));
         let cellContent: ReactNode = null;
         if (char !== "") {
           cellContent = char;
@@ -313,7 +294,7 @@ export function ElasticOtpInput({
               isCurrent && styles.otpCellFocused,
               char !== "" && !complete && styles.otpCellFilled,
               complete && styles.otpCellComplete,
-              error && styles.otpCellError
+              error && styles.otpCellError,
             )}
             key={`otp-${idx}-${char}-${complete ? "c" : "p"}`}
             style={{ ["--i484-i" as string]: idx }}
@@ -364,7 +345,7 @@ export function BatchActionTray({
         styles.batchTrayShell,
         open && styles.batchTrayOpen,
         !inline && styles.batchTrayFixed,
-        className
+        className,
       )}
     >
       <div className={styles.batchTrayInner}>
@@ -377,7 +358,7 @@ export function BatchActionTray({
               <button
                 className={cn(
                   styles.batchTrayActionBtn,
-                  action.danger && styles.batchTrayActionDanger
+                  action.danger && styles.batchTrayActionDanger,
                 )}
                 key={action.id}
                 onClick={action.onSelect}
@@ -492,10 +473,7 @@ export function ThumbSnapSheet({
       <BaseDialog.Portal>
         <BaseDialog.Backdrop className={styles.snapBackdrop} />
         <BaseDialog.Popup
-          className={cn(
-            styles.snapPopup,
-            detent === "full" && styles.snapPopupFull
-          )}
+          className={cn(styles.snapPopup, detent === "full" && styles.snapPopupFull)}
           ref={popupRef}
         >
           <div
@@ -533,26 +511,18 @@ export function ThumbSnapSheet({
             <span aria-hidden="true" className={styles.snapHandleBar} />
           </div>
           <div className={styles.snapHeader}>
-            <BaseDialog.Title className={styles.snapTitle}>
-              {title}
-            </BaseDialog.Title>
+            <BaseDialog.Title className={styles.snapTitle}>{title}</BaseDialog.Title>
             <div className={styles.snapHeaderActions}>
               <button
                 className={styles.snapBtn}
-                onClick={() =>
-                  setDetent((prev) => (prev === "half" ? "full" : "half"))
-                }
+                onClick={() => setDetent((prev) => (prev === "half" ? "full" : "half"))}
                 type="button"
               >
                 {detent === "half" ? "全画面" : "半開き"}
               </button>
               <BaseDialog.Close
                 render={
-                  <button
-                    aria-label="閉じる"
-                    className={styles.snapBtn}
-                    type="button"
-                  >
+                  <button aria-label="閉じる" className={styles.snapBtn} type="button">
                     <X aria-hidden="true" size={16} weight="bold" />
                   </button>
                 }

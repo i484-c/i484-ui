@@ -1,9 +1,11 @@
 import { AnimatePresence, m } from "motion/react";
 import type { ReactNode } from "react";
 import { useState } from "react";
+
 import { I484_SPRING_GLIDE, I484_TRANSITION_EXIT } from "../tokens/motion.ts";
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+
 import styles from "./spec-grid.module.css";
 
 /* --- RollingValue (Per-Digit Vertical Glide Roll, Zero Jitter) --- */
@@ -45,8 +47,7 @@ export function RollingValue({
   });
 
   if (directional && numericVal !== null && track.prev !== numericVal) {
-    const nextDir: 1 | -1 =
-      track.prev !== null && numericVal < track.prev ? -1 : 1;
+    const nextDir: 1 | -1 = track.prev !== null && numericVal < track.prev ? -1 : 1;
     setTrack({ dir: nextDir, prev: numericVal });
   }
 
@@ -55,10 +56,7 @@ export function RollingValue({
   const chars = Array.from(display);
 
   return (
-    <span
-      className={cn(styles.rollingWrap, className)}
-      style={minWidth ? { minWidth } : undefined}
-    >
+    <span className={cn(styles.rollingWrap, className)} style={minWidth ? { minWidth } : undefined}>
       {prefix ? <span className={styles.rollingAffix}>{prefix}</span> : null}
       <span className={styles.rollingDigits}>
         {chars.map((ch, idx) => {
@@ -168,13 +166,7 @@ function getColumnClass(columns: 1 | 2 | 3 | 4): string | undefined {
   }
 }
 
-export function SpecGrid({
-  accent,
-  columns,
-  items,
-  className,
-  children,
-}: SpecGridProps) {
+export function SpecGrid({ accent, columns, items, className, children }: SpecGridProps) {
   const resolvedColumns = columns ?? (items ? 3 : 1);
   const colClass = getColumnClass(resolvedColumns);
 
@@ -186,48 +178,30 @@ export function SpecGrid({
         style={{ margin: 0 }}
       >
         {items.map((item) => {
-          const isPrimitive =
-            typeof item.value === "string" || typeof item.value === "number";
+          const isPrimitive = typeof item.value === "string" || typeof item.value === "number";
           const useMono = item.mono ?? isPrimitive;
           const useRolling = item.rolling !== false && isPrimitive;
           const deltaTone = item.delta?.tone ?? "neutral";
 
           return (
-            <div
-              className={styles.itemCell}
-              data-i484-accent={item.accent}
-              key={item.key}
-            >
+            <div className={styles.itemCell} data-i484-accent={item.accent} key={item.key}>
               <dt className={styles.itemHeader}>
-                {item.code ? (
-                  <span className={styles.itemCode}>{item.code}</span>
-                ) : null}
+                {item.code ? <span className={styles.itemCode}>{item.code}</span> : null}
                 <span className={styles.itemLabel}>{item.label}</span>
               </dt>
               <dd
-                className={cn(
-                  styles.itemValueRow,
-                  useMono && styles.itemValueMono
-                )}
+                className={cn(styles.itemValueRow, useMono && styles.itemValueMono)}
                 style={{ margin: 0 }}
               >
                 <span className={styles.itemValue}>
                   {useRolling ? (
-                    <RollingValue
-                      directional
-                      value={item.value as string | number}
-                    />
+                    <RollingValue directional value={item.value as string | number} />
                   ) : (
                     item.value
                   )}
                 </span>
                 {item.delta ? (
-                  <span
-                    className={cn(
-                      styles.itemDelta,
-                      styles[`delta_${deltaTone}`]
-                    )}
-                  >
+                  <span className={cn(styles.itemDelta, styles[`delta_${deltaTone}`])}>
                     {item.delta.label}
                   </span>
                 ) : null}

@@ -1,16 +1,11 @@
-import {
-  ArrowUpRight,
-  DotsSixVertical,
-  Plus,
-  Shuffle,
-  Stack,
-  X,
-} from "@phosphor-icons/react";
+import { ArrowUpRight, DotsSixVertical, Plus, Shuffle, Stack, X } from "@phosphor-icons/react";
 import { AnimatePresence, m } from "motion/react";
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
 import { useRef, useState } from "react";
+
 import type { I484AccentId } from "../../src/index.ts";
 import { Button } from "../../src/index.ts";
+
 import styles from "../motion-catalog.module.css";
 
 /* M-14: Hover Lift + Contact Press */
@@ -88,16 +83,12 @@ export function IntrinsicExpandDemo({ scale }: { scale: number }) {
       </button>
       <div
         className={
-          open
-            ? `${styles.expandBodyWrap} ${styles.expandBodyOpen}`
-            : styles.expandBodyWrap
+          open ? `${styles.expandBodyWrap} ${styles.expandBodyOpen}` : styles.expandBodyWrap
         }
         style={{ transitionDuration: `${Math.round(240 / scale)}ms` }}
       >
         <div className={styles.expandBodyInner}>
-          <p className={styles.expandCopy}>
-            高さの数値計算なしで文字が潰れず展開します。
-          </p>
+          <p className={styles.expandCopy}>高さの数値計算なしで文字が潰れず展開します。</p>
         </div>
       </div>
     </div>
@@ -173,10 +164,7 @@ export function GrainAddRemoveDemo({ scale }: { scale: number }) {
     if (list.length >= 4) {
       return;
     }
-    setList((prev) => [
-      ...prev,
-      { id: seq, label: `粒 ${String(seq).padStart(2, "0")}` },
-    ]);
+    setList((prev) => [...prev, { id: seq, label: `粒 ${String(seq).padStart(2, "0")}` }]);
     setSeq((n) => n + 1);
   }
 
@@ -215,12 +203,7 @@ export function GrainAddRemoveDemo({ scale }: { scale: number }) {
           ))}
         </AnimatePresence>
       </div>
-      <Button
-        disabled={list.length >= 4}
-        onClick={addItem}
-        size="sm"
-        variant="soft"
-      >
+      <Button disabled={list.length >= 4} onClick={addItem} size="sm" variant="soft">
         <Plus size={13} weight="bold" />
         粒を追加
       </Button>
@@ -235,6 +218,7 @@ export function SharedDetailMorphDemo({ scale }: { scale: number }) {
   return (
     <button
       aria-expanded={expanded}
+      aria-label="粒デザイン仕様の詳細を切り替え"
       className={
         expanded
           ? `${styles.detailMorphCard} ${styles.detailMorphExpanded}`
@@ -370,7 +354,7 @@ interface DndDragState {
 function computeDndSlotVisual(
   idx: number,
   isDragging: boolean,
-  dragState: DndDragState | null
+  dragState: DndDragState | null,
 ): { displayNum: number; shiftPx: number } {
   if (!dragState) {
     return { shiftPx: 0, displayNum: idx + 1 };
@@ -379,16 +363,12 @@ function computeDndSlotVisual(
     return { shiftPx: 0, displayNum: dragState.toIdx + 1 };
   }
   const movingDown =
-    dragState.fromIdx < dragState.toIdx &&
-    idx > dragState.fromIdx &&
-    idx <= dragState.toIdx;
+    dragState.fromIdx < dragState.toIdx && idx > dragState.fromIdx && idx <= dragState.toIdx;
   if (movingDown) {
     return { shiftPx: -DND_SLOT, displayNum: idx };
   }
   const movingUp =
-    dragState.fromIdx > dragState.toIdx &&
-    idx >= dragState.toIdx &&
-    idx < dragState.fromIdx;
+    dragState.fromIdx > dragState.toIdx && idx >= dragState.toIdx && idx < dragState.fromIdx;
   if (movingUp) {
     return { shiftPx: DND_SLOT, displayNum: idx + 2 };
   }
@@ -396,8 +376,7 @@ function computeDndSlotVisual(
 }
 
 export function DragReorderGrainDemo({ scale }: { scale: number }) {
-  const [items, setItems] =
-    useState<readonly DndGrainItem[]>(INITIAL_DND_ITEMS);
+  const [items, setItems] = useState<readonly DndGrainItem[]>(INITIAL_DND_ITEMS);
   const [dragState, setDragState] = useState<DndDragState | null>(null);
   const dragRef = useRef<{
     dy: number;
@@ -409,11 +388,7 @@ export function DragReorderGrainDemo({ scale }: { scale: number }) {
   } | null>(null);
   const rowRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
 
-  function animateSettle(
-    el: HTMLButtonElement | undefined,
-    fromY: number,
-    fromScale: number
-  ) {
+  function animateSettle(el: HTMLButtonElement | undefined, fromY: number, fromScale: number) {
     if (!el || typeof el.animate !== "function") {
       return;
     }
@@ -439,15 +414,11 @@ export function DragReorderGrainDemo({ scale }: { scale: number }) {
       {
         duration: Math.round(220 / scale),
         easing: "cubic-bezier(0.2, 0.9, 0.3, 1)",
-      }
+      },
     );
   }
 
-  function handlePointerDown(
-    e: ReactPointerEvent<HTMLButtonElement>,
-    id: string,
-    idx: number
-  ) {
+  function handlePointerDown(e: ReactPointerEvent<HTMLButtonElement>, id: string, idx: number) {
     if (e.button !== 0 && e.pointerType === "mouse") {
       return;
     }
@@ -493,7 +464,7 @@ export function DragReorderGrainDemo({ scale }: { scale: number }) {
 
     const nextToIdx = Math.max(
       0,
-      Math.min(items.length - 1, Math.round(d.fromIdx + dy / DND_SLOT))
+      Math.min(items.length - 1, Math.round(d.fromIdx + dy / DND_SLOT)),
     );
     if (nextToIdx !== d.toIdx) {
       d.toIdx = nextToIdx;
@@ -542,11 +513,7 @@ export function DragReorderGrainDemo({ scale }: { scale: number }) {
     <ul aria-label="ドラッグ並び替えデモ" className={styles.dndList}>
       {items.map((item, idx) => {
         const isDragging = dragState?.id === item.id;
-        const { shiftPx, displayNum } = computeDndSlotVisual(
-          idx,
-          isDragging,
-          dragState
-        );
+        const { shiftPx, displayNum } = computeDndSlotVisual(idx, isDragging, dragState);
 
         return (
           <li
@@ -554,8 +521,7 @@ export function DragReorderGrainDemo({ scale }: { scale: number }) {
             key={item.id}
             style={{
               zIndex: isDragging ? 10 : 1,
-              transform:
-                shiftPx === 0 ? undefined : `translate3d(0, ${shiftPx}px, 0)`,
+              transform: shiftPx === 0 ? undefined : `translate3d(0, ${shiftPx}px, 0)`,
               transition:
                 dragState && !isDragging
                   ? `transform ${Math.round(220 / scale)}ms cubic-bezier(0.2, 0.9, 0.3, 1)`

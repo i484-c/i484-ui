@@ -2,8 +2,10 @@ import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { CaretLeft, CaretRight, X } from "@phosphor-icons/react";
 import type { CSSProperties, ReactNode } from "react";
 import { useEffect, useRef } from "react";
+
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+
 import styles from "./card-detail-sheet.module.css";
 
 export interface CardDetailSheetProps {
@@ -72,10 +74,7 @@ export function CardDetailSheet({
     }
     function handleKeyDown(event: KeyboardEvent) {
       const target = event.target as HTMLElement | null;
-      if (
-        target &&
-        (INPUT_TAGS.has(target.tagName) || target.isContentEditable)
-      ) {
+      if (target && (INPUT_TAGS.has(target.tagName) || target.isContentEditable)) {
         return;
       }
       if (event.key === "ArrowLeft" && onPrev) {
@@ -100,30 +99,16 @@ export function CardDetailSheet({
   return (
     <BaseDialog.Root onOpenChange={onOpenChange} open={open}>
       <BaseDialog.Portal>
-        <BaseDialog.Backdrop
-          className={styles.backdrop}
-          data-i484-accent={accent}
-        />
-        <BaseDialog.Popup
-          className={styles.sheet}
-          data-i484-accent={accent}
-          style={popupStyle}
-        >
-          <div
-            className={cn(
-              styles.band,
-              bandIndex === undefined && styles.bandNoCell
-            )}
-          >
+        <BaseDialog.Backdrop className={styles.backdrop} data-i484-accent={accent} />
+        <BaseDialog.Popup className={styles.sheet} data-i484-accent={accent} style={popupStyle}>
+          <div className={cn(styles.band, bandIndex === undefined && styles.bandNoCell)}>
             {bandIndex === undefined ? null : (
               <span aria-hidden="true" className={styles.bandCell}>
                 {bandIndex}
               </span>
             )}
             <div className={styles.bandMain}>
-              <BaseDialog.Title className={styles.bandLabel}>
-                {bandLabel}
-              </BaseDialog.Title>
+              <BaseDialog.Title className={styles.bandLabel}>{bandLabel}</BaseDialog.Title>
               <div className={styles.bandControls}>
                 {bandMeta === undefined ? null : (
                   <span className={styles.bandMeta}>{bandMeta}</span>
@@ -152,11 +137,7 @@ export function CardDetailSheet({
                 ) : null}
                 <BaseDialog.Close
                   render={
-                    <button
-                      aria-label="閉じる (Esc)"
-                      className={styles.iconBtn}
-                      type="button"
-                    >
+                    <button aria-label="閉じる (Esc)" className={styles.iconBtn} type="button">
                       <X aria-hidden="true" size={16} weight="bold" />
                     </button>
                   }

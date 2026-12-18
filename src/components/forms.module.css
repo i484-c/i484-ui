@@ -565,11 +565,9 @@
   outline: none;
   border-radius: var(--i484-radius-inner);
   transition: background-color var(--i484-dur-fast) ease;
-  animation: selectPororonIn calc(300ms * var(--i484-dur-scale))
-    var(--i484-ease-glide) both;
+  animation: selectPororonIn calc(300ms * var(--i484-dur-scale)) var(--i484-ease-glide) both;
   animation-delay: calc(
-    (20ms + min(var(--i484-i, 0), var(--i484-pororon-max)) * 55ms) *
-    var(--i484-dur-scale)
+    (20ms + min(var(--i484-i, 0), var(--i484-pororon-max)) * 55ms) * var(--i484-dur-scale)
   );
 }
 

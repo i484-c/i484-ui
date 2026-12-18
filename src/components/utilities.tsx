@@ -14,6 +14,7 @@ import {
 import { AnimatePresence, m } from "motion/react";
 import type { HTMLAttributes, KeyboardEvent, ReactNode } from "react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+
 import {
   I484_SPRING_GLIDE,
   I484_SPRING_KYUPON,
@@ -24,13 +25,13 @@ import { cn } from "../utils/cn.ts";
 import type { ButtonSize } from "./button.tsx";
 import { Button } from "./button.tsx";
 import { RollingValue } from "./spec-grid.tsx";
+
 import styles from "./utilities.module.css";
 
 /* --- Alert / Callout --- */
 export type AlertTone = "neutral" | "accent" | "success" | "warning" | "danger";
 
-export interface AlertProps
-  extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
+export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   action?: ReactNode;
   description?: ReactNode;
   title: ReactNode;
@@ -64,17 +65,12 @@ export function Alert({
       role={tone === "danger" ? "alert" : "status"}
       {...props}
     >
-      <span
-        aria-hidden="true"
-        className={cn(styles.alertStamp, styles[`alertStamp_${tone}`])}
-      >
+      <span aria-hidden="true" className={cn(styles.alertStamp, styles[`alertStamp_${tone}`])}>
         {renderAlertIcon(tone)}
       </span>
       <div className={styles.alertBody}>
         <strong className={styles.alertTitle}>{title}</strong>
-        {description ? (
-          <div className={styles.alertDesc}>{description}</div>
-        ) : null}
+        {description ? <div className={styles.alertDesc}>{description}</div> : null}
       </div>
       {action ? <div className={styles.alertAction}>{action}</div> : null}
     </div>
@@ -104,16 +100,11 @@ export function Avatar({ src, alt, fallback, size = "md" }: AvatarProps) {
     <span
       aria-label={alt}
       className={cn(styles.avatar, styles[`avatar_${size}`])}
+      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- Avatar renders initials fallback span when src is absent
       role="img"
     >
       {src ? (
-        <img
-          alt={alt}
-          className={styles.avatarImg}
-          height={px}
-          src={src}
-          width={px}
-        />
+        <img alt={alt} className={styles.avatarImg} height={px} src={src} width={px} />
       ) : (
         <span aria-hidden="true" className={styles.avatarFallback}>
           {initials}
@@ -153,7 +144,7 @@ export function CopyButton({
         window.clearTimeout(returnTimerRef.current);
       }
     },
-    []
+    [],
   );
 
   async function handleCopy() {
@@ -187,7 +178,7 @@ export function CopyButton({
       className={cn(
         styles.copyBtn,
         copied && styles.copyBtnDone,
-        phase === "returning" && styles.copyBtnReturn
+        phase === "returning" && styles.copyBtnReturn,
       )}
       onClick={() => void handleCopy()}
       size={size}
@@ -248,10 +239,7 @@ export interface PaginationProps {
 
 type PaginationToken = number | "ellipsis-left" | "ellipsis-right";
 
-function buildPaginationTokens(
-  page: number,
-  totalPages: number
-): PaginationToken[] {
+function buildPaginationTokens(page: number, totalPages: number): PaginationToken[] {
   const safeTotal = Math.max(1, totalPages);
   if (safeTotal <= 7) {
     return Array.from({ length: safeTotal }, (_, i) => i + 1);
@@ -271,27 +259,12 @@ function buildPaginationTokens(
       safeTotal,
     ];
   }
-  return [
-    1,
-    "ellipsis-left",
-    safePage - 1,
-    safePage,
-    safePage + 1,
-    "ellipsis-right",
-    safeTotal,
-  ];
+  return [1, "ellipsis-left", safePage - 1, safePage, safePage + 1, "ellipsis-right", safeTotal];
 }
 
-export function Pagination({
-  page,
-  totalPages,
-  onPageChange,
-}: PaginationProps) {
+export function Pagination({ page, totalPages, onPageChange }: PaginationProps) {
   const navId = useId();
-  const tokens = useMemo(
-    () => buildPaginationTokens(page, totalPages),
-    [page, totalPages]
-  );
+  const tokens = useMemo(() => buildPaginationTokens(page, totalPages), [page, totalPages]);
 
   return (
     <nav aria-label="ページネーション" className={styles.pagination}>
@@ -307,11 +280,7 @@ export function Pagination({
       {tokens.map((token) => {
         if (typeof token !== "number") {
           return (
-            <span
-              aria-hidden="true"
-              className={styles.pageEllipsis}
-              key={token}
-            >
+            <span aria-hidden="true" className={styles.pageEllipsis} key={token}>
               …
             </span>
           );
@@ -381,33 +350,18 @@ export function Combobox({
       value={selectedItem}
     >
       <div className={styles.comboInputWrap}>
-        <BaseCombobox.Input
-          className={styles.comboInput}
-          placeholder={placeholder}
-        />
-        <BaseCombobox.Trigger
-          aria-label="候補を開く"
-          className={styles.comboTrigger}
-        >
+        <BaseCombobox.Input className={styles.comboInput} placeholder={placeholder} />
+        <BaseCombobox.Trigger aria-label="候補を開く" className={styles.comboTrigger}>
           <CaretDown aria-hidden="true" size={16} weight="bold" />
         </BaseCombobox.Trigger>
       </div>
       <BaseCombobox.Portal>
-        <BaseCombobox.Positioner
-          className={styles.comboPositioner}
-          sideOffset={6}
-        >
+        <BaseCombobox.Positioner className={styles.comboPositioner} sideOffset={6}>
           <BaseCombobox.Popup className={styles.comboPopup}>
-            <BaseCombobox.Empty className={styles.comboEmpty}>
-              {emptyText}
-            </BaseCombobox.Empty>
+            <BaseCombobox.Empty className={styles.comboEmpty}>{emptyText}</BaseCombobox.Empty>
             <BaseCombobox.List className={styles.comboList}>
               {(item: ComboboxOption) => (
-                <BaseCombobox.Item
-                  className={styles.comboItem}
-                  key={item.value}
-                  value={item}
-                >
+                <BaseCombobox.Item className={styles.comboItem} key={item.value} value={item}>
                   <span>{item.label}</span>
                   <BaseCombobox.ItemIndicator className={styles.comboCheck}>
                     <Check aria-hidden="true" size={15} weight="bold" />
@@ -471,7 +425,7 @@ function renderHighlightedText(text: string, query: string): ReactNode {
     parts.push(
       <mark className={styles.cmdMark} key={`m-${matchIdx}`}>
         {text.slice(matchIdx, end)}
-      </mark>
+      </mark>,
     );
     cursor = end;
     matchIdx = lowerText.indexOf(lowerQuery, cursor);
@@ -485,7 +439,7 @@ function renderHighlightedText(text: string, query: string): ReactNode {
 
 function collectRecentItems(
   items: CommandItem[],
-  recentIds: readonly string[] | undefined
+  recentIds: readonly string[] | undefined,
 ): { recentList: CommandItem[]; recentSet: Set<string> } {
   const recentSet = new Set<string>();
   const recentList: CommandItem[] = [];
@@ -506,7 +460,7 @@ function collectRecentItems(
 function buildCommandGroups(
   items: CommandItem[],
   query: string,
-  recentIds: readonly string[] | undefined
+  recentIds: readonly string[] | undefined,
 ): { flatItems: CommandItem[]; groups: CommandGroupBucket[] } {
   const q = query.trim().toLowerCase();
   const matched = q
@@ -564,9 +518,19 @@ export function CommandPalette({
   showFooter = true,
 }: CommandPaletteProps) {
   const paletteId = useId();
+  const [prevOpen, setPrevOpen] = useState(open);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
+  const inputRef = useRef<HTMLInputElement | null>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  if (open !== prevOpen) {
+    setPrevOpen(open);
+    if (open) {
+      setQuery("");
+      setActiveIndex(0);
+    }
+  }
 
   useEffect(() => {
     if (!enableShortcut) {
@@ -584,18 +548,16 @@ export function CommandPalette({
 
   useEffect(() => {
     if (open) {
-      setQuery("");
-      setActiveIndex(0);
+      inputRef.current?.focus();
     }
   }, [open]);
 
   const { flatItems, groups } = useMemo(
     () => buildCommandGroups(items, query, recentIds),
-    [items, query, recentIds]
+    [items, query, recentIds],
   );
 
-  const safeIndex =
-    flatItems.length > 0 ? Math.min(activeIndex, flatItems.length - 1) : 0;
+  const safeIndex = flatItems.length > 0 ? Math.min(activeIndex, flatItems.length - 1) : 0;
 
   useEffect(() => {
     if (!open) {
@@ -614,9 +576,7 @@ export function CommandPalette({
       setActiveIndex((prev) => (prev + 1) % flatItems.length);
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
-      setActiveIndex(
-        (prev) => (prev - 1 + flatItems.length) % flatItems.length
-      );
+      setActiveIndex((prev) => (prev - 1 + flatItems.length) % flatItems.length);
     } else if (event.key === "Enter") {
       event.preventDefault();
       const target = flatItems[safeIndex];
@@ -631,10 +591,7 @@ export function CommandPalette({
     <BaseDialog.Root onOpenChange={onOpenChange} open={open}>
       <BaseDialog.Portal>
         <BaseDialog.Backdrop className={styles.cmdBackdrop} />
-        <BaseDialog.Popup
-          aria-label="コマンドパレット"
-          className={styles.cmdPopup}
-        >
+        <BaseDialog.Popup aria-label="コマンドパレット" className={styles.cmdPopup}>
           <div className={styles.cmdSearchRow}>
             <MagnifyingGlass
               aria-hidden="true"
@@ -643,7 +600,6 @@ export function CommandPalette({
               weight="bold"
             />
             <input
-              autoFocus
               className={styles.cmdInput}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -651,20 +607,19 @@ export function CommandPalette({
               }}
               onKeyDown={handleKeyDown}
               placeholder={placeholder}
+              ref={inputRef}
               type="text"
               value={query}
             />
             <Kbd>ESC</Kbd>
           </div>
+          {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- CommandPalette uses custom grouped ARIA listbox pattern */}
           <div className={styles.cmdList} role="listbox">
             {flatItems.length === 0 ? (
               <p className={styles.cmdEmpty}>一致するコマンドがありません</p>
             ) : (
               groups.map((bucket) => (
-                <div
-                  className={styles.cmdGroupSection}
-                  key={bucket.heading || "__ungrouped"}
-                >
+                <div className={styles.cmdGroupSection} key={bucket.heading || "__ungrouped"}>
                   {bucket.heading ? (
                     <div className={styles.cmdGroupBand}>{bucket.heading}</div>
                   ) : null}
@@ -673,10 +628,7 @@ export function CommandPalette({
                     return (
                       <button
                         aria-selected={isActive}
-                        className={cn(
-                          styles.cmdItem,
-                          isActive && styles.cmdItemActive
-                        )}
+                        className={cn(styles.cmdItem, isActive && styles.cmdItemActive)}
                         key={item.id}
                         onClick={() => {
                           item.onSelect();
@@ -686,6 +638,7 @@ export function CommandPalette({
                         ref={(el) => {
                           itemRefs.current[flatIndex] = el;
                         }}
+                        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- CommandPalette option uses button for rich layout and keyboard selection
                         role="option"
                         type="button"
                       >
@@ -699,10 +652,7 @@ export function CommandPalette({
                         ) : null}
                         <span className={styles.cmdItemMain}>
                           {item.icon ? (
-                            <span
-                              aria-hidden="true"
-                              className={styles.cmdItemIcon}
-                            >
+                            <span aria-hidden="true" className={styles.cmdItemIcon}>
                               {item.icon}
                             </span>
                           ) : null}

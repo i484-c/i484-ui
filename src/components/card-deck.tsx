@@ -1,15 +1,13 @@
 import { AnimatePresence, m } from "motion/react";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { Children, isValidElement, useMemo, useRef } from "react";
-import {
-  I484_SPRING_GLIDE,
-  I484_TRANSITION_EXIT,
-  I484_VARIANTS,
-} from "../tokens/motion.ts";
+
+import { I484_SPRING_GLIDE, I484_TRANSITION_EXIT, I484_VARIANTS } from "../tokens/motion.ts";
 import type { I484AccentId } from "../tokens/palette.ts";
 import { I484_PALETTE } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 import { useDeckNavigation } from "../utils/use-deck-navigation.ts";
+
 import styles from "./card-deck.module.css";
 
 export type CardDeckRhythm = "uniform" | "lead-wide" | "editorial";
@@ -50,8 +48,7 @@ interface CardDeckLayoutProps {
 }
 
 export interface CardDeckDataProps<T extends CardDeckItemBase>
-  extends Omit<HTMLAttributes<HTMLDivElement>, "onSelect">,
-    CardDeckLayoutProps {
+  extends Omit<HTMLAttributes<HTMLDivElement>, "onSelect">, CardDeckLayoutProps {
   /** Auto-assign 12 Japanese pigments cyclically by category */
   autoAccentByCategory?: boolean;
   children?: never;
@@ -66,9 +63,7 @@ export interface CardDeckDataProps<T extends CardDeckItemBase>
   selectedId?: string | null;
 }
 
-export interface CardDeckChildrenProps
-  extends HTMLAttributes<HTMLDivElement>,
-    CardDeckLayoutProps {
+export interface CardDeckChildrenProps extends HTMLAttributes<HTMLDivElement>, CardDeckLayoutProps {
   autoAccentByCategory?: never;
   children: ReactNode;
   items?: never;
@@ -120,7 +115,7 @@ function buildDeckClassName({
     packing === "dense" && styles.packingDense,
     getRhythmClass(rhythm),
     alignRows && styles.alignRows,
-    className
+    className,
   );
 }
 
@@ -270,9 +265,7 @@ function CardDeckData<T extends CardDeckItemBase>({
           const fallbackSwatch = I484_PALETTE[index % I484_PALETTE.length];
           const resolvedAccent: I484AccentId =
             item.accent ??
-            (item.category
-              ? categoryAccentMap.get(item.category)
-              : undefined) ??
+            (item.category ? categoryAccentMap.get(item.category) : undefined) ??
             fallbackSwatch?.id ??
             "ai";
           const selected = selectedId === item.id;
@@ -309,9 +302,7 @@ function CardDeckData<T extends CardDeckItemBase>({
   );
 }
 
-export function CardDeck<T extends CardDeckItemBase = CardDeckItemBase>(
-  props: CardDeckProps<T>
-) {
+export function CardDeck<T extends CardDeckItemBase = CardDeckItemBase>(props: CardDeckProps<T>) {
   if (Array.isArray(props.items)) {
     return <CardDeckData {...(props as CardDeckDataProps<T>)} />;
   }

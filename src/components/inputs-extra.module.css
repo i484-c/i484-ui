@@ -163,11 +163,7 @@
   }
 
   .chipSelected .chipRemoveBtn:hover:not(:disabled) {
-    background-color: color-mix(
-      in srgb,
-      var(--i484-accent-ink) 16%,
-      transparent
-    );
+    background-color: color-mix(in srgb, var(--i484-accent-ink) 16%, transparent);
     opacity: 1;
   }
 }

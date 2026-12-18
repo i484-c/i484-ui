@@ -1,6 +1,8 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
+
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+
 import styles from "./split-hero.module.css";
 
 export type SplitHeroRatio = "1-1" | "2-3" | "3-2" | "5-7" | "7-5";
@@ -88,7 +90,7 @@ export function SplitHero({
         "i484-art-slot",
         styles.mediaPane,
         getToneClass(bleedTone),
-        stackOrder === "media-first" && styles.mediaFirst
+        stackOrder === "media-first" && styles.mediaFirst,
       )}
     >
       {media}
@@ -97,22 +99,13 @@ export function SplitHero({
 
   return (
     <section
-      className={cn(
-        styles.hero,
-        ruled && styles.ruled,
-        fullBleed && styles.fullBleed,
-        className
-      )}
+      className={cn(styles.hero, ruled && styles.ruled, fullBleed && styles.fullBleed, className)}
       data-i484-accent={accent}
       style={heroStyle}
       {...props}
     >
       <div
-        className={cn(
-          styles.grid,
-          getRatioClass(ratio),
-          bleedSide === "left" && styles.bleedLeft
-        )}
+        className={cn(styles.grid, getRatioClass(ratio), bleedSide === "left" && styles.bleedLeft)}
       >
         {bleedSide === "left" ? (
           <>

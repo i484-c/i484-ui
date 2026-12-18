@@ -39,14 +39,14 @@
 
 黄蘗（`kihada`）・砂（`suna`）・珊瑚（`sango`）など明度の高い 8 色はすべて自動で墨文字（`#161616`）と OKLCH 明度クランプが適用され、ダークテーマ時の濁りも自動補正されます。任意の `#RRGGBB` カスタムカラーや、セマンティック信号色（`--i484-danger-fg / success-fg / warning-fg`）の独立分離にも対応しています。
 
-| 系統 | 顔料（ID / 和名） |
-| :--- | :--- |
-| **器・無彩寄り** | `suna` 砂 (`#C7B698`) / `nibi` 鈍 (`#525860`) / `haicha` 灰茶 (`#6B6054`) |
-| **赤・暖色** | `shu` 朱 (`#C23B2B`) / `enji` 臙脂 (`#B0334B`) / `kaki` 柿 (`#B8542C`) / `koubai` 紅梅 (`#D13267`) / `toki` 鴇 (`#C44E63`) / `sango` 珊瑚 (`#C84C36`) |
-| **土・黄** | `oudo` 黄土 (`#D6941E`) / `kihada` 黄蘗 (`#DFDF24`) |
-| **緑・草木** | `wakakusa` 若草 (`#537D25`) / `moegi` 萌黄 (`#8CB33E`) / `wakatake` 若竹 (`#0E8568`) / `fukamidori` 深緑 (`#22734E`) |
-| **青・水辺** | `seiji` 青磁 (`#1F7578`) / `nando` 納戸 (`#164B5E`) / `asagi` 浅葱 (`#2C749E`) / `byakugun` 白群 (`#327D9E`) / `tsuyukusa` 露草 (`#1E5FD9`) / `ai` 藍 (`#255091`・**既定**) |
-| **紫・夕暮れ** | `fujizumi` 藤墨 (`#5F518A`) / `ebizome` 葡萄 (`#7A3E65`) / `fuji` 藤 (`#7D69B8`) |
+| 系統             | 顔料（ID / 和名）                                                                                                                                                           |
+| :--------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **器・無彩寄り** | `suna` 砂 (`#C7B698`) / `nibi` 鈍 (`#525860`) / `haicha` 灰茶 (`#6B6054`)                                                                                                   |
+| **赤・暖色**     | `shu` 朱 (`#C23B2B`) / `enji` 臙脂 (`#B0334B`) / `kaki` 柿 (`#B8542C`) / `koubai` 紅梅 (`#D13267`) / `toki` 鴇 (`#C44E63`) / `sango` 珊瑚 (`#C84C36`)                       |
+| **土・黄**       | `oudo` 黄土 (`#D6941E`) / `kihada` 黄蘗 (`#DFDF24`)                                                                                                                         |
+| **緑・草木**     | `wakakusa` 若草 (`#537D25`) / `moegi` 萌黄 (`#8CB33E`) / `wakatake` 若竹 (`#0E8568`) / `fukamidori` 深緑 (`#22734E`)                                                        |
+| **青・水辺**     | `seiji` 青磁 (`#1F7578`) / `nando` 納戸 (`#164B5E`) / `asagi` 浅葱 (`#2C749E`) / `byakugun` 白群 (`#327D9E`) / `tsuyukusa` 露草 (`#1E5FD9`) / `ai` 藍 (`#255091`・**既定**) |
+| **紫・夕暮れ**   | `fujizumi` 藤墨 (`#5F518A`) / `ebizome` 葡萄 (`#7A3E65`) / `fuji` 藤 (`#7D69B8`)                                                                                            |
 
 ---
 
@@ -56,13 +56,13 @@
 
 ![i484-ui モーション辞典](./docs/assets/02-motion-catalog.png)
 
-| 語彙 | 体感 | 代表設定 | 主な役割 |
-| :--- | :--- | :--- | :--- |
-| **むにっ** | 指に吸い付く密度のある沈み込み | `scale: 0.98` / `80ms` | すべての押せる粒の始点（入力の受け止め） |
-| **すーっ** | 摩擦ゼロで滑り、ピタッと収まる | `bounce: 0` / 退場 `110ms` | ドロワー・モーダル・タブ帯・骨格詰め・退場全般 |
-| **ぷるん** | 1回だけ返って止まる歯切れのよい弾力 | `bounce: 0.07–0.14` | ボタン復帰・カード着地・目盛り吸着着地・トースト浮上 |
-| **きゅぽんっ** | 短い溜めから小気味よく抜ける2拍子 | `0.88× → 1.06×` / `bounce: 0.24` | 日常トグル・チェック・保存完了・スワイプ閾値到達 |
-| **ポロロン** | 能動操作で複数の粒が連なる・こぼれる | `30ms` 刻み（上限 6 粒 / `150ms`） | メニュー展開・ローディング（`PororonLoader`）・レーティング波及 |
+| 語彙           | 体感                                 | 代表設定                           | 主な役割                                                        |
+| :------------- | :----------------------------------- | :--------------------------------- | :-------------------------------------------------------------- |
+| **むにっ**     | 指に吸い付く密度のある沈み込み       | `scale: 0.98` / `80ms`             | すべての押せる粒の始点（入力の受け止め）                        |
+| **すーっ**     | 摩擦ゼロで滑り、ピタッと収まる       | `bounce: 0` / 退場 `110ms`         | ドロワー・モーダル・タブ帯・骨格詰め・退場全般                  |
+| **ぷるん**     | 1回だけ返って止まる歯切れのよい弾力  | `bounce: 0.07–0.14`                | ボタン復帰・カード着地・目盛り吸着着地・トースト浮上            |
+| **きゅぽんっ** | 短い溜めから小気味よく抜ける2拍子    | `0.88× → 1.06×` / `bounce: 0.24`   | 日常トグル・チェック・保存完了・スワイプ閾値到達                |
+| **ポロロン**   | 能動操作で複数の粒が連なる・こぼれる | `30ms` 刻み（上限 6 粒 / `150ms`） | メニュー展開・ローディング（`PororonLoader`）・レーティング波及 |
 
 ---
 
@@ -89,16 +89,16 @@
 
 ## 製品仕様（Spec Sheet）
 
-| 項目 | 仕様 |
-| :--- | :--- |
-| **パッケージ名** | `@ishibashi/i484-ui` |
-| **提供形態（2層構成）** | **React Mode**：React 19 + TypeScript + CSS Modules（`@base-ui/react` / `motion` (`LazyMotion` + `domMax`) / `@phosphor-icons/react`）<br>**Token-Only Mode**：`@ishibashi/i484-ui/tokens.css` 単体（フレームワーク非依存・JS ゼロ） |
-| **4面階層** | `--i484-syrup`（土台） / `--i484-grain`（純白粒） / `--i484-well`（内側ウェル・溝） / `--i484-float`（浮遊パネル） |
-| **形状規格** | カード `8px` / コントロール `6px` / 小要素 `4px`（対応ブラウザでは `corner-shape: squircle` 漸進強化）・粒間余白 `20px` |
-| **モバイル＆アクセシビリティ** | `44px` タッチ領域・操作要素の誤選択／長押しメニュー／タップ発光をベース層で一括抑止（本文・表・コード・入力欄は選択可）・`prefers-reduced-motion: reduce` & `@media print` 完全対応 |
-| **同梱エントリポイント** | `.` / `./tokens` / `./motion` / `./styles.css` / `./tokens.css` / `./fonts.css` / `./print.css` / `./bridges/svg-art.css` / `./bridges/slides.css` |
-| **詳細リファレンス** | [粒立ち＆色彩文法](./skills/i484-ui/references/grain-grammar.md) ・ [モーション仕様](./skills/i484-ui/references/motion-spec.md) ・ [全コンポーネント一覧](./skills/i484-ui/references/component-catalog.md) ・ [3部作ブリッジ](./skills/i484-ui/references/trilogy-bridges.md) |
-| **旧版アーカイブ** | リデザイン前の P3 Product-Package 版は [`archive/p3-product-package`](https://github.com/i484-c/i484-ui/tree/archive/p3-product-package) ブランチおよびタグ `v0-p3-archive` に保全 |
+| 項目                           | 仕様                                                                                                                                                                                                                                                                            |
+| :----------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **パッケージ名**               | `@ishibashi/i484-ui`                                                                                                                                                                                                                                                            |
+| **提供形態（2層構成）**        | **React Mode**：React 19 + TypeScript + CSS Modules（`@base-ui/react` / `motion` (`LazyMotion` + `domMax`) / `@phosphor-icons/react`）<br>**Token-Only Mode**：`@ishibashi/i484-ui/tokens.css` 単体（フレームワーク非依存・JS ゼロ）                                            |
+| **4面階層**                    | `--i484-syrup`（土台） / `--i484-grain`（純白粒） / `--i484-well`（内側ウェル・溝） / `--i484-float`（浮遊パネル）                                                                                                                                                              |
+| **形状規格**                   | カード `8px` / コントロール `6px` / 小要素 `4px`（対応ブラウザでは `corner-shape: squircle` 漸進強化）・粒間余白 `20px`                                                                                                                                                         |
+| **モバイル＆アクセシビリティ** | `44px` タッチ領域・操作要素の誤選択／長押しメニュー／タップ発光をベース層で一括抑止（本文・表・コード・入力欄は選択可）・`prefers-reduced-motion: reduce` & `@media print` 完全対応                                                                                             |
+| **同梱エントリポイント**       | `.` / `./tokens` / `./motion` / `./styles.css` / `./tokens.css` / `./fonts.css` / `./print.css` / `./bridges/svg-art.css` / `./bridges/slides.css`                                                                                                                              |
+| **詳細リファレンス**           | [粒立ち＆色彩文法](./skills/i484-ui/references/grain-grammar.md) ・ [モーション仕様](./skills/i484-ui/references/motion-spec.md) ・ [全コンポーネント一覧](./skills/i484-ui/references/component-catalog.md) ・ [3部作ブリッジ](./skills/i484-ui/references/trilogy-bridges.md) |
+| **旧版アーカイブ**             | リデザイン前の P3 Product-Package 版は [`archive/p3-product-package`](https://github.com/i484-c/i484-ui/tree/archive/p3-product-package) ブランチおよびタグ `v0-p3-archive` に保全                                                                                              |
 
 ---
 
@@ -126,13 +126,7 @@ pnpm add github:i484-c/i484-ui @base-ui/react @phosphor-icons/react motion
 ```tsx
 import "@ishibashi/i484-ui/styles.css";
 import "@ishibashi/i484-ui/fonts.css";
-import {
-  Button,
-  Card,
-  CardBody,
-  CardWell,
-  I484Provider,
-} from "@ishibashi/i484-ui";
+import { Button, Card, CardBody, CardWell, I484Provider } from "@ishibashi/i484-ui";
 
 export function App() {
   return (

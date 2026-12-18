@@ -206,8 +206,7 @@
   color: var(--i484-status-ink);
   background-color: var(--i484-success);
   border-color: var(--i484-success);
-  animation: copyKyupon calc(var(--i484-dur-kyupon) * var(--i484-dur-scale))
-    var(--i484-ease-glide);
+  animation: copyKyupon calc(var(--i484-dur-kyupon) * var(--i484-dur-scale)) var(--i484-ease-glide);
 }
 
 .copyBtnReturn {

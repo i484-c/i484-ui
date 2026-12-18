@@ -58,7 +58,7 @@ async function main() {
     playwright = await import("playwright");
   } catch {
     console.error(
-      "ERROR: `playwright` package is not installed. Run `pnpm add -D playwright` or `npx playwright install chromium`."
+      "ERROR: `playwright` package is not installed. Run `pnpm add -D playwright` or `npx playwright install chromium`.",
     );
     process.exit(1);
   }
@@ -127,9 +127,9 @@ async function main() {
           const overflowPx = Math.max(0, docEl.scrollWidth - window.innerWidth);
           const printHiddenVisible =
             media === "print"
-              ? Array.from(
-                  document.querySelectorAll(".i484-print-hide, .i484-screen-only")
-                ).filter((el) => getComputedStyle(el).display !== "none").length
+              ? Array.from(document.querySelectorAll(".i484-print-hide, .i484-screen-only")).filter(
+                  (el) => getComputedStyle(el).display !== "none",
+                ).length
               : 0;
           return {
             overflowPx,
@@ -140,10 +140,7 @@ async function main() {
         }, scenario.media);
 
         if (opts.outDir) {
-          const shotPath = path.join(
-            opts.outDir,
-            `${scenario.name}-${width}px.png`
-          );
+          const shotPath = path.join(opts.outDir, `${scenario.name}-${width}px.png`);
           await page.screenshot({ path: shotPath, fullPage: false });
         }
 
@@ -178,7 +175,7 @@ async function main() {
   for (const r of results) {
     const status = r.ok ? "PASS" : "FAIL";
     console.log(
-      `  ${status}  ${r.scenario.padEnd(28)} overflow=${r.overflowPx}px consoleErr=${r.consoleErrors} pageErr=${r.pageErrors} printLeak=${r.printHiddenVisible}`
+      `  ${status}  ${r.scenario.padEnd(28)} overflow=${r.overflowPx}px consoleErr=${r.consoleErrors} pageErr=${r.pageErrors} printLeak=${r.printHiddenVisible}`,
     );
     for (const detail of r.details) {
       console.error(`        ${detail}`);

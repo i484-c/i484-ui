@@ -2,10 +2,7 @@
 
 .deck {
   display: grid;
-  grid-template-columns: repeat(
-      auto-fill,
-      minmax(min(100%, var(--i484-deck-min, 280px)), 1fr)
-    );
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--i484-deck-min, 280px)), 1fr));
   gap: 16px;
   align-items: stretch;
   container-name: i484-deck;

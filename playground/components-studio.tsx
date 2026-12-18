@@ -1,11 +1,6 @@
-import {
-  ArrowRight,
-  Command,
-  DotsThree,
-  Plus,
-  Sparkle,
-} from "@phosphor-icons/react";
+import { ArrowRight, Command, DotsThree, Plus, Sparkle } from "@phosphor-icons/react";
 import { useState } from "react";
+
 import type { StatusButtonState, StatusPillTone } from "../src/index.ts";
 import {
   Accordion,
@@ -47,6 +42,7 @@ import {
   UndoToastGrain,
   useI484Theme,
 } from "../src/index.ts";
+
 import styles from "./studio.module.css";
 
 interface ComponentsStudioProps {
@@ -89,10 +85,7 @@ export function ComponentsStudioSection({
   const [strictOutline, setStrictOutline] = useState(true);
   const [density, setDensity] = useState("standard");
   const [align, setAlign] = useState<string[]>(["grid"]);
-  const [selectedTags, setSelectedTags] = useState<string[]>([
-    "粒立ち",
-    "和顔料",
-  ]);
+  const [selectedTags, setSelectedTags] = useState<string[]>(["粒立ち", "和顔料"]);
   const [intensity, setIntensity] = useState(72);
 
   // Section 02 overlay states
@@ -115,15 +108,10 @@ export function ComponentsStudioSection({
   const [orderUndoOpen, setOrderUndoOpen] = useState(false);
 
   const coffeePrice =
-    480 +
-    (roast === "dark" ? 40 : 0) +
-    toppings.length * 80 +
-    (brewStrength === 100 ? 50 : 0);
+    480 + (roast === "dark" ? 40 : 0) + toppings.length * 80 + (brewStrength === 100 ? 50 : 0);
 
   function toggleTopping(item: string) {
-    setToppings((prev) =>
-      prev.includes(item) ? prev.filter((x) => x !== item) : [...prev, item]
-    );
+    setToppings((prev) => (prev.includes(item) ? prev.filter((x) => x !== item) : [...prev, item]));
   }
 
   function submitCoffeeOrder() {
@@ -158,7 +146,7 @@ export function ComponentsStudioSection({
 
   function toggleTag(tag: string) {
     setSelectedTags((prev) =>
-      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag],
     );
   }
 
@@ -176,8 +164,7 @@ export function ComponentsStudioSection({
             5つのオノマトペで締まりよく動く UI。
           </h1>
           <p className={styles.heroDesc}>
-            澄んだシロップの上に、1px
-            外枠の角丸キューブ粒と無枠のウェルを並べる設計です。
+            澄んだシロップの上に、1px 外枠の角丸キューブ粒と無枠のウェルを並べる設計です。
             上のバーで土台・和顔料・色寄せを切り替えると、画面全体の空気が OKLCH
             で一斉に染まります。
           </p>
@@ -244,10 +231,7 @@ export function ComponentsStudioSection({
                 status={saveState}
                 variant="primary"
               />
-              <CopyButton
-                label="npm コマンド"
-                value="pnpm add @ishibashi/i484-ui"
-              />
+              <CopyButton label="npm コマンド" value="pnpm add @ishibashi/i484-ui" />
             </div>
           </div>
         </div>
@@ -269,21 +253,13 @@ export function ComponentsStudioSection({
           <article className={styles.grainCard}>
             <div className={styles.cardHead}>
               <h3 className={styles.cardTitle}>Button &amp; StatusButton</h3>
-              <span className={styles.recipeTag}>
-                むにっ → ぷるん / きゅぽんっ
-              </span>
+              <span className={styles.recipeTag}>むにっ → ぷるん / きゅぽんっ</span>
             </div>
             <div className={styles.row}>
-              <Button
-                onClick={() => onNotify("Primary 押下")}
-                variant="primary"
-              >
+              <Button onClick={() => onNotify("Primary 押下")} variant="primary">
                 Primary
               </Button>
-              <Button
-                onClick={() => onNotify("Secondary 押下")}
-                variant="secondary"
-              >
+              <Button onClick={() => onNotify("Secondary 押下")} variant="secondary">
                 Secondary
               </Button>
               <Button onClick={() => onNotify("Soft 押下")} variant="soft">
@@ -329,11 +305,7 @@ export function ComponentsStudioSection({
               <span className={styles.recipeTag}>むにっ → きゅぽんっ</span>
             </div>
             <div className={styles.row}>
-              <Switch
-                checked={autoSync}
-                label="和顔料の自動同期"
-                onCheckedChange={setAutoSync}
-              />
+              <Switch checked={autoSync} label="和顔料の自動同期" onCheckedChange={setAutoSync} />
               <Checkbox
                 checked={strictOutline}
                 label="1px 外枠を強調"
@@ -375,12 +347,7 @@ export function ComponentsStudioSection({
                 <span className={styles.monoMeta}>弾力バランス</span>
                 <span className={styles.monoMeta}>{intensity}%</span>
               </div>
-              <Slider
-                max={100}
-                min={0}
-                onValueChange={setIntensity}
-                value={intensity}
-              />
+              <Slider max={100} min={0} onValueChange={setIntensity} value={intensity} />
             </div>
           </article>
         </div>
@@ -440,9 +407,7 @@ export function ComponentsStudioSection({
                     onSelect: () => onNotify("削除アクション"),
                   },
                 ]}
-                trigger={
-                  <Button variant="secondary">アクションメニュー</Button>
-                }
+                trigger={<Button variant="secondary">アクションメニュー</Button>}
               />
             </div>
             <Combobox
@@ -479,10 +444,7 @@ export function ComponentsStudioSection({
                 description="大きな器は跳ねさせず、すーっと静かに開きます。"
                 footer={
                   <>
-                    <Button
-                      onClick={() => setDialogOpen(false)}
-                      variant="ghost"
-                    >
+                    <Button onClick={() => setDialogOpen(false)} variant="ghost">
                       閉じる
                     </Button>
                     <Button
@@ -520,9 +482,7 @@ export function ComponentsStudioSection({
             </div>
             <div className={styles.wellBox}>
               <div className={styles.liveMiniRow}>
-                <span className={styles.monoMeta}>
-                  キーボード操作は思考を遮らない 0ms 即応
-                </span>
+                <span className={styles.monoMeta}>キーボード操作は思考を遮らない 0ms 即応</span>
                 <Button onClick={onOpenCmd} size="sm" variant="secondary">
                   ⌘K を開く
                 </Button>
@@ -553,9 +513,7 @@ export function ComponentsStudioSection({
             <Field
               counter={{ current: projectName.length, max: 32 }}
               error={
-                projectName.trim().length === 0
-                  ? "プロジェクト名を入力してください"
-                  : undefined
+                projectName.trim().length === 0 ? "プロジェクト名を入力してください" : undefined
               }
               label="プロジェクト名"
               status={projectName.trim().length > 0 ? "valid" : "error"}
@@ -572,16 +530,10 @@ export function ComponentsStudioSection({
                 placeholder="キーワードで絞り込み..."
                 value={searchText}
               />
-              <NumberInput
-                max={20}
-                min={1}
-                onValueChange={setCountVal}
-                value={countVal}
-              />
+              <NumberInput max={20} min={1} onValueChange={setCountVal} value={countVal} />
             </div>
             <Alert title="5語彙ルール適用中" tone="accent">
-              状態変化で幅や高さがカクンと跳ねないよう、骨格伸縮は CSS Grid
-              のすーっで制御します。
+              状態変化で幅や高さがカクンと跳ねないよう、骨格伸縮は CSS Grid のすーっで制御します。
             </Alert>
           </article>
 
@@ -690,11 +642,7 @@ export function ComponentsStudioSection({
         <article className={styles.grainCard}>
           <div className={styles.cardHead}>
             <h3 className={styles.cardTitle}>本日のハンドドリップ注文票</h3>
-            <StatusPill
-              detail={orderDetail}
-              label={orderLabel}
-              tone={orderTone}
-            />
+            <StatusPill detail={orderDetail} label={orderLabel} tone={orderTone} />
           </div>
 
           <div className={styles.twoCol}>
@@ -702,9 +650,7 @@ export function ComponentsStudioSection({
               <span className={styles.monoMeta}>1. 焙煎を選ぶ（すーっ）</span>
               <SegmentedControl
                 ariaLabel="焙煎度"
-                onValueChange={(v) =>
-                  setRoast(v as "light" | "medium" | "dark")
-                }
+                onValueChange={(v) => setRoast(v as "light" | "medium" | "dark")}
                 options={[
                   { value: "light", label: "浅煎り" },
                   { value: "medium", label: "中煎り" },
@@ -726,9 +672,7 @@ export function ComponentsStudioSection({
             </div>
 
             <div className={styles.stack}>
-              <span className={styles.monoMeta}>
-                3. トッピング +¥80（むにっ → きゅぽんっ）
-              </span>
+              <span className={styles.monoMeta}>3. トッピング +¥80（むにっ → きゅぽんっ）</span>
               <div className={styles.row}>
                 {["オーツミルク", "黒蜜", "氷少なめ"].map((item) => (
                   <FilterChip

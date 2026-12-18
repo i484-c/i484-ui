@@ -1,17 +1,6 @@
 export type I484ThemeId = "light" | "dark";
-export type I484TintStrength =
-  | "minimal"
-  | "standard"
-  | "deep"
-  | "rich"
-  | "full";
-export type I484PigmentGroup =
-  | "warm"
-  | "earth"
-  | "green"
-  | "blue"
-  | "purple"
-  | "neutral";
+export type I484TintStrength = "minimal" | "standard" | "deep" | "rich" | "full";
+export type I484PigmentGroup = "warm" | "earth" | "green" | "blue" | "purple" | "neutral";
 export type I484SemanticProximity = "danger" | "warning" | "success";
 
 export type I484AccentId =
@@ -276,9 +265,7 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
   },
 ] as const;
 
-const ACCENT_MAP = new Map<string, I484AccentDef>(
-  I484_PALETTE.map((item) => [item.id, item])
-);
+const ACCENT_MAP = new Map<string, I484AccentDef>(I484_PALETTE.map((item) => [item.id, item]));
 
 const DEFAULT_ACCENT_DEF: I484AccentDef = {
   id: "ai",

@@ -37,8 +37,7 @@ function getDeckItems(container: HTMLElement, selector: string): HTMLElement[] {
     return matched;
   }
   return Array.from(container.children).filter(
-    (child): child is HTMLElement =>
-      child instanceof HTMLElement && child.tabIndex >= 0
+    (child): child is HTMLElement => child instanceof HTMLElement && child.tabIndex >= 0,
   );
 }
 
@@ -49,11 +48,7 @@ function getCenter(rect: DOMRect): { x: number; y: number } {
   };
 }
 
-function isInDirection(
-  dx: number,
-  dy: number,
-  direction: DeckNavDirection
-): boolean {
+function isInDirection(dx: number, dy: number, direction: DeckNavDirection): boolean {
   if (direction === "right") {
     return dx > 2;
   }
@@ -71,20 +66,17 @@ function evaluateCandidate(
   rect: DOMRect,
   dx: number,
   dy: number,
-  direction: DeckNavDirection
+  direction: DeckNavDirection,
 ): { primary: boolean; score: number } {
   if (direction === "left" || direction === "right") {
-    const overlapsVertically =
-      rect.top < curRect.bottom - 4 && rect.bottom > curRect.top + 4;
+    const overlapsVertically = rect.top < curRect.bottom - 4 && rect.bottom > curRect.top + 4;
     return {
       primary: overlapsVertically,
       score: Math.abs(dx) + Math.abs(dy) * 4,
     };
   }
   const strictlyBeyond =
-    direction === "down"
-      ? rect.top >= curRect.bottom - 8
-      : rect.bottom <= curRect.top + 8;
+    direction === "down" ? rect.top >= curRect.bottom - 8 : rect.bottom <= curRect.top + 8;
   return {
     primary: strictlyBeyond,
     score: Math.abs(dy) + Math.abs(dx) * 1.5,
@@ -94,7 +86,7 @@ function evaluateCandidate(
 function findEdgeWrapFallback(
   items: readonly HTMLElement[],
   currentIndex: number,
-  direction: DeckNavDirection
+  direction: DeckNavDirection,
 ): HTMLElement | null {
   if (direction === "right" && currentIndex >= 0) {
     return items[currentIndex + 1] ?? null;
@@ -108,7 +100,7 @@ function findEdgeWrapFallback(
 function findNearestInDirection(
   current: HTMLElement,
   items: readonly HTMLElement[],
-  direction: DeckNavDirection
+  direction: DeckNavDirection,
 ): HTMLElement | null {
   const curRect = current.getBoundingClientRect();
   const curCenter = getCenter(curRect);
@@ -126,13 +118,7 @@ function findNearestInDirection(
     if (!isInDirection(dx, dy, direction)) {
       continue;
     }
-    const { primary, score } = evaluateCandidate(
-      curRect,
-      rect,
-      dx,
-      dy,
-      direction
-    );
+    const { primary, score } = evaluateCandidate(curRect, rect, dx, dy, direction);
     if (primary) {
       if (!bestPrimary || score < bestPrimary.score) {
         bestPrimary = { el: candidate, score };
@@ -145,18 +131,14 @@ function findNearestInDirection(
   if (bestPrimary) {
     return bestPrimary.el;
   }
-  const wrapTarget = findEdgeWrapFallback(
-    items,
-    items.indexOf(current),
-    direction
-  );
+  const wrapTarget = findEdgeWrapFallback(items, items.indexOf(current), direction);
   return wrapTarget ?? bestSecondary?.el ?? null;
 }
 
 function resolveMoveTarget(
   key: string,
   activeItem: HTMLElement,
-  items: readonly HTMLElement[]
+  items: readonly HTMLElement[],
 ): HTMLElement | null {
   if (key === "Home") {
     return items[0] ?? null;
@@ -171,14 +153,12 @@ function resolveMoveTarget(
     ArrowRight: "right",
   };
   const direction = map[key];
-  return direction
-    ? findNearestInDirection(activeItem, items, direction)
-    : null;
+  return direction ? findNearestInDirection(activeItem, items, direction) : null;
 }
 
 function resolveActiveItem(
   items: readonly HTMLElement[],
-  target: HTMLElement | null
+  target: HTMLElement | null,
 ): HTMLElement | null {
   if (!target) {
     return null;
@@ -186,15 +166,8 @@ function resolveActiveItem(
   return items.find((item) => item === target || item.contains(target)) ?? null;
 }
 
-function resolveItemId(
-  activeItem: HTMLElement,
-  items: readonly HTMLElement[]
-): string {
-  return (
-    activeItem.dataset.i484DeckId ??
-    activeItem.id ??
-    String(items.indexOf(activeItem))
-  );
+function resolveItemId(activeItem: HTMLElement, items: readonly HTMLElement[]): string {
+  return activeItem.dataset.i484DeckId ?? activeItem.id ?? String(items.indexOf(activeItem));
 }
 
 function handleActionKey(
@@ -204,7 +177,7 @@ function handleActionKey(
   callbacks: {
     onOpen?: (id: string, element: HTMLElement) => void;
     onToggleSelect?: (id: string, element: HTMLElement) => void;
-  }
+  },
 ): boolean {
   if (event.target !== activeItem) {
     return false;
@@ -231,7 +204,9 @@ export function useDeckNavigation({
 }: UseDeckNavigationOptions): UseDeckNavigationResult {
   const [isKeyboardNav, setIsKeyboardNav] = useState(false);
   const callbacksRef = useRef({ onOpen, onToggleSelect });
-  callbacksRef.current = { onOpen, onToggleSelect };
+  useEffect(() => {
+    callbacksRef.current = { onOpen, onToggleSelect };
+  }, [onOpen, onToggleSelect]);
 
   useEffect(() => {
     const container = containerRef.current;

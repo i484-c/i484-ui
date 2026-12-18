@@ -1,16 +1,7 @@
-import {
-  CaretDown,
-  Code,
-  Shuffle,
-  SlidersHorizontal,
-} from "@phosphor-icons/react";
+import { CaretDown, Code, Shuffle, SlidersHorizontal } from "@phosphor-icons/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type {
-  I484AccentId,
-  I484AccentValue,
-  I484ThemeId,
-  I484TintStrength,
-} from "../src/index.ts";
+
+import type { I484AccentId, I484AccentValue, I484ThemeId, I484TintStrength } from "../src/index.ts";
 import {
   Badge,
   Button,
@@ -29,19 +20,15 @@ import {
   useI484Theme,
   useToast,
 } from "../src/index.ts";
-import styles from "./app.module.css";
 import { AppDemoSection } from "./app-demo.tsx";
 import { ComponentsStudioSection } from "./components-studio.tsx";
 import { TrilogyShowcaseSection } from "./expansion-sections.tsx";
 import { MotionCatalogSection } from "./motion-catalog.tsx";
 import { TokensStudioSection } from "./tokens-studio.tsx";
 
-type PlaygroundTab =
-  | "components"
-  | "motion-catalog"
-  | "showcase"
-  | "tokens"
-  | "app-demo";
+import styles from "./app.module.css";
+
+type PlaygroundTab = "components" | "motion-catalog" | "showcase" | "tokens" | "app-demo";
 
 const PLAYGROUND_TABS = [
   {
@@ -77,13 +64,7 @@ const PLAYGROUND_TABS = [
 ] as const;
 
 const HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/u;
-const TINT_CHOICES: readonly I484TintStrength[] = [
-  "minimal",
-  "standard",
-  "deep",
-  "rich",
-  "full",
-];
+const TINT_CHOICES: readonly I484TintStrength[] = ["minimal", "standard", "deep", "rich", "full"];
 
 function readInitialTab(): PlaygroundTab {
   if (typeof window === "undefined") {
@@ -115,8 +96,7 @@ function readInitialQueryParams(): {
   }
   const params = new URLSearchParams(window.location.search);
   const rawTheme = params.get("theme");
-  const theme: I484ThemeId =
-    rawTheme === "light" || rawTheme === "dark" ? rawTheme : "light";
+  const theme: I484ThemeId = rawTheme === "light" || rawTheme === "dark" ? rawTheme : "light";
   const rawAccent = params.get("accent");
   let accent: I484AccentValue = "ai";
   if (rawAccent && isI484AccentId(rawAccent)) {
@@ -140,7 +120,7 @@ function syncPlaygroundUrl(
   activeTab: PlaygroundTab,
   theme: I484ThemeId,
   accent: I484AccentValue,
-  tint: I484TintStrength
+  tint: I484TintStrength,
 ) {
   if (typeof window === "undefined") {
     return;
@@ -165,12 +145,7 @@ function isTypingElement(target: EventTarget | null): boolean {
     return false;
   }
   const tag = target.tagName;
-  return (
-    tag === "INPUT" ||
-    tag === "TEXTAREA" ||
-    tag === "SELECT" ||
-    target.isContentEditable
-  );
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable;
 }
 
 function pickRandomItem<T>(list: readonly T[]): T | undefined {
@@ -178,9 +153,7 @@ function pickRandomItem<T>(list: readonly T[]): T | undefined {
 }
 
 function resolveAccentMeta(accent: I484AccentValue) {
-  const def = isI484AccentId(accent)
-    ? I484_PALETTE.find((s) => s.id === accent)
-    : undefined;
+  const def = isI484AccentId(accent) ? I484_PALETTE.find((s) => s.id === accent) : undefined;
   return {
     def,
     hex: def?.hex ?? accent,
@@ -193,9 +166,7 @@ function VibeShortcutBridge({
   onTrigger,
 }: {
   onTrigger: (origin?: { clientX: number; clientY: number }) => void;
-  triggerRef: React.RefObject<
-    ((origin?: { clientX: number; clientY: number }) => void) | null
-  >;
+  triggerRef: React.RefObject<((origin?: { clientX: number; clientY: number }) => void) | null>;
 }) {
   const { startTransition } = useI484Theme();
 
@@ -203,7 +174,7 @@ function VibeShortcutBridge({
     (origin?: { clientX: number; clientY: number }) => {
       startTransition("pigment", () => onTrigger(origin), origin);
     },
-    [onTrigger, startTransition]
+    [onTrigger, startTransition],
   );
 
   useEffect(() => {
@@ -270,11 +241,7 @@ function PlaygroundHeader({
           className={`${styles.mobileAccordionBody} ${mobileOpen ? styles.mobileAccordionBodyOpen : ""}`}
         >
           <div className={styles.mobileAccordionInner}>
-            <ThemeBar
-              allowCustomAccent
-              className={styles.headerThemeBar}
-              useViewTransition
-            />
+            <ThemeBar allowCustomAccent className={styles.headerThemeBar} useViewTransition />
 
             <div className={styles.mobileNavSlot}>
               <IndexRail
@@ -324,9 +291,7 @@ function PlaygroundHeader({
         <div className={styles.headerActions}>
           <Button
             aria-label="ランダム配色抽選（Rキー）"
-            onClick={(e) =>
-              onShuffleVibe({ clientX: e.clientX, clientY: e.clientY })
-            }
+            onClick={(e) => onShuffleVibe({ clientX: e.clientX, clientY: e.clientY })}
             size="sm"
             title="ランダム配色抽選 (R)"
             variant="secondary"
@@ -428,12 +393,11 @@ function PlaygroundContent() {
         runShuffleVibe();
       }
     },
-    [runShuffleVibe]
+    [runShuffleVibe],
   );
 
   const accentMeta = resolveAccentMeta(accent);
-  const activeThemeDef =
-    I484_THEMES.find((t) => t.id === theme) ?? I484_THEMES[0];
+  const activeThemeDef = I484_THEMES.find((t) => t.id === theme) ?? I484_THEMES[0];
   const presetAccent: I484AccentId = accentMeta.def?.id ?? "ai";
 
   const exportSnippet = `<html data-i484-theme="${theme}" data-i484-accent="${presetAccent}" data-i484-tint="${tint}">
@@ -502,10 +466,7 @@ function PlaygroundContent() {
       theme={theme}
       tint={tint}
     >
-      <VibeShortcutBridge
-        onTrigger={runShuffleVibe}
-        triggerRef={shuffleTriggerRef}
-      />
+      <VibeShortcutBridge onTrigger={runShuffleVibe} triggerRef={shuffleTriggerRef} />
 
       <PlaygroundHeader
         accentHex={accentMeta.hex}
@@ -527,8 +488,7 @@ function PlaygroundContent() {
             value={activeTab}
           />
           <span className={styles.brandSub}>
-            {activeThemeDef?.name} × {accentMeta.label}（{accentMeta.hex}）×
-            粒立ち 8/6/4px
+            {activeThemeDef?.name} × {accentMeta.label}（{accentMeta.hex}）× 粒立ち 8/6/4px
           </span>
         </div>
 

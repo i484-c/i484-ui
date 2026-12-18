@@ -1,5 +1,6 @@
 import { Warning } from "@phosphor-icons/react";
 import { useState } from "react";
+
 import {
   Badge,
   Button,
@@ -14,6 +15,7 @@ import {
   SegmentedControl,
   useI484Theme,
 } from "../src/index.ts";
+
 import styles from "./studio.module.css";
 
 const SURFACE_TIERS = [
@@ -51,8 +53,7 @@ const FONT_WEIGHTS = [
 ] as const;
 
 const SEMANTIC_NOTE: Record<"danger" | "warning" | "success", string> = {
-  danger:
-    "危険色（Danger）に近い赤系です。削除操作は白粒＋赤枠・アイコンで区別されます。",
+  danger: "危険色（Danger）に近い赤系です。削除操作は白粒＋赤枠・アイコンで区別されます。",
   warning:
     "警告色（Warning）に近い黄系です。状態バッジには先頭ドット＋専用信号色（#9A5B00）で明確に分離されます。",
   success:
@@ -60,11 +61,8 @@ const SEMANTIC_NOTE: Record<"danger" | "warning" | "success", string> = {
 };
 
 export function TokensStudioSection() {
-  const { theme, accent, tint, setAccent, setTheme, setTint, startTransition } =
-    useI484Theme();
-  const [sampleText, setSampleText] = useState(
-    "← 前のカード / 粒立ちで分ける和顔料デザイン →"
-  );
+  const { theme, accent, tint, setAccent, setTheme, setTint, startTransition } = useI484Theme();
+  const [sampleText, setSampleText] = useState("← 前のカード / 粒立ちで分ける和顔料デザイン →");
   const [snippetTab, setSnippetTab] = useState<"html" | "react">("html");
   const [xraySpread, setXraySpread] = useState(50);
   const [recipeMode, setRecipeMode] = useState<"quiet" | "block">("block");
@@ -118,9 +116,7 @@ export function App() {
             />
             <SegmentedControl
               ariaLabel="色寄せ"
-              onValueChange={(v) =>
-                setTint(v as "minimal" | "standard" | "deep" | "rich" | "full")
-              }
+              onValueChange={(v) => setTint(v as "minimal" | "standard" | "deep" | "rich" | "full")}
               options={[
                 { value: "minimal", label: "ミニマル" },
                 { value: "standard", label: "標準" },
@@ -137,9 +133,7 @@ export function App() {
         <div className={styles.tierGrid}>
           {SURFACE_TIERS.map((tier) => (
             <article className={styles.tierCard} key={tier.token}>
-              <div
-                className={`${styles.tierSwatch} ${styles[tier.swatchClass]}`}
-              >
+              <div className={`${styles.tierSwatch} ${styles[tier.swatchClass]}`}>
                 <span className={styles.tierCode}>{tier.token}</span>
               </div>
               <div className={styles.tierHeadRow}>
@@ -154,9 +148,7 @@ export function App() {
         <div className={styles.twoCol}>
           <article className={styles.grainCard}>
             <div className={styles.cardHead}>
-              <h3 className={styles.cardTitle}>
-                ナタデココ 4 層・水平分解ビュー
-              </h3>
+              <h3 className={styles.cardTitle}>ナタデココ 4 層・水平分解ビュー</h3>
               <span className={styles.recipeTag}>translate3d GPU 合成</span>
             </div>
             <DetentSlider
@@ -180,7 +172,7 @@ export function App() {
                   key={layer.label}
                   style={{
                     transform: `translate3d(${Math.round(
-                      layer.idx * (xraySpread * 0.22)
+                      layer.idx * (xraySpread * 0.22),
                     )}px, ${Math.round(layer.idx * (xraySpread * 0.12))}px, 0)`,
                   }}
                 >
@@ -200,9 +192,7 @@ export function App() {
                 <div className={styles.comparePanel} data-i484-theme="dark">
                   <div className={styles.compareMiniGrain}>
                     <strong>ダーク土台</strong>
-                    <span className={styles.monoMeta}>
-                      --i484-grain-outline: 44%
-                    </span>
+                    <span className={styles.monoMeta}>--i484-grain-outline: 44%</span>
                   </div>
                 </div>
               }
@@ -211,9 +201,7 @@ export function App() {
                 <div className={styles.comparePanel} data-i484-theme="light">
                   <div className={styles.compareMiniGrain}>
                     <strong>ライト土台</strong>
-                    <span className={styles.monoMeta}>
-                      --i484-grain-outline: #17181a
-                    </span>
+                    <span className={styles.monoMeta}>--i484-grain-outline: #17181a</span>
                   </div>
                 </div>
               }
@@ -231,8 +219,8 @@ export function App() {
             02. 24 和顔料パレット（全色 WCAG AA 検証済み）
           </h2>
           <span className={styles.sectionNote}>
-            クリックで画面全体を着色。複数色にしたい箇所は個別に{" "}
-            <code>accent=&quot;...&quot;</code> を指定できます
+            クリックで画面全体を着色。複数色にしたい箇所は個別に <code>accent=&quot;...&quot;</code>{" "}
+            を指定できます
           </span>
         </header>
 
@@ -242,9 +230,7 @@ export function App() {
             return (
               <button
                 aria-pressed={isActive}
-                className={`${styles.pigmentCard} ${
-                  isActive ? styles.pigmentCardActive : ""
-                }`}
+                className={`${styles.pigmentCard} ${isActive ? styles.pigmentCardActive : ""}`}
                 key={pigment.id}
                 onClick={(e) =>
                   startTransition("pigment", () => setAccent(pigment.id), {
@@ -269,9 +255,7 @@ export function App() {
                   {isActive ? <Badge tone="accent">選択中</Badge> : null}
                 </div>
                 <span className={styles.pigmentSub}>
-                  {pigment.highLightness
-                    ? "高明度・墨インク"
-                    : "マット顔料・白インク"}
+                  {pigment.highLightness ? "高明度・墨インク" : "マット顔料・白インク"}
                 </span>
               </button>
             );
@@ -300,8 +284,7 @@ export function App() {
             <p className={styles.tierDesc}>
               ページ全体の顔料（{accentDef.name}
               ）とは別に、カードやバッジへ個別に <code>accent</code> や{" "}
-              <code>surfaceFill=&quot;solid&quot;</code>{" "}
-              を当てて自由に多色構成できます。
+              <code>surfaceFill=&quot;solid&quot;</code> を当てて自由に多色構成できます。
             </p>
           </div>
           <SegmentedControl
@@ -383,9 +366,7 @@ export function App() {
               <Badge tone="warning">注意</Badge>
               <Badge tone="danger">エラー</Badge>
             </div>
-            <h4 className={styles.recipeSubTitle}>
-              白粒カード＆セマンティック衝突ガード
-            </h4>
+            <h4 className={styles.recipeSubTitle}>白粒カード＆セマンティック衝突ガード</h4>
             <p className={styles.tierDesc}>
               状態色は装飾顔料から分離され、先頭ドット＋専用信号色で識別します。危険操作は白粒＋赤枠。
             </p>
@@ -423,13 +404,8 @@ export function App() {
           <div className={styles.typeGrid}>
             {FONT_WEIGHTS.map((fw) => (
               <div className={styles.typeSpecimen} key={fw.weight}>
-                <span className={styles.monoMeta}>
-                  MOBO Patched — {fw.label}
-                </span>
-                <p
-                  className={styles.typePreview}
-                  style={{ fontWeight: fw.weight }}
-                >
+                <span className={styles.monoMeta}>MOBO Patched — {fw.label}</span>
+                <p className={styles.typePreview} style={{ fontWeight: fw.weight }}>
                   {sampleText || "文字を入力するとリアルタイムに反映されます"}
                 </p>
               </div>

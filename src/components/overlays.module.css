@@ -9,11 +9,7 @@
 }
 
 .drawerBackdrop {
-  background-color: color-mix(
-    in oklch,
-    var(--i484-backdrop) 88%,
-    var(--i484-accent) 12%
-  );
+  background-color: color-mix(in oklch, var(--i484-backdrop) 88%, var(--i484-accent) 12%);
 }
 
 .backdrop[data-starting-style],
@@ -197,8 +193,7 @@
   border: 0;
   border-radius: var(--i484-radius-sm);
   transition:
-    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale))
-    var(--i484-ease-purun),
+    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale)) var(--i484-ease-purun),
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
     box-shadow var(--i484-dur-fast) var(--i484-ease-glide),
     color var(--i484-dur-fast) var(--i484-ease-glide);
@@ -431,11 +426,9 @@
   cursor: pointer;
   outline: none;
   border-radius: var(--i484-radius-inner);
-  animation: menuPororonIn calc(300ms * var(--i484-dur-scale))
-    var(--i484-ease-glide) both;
+  animation: menuPororonIn calc(300ms * var(--i484-dur-scale)) var(--i484-ease-glide) both;
   animation-delay: calc(
-    (20ms + min(var(--i484-i, 0), var(--i484-pororon-max)) * 55ms) *
-    var(--i484-dur-scale)
+    (20ms + min(var(--i484-i, 0), var(--i484-pororon-max)) * 55ms) * var(--i484-dur-scale)
   );
 }
 

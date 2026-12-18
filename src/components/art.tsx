@@ -1,12 +1,10 @@
 import { m } from "motion/react";
 import type { CSSProperties } from "react";
 import { useId, useMemo } from "react";
-import {
-  I484_EASE_GLIDE,
-  I484_SPRING_POP,
-  I484_TRANSITION_BASE,
-} from "../tokens/motion.ts";
+
+import { I484_EASE_GLIDE, I484_SPRING_POP, I484_TRANSITION_BASE } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
+
 import styles from "./art.module.css";
 
 export type I484ArtVariant =
@@ -70,11 +68,11 @@ export function prepareI484ArtSvg(rawSvg: string, idPrefix: string): string {
       .replace(new RegExp(`url\\(#${escaped}\\)`, "gu"), `url(#${namespaced})`)
       .replace(
         new RegExp(`(?<href>(?:xlink:)?href=["'])#${escaped}(?<q>["'])`, "gu"),
-        `$<href>#${namespaced}$<q>`
+        `$<href>#${namespaced}$<q>`,
       )
       .replace(
         new RegExp(`(?<lbl>aria-labelledby=["'][^"']*)\\b${escaped}\\b`, "gu"),
-        `$<lbl>${namespaced}`
+        `$<lbl>${namespaced}`,
       );
   }
 
@@ -103,12 +101,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
   switch (variant) {
     case "box-empty":
       return (
-        <svg
-          aria-hidden="true"
-          className={styles.variantSvg}
-          fill="none"
-          viewBox="0 0 120 90"
-        >
+        <svg aria-hidden="true" className={styles.variantSvg} fill="none" viewBox="0 0 120 90">
           <m.rect
             animate={{ opacity: 1, scale: 1 }}
             fill="var(--i484-accent)"
@@ -153,12 +146,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
 
     case "search-none":
       return (
-        <svg
-          aria-hidden="true"
-          className={styles.variantSvg}
-          fill="none"
-          viewBox="0 0 120 90"
-        >
+        <svg aria-hidden="true" className={styles.variantSvg} fill="none" viewBox="0 0 120 90">
           <m.circle
             animate={{ opacity: 1, scale: 1 }}
             cx="54"
@@ -202,12 +190,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
 
     case "inbox-zero":
       return (
-        <svg
-          aria-hidden="true"
-          className={styles.variantSvg}
-          fill="none"
-          viewBox="0 0 120 90"
-        >
+        <svg aria-hidden="true" className={styles.variantSvg} fill="none" viewBox="0 0 120 90">
           <m.rect
             animate={{ opacity: 1, scale: 1 }}
             fill="var(--i484-accent)"
@@ -252,12 +235,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
 
     case "folder-draft":
       return (
-        <svg
-          aria-hidden="true"
-          className={styles.variantSvg}
-          fill="none"
-          viewBox="0 0 120 90"
-        >
+        <svg aria-hidden="true" className={styles.variantSvg} fill="none" viewBox="0 0 120 90">
           <m.path
             animate={{ opacity: 1, scale: 1 }}
             d="M24 22H48L54 30H24V22Z"
@@ -289,12 +267,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
 
     case "error-broken":
       return (
-        <svg
-          aria-hidden="true"
-          className={styles.variantSvg}
-          fill="none"
-          viewBox="0 0 120 90"
-        >
+        <svg aria-hidden="true" className={styles.variantSvg} fill="none" viewBox="0 0 120 90">
           <m.rect
             animate={{ opacity: 1, scale: 1 }}
             fill="var(--i484-danger)"
@@ -344,14 +317,11 @@ export function I484Art({
   style,
 }: I484ArtProps) {
   const reactId = useId();
-  const safePrefix = useMemo(
-    () => `i484art-${reactId.replace(/[^a-zA-Z0-9_-]/gu, "")}`,
-    [reactId]
-  );
+  const safePrefix = useMemo(() => `i484art-${reactId.replace(/[^a-zA-Z0-9_-]/gu, "")}`, [reactId]);
 
   const sanitizedSvg = useMemo(
     () => (svg ? prepareI484ArtSvg(svg, safePrefix) : ""),
-    [svg, safePrefix]
+    [svg, safePrefix],
   );
 
   const frameStyle: CSSProperties = {
@@ -369,7 +339,7 @@ export function I484Art({
           styles.artFrame,
           styles.artVariant,
           fit === "contain" ? styles.fitContain : styles.fitCover,
-          className
+          className,
         )}
         initial={reveal ? { opacity: 0, y: 6 } : false}
         role={label ? "img" : undefined}
@@ -389,9 +359,8 @@ export function I484Art({
       className={cn(
         styles.artFrame,
         fit === "contain" ? styles.fitContain : styles.fitCover,
-        className
+        className,
       )}
-      // biome-ignore lint/security/noDangerouslySetInnerHtml: SVG is sanitized via prepareI484ArtSvg and rendered in Light DOM for CSS variable reactivity
       dangerouslySetInnerHTML={{ __html: sanitizedSvg }}
       initial={reveal ? { opacity: 0, y: 6 } : false}
       role={label ? "img" : undefined}

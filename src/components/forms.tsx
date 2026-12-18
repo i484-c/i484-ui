@@ -9,19 +9,12 @@ import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
 import { CaretDown, Check } from "@phosphor-icons/react";
 import { AnimatePresence, m } from "motion/react";
-import type {
-  CSSProperties,
-  InputHTMLAttributes,
-  ReactNode,
-  TextareaHTMLAttributes,
-} from "react";
+import type { CSSProperties, InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react";
 import { useId } from "react";
-import {
-  I484_EASE_GLIDE,
-  I484_SPRING_POP,
-  I484_TRANSITION_FAST,
-} from "../tokens/motion.ts";
+
+import { I484_EASE_GLIDE, I484_SPRING_POP, I484_TRANSITION_FAST } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
+
 import styles from "./forms.module.css";
 
 /* --- Field (Base UI + Status Micro-Shake / Valid Pop / Counter) --- */
@@ -41,41 +34,23 @@ export interface FieldProps {
   status?: FieldStatus;
 }
 
-export function Field({
-  label,
-  description,
-  error,
-  status,
-  counter,
-  children,
-}: FieldProps) {
+export function Field({ label, description, error, status, counter, children }: FieldProps) {
   const resolvedStatus: FieldStatus = error ? "error" : (status ?? "idle");
   const isError = resolvedStatus === "error";
   const isValid = resolvedStatus === "valid";
   const isOverMax = counter !== undefined && counter.current > counter.max;
 
   return (
-    <BaseField.Root
-      className={styles.field}
-      data-field-status={resolvedStatus}
-      invalid={isError}
-    >
+    <BaseField.Root className={styles.field} data-field-status={resolvedStatus} invalid={isError}>
       {label || counter ? (
         <div className={styles.fieldHeader}>
           {label ? (
-            <BaseField.Label className={styles.fieldLabel}>
-              {label}
-            </BaseField.Label>
+            <BaseField.Label className={styles.fieldLabel}>{label}</BaseField.Label>
           ) : (
             <span />
           )}
           {counter ? (
-            <span
-              className={cn(
-                styles.fieldCounter,
-                isOverMax && styles.fieldCounterOver
-              )}
-            >
+            <span className={cn(styles.fieldCounter, isOverMax && styles.fieldCounterOver)}>
               {counter.current} / {counter.max}
             </span>
           ) : null}
@@ -98,13 +73,7 @@ export function Field({
               key="valid"
               transition={I484_SPRING_POP}
             >
-              <svg
-                aria-hidden="true"
-                fill="none"
-                height="13"
-                viewBox="0 0 14 14"
-                width="13"
-              >
+              <svg aria-hidden="true" fill="none" height="13" viewBox="0 0 14 14" width="13">
                 <m.path
                   animate={{ pathLength: 1 }}
                   d="M2.5 7.3L5.6 10.4L11.5 3.8"
@@ -121,9 +90,7 @@ export function Field({
         </AnimatePresence>
       </m.div>
       {description && !error ? (
-        <BaseField.Description className={styles.fieldDesc}>
-          {description}
-        </BaseField.Description>
+        <BaseField.Description className={styles.fieldDesc}>{description}</BaseField.Description>
       ) : null}
       <AnimatePresence initial={false}>
         {error ? (
@@ -152,10 +119,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 
 export function Input({ controlSize = "md", className, ...props }: InputProps) {
   return (
-    <input
-      className={cn(styles.input, styles[`input_${controlSize}`], className)}
-      {...props}
-    />
+    <input className={cn(styles.input, styles[`input_${controlSize}`], className)} {...props} />
   );
 }
 
@@ -164,13 +128,7 @@ export function Textarea({
   rows = 3,
   ...props
 }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return (
-    <textarea
-      className={cn(styles.textarea, className)}
-      rows={rows}
-      {...props}
-    />
-  );
+  return <textarea className={cn(styles.textarea, className)} rows={rows} {...props} />;
 }
 
 /* --- Checkbox (Base UI + Signature 2: One-Stroke SVG Draw) --- */
@@ -193,10 +151,7 @@ export function Checkbox({
 }: CheckboxProps) {
   const id = useId();
   return (
-    <label
-      className={cn(styles.checkRow, disabled && styles.disabledRow)}
-      htmlFor={id}
-    >
+    <label className={cn(styles.checkRow, disabled && styles.disabledRow)} htmlFor={id}>
       <BaseCheckbox.Root
         checked={checked}
         className={styles.checkboxRoot}
@@ -206,10 +161,7 @@ export function Checkbox({
         indeterminate={indeterminate}
         onCheckedChange={onCheckedChange}
       >
-        <BaseCheckbox.Indicator
-          className={styles.checkboxIndicator}
-          keepMounted
-        >
+        <BaseCheckbox.Indicator className={styles.checkboxIndicator} keepMounted>
           <svg
             aria-hidden="true"
             className={styles.checkDrawSvg}
@@ -243,19 +195,10 @@ export interface SwitchProps {
   onCheckedChange?: (checked: boolean) => void;
 }
 
-export function Switch({
-  checked,
-  defaultChecked,
-  disabled,
-  label,
-  onCheckedChange,
-}: SwitchProps) {
+export function Switch({ checked, defaultChecked, disabled, label, onCheckedChange }: SwitchProps) {
   const id = useId();
   return (
-    <label
-      className={cn(styles.checkRow, disabled && styles.disabledRow)}
-      htmlFor={id}
-    >
+    <label className={cn(styles.checkRow, disabled && styles.disabledRow)} htmlFor={id}>
       <BaseSwitch.Root
         checked={checked}
         className={styles.switchRoot}
@@ -295,10 +238,7 @@ export function RadioGroup({
   const groupId = useId();
   return (
     <BaseRadioGroup
-      className={cn(
-        styles.radioGroup,
-        orientation === "horizontal" && styles.radioGroupRow
-      )}
+      className={cn(styles.radioGroup, orientation === "horizontal" && styles.radioGroupRow)}
       defaultValue={defaultValue}
       onValueChange={(next) => {
         if (typeof next === "string") {
@@ -311,11 +251,7 @@ export function RadioGroup({
         const itemId = `${groupId}-${opt.value}`;
         return (
           <label className={styles.checkRow} htmlFor={itemId} key={opt.value}>
-            <BaseRadio.Root
-              className={styles.radioRoot}
-              id={itemId}
-              value={opt.value}
-            >
+            <BaseRadio.Root className={styles.radioRoot} id={itemId} value={opt.value}>
               <BaseRadio.Indicator className={styles.radioIndicator} />
             </BaseRadio.Root>
             <span className={styles.controlText}>{opt.label}</span>
@@ -399,11 +335,7 @@ export function ToggleGroup({
       value={value}
     >
       {options.map((opt) => (
-        <BaseToggle
-          className={styles.toggleItem}
-          key={opt.value}
-          value={opt.value}
-        >
+        <BaseToggle className={styles.toggleItem} key={opt.value} value={opt.value}>
           {opt.label}
         </BaseToggle>
       ))}
@@ -435,9 +367,7 @@ export function Select({
   ariaLabel,
   onValueChange,
 }: SelectProps) {
-  const activeOption = options.find(
-    (opt) => opt.value === (value ?? defaultValue)
-  );
+  const activeOption = options.find((opt) => opt.value === (value ?? defaultValue));
   return (
     <BaseSelect.Root
       defaultValue={defaultValue}
@@ -448,14 +378,8 @@ export function Select({
       }}
       value={value}
     >
-      <BaseSelect.Trigger
-        aria-label={ariaLabel}
-        className={styles.selectTrigger}
-      >
-        <BaseSelect.Value
-          className={styles.selectValue}
-          style={activeOption?.style}
-        >
+      <BaseSelect.Trigger aria-label={ariaLabel} className={styles.selectTrigger}>
+        <BaseSelect.Value className={styles.selectValue} style={activeOption?.style}>
           {activeOption?.label ?? placeholder}
         </BaseSelect.Value>
         <BaseSelect.Icon className={styles.selectIcon}>

@@ -177,11 +177,7 @@
 }
 
 .dotGrid {
-  background-image: radial-gradient(
-    circle,
-    var(--i484-stock-line) 1px,
-    transparent 1px
-  );
+  background-image: radial-gradient(circle, var(--i484-stock-line) 1px, transparent 1px);
   background-position: 12px 12px;
   background-size: 24px 24px;
 }
@@ -200,8 +196,7 @@
       0
     )
     scale(var(--i484-cam-scale, 1));
-  transition: transform calc(var(--i484-dur-camera) * var(--i484-dur-scale))
-    var(--i484-ease);
+  transition: transform calc(var(--i484-dur-camera) * var(--i484-dur-scale)) var(--i484-ease);
 }
 
 @container i484-camera-stage (max-width: 520px) {

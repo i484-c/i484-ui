@@ -11,8 +11,7 @@
   border-radius: var(--i484-radius-card);
   box-shadow: var(--i484-grain-shadow);
   transition:
-    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale))
-    var(--i484-ease-purun),
+    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale)) var(--i484-ease-purun),
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
     box-shadow var(--i484-dur-fast) var(--i484-ease-glide);
 }
@@ -27,8 +26,8 @@
 @supports (transition-timing-function: linear(0, 1)) {
   .card {
     transition-timing-function:
-      linear(0, 0.42 16%, 0.82 32%, 1.018 52%, 1.012 64%, 1.003 78%, 1),
-      var(--i484-ease-glide), var(--i484-ease-glide);
+      linear(0, 0.42 16%, 0.82 32%, 1.018 52%, 1.012 64%, 1.003 78%, 1), var(--i484-ease-glide),
+      var(--i484-ease-glide);
   }
 }
 
@@ -319,10 +318,7 @@
 /* --- CardDeck (minimum 12px+ grain gap) --- */
 .cardDeck {
   display: grid;
-  grid-template-columns: repeat(
-      auto-fill,
-      minmax(min(100%, var(--i484-deck-min, 280px)), 1fr)
-    );
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--i484-deck-min, 280px)), 1fr));
   gap: var(--i484-grain-gap);
   align-items: stretch;
   container-name: i484-deck;

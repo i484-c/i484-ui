@@ -1,7 +1,9 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { useEffect, useRef } from "react";
+
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+
 import styles from "./art-frame.module.css";
 
 export type ArtFrameFocus =
@@ -16,14 +18,7 @@ export type ArtFrameFocus =
   | "bottom-right"
   | `${number}% ${number}%`;
 
-export type ArtFrameRatio =
-  | "auto"
-  | "16/9"
-  | "16/10"
-  | "4/3"
-  | "3/2"
-  | "1/1"
-  | "4/5";
+export type ArtFrameRatio = "auto" | "16/9" | "16/10" | "4/3" | "3/2" | "1/1" | "4/5";
 
 export type ArtFrameMat = "none" | "thin" | "gallery";
 
@@ -103,7 +98,7 @@ function syncInlineSvgViewBox(
   viewport: HTMLElement,
   fit: "cover" | "contain",
   fx: number,
-  fy: number
+  fy: number,
 ) {
   const svg = viewport.querySelector<SVGSVGElement>("svg");
   if (!svg) {
@@ -147,14 +142,14 @@ function syncInlineSvgViewBox(
     const newY = vy + (vh - newH) * fy;
     svg.setAttribute(
       "viewBox",
-      `${vx.toFixed(2)} ${newY.toFixed(2)} ${vw.toFixed(2)} ${newH.toFixed(2)}`
+      `${vx.toFixed(2)} ${newY.toFixed(2)} ${vw.toFixed(2)} ${newH.toFixed(2)}`,
     );
   } else {
     const newW = vh * boxAspect;
     const newX = vx + (vw - newW) * fx;
     svg.setAttribute(
       "viewBox",
-      `${newX.toFixed(2)} ${vy.toFixed(2)} ${newW.toFixed(2)} ${vh.toFixed(2)}`
+      `${newX.toFixed(2)} ${vy.toFixed(2)} ${newW.toFixed(2)} ${vh.toFixed(2)}`,
     );
   }
 }
@@ -204,7 +199,7 @@ export function ArtFrame({
         mat === "thin" && styles.matThin,
         mat === "gallery" && styles.matGallery,
         bleed && styles.bleed,
-        className
+        className,
       )}
       data-i484-accent={accent}
       style={frameStyle}
@@ -215,7 +210,7 @@ export function ArtFrame({
           className={cn(
             styles.viewport,
             ratio !== "auto" && styles.viewportFixed,
-            fit === "contain" ? styles.fitContain : styles.fitCover
+            fit === "contain" ? styles.fitContain : styles.fitCover,
           )}
           ref={viewportRef}
         >
@@ -224,12 +219,8 @@ export function ArtFrame({
       </div>
       {hasCaption ? (
         <div className={styles.captionBar}>
-          {plateCode === undefined ? null : (
-            <span className={styles.plateCode}>{plateCode}</span>
-          )}
-          {caption === undefined ? null : (
-            <span className={styles.captionText}>{caption}</span>
-          )}
+          {plateCode === undefined ? null : <span className={styles.plateCode}>{plateCode}</span>}
+          {caption === undefined ? null : <span className={styles.captionText}>{caption}</span>}
         </div>
       ) : null}
     </div>

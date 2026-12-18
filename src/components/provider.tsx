@@ -11,16 +11,12 @@ import {
   useState,
 } from "react";
 import { flushSync } from "react-dom";
-import type {
-  I484AccentId,
-  I484ThemeId,
-  I484TintStrength,
-} from "../tokens/palette.ts";
+
+import type { I484AccentId, I484ThemeId, I484TintStrength } from "../tokens/palette.ts";
 import { getRelativeLuminance, isI484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 
-const useIsomorphicLayoutEffect =
-  typeof window === "undefined" ? useEffect : useLayoutEffect;
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export type I484AccentValue = I484AccentId | `#${string}`;
 export type I484TransitionKind = "pigment" | "base" | "tint";
@@ -40,7 +36,7 @@ export interface I484ThemeContextValue {
   startTransition: (
     kind: I484TransitionKind,
     updater: () => void,
-    origin?: I484TransitionOrigin
+    origin?: I484TransitionOrigin,
   ) => void;
   theme: I484ThemeId;
   tint: I484TintStrength;
@@ -110,7 +106,7 @@ function runRootTransition(
   updater: () => void,
   reducedMotion: boolean,
   soakTimerRef: { current: number | null },
-  origin?: I484TransitionOrigin
+  origin?: I484TransitionOrigin,
 ): void {
   if (typeof document === "undefined" || typeof window === "undefined") {
     updater();
@@ -153,7 +149,7 @@ function runRootTransition(
   const vy = origin ? origin.clientY : window.innerHeight / 2;
   const maxR = Math.hypot(
     Math.max(vx, window.innerWidth - vx),
-    Math.max(vy, window.innerHeight - vy)
+    Math.max(vy, window.innerHeight - vy),
   );
   root.style.setProperty("--i484-vt-x", `${Math.round(vx)}px`);
   root.style.setProperty("--i484-vt-y", `${Math.round(vy)}px`);
@@ -187,10 +183,8 @@ export function I484Provider({
   children,
 }: I484ProviderProps) {
   const [internalTheme, setInternalTheme] = useState<I484ThemeId>(defaultTheme);
-  const [internalAccent, setInternalAccent] =
-    useState<I484AccentValue>(defaultAccent);
-  const [internalTint, setInternalTint] =
-    useState<I484TintStrength>(defaultTint);
+  const [internalAccent, setInternalAccent] = useState<I484AccentValue>(defaultAccent);
+  const [internalTint, setInternalTint] = useState<I484TintStrength>(defaultTint);
   const [internalReducedMotion, setInternalReducedMotion] = useState(false);
   const soakTimerRef = useRef<number | null>(null);
 
@@ -206,7 +200,7 @@ export function I484Provider({
       }
       onThemeChange?.(next);
     },
-    [controlledTheme, onThemeChange]
+    [controlledTheme, onThemeChange],
   );
 
   const setAccent = useCallback(
@@ -216,7 +210,7 @@ export function I484Provider({
       }
       onAccentChange?.(next);
     },
-    [controlledAccent, onAccentChange]
+    [controlledAccent, onAccentChange],
   );
 
   const setTint = useCallback(
@@ -226,7 +220,7 @@ export function I484Provider({
       }
       onTintChange?.(next);
     },
-    [controlledTint, onTintChange]
+    [controlledTint, onTintChange],
   );
 
   const setReducedMotion = useCallback(
@@ -236,18 +230,14 @@ export function I484Provider({
       }
       onReducedMotionChange?.(next);
     },
-    [controlledReducedMotion, onReducedMotionChange]
+    [controlledReducedMotion, onReducedMotionChange],
   );
 
   const startTransition = useCallback(
-    (
-      kind: I484TransitionKind,
-      updater: () => void,
-      origin?: I484TransitionOrigin
-    ) => {
+    (kind: I484TransitionKind, updater: () => void, origin?: I484TransitionOrigin) => {
       runRootTransition(kind, updater, reducedMotion, soakTimerRef, origin);
     },
-    [reducedMotion]
+    [reducedMotion],
   );
 
   const isPreset = isI484AccentId(accent);
@@ -292,21 +282,9 @@ export function I484Provider({
       }
       root.style.setProperty("--_i484-accent-src", accent);
       root.style.setProperty("--_i484-accent-ink-src", customAccent.ink);
-      root.style.setProperty(
-        "--_i484-accent-hl",
-        customAccent.highLightness ? "1" : "0"
-      );
+      root.style.setProperty("--_i484-accent-hl", customAccent.highLightness ? "1" : "0");
     }
-  }, [
-    syncDocument,
-    theme,
-    accent,
-    tint,
-    printMode,
-    reducedMotion,
-    isPreset,
-    customAccent,
-  ]);
+  }, [syncDocument, theme, accent, tint, printMode, reducedMotion, isPreset, customAccent]);
 
   const contextValue = useMemo<I484ThemeContextValue>(
     () => ({
@@ -330,7 +308,7 @@ export function I484Provider({
       setTint,
       setReducedMotion,
       startTransition,
-    ]
+    ],
   );
 
   return (
@@ -343,14 +321,8 @@ export function I484Provider({
             data-i484-high-lightness={
               !syncDocument && customAccent?.highLightness ? "true" : undefined
             }
-            data-i484-print={
-              !syncDocument && printMode === "paper-safe"
-                ? "paper-safe"
-                : undefined
-            }
-            data-i484-reduced-motion={
-              !syncDocument && reducedMotion ? "true" : undefined
-            }
+            data-i484-print={!syncDocument && printMode === "paper-safe" ? "paper-safe" : undefined}
+            data-i484-reduced-motion={!syncDocument && reducedMotion ? "true" : undefined}
             data-i484-theme={syncDocument ? undefined : theme}
             data-i484-tint={syncDocument ? undefined : tint}
             style={syncDocument ? undefined : customStyle}

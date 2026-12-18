@@ -1,12 +1,7 @@
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowsClockwise,
-  Printer,
-  Shuffle,
-} from "@phosphor-icons/react";
+import { ArrowLeft, ArrowRight, ArrowsClockwise, Printer, Shuffle } from "@phosphor-icons/react";
 import type { CSSProperties } from "react";
 import { useState } from "react";
+
 import "../src/bridges/svg-art.css";
 import type {
   ArtFrameFocus,
@@ -51,7 +46,6 @@ import {
   ThemeBar,
   useI484Theme,
 } from "../src/index.ts";
-import styles from "./app.module.css";
 import colosseumSvg from "./assets/01-colosseum.svg?raw";
 import miyajimaSvg from "./assets/02-miyajima-torii.svg?raw";
 import matterhornSvg from "./assets/03-matterhorn-lake.svg?raw";
@@ -59,6 +53,8 @@ import eiffelSvg from "./assets/04-eiffel-tower.svg?raw";
 import neuschwansteinSvg from "./assets/05-neuschwanstein.svg?raw";
 import msmSvg from "./assets/06-mont-saint-michel.svg?raw";
 import { PersistentSlideStage, SplitCurtainCompare } from "./trilogy-stage.tsx";
+
+import styles from "./app.module.css";
 
 export interface ArtDeckItem {
   accent: I484AccentId;
@@ -207,12 +203,11 @@ const STAMP_CYCLE: ReadonlyArray<{
 type MotionMode = "normal" | "slow" | "reduced";
 type LabView = "preview" | "code";
 
-const MOTION_MODE_OPTIONS: ReadonlyArray<{ label: string; value: MotionMode }> =
-  [
-    { value: "normal", label: "1.0x 標準" },
-    { value: "slow", label: "0.25x スロー (×4)" },
-    { value: "reduced", label: "Reduced Motion" },
-  ];
+const MOTION_MODE_OPTIONS: ReadonlyArray<{ label: string; value: MotionMode }> = [
+  { value: "normal", label: "1.0x 標準" },
+  { value: "slow", label: "0.25x スロー (×4)" },
+  { value: "reduced", label: "Reduced Motion" },
+];
 
 const LAB_VIEW_OPTIONS: ReadonlyArray<{ label: string; value: LabView }> = [
   { value: "preview", label: "Preview" },
@@ -275,9 +270,7 @@ export function ThemeBarSection() {
             value={activeAccentHex}
           />
         </label>
-        <span className={styles.monoMetric}>
-          HEX: {activeAccentHex.toUpperCase()}
-        </span>
+        <span className={styles.monoMetric}>HEX: {activeAccentHex.toUpperCase()}</span>
         <span className={styles.monoMetric}>
           getRelativeLuminance = {activeLuminance.toFixed(3)}
         </span>
@@ -296,8 +289,7 @@ export function ThemeBarSection() {
           <CardBody>
             <p className={styles.mutedText}>
               和顔料12色を 0px で連結した <code>SwatchStrip</code>{" "}
-              と、選択セルの境界線だけを抜いて滑走する{" "}
-              <code>SegmentedControl</code>。
+              と、選択セルの境界線だけを抜いて滑走する <code>SegmentedControl</code>。
             </p>
             <SwatchStrip
               ariaLabel="和顔料12色スウォッチ"
@@ -322,14 +314,9 @@ export function ThemeBarSection() {
         <Card variant="package">
           <CardBand index="7B" label="IndexRail（和顔料の色帯ナビ）" />
           <CardBody>
-            <IndexRail
-              items={RAIL_ITEMS}
-              onChange={setRailVal}
-              value={railVal}
-            />
+            <IndexRail items={RAIL_ITEMS} onChange={setRailVal} value={railVal} />
             <p className={styles.mutedText}>
-              選択中セクション:{" "}
-              <strong>{RAIL_ITEMS.find((i) => i.id === railVal)?.label}</strong>
+              選択中セクション: <strong>{RAIL_ITEMS.find((i) => i.id === railVal)?.label}</strong>
               （土台: {theme} / 色寄せ: {tint}）
             </p>
           </CardBody>
@@ -341,9 +328,7 @@ export function ThemeBarSection() {
 
 export function MotionLabSection() {
   const { reducedMotion, setReducedMotion } = useI484Theme();
-  const [motionMode, setMotionMode] = useState<MotionMode>(
-    reducedMotion ? "reduced" : "normal"
-  );
+  const [motionMode, setMotionMode] = useState<MotionMode>(reducedMotion ? "reduced" : "normal");
   const [labView, setLabView] = useState<LabView>("preview");
   const [pressCount, setPressCount] = useState(0);
   const [switchChecked, setSwitchChecked] = useState(true);
@@ -374,8 +359,7 @@ export function MotionLabSection() {
 
   let fieldErrorText: string | undefined;
   if (fieldStatus === "error") {
-    fieldErrorText =
-      "規格コードが一致しません（240ms マイクロシェイクでフィードバック）";
+    fieldErrorText = "規格コードが一致しません（240ms マイクロシェイクでフィードバック）";
   }
 
   const durScaleValue = motionMode === "slow" ? 4 : 1;
@@ -419,31 +403,16 @@ export function MotionLabSection() {
         <div className={styles.motionStage} style={motionLabStyle}>
           <div className={styles.twoCol}>
             <Card variant="package">
-              <CardBand
-                index="8A"
-                label="2拍子 Button / Switch 伸縮 / Checkbox / Field 検証"
-              />
+              <CardBand index="8A" label="2拍子 Button / Switch 伸縮 / Checkbox / Field 検証" />
               <CardBody>
                 <div className={styles.flexRow}>
-                  <Button
-                    onClick={() => setPressCount((n) => n + 1)}
-                    size="sm"
-                    variant="primary"
-                  >
+                  <Button onClick={() => setPressCount((n) => n + 1)} size="sm" variant="primary">
                     2拍子ボタン ({pressCount})
                   </Button>
-                  <Button
-                    onClick={() => setPressCount((n) => n + 1)}
-                    size="sm"
-                    variant="ink-wipe"
-                  >
+                  <Button onClick={() => setPressCount((n) => n + 1)} size="sm" variant="ink-wipe">
                     インク幕引き
                   </Button>
-                  <Button
-                    onClick={() => setStampIdx((i) => i + 1)}
-                    size="sm"
-                    variant="secondary"
-                  >
+                  <Button onClick={() => setStampIdx((i) => i + 1)} size="sm" variant="secondary">
                     打刻切替
                   </Button>
                   <Stamp
@@ -499,25 +468,13 @@ export function MotionLabSection() {
                   />
                 </Field>
                 <div className={styles.flexRow}>
-                  <Button
-                    onClick={() => setFieldStatus("error")}
-                    size="sm"
-                    variant="danger"
-                  >
+                  <Button onClick={() => setFieldStatus("error")} size="sm" variant="danger">
                     エラー（微振動）
                   </Button>
-                  <Button
-                    onClick={() => setFieldStatus("valid")}
-                    size="sm"
-                    variant="secondary"
-                  >
+                  <Button onClick={() => setFieldStatus("valid")} size="sm" variant="secondary">
                     正常（一筆チェック）
                   </Button>
-                  <Button
-                    onClick={() => setFieldStatus("idle")}
-                    size="sm"
-                    variant="ghost"
-                  >
+                  <Button onClick={() => setFieldStatus("idle")} size="sm" variant="ghost">
                     リセット
                   </Button>
                 </div>
@@ -575,11 +532,7 @@ export function MotionLabSection() {
                     size="sm"
                     variant="secondary"
                   >
-                    <ArrowsClockwise
-                      aria-hidden="true"
-                      size={14}
-                      weight="bold"
-                    />
+                    <ArrowsClockwise aria-hidden="true" size={14} weight="bold" />
                     数値をロール更新
                   </Button>
                 </div>
@@ -612,15 +565,10 @@ export function MotionLabSection() {
         </div>
       ) : (
         <Card variant="package">
-          <CardBand
-            index="CODE"
-            label="Motion Lab ライブスニペット（現在の操作状態を反映）"
-          />
+          <CardBand index="CODE" label="Motion Lab ライブスニペット（現在の操作状態を反映）" />
           <CardBody>
             <div className={styles.codeHeader}>
-              <span className={styles.codeLabel}>
-                TSX / --i484-dur-scale: {durScaleValue}
-              </span>
+              <span className={styles.codeLabel}>TSX / --i484-dur-scale: {durScaleValue}</span>
               <CopyButton label="コードをコピー" value={motionLabSnippet} />
             </div>
             <pre className={styles.codeBlock}>{motionLabSnippet}</pre>
@@ -631,10 +579,7 @@ export function MotionLabSection() {
   );
 }
 
-function resolveCompanionAccent(
-  currentAccent: string,
-  offset: number
-): I484AccentId | undefined {
+function resolveCompanionAccent(currentAccent: string, offset: number): I484AccentId | undefined {
   if (!isI484AccentId(currentAccent)) {
     return undefined;
   }
@@ -652,7 +597,7 @@ function resolveDeckCardTone(
   siteWideSync: boolean,
   companionMix: boolean,
   accent: string,
-  activeAccentLabel: string
+  activeAccentLabel: string,
 ): {
   cardAccent: I484AccentId | undefined;
   footerMeta: string;
@@ -721,7 +666,7 @@ function TrilogyArtDeckGrid({
           siteWideSync,
           companionMix,
           accent,
-          activeAccentLabel
+          activeAccentLabel,
         );
 
         return (
@@ -736,6 +681,7 @@ function TrilogyArtDeckGrid({
                 onOpenDetail(item.id);
               }
             }}
+            // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- Card surface contains structured footer controls while acting as clickable deck item
             role="button"
             selected={isSelected}
             tabIndex={0}
@@ -755,10 +701,7 @@ function TrilogyArtDeckGrid({
               <h3 className={styles.deckTitle}>{item.title}</h3>
               <p className={styles.deckDesc}>{item.desc}</p>
             </CardBody>
-            <CardSpecFooter
-              action={isSelected ? "連携中 →" : "詳細 →"}
-              meta={footerMeta}
-            />
+            <CardSpecFooter action={isSelected ? "連携中 →" : "詳細 →"} meta={footerMeta} />
           </Card>
         );
       })}
@@ -824,10 +767,7 @@ function TrilogyDetailSheet({
           showHud
           stops={CAMERA_STOPS}
         >
-          <div
-            className={`i484-art-slot ${styles.stageCanvas}`}
-            data-i484-accent={sheetAccent}
-          >
+          <div className={`i484-art-slot ${styles.stageCanvas}`} data-i484-accent={sheetAccent}>
             <ArtFrame
               caption={`${item.title}（${item.fileName}）`}
               focus={item.focus}
@@ -859,17 +799,11 @@ export interface TrilogyShowcaseProps {
   siteWideSync?: boolean;
 }
 
-function findArtById(
-  items: ArtDeckItem[],
-  id: string
-): ArtDeckItem | undefined {
+function findArtById(items: ArtDeckItem[], id: string): ArtDeckItem | undefined {
   return items.find((item) => item.id === id) ?? items[0];
 }
 
-function filterArtByCategory(
-  items: ArtDeckItem[],
-  category: string
-): ArtDeckItem[] {
+function filterArtByCategory(items: ArtDeckItem[], category: string): ArtDeckItem[] {
   if (category === "すべて") {
     return items;
   }
@@ -879,13 +813,8 @@ function filterArtByCategory(
   return items.filter((item) => item.category === category);
 }
 
-function resolveShowcaseArtworks(
-  items: ArtDeckItem[],
-  selectedArtId: string | null
-) {
-  const selected = selectedArtId
-    ? findArtById(items, selectedArtId)
-    : undefined;
+function resolveShowcaseArtworks(items: ArtDeckItem[], selectedArtId: string | null) {
+  const selected = selectedArtId ? findArtById(items, selectedArtId) : undefined;
   const heroArt = selected ?? findArtById(items, "art-miyajima");
   return {
     heroArt,
@@ -915,25 +844,22 @@ export function TrilogyShowcaseSection({
 
   const siteWideSync = controlledSync ?? internalSync;
   const setSiteWideSync = onSiteWideSyncChange ?? setInternalSync;
-  const selectedArtId =
-    controlledArtId === undefined ? internalArtId : controlledArtId;
+  const selectedArtId = controlledArtId === undefined ? internalArtId : controlledArtId;
   const setSelectedArtId = onSelectedArtIdChange ?? setInternalArtId;
   const printSim = controlledPrintSim ?? internalPrintSim;
   const setPrintSim = onPrintSimChange ?? setInternalPrintSim;
 
   const activeAccentHex = resolveActiveHex(accent);
-  const activeAccentLabel = isI484AccentId(accent)
-    ? accent
-    : activeAccentHex.toUpperCase();
+  const activeAccentLabel = isI484AccentId(accent) ? accent : activeAccentHex.toUpperCase();
 
   const filteredArtItems = filterArtByCategory(artItems, artCategory);
   const activeArtIdx = Math.max(
     0,
-    filteredArtItems.findIndex((item) => item.id === selectedArtId)
+    filteredArtItems.findIndex((item) => item.id === selectedArtId),
   );
   const { curtainArt, detailArt, heroArt, slideArt } = resolveShowcaseArtworks(
     artItems,
-    selectedArtId
+    selectedArtId,
   );
 
   function openArtDetail(id: string) {
@@ -946,9 +872,7 @@ export function TrilogyShowcaseSection({
     if (filteredArtItems.length === 0) {
       return;
     }
-    const nextIdx =
-      (activeArtIdx + delta + filteredArtItems.length) %
-      filteredArtItems.length;
+    const nextIdx = (activeArtIdx + delta + filteredArtItems.length) % filteredArtItems.length;
     const nextItem = filteredArtItems[nextIdx];
     if (nextItem) {
       setSelectedArtId(nextItem.id);
@@ -991,16 +915,13 @@ export function TrilogyShowcaseSection({
               <Badge tone="soft">.i484-art-slot 接続済み</Badge>
             </div>
             <h3 className={styles.heroTitle}>
-              同じ構造に、和顔料と土台を流すだけで
-              UI・SVGアート・スライドが同時変身
+              同じ構造に、和顔料と土台を流すだけで UI・SVGアート・スライドが同時変身
             </h3>
             <p className={styles.heroBody}>
-              <code>bridges/svg-art.css</code> が現在の土台・色寄せ・和顔料を{" "}
-              <code>--art-1</code>〜<code>--art-5</code> と{" "}
-              <code>--art-haze-opacity</code>{" "}
+              <code>bridges/svg-art.css</code> が現在の土台・色寄せ・和顔料を <code>--art-1</code>〜
+              <code>--art-5</code> と <code>--art-haze-opacity</code>{" "}
               へ自動変換します。カードをクリックすると下の常設スライドが即座に差し替わり、
-              <code>CardDetailSheet</code> で <code>CameraStage</code>{" "}
-              を操作できます。
+              <code>CardDetailSheet</code> で <code>CameraStage</code> を操作できます。
             </p>
             <div className={styles.flexRow}>
               <Button
@@ -1014,21 +935,14 @@ export function TrilogyShowcaseSection({
               >
                 CameraStage を開く
               </Button>
-              <Button
-                onClick={() => setArtCategory("空状態")}
-                size="sm"
-                variant="secondary"
-              >
+              <Button onClick={() => setArtCategory("空状態")} size="sm" variant="secondary">
                 EmptyState (box-empty) を見る
               </Button>
             </div>
           </div>
         }
         media={
-          <div
-            className={`i484-art-slot ${styles.artSlotFrame}`}
-            data-active-theme={theme}
-          >
+          <div className={`i484-art-slot ${styles.artSlotFrame}`} data-active-theme={theme}>
             <ArtFrame
               caption={`ACTIVE BRIDGE: ${theme} × ${tint} × ${activeAccentHex.toUpperCase()}`}
               focus={heroArt?.focus ?? "center"}
@@ -1036,11 +950,7 @@ export function TrilogyShowcaseSection({
               plateCode="TRI-00"
               ratio="16/10"
             >
-              <I484Art
-                aspectRatio="16 / 10"
-                reveal
-                svg={heroArt?.svg ?? miyajimaSvg}
-              />
+              <I484Art aspectRatio="16 / 10" reveal svg={heroArt?.svg ?? miyajimaSvg} />
             </ArtFrame>
           </div>
         }
@@ -1157,12 +1067,10 @@ export function PrintTokensView({
       <div className={styles.sectionHead}>
         <div>
           <h2 className={styles.sectionTitle}>
-            Print &amp; Tokens（108 通り OKLCH
-            トークン監査・印刷模擬・書き出し）
+            Print &amp; Tokens（108 通り OKLCH トークン監査・印刷模擬・書き出し）
           </h2>
           <span className={styles.sectionNote}>
-            --i484-accent-ui / --i484-warning-ink / paper-safe
-            印刷フォールバック
+            --i484-accent-ui / --i484-warning-ink / paper-safe 印刷フォールバック
           </span>
         </div>
         <div className={styles.flexRow}>
@@ -1197,8 +1105,7 @@ export function PrintTokensView({
                 style={{ backgroundColor: activeHex }}
               />
               <span>
-                現在: <strong>{activePreset?.name ?? "カスタム"}</strong> (
-                {activeHex})
+                現在: <strong>{activePreset?.name ?? "カスタム"}</strong> ({activeHex})
               </span>
               <Badge tone="soft">L = {lum.toFixed(3)}</Badge>
               <Badge tone={isHighLum ? "warning" : "neutral"}>
@@ -1260,10 +1167,7 @@ export function PrintTokensView({
         </Card>
 
         <Card variant="package">
-          <CardBand
-            index="PR"
-            label="@media print 模擬プレビュー ＆ スニペット"
-          />
+          <CardBand index="PR" label="@media print 模擬プレビュー ＆ スニペット" />
           <CardBody>
             <div
               className={styles.printSimBox}
@@ -1272,11 +1176,7 @@ export function PrintTokensView({
               data-i484-tint={paperSafeSim ? "minimal" : tint}
             >
               <div className={styles.printSimHead}>
-                <Stamp
-                  code="A4"
-                  label={paperSafeSim ? "PAPER-SAFE" : "EXACT"}
-                  tone="ink"
-                />
+                <Stamp code="A4" label={paperSafeSim ? "PAPER-SAFE" : "EXACT"} tone="ink" />
                 <span className={styles.sectionNote}>
                   影・スクロールバー・操作UI (.i484-print-hide) を自動除去
                 </span>

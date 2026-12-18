@@ -1,15 +1,10 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { Check, Plus, X } from "@phosphor-icons/react";
 import type { PointerEvent, ReactElement, ReactNode } from "react";
-import {
-  Children,
-  isValidElement,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { Children, isValidElement, useCallback, useEffect, useRef, useState } from "react";
+
 import { cn } from "../utils/cn.ts";
+
 import styles from "./signature-grains.module.css";
 
 /* ============================================================================
@@ -38,20 +33,16 @@ export function PororonStack({
       className={cn(
         styles.pororonStack,
         direction === "column" && styles.pororonStackColumn,
-        className
+        className,
       )}
       key={triggerKey}
     >
       {nodes.map((child, idx) => {
         const itemKey =
-          isValidElement(child) && child.key !== null
-            ? String(child.key)
-            : `slot-${String(child)}`;
+          isValidElement(child) && child.key !== null ? String(child.key) : `slot-${String(child)}`;
         return (
           <div
-            className={
-              dropping ? styles.pororonStackDropping : styles.pororonStackItem
-            }
+            className={dropping ? styles.pororonStackDropping : styles.pororonStackItem}
             key={itemKey}
             style={{
               ["--i484-i" as string]: dropping
@@ -112,10 +103,7 @@ export function FlipGrainCard({
         <span aria-hidden={isFlipped} className={styles.flipFace}>
           {front}
         </span>
-        <span
-          aria-hidden={!isFlipped}
-          className={cn(styles.flipFace, styles.flipFaceBack)}
-        >
+        <span aria-hidden={!isFlipped} className={cn(styles.flipFace, styles.flipFaceBack)}>
           {back}
         </span>
       </button>
@@ -151,8 +139,7 @@ function mapSwipeOffset(rawDx: number, thresholdPx: number): number {
 
 function prefersReducedMotion(): boolean {
   return (
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
 }
 
@@ -217,7 +204,7 @@ export function SwipeDismissCard({
         }
       }
     },
-    [thresholdPx]
+    [thresholdPx],
   );
 
   const settleBackPurun = useCallback((fromX: number) => {
@@ -249,7 +236,7 @@ export function SwipeDismissCard({
       {
         duration: 260,
         easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-      }
+      },
     );
     settleAnimRef.current = anim;
     anim.onfinish = () => {
@@ -296,7 +283,7 @@ export function SwipeDismissCard({
           duration: 150,
           easing: "cubic-bezier(0.22, 1, 0.36, 1)",
           fill: "forwards",
-        }
+        },
       );
 
       if (pillEl && via === "swipe") {
@@ -309,15 +296,13 @@ export function SwipeDismissCard({
             duration: 140,
             easing: "cubic-bezier(0.22, 1, 0.36, 1)",
             fill: "forwards",
-          }
+          },
         );
       }
 
       // Phase 2: すーっ (実測高さ + 余白を1本のWAAPIで完全に0pxへ詰め、終了後にアンマウント)
       const rect = slotEl.getBoundingClientRect();
-      const marginBottom = Number.parseFloat(
-        window.getComputedStyle(slotEl).marginBottom || "0"
-      );
+      const marginBottom = Number.parseFloat(window.getComputedStyle(slotEl).marginBottom || "0");
 
       slotEl.style.overflow = "hidden";
       slotEl.style.pointerEvents = "none";
@@ -340,7 +325,7 @@ export function SwipeDismissCard({
           duration: 210,
           easing: "cubic-bezier(0.22, 1, 0.36, 1)",
           fill: "forwards",
-        }
+        },
       );
 
       try {
@@ -353,7 +338,7 @@ export function SwipeDismissCard({
         onDismiss();
       }
     },
-    [onDismiss]
+    [onDismiss],
   );
 
   function onPointerDown(e: PointerEvent<HTMLDivElement>) {
@@ -382,10 +367,7 @@ export function SwipeDismissCard({
     const rawDx = e.clientX - d.startX;
     const rawDy = e.clientY - d.startY;
     if (!d.engaged) {
-      if (
-        Math.abs(rawDx) < SWIPE_DEADZONE_PX &&
-        Math.abs(rawDy) < SWIPE_DEADZONE_PX
-      ) {
+      if (Math.abs(rawDx) < SWIPE_DEADZONE_PX && Math.abs(rawDy) < SWIPE_DEADZONE_PX) {
         return;
       }
       if (Math.abs(rawDy) > Math.abs(rawDx)) {
@@ -427,10 +409,7 @@ export function SwipeDismissCard({
       <div className={styles.swipeShell}>
         <div aria-hidden="true" className={styles.swipeTrack}>
           <span
-            className={cn(
-              styles.swipeConfirmPill,
-              armed && styles.swipeConfirmPillArmed
-            )}
+            className={cn(styles.swipeConfirmPill, armed && styles.swipeConfirmPillArmed)}
             ref={pillRef}
           >
             <Check size={12} weight="bold" />
@@ -496,8 +475,7 @@ export function ThumbBloomAction({
     <div className={cn(styles.bloomAnchor, className)}>
       {open
         ? items.map((item, idx) => {
-            const angleDeg =
-              count === 1 ? -90 : startDeg + (spreadDeg / (count - 1)) * idx;
+            const angleDeg = count === 1 ? -90 : startDeg + (spreadDeg / (count - 1)) * idx;
             const rad = (angleDeg * Math.PI) / 180;
             const bx = Math.round(Math.cos(rad) * radius);
             const by = Math.round(Math.sin(rad) * radius);
@@ -612,19 +590,11 @@ export interface CollapseGrainProps {
   open: boolean;
 }
 
-export function CollapseGrain({
-  open,
-  children,
-  className,
-}: CollapseGrainProps) {
+export function CollapseGrain({ open, children, className }: CollapseGrainProps) {
   return (
     <div
       aria-hidden={!open}
-      className={cn(
-        styles.collapseGrid,
-        open && styles.collapseGridOpen,
-        className
-      )}
+      className={cn(styles.collapseGrid, open && styles.collapseGridOpen, className)}
     >
       <div className={styles.collapseInner}>{children}</div>
     </div>
@@ -736,16 +706,10 @@ export function BottomSheet({
             <span aria-hidden="true" className={styles.sheetHandleBar} />
           </div>
           <div className={styles.sheetHeader}>
-            <BaseDialog.Title className={styles.sheetTitle}>
-              {title}
-            </BaseDialog.Title>
+            <BaseDialog.Title className={styles.sheetTitle}>{title}</BaseDialog.Title>
             <BaseDialog.Close
               render={
-                <button
-                  aria-label={closeAriaLabel}
-                  className={styles.sheetCloseBtn}
-                  type="button"
-                >
+                <button aria-label={closeAriaLabel} className={styles.sheetCloseBtn} type="button">
                   <X aria-hidden="true" size={16} weight="bold" />
                 </button>
               }
@@ -806,7 +770,7 @@ export function AutoHeightGrain({ children, className }: AutoHeightGrainProps) {
         styles.autoHeightWrap,
         !ready && styles.autoHeightNoTransition,
         animating && styles.autoHeightClip,
-        className
+        className,
       )}
       onTransitionEnd={(e) => {
         if (e.propertyName === "height") {

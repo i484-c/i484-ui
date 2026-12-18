@@ -7,12 +7,8 @@ import {
   Printer,
 } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
-import type {
-  ArtFrameFocus,
-  CameraStop,
-  I484AccentId,
-  I484ThemeId,
-} from "../src/index.ts";
+
+import type { ArtFrameFocus, CameraStop, I484AccentId, I484ThemeId } from "../src/index.ts";
 import {
   ArtFrame,
   Badge,
@@ -27,6 +23,7 @@ import {
   Stamp,
   useI484Theme,
 } from "../src/index.ts";
+
 import appStyles from "./app.module.css";
 import styles from "./trilogy-stage.module.css";
 
@@ -131,8 +128,8 @@ function SlideBodyContent({
           </div>
           <h4 className={styles.slideTitle}>{artwork.title}</h4>
           <p className={styles.slideLead}>
-            <code>bridges/slides.css</code> と <code>bridges/svg-art.css</code>{" "}
-            が同時接続。現在: {themeName} × {accentLabel}。
+            <code>bridges/slides.css</code> と <code>bridges/svg-art.css</code> が同時接続。現在:{" "}
+            {themeName} × {accentLabel}。
           </p>
         </div>
         <div className={`i484-art-slot ${styles.slideArtPane}`}>
@@ -149,9 +146,7 @@ function SlideBodyContent({
       <div className={`${styles.slideInner} ${styles.slideSplitBleed}`}>
         <div className={styles.slideInvertLeft}>
           <Stamp code="02" label="SPLIT-BLEED" tone="accent" />
-          <h4 className={styles.slideInvertTitle}>
-            左・墨黒の主張 × 右・フルブリード SVG
-          </h4>
+          <h4 className={styles.slideInvertTitle}>左・墨黒の主張 × 右・フルブリード SVG</h4>
           <p className={styles.slideInvertBody}>
             見出しを墨黒（#141413）へ落とし、右半分へ実作品 {artwork.code}{" "}
             を全面断ち切り配置。ThemeBar の和顔料変更に即応します。
@@ -192,10 +187,7 @@ function SlideBodyContent({
           showHud
           stops={SLIDE_CAMERA_STOPS}
         >
-          <div
-            className="i484-art-slot"
-            style={{ width: "100%", height: "100%" }}
-          >
+          <div className="i484-art-slot" style={{ width: "100%", height: "100%" }}>
             <ArtFrame bleed focus={artwork.focus} mat="none" ratio="16/9">
               <I484Art aspectRatio="16 / 9" svg={artwork.svg} />
             </ArtFrame>
@@ -207,18 +199,13 @@ function SlideBodyContent({
 
   if (slideIndex === 3) {
     return (
-      <div
-        className={`${styles.slideInvertFull} i484-tone-invert`}
-        data-i484-theme="dark"
-      >
+      <div className={`${styles.slideInvertFull} i484-tone-invert`} data-i484-theme="dark">
         <div className={styles.slideInvertMeta}>
           <div className={appStyles.flexRow}>
             <Stamp code="04" label="SECTION INVERT" tone="accent" />
             <Badge tone="neutral">.i484-tone-invert</Badge>
           </div>
-          <h4 className={styles.slideInvertTitle}>
-            暗転スライドで SVG トークンが自動変身
-          </h4>
+          <h4 className={styles.slideInvertTitle}>暗転スライドで SVG トークンが自動変身</h4>
           <p className={styles.slideInvertBody}>
             同一の {artwork.code} が暗背景専用の <code>--art-5</code>
             （L=0.10）と <code>--art-shade-ink</code>
@@ -291,21 +278,16 @@ export function PersistentSlideStage({
   const [cameraStopIdx, setCameraStopIdx] = useState(0);
   const [focusIdx, setFocusIdx] = useState(0);
   const [laserOn, setLaserOn] = useState(false);
-  const [laserPos, setLaserPos] = useState<{ x: number; y: number } | null>(
-    null
-  );
+  const [laserPos, setLaserPos] = useState<{ x: number; y: number } | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const fsViewportRef = useRef<HTMLDivElement | null>(null);
 
   const themeName = I484_THEMES.find((t) => t.id === theme)?.name ?? theme;
-  const accentLabel =
-    I484_PALETTE.find((p) => p.id === accent)?.name ?? accent.toUpperCase();
+  const accentLabel = I484_PALETTE.find((p) => p.id === accent)?.name ?? accent.toUpperCase();
 
   function stepSlide(delta: number) {
-    setSlideIndex(
-      (prev) => (prev + delta + SLIDE_TABS.length) % SLIDE_TABS.length
-    );
+    setSlideIndex((prev) => (prev + delta + SLIDE_TABS.length) % SLIDE_TABS.length);
   }
 
   useEffect(() => {
@@ -320,9 +302,7 @@ export function PersistentSlideStage({
         setSlideIndex((prev) => (prev + 1) % SLIDE_TABS.length);
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();
-        setSlideIndex(
-          (prev) => (prev - 1 + SLIDE_TABS.length) % SLIDE_TABS.length
-        );
+        setSlideIndex((prev) => (prev - 1 + SLIDE_TABS.length) % SLIDE_TABS.length);
       }
     }
     window.addEventListener("keydown", onKeyDown);
@@ -379,9 +359,7 @@ export function PersistentSlideStage({
       const dy = touch.clientY - startY;
       if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy)) {
         const delta = dx < 0 ? 1 : -1;
-        setSlideIndex(
-          (prev) => (prev + delta + SLIDE_TABS.length) % SLIDE_TABS.length
-        );
+        setSlideIndex((prev) => (prev + delta + SLIDE_TABS.length) % SLIDE_TABS.length);
       }
     }
     el.addEventListener("touchstart", onTouchStart, { passive: true });
@@ -400,8 +378,7 @@ export function PersistentSlideStage({
             02. 常設ステージ：i484-slides × i484-svg-art 連携（全 5 枚）
           </h3>
           <span className={appStyles.sectionNote}>
-            カード選択で SVG が即座に差し替わり、左右スワイプやボタンで 5
-            枚を巡回できます
+            カード選択で SVG が即座に差し替わり、左右スワイプやボタンで 5 枚を巡回できます
           </span>
         </div>
         <div className={appStyles.flexRow}>
@@ -426,21 +403,14 @@ export function PersistentSlideStage({
             <Printer aria-hidden="true" size={14} weight="bold" />
             @media print 模擬: {printSim ? "ON" : "OFF"}
           </Button>
-          <Button
-            onClick={() => setIsFullscreen(true)}
-            size="sm"
-            variant="primary"
-          >
+          <Button onClick={() => setIsFullscreen(true)} size="sm" variant="primary">
             <CornersOut aria-hidden="true" size={14} weight="bold" />
             全画面プレゼン
           </Button>
         </div>
       </div>
 
-      <section
-        aria-label="i484-slides 連携ステージ"
-        className={styles.slideDeckShell}
-      >
+      <section aria-label="i484-slides 連携ステージ" className={styles.slideDeckShell}>
         <div
           className={`${styles.slideViewport} ${laserOn ? styles.slideViewportLaser : ""} ${printSim ? styles.slideViewportPrint : ""}`}
           ref={viewportRef}
@@ -483,8 +453,7 @@ export function PersistentSlideStage({
 
           <div className={appStyles.flexRow}>
             <span className={appStyles.deckMeta}>
-              SLIDE {String(slideIndex + 1).padStart(2, "0")} / 05 ·{" "}
-              {artwork.code}
+              SLIDE {String(slideIndex + 1).padStart(2, "0")} / 05 · {artwork.code}
             </span>
             <Button
               aria-label="前のスライド"
@@ -513,6 +482,7 @@ export function PersistentSlideStage({
           aria-label="全画面プレゼンモード"
           aria-modal="true"
           className={styles.fsBackdrop}
+          // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- fullscreen presentation backdrop overlay with custom Escape handling
           role="dialog"
         >
           <div className={styles.fsStageFrame}>
@@ -587,11 +557,7 @@ export function PersistentSlideStage({
                 <Crosshair aria-hidden="true" size={14} weight="bold" />
                 レーザー
               </Button>
-              <Button
-                onClick={() => setIsFullscreen(false)}
-                size="sm"
-                variant="primary"
-              >
+              <Button onClick={() => setIsFullscreen(false)} size="sm" variant="primary">
                 <CornersIn aria-hidden="true" size={14} weight="bold" />
                 終了
               </Button>
@@ -653,11 +619,7 @@ function CurtainCardSurface({
   );
 }
 
-export function SplitCurtainCompare({
-  artwork,
-}: {
-  artwork: SlideArtworkInput;
-}) {
+export function SplitCurtainCompare({ artwork }: { artwork: SlideArtworkInput }) {
   const { accent, theme, tint } = useI484Theme();
   const [splitPct, setSplitPct] = useState(50);
   const [compareTheme, setCompareTheme] = useState<I484ThemeId>("dark");
@@ -685,9 +647,7 @@ export function SplitCurtainCompare({
                   key={t.id}
                   onClick={() => setCompareTheme(t.id)}
                   size="sm"
-                  variant={
-                    resolvedCompareTheme === t.id ? "primary" : "secondary"
-                  }
+                  variant={resolvedCompareTheme === t.id ? "primary" : "secondary"}
                 >
                   右:{t.name}
                 </Button>

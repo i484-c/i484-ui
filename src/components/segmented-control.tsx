@@ -1,9 +1,11 @@
 import { m } from "motion/react";
 import type { KeyboardEvent, ReactNode } from "react";
 import { useId, useRef } from "react";
+
 import { I484_SPRING_PURUN } from "../tokens/motion.ts";
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+
 import styles from "./segmented-control.module.css";
 
 export interface SegmentedControlOption<T extends string = string> {
@@ -54,10 +56,7 @@ export function SegmentedControl<T extends string = string>({
     }
   }
 
-  function handleKeyDown(
-    event: KeyboardEvent<HTMLButtonElement>,
-    index: number
-  ) {
+  function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     if (event.key === "ArrowRight" || event.key === "ArrowDown") {
       event.preventDefault();
       moveFocus(index, 1);
@@ -74,7 +73,7 @@ export function SegmentedControl<T extends string = string>({
         styles.root,
         size === "md" ? styles.sizeMd : styles.sizeSm,
         fullWidth && styles.fullWidth,
-        className
+        className,
       )}
       data-i484-accent={accent}
     >
@@ -114,9 +113,7 @@ export function SegmentedControl<T extends string = string>({
                 </span>
               ) : null}
               <span className={styles.label}>{opt.label}</span>
-              {opt.badge === undefined ? null : (
-                <span className={styles.badge}>{opt.badge}</span>
-              )}
+              {opt.badge === undefined ? null : <span className={styles.badge}>{opt.badge}</span>}
             </span>
           </button>
         );

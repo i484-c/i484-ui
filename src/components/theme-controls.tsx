@@ -2,11 +2,8 @@ import { Check } from "@phosphor-icons/react";
 import { AnimatePresence, m } from "motion/react";
 import type { CSSProperties } from "react";
 import { useId } from "react";
-import {
-  I484_MOTION,
-  I484_SPRING_GLIDE,
-  I484_VARIANTS,
-} from "../tokens/motion.ts";
+
+import { I484_MOTION, I484_SPRING_GLIDE, I484_VARIANTS } from "../tokens/motion.ts";
 import type { I484ThemeId, I484TintStrength } from "../tokens/palette.ts";
 import {
   getRelativeLuminance,
@@ -17,6 +14,7 @@ import {
 import { cn } from "../utils/cn.ts";
 import type { I484AccentValue } from "./provider.tsx";
 import { useOptionalI484Theme } from "./provider.tsx";
+
 import styles from "./theme-controls.module.css";
 
 const TINT_PRESETS: Array<{ id: I484TintStrength; label: string }> = [
@@ -28,11 +26,7 @@ const TINT_PRESETS: Array<{ id: I484TintStrength; label: string }> = [
 ];
 
 function runWithViewTransition(enabled: boolean, update: () => void) {
-  if (
-    !enabled ||
-    typeof document === "undefined" ||
-    typeof window === "undefined"
-  ) {
+  if (!enabled || typeof document === "undefined" || typeof window === "undefined") {
     update();
     return;
   }
@@ -57,10 +51,7 @@ export interface PigmentPickerProps {
   className?: string;
   /** Display as horizontal row or 6-column grid (default: "row") */
   layout?: "row" | "grid";
-  onChange?: (
-    accent: I484AccentValue,
-    origin?: { clientX: number; clientY: number }
-  ) => void;
+  onChange?: (accent: I484AccentValue, origin?: { clientX: number; clientY: number }) => void;
   value?: I484AccentValue;
 }
 
@@ -79,17 +70,13 @@ export function PigmentPicker({
   const isCustomActive = !isI484AccentId(activeAccent);
   let customBorderColor: string | undefined;
   if (isCustomActive) {
-    customBorderColor =
-      getRelativeLuminance(activeAccent) >= 0.42 ? "#161616" : "#ffffff";
+    customBorderColor = getRelativeLuminance(activeAccent) >= 0.42 ? "#161616" : "#ffffff";
   }
 
   return (
     <fieldset
       aria-label={ariaLabel}
-      className={cn(
-        layout === "grid" ? styles.pigmentPickerGrid : styles.pigmentPicker,
-        className
-      )}
+      className={cn(layout === "grid" ? styles.pigmentPickerGrid : styles.pigmentPicker, className)}
     >
       {I484_PALETTE.map((swatch) => {
         const active = activeAccent === swatch.id;
@@ -108,11 +95,7 @@ export function PigmentPicker({
               if (onChange) {
                 onChange(swatch.id, origin);
               } else if (ctx) {
-                ctx.startTransition(
-                  "pigment",
-                  () => ctx.setAccent(swatch.id),
-                  origin
-                );
+                ctx.startTransition("pigment", () => ctx.setAccent(swatch.id), origin);
               }
             }}
             style={chipStyle}
@@ -150,9 +133,7 @@ export function PigmentPicker({
       {allowCustom ? (
         <label
           className={styles.customChip}
-          title={
-            isCustomActive ? `カスタム ${activeAccent}` : "カスタム色を選択"
-          }
+          title={isCustomActive ? `カスタム ${activeAccent}` : "カスタム色を選択"}
         >
           <input
             aria-label="カスタムアクセントカラー"
@@ -223,10 +204,7 @@ export function ThemeBar({
   const currentAccent = accent ?? ctx?.accent ?? "ai";
   const currentTint = tint ?? ctx?.tint ?? "standard";
 
-  const applyTheme = (
-    next: I484ThemeId,
-    origin?: { clientX: number; clientY: number }
-  ) => {
+  const applyTheme = (next: I484ThemeId, origin?: { clientX: number; clientY: number }) => {
     const update = () => (onThemeChange ?? ctx?.setTheme)?.(next);
     if (useViewTransition && ctx) {
       ctx.startTransition("base", update, origin);
@@ -235,10 +213,7 @@ export function ThemeBar({
     runWithViewTransition(useViewTransition, update);
   };
 
-  const applyAccent = (
-    next: I484AccentValue,
-    origin?: { clientX: number; clientY: number }
-  ) => {
+  const applyAccent = (next: I484AccentValue, origin?: { clientX: number; clientY: number }) => {
     const update = () => (onAccentChange ?? ctx?.setAccent)?.(next);
     if (useViewTransition && ctx) {
       ctx.startTransition("pigment", update, origin);
@@ -247,10 +222,7 @@ export function ThemeBar({
     runWithViewTransition(useViewTransition, update);
   };
 
-  const applyTint = (
-    next: I484TintStrength,
-    origin?: { clientX: number; clientY: number }
-  ) => {
+  const applyTint = (next: I484TintStrength, origin?: { clientX: number; clientY: number }) => {
     const update = () => (onTintChange ?? ctx?.setTint)?.(next);
     if (useViewTransition && ctx) {
       ctx.startTransition("tint", update, origin);
@@ -272,10 +244,7 @@ export function ThemeBar({
             return (
               <button
                 aria-pressed={active}
-                className={cn(
-                  styles.segmentBtn,
-                  active && styles.segmentBtnActive
-                )}
+                className={cn(styles.segmentBtn, active && styles.segmentBtnActive)}
                 key={item.id}
                 onClick={(e) =>
                   applyTheme(item.id, {
@@ -322,10 +291,7 @@ export function ThemeBar({
                 return (
                   <button
                     aria-pressed={active}
-                    className={cn(
-                      styles.segmentBtn,
-                      active && styles.segmentBtnActive
-                    )}
+                    className={cn(styles.segmentBtn, active && styles.segmentBtnActive)}
                     key={preset.id}
                     onClick={(e) =>
                       applyTint(preset.id, {

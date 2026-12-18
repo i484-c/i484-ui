@@ -1,15 +1,7 @@
-import {
-  Check,
-  Copy,
-  Heart,
-  Lock,
-  LockOpen,
-  Minus,
-  Plus,
-  X,
-} from "@phosphor-icons/react";
+import { Check, Copy, Heart, Lock, LockOpen, Minus, Plus, X } from "@phosphor-icons/react";
 import { AnimatePresence, m } from "motion/react";
 import { useState } from "react";
+
 import styles from "../motion-catalog.module.css";
 
 /* M-08: Split-Edge Pill (すーっ + ぷるん) */
@@ -24,11 +16,7 @@ export function SplitEdgePillDemo({ scale }: { scale: number }) {
         return (
           <button
             aria-selected={isActive}
-            className={
-              isActive
-                ? `${styles.splitTab} ${styles.splitTabActive}`
-                : styles.splitTab
-            }
+            className={isActive ? `${styles.splitTab} ${styles.splitTabActive}` : styles.splitTab}
             key={label}
             onClick={() => setActive(idx)}
             role="tab"
@@ -61,11 +49,7 @@ export function SpringySwitchDemo({ scale }: { scale: number }) {
   return (
     <m.button
       aria-checked={on}
-      className={
-        on
-          ? `${styles.switchTrack} ${styles.switchTrackOn}`
-          : styles.switchTrack
-      }
+      className={on ? `${styles.switchTrack} ${styles.switchTrackOn}` : styles.switchTrack}
       onClick={() => setOn((prev) => !prev)}
       role="switch"
       type="button"
@@ -106,11 +90,7 @@ export function CheckboxStrokeDemo({ scale }: { scale: number }) {
     >
       <m.span
         animate={{ scale: 1 }}
-        className={
-          checked
-            ? `${styles.checkBox} ${styles.checkBoxChecked}`
-            : styles.checkBox
-        }
+        className={checked ? `${styles.checkBox} ${styles.checkBoxChecked}` : styles.checkBox}
         initial={false}
         key={checked ? "checked" : "unchecked"}
         transition={{
@@ -119,13 +99,7 @@ export function CheckboxStrokeDemo({ scale }: { scale: number }) {
           bounce: 0.26,
         }}
       >
-        <svg
-          aria-hidden="true"
-          fill="none"
-          height="14"
-          viewBox="0 0 16 16"
-          width="14"
-        >
+        <svg aria-hidden="true" fill="none" height="14" viewBox="0 0 16 16" width="14">
           <m.path
             animate={{
               pathLength: checked ? 1 : 0,
@@ -171,11 +145,7 @@ export function KyuponFavoriteDemo({ scale }: { scale: number }) {
       <m.button
         animate={{ scale: 1 }}
         aria-pressed={liked}
-        className={
-          liked
-            ? `${styles.kyuponBtn} ${styles.kyuponBtnActive}`
-            : styles.kyuponBtn
-        }
+        className={liked ? `${styles.kyuponBtn} ${styles.kyuponBtnActive}` : styles.kyuponBtn}
         onClick={() => setLiked((v) => !v)}
         transition={{
           type: "spring",
@@ -234,11 +204,7 @@ export function KyuponUnlockDemo({ scale }: { scale: number }) {
   return (
     <m.button
       animate={{ scale: 1, y: 0 }}
-      className={
-        unlocked
-          ? `${styles.kyuponBtn} ${styles.kyuponBtnActive}`
-          : styles.kyuponBtn
-      }
+      className={unlocked ? `${styles.kyuponBtn} ${styles.kyuponBtnActive}` : styles.kyuponBtn}
       onClick={() => setUnlocked((v) => !v)}
       transition={{
         type: "spring",
@@ -262,11 +228,7 @@ export function KyuponUnlockDemo({ scale }: { scale: number }) {
             bounce: 0.28,
           }}
         >
-          {unlocked ? (
-            <LockOpen size={16} weight="bold" />
-          ) : (
-            <Lock size={16} weight="bold" />
-          )}
+          {unlocked ? <LockOpen size={16} weight="bold" /> : <Lock size={16} weight="bold" />}
         </m.span>
       </AnimatePresence>
       <span>{unlocked ? "ロック解除" : "ロック中"}</span>
@@ -303,11 +265,7 @@ export function IconSwapDemo({ scale }: { scale: number }) {
             bounce: 0.24,
           }}
         >
-          {copied ? (
-            <Check size={16} weight="bold" />
-          ) : (
-            <Copy size={16} weight="bold" />
-          )}
+          {copied ? <Check size={16} weight="bold" /> : <Copy size={16} weight="bold" />}
         </m.span>
       </AnimatePresence>
       <span>{copied ? "コピー済" : "コピー"}</span>
@@ -323,7 +281,7 @@ export function MultiChipDemo({ scale }: { scale: number }) {
 
   function toggle(tag: string) {
     setSelected((prev) =>
-      prev.includes(tag) ? prev.filter((item) => item !== tag) : [...prev, tag]
+      prev.includes(tag) ? prev.filter((item) => item !== tag) : [...prev, tag],
     );
   }
 
@@ -345,11 +303,7 @@ export function MultiChipDemo({ scale }: { scale: number }) {
           >
             <m.button
               aria-pressed={active}
-              className={
-                active
-                  ? `${styles.tagChip} ${styles.tagChipActive}`
-                  : styles.tagChip
-              }
+              className={active ? `${styles.tagChip} ${styles.tagChipActive}` : styles.tagChip}
               onClick={() => toggle(tag)}
               transition={{
                 type: "spring",
@@ -444,9 +398,7 @@ export function FocusGrainInputDemo({ scale }: { scale: number }) {
   return (
     <div
       className={
-        focused
-          ? `${styles.focusInputWrap} ${styles.focusInputWrapActive}`
-          : styles.focusInputWrap
+        focused ? `${styles.focusInputWrap} ${styles.focusInputWrapActive}` : styles.focusInputWrap
       }
     >
       <m.span

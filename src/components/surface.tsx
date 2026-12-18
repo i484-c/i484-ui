@@ -1,12 +1,9 @@
 import { ScrollArea as BaseScrollArea } from "@base-ui/react/scroll-area";
-import type {
-  CSSProperties,
-  HTMLAttributes,
-  ReactNode,
-  TableHTMLAttributes,
-} from "react";
+import type { CSSProperties, HTMLAttributes, ReactNode, TableHTMLAttributes } from "react";
+
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+
 import styles from "./surface.module.css";
 
 /* --- Card --- */
@@ -70,17 +67,14 @@ export function Card({
         variant === "package" && styles.cardPackage,
         variant === "plain" && tone === "bg" && styles.cardBg,
         variant === "plain" && tone === "tinted" && styles.cardTinted,
-        variant === "plain" &&
-          isRoleSurface &&
-          !isSolidSurface &&
-          styles.cardSurfaceTint,
+        variant === "plain" && isRoleSurface && !isSolidSurface && styles.cardSurfaceTint,
         variant === "plain" && isSolidSurface && styles.cardSurfaceSolid,
         variant === "plain" && accentEdge && styles.cardAccentEdge,
         elevated && styles.cardElevated,
         interactive && styles.cardInteractive,
         selected && styles.cardSelected,
         span === 2 && styles.cardSpan2,
-        className
+        className,
       )}
       data-i484-accent={accent}
       data-i484-surface={isRoleSurface ? surface : undefined}
@@ -121,7 +115,7 @@ export function CardBand({
         styles.cardBand,
         slim && styles.cardBandSlim,
         index === undefined && styles.cardBandNoCell,
-        className
+        className,
       )}
       {...props}
     >
@@ -135,35 +129,24 @@ export function CardBand({
       )}
       <div className={styles.cardBandMeta}>
         <span className={styles.cardBandLabel}>{label}</span>
-        {meta === undefined ? null : (
-          <span className={styles.cardBandSub}>{meta}</span>
-        )}
+        {meta === undefined ? null : <span className={styles.cardBandSub}>{meta}</span>}
       </div>
     </div>
   );
 }
 
 /* --- CardSplit (2:1 wide card internal 2-column split separated by 1px auxiliary hairline) --- */
-export function CardSplit({
-  className,
-  ...props
-}: HTMLAttributes<HTMLDivElement>) {
+export function CardSplit({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div className={cn(styles.cardSplit, className)} {...props} />;
 }
 
 /* --- CardMedia (Information-first achromatic photo frame; zero hover zoom) --- */
-export function CardMedia({
-  className,
-  ...props
-}: HTMLAttributes<HTMLDivElement>) {
+export function CardMedia({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div className={cn(styles.cardMedia, className)} {...props} />;
 }
 
 /* --- CardWell (Recessed inner well for distinct media/data inside a grain card) --- */
-export function CardWell({
-  className,
-  ...props
-}: HTMLAttributes<HTMLDivElement>) {
+export function CardWell({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div className={cn(styles.cardWell, className)} {...props} />;
 }
 
@@ -175,18 +158,13 @@ export interface CardSpecFooterProps extends HTMLAttributes<HTMLDivElement> {
   meta?: ReactNode;
 }
 
-export function CardSpecFooter({
-  meta,
-  action,
-  className,
-  ...props
-}: CardSpecFooterProps) {
+export function CardSpecFooter({ meta, action, className, ...props }: CardSpecFooterProps) {
   return (
     <div
       className={cn(
         styles.cardSpecFooter,
         action === undefined && styles.cardSpecFooterSingle,
-        className
+        className,
       )}
       {...props}
     >
@@ -209,43 +187,23 @@ export interface CardDeckProps extends HTMLAttributes<HTMLDivElement> {
   minCardWidth?: number;
 }
 
-export function CardDeck({
-  minCardWidth = 280,
-  className,
-  style,
-  ...props
-}: CardDeckProps) {
+export function CardDeck({ minCardWidth = 280, className, style, ...props }: CardDeckProps) {
   const deckStyle: CSSProperties = {
     ...style,
     ["--i484-deck-min" as string]: `${minCardWidth}px`,
   };
-  return (
-    <div
-      className={cn(styles.cardDeck, className)}
-      style={deckStyle}
-      {...props}
-    />
-  );
+  return <div className={cn(styles.cardDeck, className)} style={deckStyle} {...props} />;
 }
 
-export function CardHeader({
-  className,
-  ...props
-}: HTMLAttributes<HTMLDivElement>) {
+export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div className={cn(styles.cardHeader, className)} {...props} />;
 }
 
-export function CardBody({
-  className,
-  ...props
-}: HTMLAttributes<HTMLDivElement>) {
+export function CardBody({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div className={cn(styles.cardBody, className)} {...props} />;
 }
 
-export function CardFooter({
-  className,
-  ...props
-}: HTMLAttributes<HTMLDivElement>) {
+export function CardFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div className={cn(styles.cardFooter, className)} {...props} />;
 }
 
@@ -254,31 +212,17 @@ export interface SeparatorProps extends HTMLAttributes<HTMLHRElement> {
   orientation?: "horizontal" | "vertical";
 }
 
-export function Separator({
-  orientation = "horizontal",
-  className,
-  ...props
-}: SeparatorProps) {
+export function Separator({ orientation = "horizontal", className, ...props }: SeparatorProps) {
   if (orientation === "vertical") {
     return (
-      <hr
-        aria-orientation="vertical"
-        className={cn(styles.sepVertical, className)}
-        {...props}
-      />
+      <hr aria-orientation="vertical" className={cn(styles.sepVertical, className)} {...props} />
     );
   }
   return <hr className={cn(styles.sepHorizontal, className)} {...props} />;
 }
 
 /* --- Badge --- */
-export type BadgeTone =
-  | "neutral"
-  | "soft"
-  | "accent"
-  | "success"
-  | "warning"
-  | "danger";
+export type BadgeTone = "neutral" | "soft" | "accent" | "success" | "warning" | "danger";
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   /** Optional local semantic genre color for standalone badges */
@@ -296,8 +240,7 @@ export function Badge({
   children,
   ...props
 }: BadgeProps) {
-  const isSemantic =
-    tone === "success" || tone === "warning" || tone === "danger";
+  const isSemantic = tone === "success" || tone === "warning" || tone === "danger";
   const showDot = dot ?? isSemantic;
 
   return (
@@ -342,29 +285,14 @@ export interface CardSkeletonProps {
   slim?: boolean;
 }
 
-export function CardSkeleton({
-  accent,
-  slim = false,
-  className,
-}: CardSkeletonProps) {
+export function CardSkeleton({ accent, slim = false, className }: CardSkeletonProps) {
   return (
     <div
       aria-hidden="true"
-      className={cn(
-        styles.card,
-        styles.cardPackage,
-        styles.cardSkeleton,
-        className
-      )}
+      className={cn(styles.card, styles.cardPackage, styles.cardSkeleton, className)}
       data-i484-accent={accent}
     >
-      <div
-        className={cn(
-          styles.cardBand,
-          slim && styles.cardBandSlim,
-          styles.cardSkelBand
-        )}
-      >
+      <div className={cn(styles.cardBand, slim && styles.cardBandSlim, styles.cardSkelBand)}>
         <div className={cn(styles.cardBandCell, styles.cardSkelCell)} />
         <div className={styles.cardBandMeta}>
           <Skeleton height={12} width="42%" />
@@ -446,11 +374,7 @@ function renderBreadcrumbEntry(item: BreadcrumbItem, isLast: boolean) {
     );
   }
   return (
-    <button
-      className={styles.breadcrumbBtn}
-      onClick={item.onClick}
-      type="button"
-    >
+    <button className={styles.breadcrumbBtn} onClick={item.onClick} type="button">
       {item.label}
     </button>
   );
@@ -463,10 +387,7 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
           return (
-            <li
-              className={styles.breadcrumbItem}
-              key={`${item.href ?? "crumb"}-${item.label}`}
-            >
+            <li className={styles.breadcrumbItem} key={`${item.href ?? "crumb"}-${item.label}`}>
               {idx > 0 ? (
                 <span aria-hidden="true" className={styles.breadcrumbSep}>
                   /
@@ -482,10 +403,7 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
 }
 
 /* --- Table --- */
-export function Table({
-  className,
-  ...props
-}: TableHTMLAttributes<HTMLTableElement>) {
+export function Table({ className, ...props }: TableHTMLAttributes<HTMLTableElement>) {
   return (
     <div className={styles.tableWrap}>
       <div className={styles.tableScroller}>
@@ -502,17 +420,10 @@ export interface ScrollAreaProps {
   maxHeight?: number | string;
 }
 
-export function ScrollArea({
-  children,
-  className,
-  maxHeight = 240,
-}: ScrollAreaProps) {
+export function ScrollArea({ children, className, maxHeight = 240 }: ScrollAreaProps) {
   return (
     <BaseScrollArea.Root className={cn(styles.scrollRoot, className)}>
-      <BaseScrollArea.Viewport
-        className={styles.scrollViewport}
-        style={{ maxHeight }}
-      >
+      <BaseScrollArea.Viewport className={styles.scrollViewport} style={{ maxHeight }}>
         <BaseScrollArea.Content>{children}</BaseScrollArea.Content>
       </BaseScrollArea.Viewport>
       <BaseScrollArea.Scrollbar className={styles.scrollbar}>

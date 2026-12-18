@@ -78,22 +78,17 @@ export const I484_PORORON = {
   delay: (index: number) =>
     Math.min(Math.max(0, index), PORORON_MAX_INDEX) * I484_DURATION.pororonStep,
   dropDelay: (index: number) =>
-    Math.min(Math.max(0, index), PORORON_MAX_INDEX) *
-    I484_DURATION.pororonDropStep,
+    Math.min(Math.max(0, index), PORORON_MAX_INDEX) * I484_DURATION.pororonDropStep,
   enterTransition: (index: number) =>
     ({
       ...I484_SPRING_PURUN,
-      delay:
-        Math.min(Math.max(0, index), PORORON_MAX_INDEX) *
-        I484_DURATION.pororonStep,
+      delay: Math.min(Math.max(0, index), PORORON_MAX_INDEX) * I484_DURATION.pororonStep,
     }) as const,
   exitTransition: (index: number) =>
     ({
       duration: I484_DURATION.exit,
       ease: I484_EASE_GLIDE,
-      delay:
-        Math.min(Math.max(0, index), PORORON_MAX_INDEX) *
-        I484_DURATION.pororonDropStep,
+      delay: Math.min(Math.max(0, index), PORORON_MAX_INDEX) * I484_DURATION.pororonDropStep,
     }) as const,
 } as const;
 

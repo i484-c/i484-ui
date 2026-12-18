@@ -1,4 +1,5 @@
 import { AnimatePresence, m } from "motion/react";
+
 import {
   I484_EASE_GLIDE,
   I484_SPRING_GLIDE,
@@ -7,6 +8,7 @@ import {
 } from "../tokens/motion.ts";
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+
 import styles from "./scale-progress.module.css";
 
 export interface ScaleProgressProps {
@@ -45,9 +47,7 @@ export function ScaleProgress({
   const tickKeys = Array.from({ length: tickCount + 1 }, (_, i) => i);
 
   const thresholdPct =
-    threshold !== undefined && max > 0
-      ? Math.max(0, Math.min(100, (threshold / max) * 100))
-      : null;
+    threshold !== undefined && max > 0 ? Math.max(0, Math.min(100, (threshold / max) * 100)) : null;
 
   const displayValue = unit === "%" ? `${pct}%` : `${clamped}${unit}`;
 
@@ -64,6 +64,7 @@ export function ScaleProgress({
         aria-valuemin={0}
         aria-valuenow={clamped}
         className={styles.barShell}
+        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- custom animated track with ticks requires ARIA progressbar semantics
         role="progressbar"
       >
         <div className={styles.track}>
@@ -86,9 +87,7 @@ export function ScaleProgress({
             />
           )}
         </div>
-        <div
-          className={cn(styles.valueCell, showStamp && styles.valueCellDone)}
-        >
+        <div className={cn(styles.valueCell, showStamp && styles.valueCellDone)}>
           <AnimatePresence initial={false} mode="wait">
             {showStamp ? (
               <m.span

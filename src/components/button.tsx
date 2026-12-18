@@ -2,6 +2,7 @@ import { Check } from "@phosphor-icons/react";
 import type { Transition } from "motion/react";
 import { AnimatePresence, m } from "motion/react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+
 import {
   I484_SPRING_KYUPON,
   I484_SPRING_POP,
@@ -9,15 +10,10 @@ import {
   I484_TRANSITION_FAST,
 } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
+
 import styles from "./button.module.css";
 
-export type ButtonVariant =
-  | "primary"
-  | "secondary"
-  | "soft"
-  | "ghost"
-  | "danger"
-  | "ink-wipe";
+export type ButtonVariant = "primary" | "secondary" | "soft" | "ghost" | "danger" | "ink-wipe";
 export type ButtonSize = "sm" | "md" | "lg";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -37,12 +33,7 @@ export function Button({
 
   return (
     <button
-      className={cn(
-        styles.btn,
-        styles[resolvedVariant],
-        styles[size],
-        className
-      )}
+      className={cn(styles.btn, styles[resolvedVariant], styles[size], className)}
       type={type}
       {...props}
     >
@@ -51,8 +42,7 @@ export function Button({
   );
 }
 
-export interface IconButtonProps
-  extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   "aria-label": string;
   size?: ButtonSize;
   variant?: Exclude<ButtonVariant, "ink-wipe">;
@@ -67,13 +57,7 @@ export function IconButton({
 }: IconButtonProps) {
   return (
     <button
-      className={cn(
-        styles.btn,
-        styles.iconOnly,
-        styles[variant],
-        styles[size],
-        className
-      )}
+      className={cn(styles.btn, styles.iconOnly, styles[variant], styles[size], className)}
       type={type}
       {...props}
     />
@@ -89,31 +73,18 @@ export interface PororonLoaderProps {
 /**
  * 3 rounded-cube grains cascading in a crisp ポロロン wave (replaces generic spinners).
  */
-export function PororonLoader({
-  size = "md",
-  label,
-  className,
-}: PororonLoaderProps) {
+export function PororonLoader({ size = "md", label, className }: PororonLoaderProps) {
   const loaderClass = cn(
     styles.pororonLoader,
     size === "sm" && styles.pororonLoaderSm,
     size === "lg" && styles.pororonLoaderLg,
-    className
+    className,
   );
   const grains = (
     <>
-      <span
-        className={styles.pororonGrain}
-        style={{ ["--i484-i" as string]: 0 }}
-      />
-      <span
-        className={styles.pororonGrain}
-        style={{ ["--i484-i" as string]: 1 }}
-      />
-      <span
-        className={styles.pororonGrain}
-        style={{ ["--i484-i" as string]: 2 }}
-      />
+      <span className={styles.pororonGrain} style={{ ["--i484-i" as string]: 0 }} />
+      <span className={styles.pororonGrain} style={{ ["--i484-i" as string]: 1 }} />
+      <span className={styles.pororonGrain} style={{ ["--i484-i" as string]: 2 }} />
     </>
   );
 
@@ -134,8 +105,10 @@ export function PororonLoader({
 
 export type StatusButtonState = "idle" | "loading" | "done";
 
-export interface StatusButtonProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
+export interface StatusButtonProps extends Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "children"
+> {
   doneLabel?: ReactNode;
   idleLabel: ReactNode;
   loadingLabel?: ReactNode;
@@ -200,7 +173,7 @@ export function StatusButton({
         styles[variant],
         styles[size],
         status === "done" && styles.statusDoneActive,
-        className
+        className,
       )}
       disabled={disabled || status === "loading"}
       type={type}

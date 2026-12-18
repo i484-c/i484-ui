@@ -1,7 +1,9 @@
 # AGENTS.md — i484-ui
 
 ## Purpose
+
 Personal UI component library and framework-agnostic design tokens (`@ishibashi/i484-ui`) implementing the `Grain & Dense Elasticity` (ナタデココ／粒立ち) design system.
+
 - Detailed design grammar, motion tokens, component catalog, and trilogy bridges live in `skills/i484-ui/references/`:
   - [grain-grammar.md](skills/i484-ui/references/grain-grammar.md)
   - [motion-spec.md](skills/i484-ui/references/motion-spec.md)
@@ -9,13 +11,15 @@ Personal UI component library and framework-agnostic design tokens (`@ishibashi/
   - [trilogy-bridges.md](skills/i484-ui/references/trilogy-bridges.md)
 
 ## Verification Commands
-- Lint: `pnpm lint` (`ultracite check src/ playground/`)
+
+- Lint: `pnpm lint` (`oxlint && oxfmt --check`) / `pnpm lint:fix` (`oxlint --fix && oxfmt`)
 - Typecheck: `pnpm typecheck` (`tsc --noEmit`)
 - Library build: `pnpm build` (always runs `copy:tokens` after `vite.lib.config.ts` so `dist/tokens.css`, `dist/print.css`, `dist/bridges/`, and `dist/fonts/` are preserved)
 - Playground build: `vite build` (outputs `dist-playground/` for GitHub Pages)
 - Playground dev server: `pnpm dev` (`http://localhost:4320`)
 
 ## Operational Boundaries & Pitfalls
+
 - Keep `src/tokens/tokens.css` 100% framework-agnostic (zero React/JS dependency).
 - `I484Provider` uses `<LazyMotion features={domMax}>` **without** `strict` so host apps using `motion.*` do not throw while internal components use `m.*`.
 - Never use `transition: all`, `ease-in`, rotating spinners (use `PororonLoader`), or ad-hoc motion vocabulary outside the 5 vocabularies (`むにっ` / `すーっ` / `ぷるん` / `きゅぽんっ` / `ポロロン` + `0ms` keyboard). Always respect `prefers-reduced-motion: reduce`.

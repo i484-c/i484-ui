@@ -5,10 +5,12 @@ import { CaretDown } from "@phosphor-icons/react";
 import { m } from "motion/react";
 import type { ReactNode } from "react";
 import { useId, useState } from "react";
+
 import { I484_SPRING_GLIDE, I484_TRANSITION_FAST } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
-import styles from "./navigation.module.css";
 import { AutoHeightGrain } from "./signature-surfaces.tsx";
+
+import styles from "./navigation.module.css";
 
 /* --- Tabs (Base UI + Motion layoutId smooth slide + AutoHeightGrain) --- */
 export interface TabItem {
@@ -36,9 +38,7 @@ export function Tabs({
   className,
 }: TabsProps) {
   const layoutGroupId = useId();
-  const [internal, setInternal] = useState(
-    defaultValue ?? items[0]?.value ?? ""
-  );
+  const [internal, setInternal] = useState(defaultValue ?? items[0]?.value ?? "");
   const [direction, setDirection] = useState<1 | -1>(1);
   const active = value ?? internal;
 
@@ -64,11 +64,7 @@ export function Tabs({
         {items.map((item) => {
           const isActive = item.value === active;
           return (
-            <BaseTabs.Tab
-              className={styles.tabBtn}
-              key={item.value}
-              value={item.value}
-            >
+            <BaseTabs.Tab className={styles.tabBtn} key={item.value} value={item.value}>
               {isActive ? (
                 <m.span
                   aria-hidden="true"
@@ -85,11 +81,7 @@ export function Tabs({
       {animateHeight ? (
         <AutoHeightGrain>
           {items.map((item) => (
-            <BaseTabs.Panel
-              className={styles.tabPanel}
-              key={item.value}
-              value={item.value}
-            >
+            <BaseTabs.Panel className={styles.tabPanel} key={item.value} value={item.value}>
               <m.div
                 animate={{ opacity: 1, x: 0 }}
                 initial={{ opacity: 0, x: direction * 8 }}
@@ -103,11 +95,7 @@ export function Tabs({
         </AutoHeightGrain>
       ) : (
         items.map((item) => (
-          <BaseTabs.Panel
-            className={styles.tabPanel}
-            key={item.value}
-            value={item.value}
-          >
+          <BaseTabs.Panel className={styles.tabPanel} key={item.value} value={item.value}>
             <m.div
               animate={{ opacity: 1, x: 0 }}
               initial={{ opacity: 0, x: direction * 8 }}
@@ -138,23 +126,11 @@ export interface AccordionProps {
   multiple?: boolean;
 }
 
-export function Accordion({
-  items,
-  defaultValue,
-  multiple = true,
-}: AccordionProps) {
+export function Accordion({ items, defaultValue, multiple = true }: AccordionProps) {
   return (
-    <BaseAccordion.Root
-      className={styles.accRoot}
-      defaultValue={defaultValue}
-      multiple={multiple}
-    >
+    <BaseAccordion.Root className={styles.accRoot} defaultValue={defaultValue} multiple={multiple}>
       {items.map((item, idx) => (
-        <BaseAccordion.Item
-          className={styles.accItem}
-          key={item.value}
-          value={item.value}
-        >
+        <BaseAccordion.Item className={styles.accItem} key={item.value} value={item.value}>
           <BaseAccordion.Header className={styles.accHeader}>
             <BaseAccordion.Trigger className={styles.accTrigger}>
               <span aria-hidden="true" className={styles.accIndex}>
@@ -162,11 +138,7 @@ export function Accordion({
               </span>
               <span className={styles.accTitle}>{item.title}</span>
               <span aria-hidden="true" className={styles.accChevronCell}>
-                <CaretDown
-                  className={styles.accChevron}
-                  size={16}
-                  weight="bold"
-                />
+                <CaretDown className={styles.accChevron} size={16} weight="bold" />
               </span>
             </BaseAccordion.Trigger>
           </BaseAccordion.Header>
@@ -192,9 +164,7 @@ export function Progress({ value, max = 100, label }: ProgressProps) {
     <BaseProgress.Root className={styles.progressRoot} max={max} value={value}>
       {label ? (
         <div className={styles.progressHeader}>
-          <BaseProgress.Label className={styles.progressLabel}>
-            {label}
-          </BaseProgress.Label>
+          <BaseProgress.Label className={styles.progressLabel}>{label}</BaseProgress.Label>
           <span className={styles.progressValue}>{pct}%</span>
         </div>
       ) : null}

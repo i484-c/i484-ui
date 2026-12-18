@@ -13,14 +13,8 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const rootDir = resolve(import.meta.dirname, "..");
-const paletteSrc = readFileSync(
-  resolve(rootDir, "src/tokens/palette.ts"),
-  "utf8"
-);
-const tokensCss = readFileSync(
-  resolve(rootDir, "src/tokens/tokens.css"),
-  "utf8"
-);
+const paletteSrc = readFileSync(resolve(rootDir, "src/tokens/palette.ts"), "utf8");
+const tokensCss = readFileSync(resolve(rootDir, "src/tokens/tokens.css"), "utf8");
 
 function linearize(channel255) {
   const s = channel255 / 255;
@@ -43,7 +37,7 @@ function contrastRatio(a, b) {
 
 // Parse I484_PALETTE entries from palette.ts
 const paletteBlock = paletteSrc.match(
-  /export const I484_PALETTE[\s\S]*?=\s*\[([\s\S]*?)\]\s*as const;/
+  /export const I484_PALETTE[\s\S]*?=\s*\[([\s\S]*?)\]\s*as const;/,
 );
 if (!paletteBlock) {
   console.error("FAIL: Could not locate I484_PALETTE in src/tokens/palette.ts");
@@ -74,20 +68,17 @@ for (const p of pigments) {
   const ratioWhite = contrastRatio(p.hex, "#FFFFFF");
   if (ratioInk < 4.5) {
     failures.push(
-      `Pigment ${p.id} (${p.name} ${p.hex}) vs ink ${p.ink}: ${ratioInk.toFixed(2)}:1 < 4.5:1`
+      `Pigment ${p.id} (${p.name} ${p.hex}) vs ink ${p.ink}: ${ratioInk.toFixed(2)}:1 < 4.5:1`,
     );
   }
   const expectedHL = p.ink.toUpperCase() === "#161616";
   if (p.highLightness !== expectedHL) {
     failures.push(
-      `Pigment ${p.id}: highLightness=${p.highLightness}, expected ${expectedHL} (ink=${p.ink}, vs white=${ratioWhite.toFixed(2)}:1)`
+      `Pigment ${p.id}: highLightness=${p.highLightness}, expected ${expectedHL} (ink=${p.ink}, vs white=${ratioWhite.toFixed(2)}:1)`,
     );
   }
   // Check tokens.css presence
-  for (const needle of [
-    `--i484-pigment-${p.id}:`,
-    `[data-i484-accent="${p.id}"]`,
-  ]) {
+  for (const needle of [`--i484-pigment-${p.id}:`, `[data-i484-accent="${p.id}"]`]) {
     if (!tokensCss.includes(needle)) {
       failures.push(`tokens.css missing selector/token: ${needle}`);
     }
@@ -108,7 +99,7 @@ for (const pair of semanticPairs) {
   const ratio = contrastRatio(pair.fg, pair.bg);
   if (ratio < 4.5) {
     failures.push(
-      `Semantic ${pair.label} (${pair.fg} on ${pair.bg}): ${ratio.toFixed(2)}:1 < 4.5:1`
+      `Semantic ${pair.label} (${pair.fg} on ${pair.bg}): ${ratio.toFixed(2)}:1 < 4.5:1`,
     );
   }
 }
@@ -126,15 +117,9 @@ function rgbToOklab([r, g, b]) {
   const lr = linearize(r);
   const lg = linearize(g);
   const lb = linearize(b);
-  const l = Math.cbrt(
-    0.412_221_470_8 * lr + 0.536_332_536_3 * lg + 0.051_445_992_9 * lb
-  );
-  const m = Math.cbrt(
-    0.211_903_498_2 * lr + 0.680_699_545_1 * lg + 0.107_396_956_6 * lb
-  );
-  const s = Math.cbrt(
-    0.088_302_461_9 * lr + 0.281_718_837_6 * lg + 0.629_978_700_5 * lb
-  );
+  const l = Math.cbrt(0.412_221_470_8 * lr + 0.536_332_536_3 * lg + 0.051_445_992_9 * lb);
+  const m = Math.cbrt(0.211_903_498_2 * lr + 0.680_699_545_1 * lg + 0.107_396_956_6 * lb);
+  const s = Math.cbrt(0.088_302_461_9 * lr + 0.281_718_837_6 * lg + 0.629_978_700_5 * lb);
   return [
     0.210_454_255_3 * l + 0.793_617_785 * m - 0.004_072_046_8 * s,
     1.977_998_495_1 * l - 2.428_592_205 * m + 0.450_593_709_9 * s,
@@ -154,15 +139,15 @@ function mixOklabLuminance(baseHex, pigmentHex, pct) {
   const s = (L - 0.089_484_177_5 * A - 1.291_485_548 * B) ** 3;
   const lr = Math.max(
     0,
-    Math.min(1, 4.076_741_662_1 * l - 3.307_711_591_3 * m + 0.230_969_929_2 * s)
+    Math.min(1, 4.076_741_662_1 * l - 3.307_711_591_3 * m + 0.230_969_929_2 * s),
   );
   const lg = Math.max(
     0,
-    Math.min(1, -1.268_438_004_6 * l + 2.609_757_401_1 * m - 0.341_319_396_5 * s)
+    Math.min(1, -1.268_438_004_6 * l + 2.609_757_401_1 * m - 0.341_319_396_5 * s),
   );
   const lb = Math.max(
     0,
-    Math.min(1, -0.004_196_086_3 * l - 0.703_418_614_7 * m + 1.707_614_701 * s)
+    Math.min(1, -0.004_196_086_3 * l - 0.703_418_614_7 * m + 1.707_614_701 * s),
   );
   return 0.2126 * lr + 0.7152 * lg + 0.0722 * lb;
 }
@@ -175,32 +160,17 @@ function contrastFromLuminance(la, lb) {
 const lumDarkInk = luminance("#161616");
 const lumWhiteInk = luminance("#FFFFFF");
 for (const p of pigments) {
-  const richLightRatio = contrastFromLuminance(
-    mixOklabLuminance("#FFFFFF", p.hex, 46),
-    lumDarkInk
-  );
+  const richLightRatio = contrastFromLuminance(mixOklabLuminance("#FFFFFF", p.hex, 46), lumDarkInk);
   if (richLightRatio < 4.5) {
-    failures.push(
-      `Rich light syrup ${p.id} vs #161616: ${richLightRatio.toFixed(2)}:1 < 4.5:1`
-    );
+    failures.push(`Rich light syrup ${p.id} vs #161616: ${richLightRatio.toFixed(2)}:1 < 4.5:1`);
   }
-  const richDarkRatio = contrastFromLuminance(
-    mixOklabLuminance("#0E1014", p.hex, 22),
-    lumWhiteInk
-  );
+  const richDarkRatio = contrastFromLuminance(mixOklabLuminance("#0E1014", p.hex, 22), lumWhiteInk);
   if (richDarkRatio < 4.5) {
-    failures.push(
-      `Rich dark syrup ${p.id} vs #FFFFFF: ${richDarkRatio.toFixed(2)}:1 < 4.5:1`
-    );
+    failures.push(`Rich dark syrup ${p.id} vs #FFFFFF: ${richDarkRatio.toFixed(2)}:1 < 4.5:1`);
   }
-  const fullDarkRatio = contrastFromLuminance(
-    mixOklabLuminance("#0E1014", p.hex, 48),
-    lumWhiteInk
-  );
+  const fullDarkRatio = contrastFromLuminance(mixOklabLuminance("#0E1014", p.hex, 48), lumWhiteInk);
   if (fullDarkRatio < 4.5) {
-    failures.push(
-      `Full dark syrup ${p.id} vs #FFFFFF: ${fullDarkRatio.toFixed(2)}:1 < 4.5:1`
-    );
+    failures.push(`Full dark syrup ${p.id} vs #FFFFFF: ${fullDarkRatio.toFixed(2)}:1 < 4.5:1`);
   }
 }
 
@@ -212,9 +182,7 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-const minPigmentRatio = Math.min(
-  ...pigments.map((p) => contrastRatio(p.hex, p.ink))
-);
+const minPigmentRatio = Math.min(...pigments.map((p) => contrastRatio(p.hex, p.ink)));
 console.log(
-  `PASS: ${pigments.length} pigments (min contrast ${minPigmentRatio.toFixed(2)}:1 >= 4.5:1), 6 semantic pairs, rich/full syrup ink, and tokens.css DAG verified.`
+  `PASS: ${pigments.length} pigments (min contrast ${minPigmentRatio.toFixed(2)}:1 >= 4.5:1), 6 semantic pairs, rich/full syrup ink, and tokens.css DAG verified.`,
 );

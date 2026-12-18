@@ -10,8 +10,10 @@ import {
 } from "@phosphor-icons/react";
 import type { ChangeEvent, DragEvent, ReactNode } from "react";
 import { useEffect, useId, useRef, useState } from "react";
+
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+
 import styles from "./inputs-extra.module.css";
 
 /* --- FilterChip / Tag (Selectable & removable P3 chip) --- */
@@ -47,7 +49,7 @@ export function FilterChip({
         styles.chip,
         selected && styles.chipSelected,
         disabled && styles.chipDisabled,
-        className
+        className,
       )}
       data-i484-accent={accent}
       data-selected={selected ? "" : undefined}
@@ -65,10 +67,7 @@ export function FilterChip({
           ) : (
             <span
               aria-hidden="true"
-              className={cn(
-                styles.chipCheckCol,
-                selected && styles.chipCheckColOpen
-              )}
+              className={cn(styles.chipCheckCol, selected && styles.chipCheckColOpen)}
             >
               <span className={styles.chipCheckInner}>
                 <Check size={12} weight="bold" />
@@ -76,9 +75,7 @@ export function FilterChip({
             </span>
           )}
           <span className={styles.chipLabel}>{children}</span>
-          {count === undefined ? null : (
-            <span className={styles.chipCount}>{count}</span>
-          )}
+          {count === undefined ? null : <span className={styles.chipCount}>{count}</span>}
         </button>
       ) : (
         <span className={styles.chipMainStatic}>
@@ -87,10 +84,7 @@ export function FilterChip({
           ) : (
             <span
               aria-hidden="true"
-              className={cn(
-                styles.chipCheckCol,
-                selected && styles.chipCheckColOpen
-              )}
+              className={cn(styles.chipCheckCol, selected && styles.chipCheckColOpen)}
             >
               <span className={styles.chipCheckInner}>
                 <Check size={12} weight="bold" />
@@ -98,9 +92,7 @@ export function FilterChip({
             </span>
           )}
           <span className={styles.chipLabel}>{children}</span>
-          {count === undefined ? null : (
-            <span className={styles.chipCount}>{count}</span>
-          )}
+          {count === undefined ? null : <span className={styles.chipCount}>{count}</span>}
         </span>
       )}
       {onRemove ? (
@@ -137,12 +129,7 @@ function isEditableElement(target: EventTarget | null): boolean {
     return false;
   }
   const tag = target.tagName;
-  return (
-    tag === "INPUT" ||
-    tag === "TEXTAREA" ||
-    tag === "SELECT" ||
-    target.isContentEditable
-  );
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable;
 }
 
 export function SearchInput({
@@ -165,12 +152,7 @@ export function SearchInput({
     }
     const keyTarget = shortcut.toLowerCase();
     function onKeyDown(event: globalThis.KeyboardEvent) {
-      if (
-        event.metaKey ||
-        event.ctrlKey ||
-        event.altKey ||
-        isEditableElement(event.target)
-      ) {
+      if (event.metaKey || event.ctrlKey || event.altKey || isEditableElement(event.target)) {
         return;
       }
       if (event.key.toLowerCase() === keyTarget) {
@@ -213,7 +195,7 @@ export function SearchInput({
         styles.searchWrap,
         styles[`search_${size}`],
         disabled && styles.searchDisabled,
-        className
+        className,
       )}
     >
       <span aria-hidden="true" className={styles.searchIcon}>
@@ -316,7 +298,7 @@ export function FileDropzone({
         styles.dropzone,
         dragging && styles.dropzoneDragging,
         disabled && styles.dropzoneDisabled,
-        className
+        className,
       )}
       data-dragging={dragging ? "" : undefined}
       data-i484-accent={accent}
@@ -350,9 +332,7 @@ export function FileDropzone({
         </span>
         <span className={styles.dropText}>
           <span className={styles.dropTitle}>{title}</span>
-          {description ? (
-            <span className={styles.dropDesc}>{description}</span>
-          ) : null}
+          {description ? <span className={styles.dropDesc}>{description}</span> : null}
         </span>
       </button>
       {files && files.length > 0 ? (
@@ -367,9 +347,7 @@ export function FileDropzone({
                 <span className={styles.dropFileName}>{file.name}</span>
               </span>
               <span className={styles.dropFileMeta}>
-                <span className={styles.dropFileSize}>
-                  {formatBytes(file.size)}
-                </span>
+                <span className={styles.dropFileSize}>{formatBytes(file.size)}</span>
                 {onRemoveFile ? (
                   <button
                     aria-label={`${file.name} を削除`}
@@ -427,23 +405,14 @@ export function NumberInput({
       value={value}
     >
       <BaseNumberField.Group className={styles.numGroup}>
-        <BaseNumberField.Decrement
-          aria-label="減らす"
-          className={styles.numBtn}
-        >
+        <BaseNumberField.Decrement aria-label="減らす" className={styles.numBtn}>
           <Minus aria-hidden="true" size={14} weight="bold" />
         </BaseNumberField.Decrement>
         <div className={styles.numFieldWrap}>
-          <BaseNumberField.Input
-            aria-label={ariaLabel}
-            className={styles.numInput}
-          />
+          <BaseNumberField.Input aria-label={ariaLabel} className={styles.numInput} />
           {unit ? <span className={styles.numUnit}>{unit}</span> : null}
         </div>
-        <BaseNumberField.Increment
-          aria-label="増やす"
-          className={styles.numBtn}
-        >
+        <BaseNumberField.Increment aria-label="増やす" className={styles.numBtn}>
           <Plus aria-hidden="true" size={14} weight="bold" />
         </BaseNumberField.Increment>
       </BaseNumberField.Group>

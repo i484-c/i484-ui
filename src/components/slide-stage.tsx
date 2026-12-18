@@ -1,8 +1,10 @@
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
+
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+
 import styles from "./slide-stage.module.css";
 
 /* --- SlideEmbed (P3 Framed Iframe + FULLSCREEN ↗) --- */
@@ -66,28 +68,19 @@ export function SlideEmbed({
       : `${String(initialSlide ?? 1).padStart(2, "0")} / ${String(totalSlides).padStart(2, "0")}`;
 
   return (
-    <div
-      className={cn(styles.embed, className)}
-      data-i484-accent={accent}
-      {...props}
-    >
+    <div className={cn(styles.embed, className)} data-i484-accent={accent} {...props}>
       <div className={styles.embedBand}>
         <span aria-hidden="true" className={styles.embedBandCell}>
           {index}
         </span>
         <div className={styles.embedBandMain}>
           <span className={styles.embedTitle}>{title}</span>
-          {slideMeta ? (
-            <span className={styles.embedMeta}>{slideMeta}</span>
-          ) : null}
+          {slideMeta ? <span className={styles.embedMeta}>{slideMeta}</span> : null}
         </div>
       </div>
 
       <div
-        className={cn(
-          styles.embedStage,
-          ratio === "4/3" ? styles.ratio43 : styles.ratio169
-        )}
+        className={cn(styles.embedStage, ratio === "4/3" ? styles.ratio43 : styles.ratio169)}
         ref={stageRef}
       >
         <iframe
@@ -102,16 +95,10 @@ export function SlideEmbed({
 
       <div className={styles.embedFooter}>
         <span className={styles.embedFooterMeta}>
-          {totalSlides === undefined
-            ? `SLIDE · ${ratio}`
-            : `SLIDES: ${totalSlides} · ${ratio}`}
+          {totalSlides === undefined ? `SLIDE · ${ratio}` : `SLIDES: ${totalSlides} · ${ratio}`}
         </span>
         {allowFullscreen ? (
-          <button
-            className={styles.fullscreenBtn}
-            onClick={handleFullscreen}
-            type="button"
-          >
+          <button className={styles.fullscreenBtn} onClick={handleFullscreen} type="button">
             FULLSCREEN ↗
           </button>
         ) : null}
@@ -178,12 +165,9 @@ export function CameraStage({
 }: CameraStageProps) {
   const stageRef = useRef<HTMLElement | null>(null);
   const [uncontrolledIndex, setUncontrolledIndex] = useState(() =>
-    clampIndex(defaultIndex, stops.length)
+    clampIndex(defaultIndex, stops.length),
   );
-  const currentIndex = clampIndex(
-    activeIndex ?? uncontrolledIndex,
-    stops.length
-  );
+  const currentIndex = clampIndex(activeIndex ?? uncontrolledIndex, stops.length);
   const currentStop = stops[currentIndex];
 
   const selectIndex = useCallback(
@@ -194,7 +178,7 @@ export function CameraStage({
       }
       onActiveIndexChange?.(clamped);
     },
-    [activeIndex, onActiveIndexChange, stops.length]
+    [activeIndex, onActiveIndexChange, stops.length],
   );
 
   useEffect(() => {
@@ -236,15 +220,13 @@ export function CameraStage({
 
   return (
     <section
-      aria-label={
-        currentStop ? `カメラステージ: ${currentStop.label}` : "カメラステージ"
-      }
+      aria-label={currentStop ? `カメラステージ: ${currentStop.label}` : "カメラステージ"}
       aria-roledescription="camera stage"
       className={cn(styles.cameraStage, dotGrid && styles.dotGrid, className)}
       data-i484-accent={accent}
       ref={stageRef}
       style={stageStyle}
-      // biome-ignore lint/a11y/noNoninteractiveTabindex: stage supports ArrowLeft/ArrowRight keyboard navigation
+      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- stage supports ArrowLeft/ArrowRight keyboard navigation
       tabIndex={0}
       {...props}
     >

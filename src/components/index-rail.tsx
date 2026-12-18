@@ -1,8 +1,10 @@
 import { m } from "motion/react";
 import { useId } from "react";
+
 import { I484_SPRING_GLIDE, I484_SPRING_POP } from "../tokens/motion.ts";
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+
 import styles from "./index-rail.module.css";
 
 export interface IndexRailItem {
@@ -34,11 +36,7 @@ export function IndexRail({
   return (
     <nav
       aria-label={ariaLabel}
-      className={cn(
-        styles.rail,
-        orientation === "vertical" && styles.railVertical,
-        className
-      )}
+      className={cn(styles.rail, orientation === "vertical" && styles.railVertical, className)}
     >
       {items.map((item, idx) => {
         const active = item.id === value;

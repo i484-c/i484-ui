@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "react", "jsx-a11y"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "options": {
+    "reportUnusedDisableDirectives": "error"
+  },
+  "rules": {
+    "no-console": "warn",
+    "react/react-in-jsx-scope": "off"
+  },
+  "ignorePatterns": ["dist/**", "dist-playground/**", "build/**", ".next/**", "coverage/**"],
+  "overrides": [
+    {
+      "files": ["scripts/**", "skills/**", "*.config.*"],
+      "rules": {
+        "no-console": "off"
+      }
+    }
+  ]
+}

@@ -10,14 +10,12 @@ import {
   useRef,
   useState,
 } from "react";
+
 import { I484_SPRING_PURUN, I484_TRANSITION_EXIT } from "../tokens/motion.ts";
-import type {
-  I484AccentId,
-  I484ThemeId,
-  I484TintStrength,
-} from "../tokens/palette.ts";
+import type { I484AccentId, I484ThemeId, I484TintStrength } from "../tokens/palette.ts";
 import { I484_PALETTE, I484_THEMES } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+
 import styles from "./structure.module.css";
 
 /* --- SectionHeader (Fixed-position P3 section heading bar) --- */
@@ -70,14 +68,8 @@ export interface SpecListProps {
   labelWidth?: number | string;
 }
 
-export function SpecList({
-  accent,
-  className,
-  items,
-  labelWidth = 148,
-}: SpecListProps) {
-  const widthCss =
-    typeof labelWidth === "number" ? `${labelWidth}px` : labelWidth;
+export function SpecList({ accent, className, items, labelWidth = 148 }: SpecListProps) {
+  const widthCss = typeof labelWidth === "number" ? `${labelWidth}px` : labelWidth;
 
   return (
     <dl
@@ -88,11 +80,7 @@ export function SpecList({
       {items.map((item) => (
         <div className={styles.specRow} key={item.key}>
           <dt className={styles.specLabel}>{item.label}</dt>
-          <dd
-            className={cn(styles.specValue, item.mono && styles.specValueMono)}
-          >
-            {item.value}
-          </dd>
+          <dd className={cn(styles.specValue, item.mono && styles.specValueMono)}>{item.value}</dd>
         </div>
       ))}
     </dl>
@@ -142,11 +130,7 @@ export interface ToastProviderProps {
   max?: number;
 }
 
-export function ToastProvider({
-  children,
-  duration = 3600,
-  max = 4,
-}: ToastProviderProps) {
+export function ToastProvider({ children, duration = 3600, max = 4 }: ToastProviderProps) {
   const [items, setItems] = useState<ToastRecord[]>([]);
   const timersRef = useRef<Map<string, number>>(new Map());
   const seqRef = useRef(0);
@@ -202,7 +186,7 @@ export function ToastProvider({
 
       return id;
     },
-    [duration, max]
+    [duration, max],
   );
 
   useEffect(
@@ -212,22 +196,15 @@ export function ToastProvider({
       }
       timersRef.current.clear();
     },
-    []
+    [],
   );
 
-  const ctx = useMemo(
-    () => ({ toast, dismiss, dismissAll }),
-    [toast, dismiss, dismissAll]
-  );
+  const ctx = useMemo(() => ({ toast, dismiss, dismissAll }), [toast, dismiss, dismissAll]);
 
   return (
     <ToastContext.Provider value={ctx}>
       {children}
-      <section
-        aria-label="通知一覧"
-        aria-live="polite"
-        className={styles.toastViewport}
-      >
+      <section aria-label="通知一覧" aria-live="polite" className={styles.toastViewport}>
         <AnimatePresence initial={false}>
           {items.map((item) => (
             <m.output
@@ -247,10 +224,7 @@ export function ToastProvider({
             >
               <span
                 aria-hidden="true"
-                className={cn(
-                  styles.toastCell,
-                  styles[`toastCell_${item.tone}`]
-                )}
+                className={cn(styles.toastCell, styles[`toastCell_${item.tone}`])}
               >
                 {item.code ?? renderToneIcon(item.tone)}
               </span>
@@ -298,11 +272,7 @@ export function AccentPicker({
   return (
     <fieldset
       aria-label="和顔料12色"
-      className={cn(
-        styles.accentGrid,
-        compact && styles.accentGridCompact,
-        className
-      )}
+      className={cn(styles.accentGrid, compact && styles.accentGridCompact, className)}
     >
       {I484_PALETTE.map((item) => {
         const active = item.id === value;
@@ -312,7 +282,7 @@ export function AccentPicker({
             className={cn(
               styles.accentBtn,
               active && styles.accentBtnActive,
-              compact && styles.accentBtnCompact
+              compact && styles.accentBtnCompact,
             )}
             data-i484-accent={item.id}
             key={item.id}
@@ -326,9 +296,7 @@ export function AccentPicker({
               style={{ backgroundColor: item.hex }}
             />
             <span className={styles.accentName}>{item.name}</span>
-            {showHex ? (
-              <span className={styles.accentHex}>{item.hex}</span>
-            ) : null}
+            {showHex ? <span className={styles.accentHex}>{item.hex}</span> : null}
           </button>
         );
       })}
@@ -396,10 +364,7 @@ export function ThemeControls({
                 return (
                   <button
                     aria-pressed={active}
-                    className={cn(
-                      styles.railBtn,
-                      active && styles.railBtnActive
-                    )}
+                    className={cn(styles.railBtn, active && styles.railBtnActive)}
                     key={item.id}
                     onClick={() => onTintChange(item.id)}
                     type="button"
@@ -413,11 +378,7 @@ export function ThemeControls({
         ) : null}
       </div>
 
-      <AccentPicker
-        onValueChange={onAccentChange}
-        showHex={showHex}
-        value={accent}
-      />
+      <AccentPicker onValueChange={onAccentChange} showHex={showHex} value={accent} />
     </div>
   );
 }

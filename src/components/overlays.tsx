@@ -7,6 +7,7 @@ import { CaretLeft, CaretRight, X } from "@phosphor-icons/react";
 import { AnimatePresence, m } from "motion/react";
 import type { ReactElement, ReactNode } from "react";
 import { useEffect, useId, useState } from "react";
+
 import {
   I484_MOTION,
   I484_SPRING_GLIDE,
@@ -16,8 +17,9 @@ import {
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 import { Button } from "./button.tsx";
-import styles from "./overlays.module.css";
 import { RollingValue } from "./spec-grid.tsx";
+
+import styles from "./overlays.module.css";
 
 /* --- Dialog (Base UI + P3 Two-Tone Package Header & Stock Body) --- */
 export interface DialogProps {
@@ -57,16 +59,10 @@ export function Dialog({
               {bandCode}
             </span>
             <div className={styles.dialogBandMain}>
-              <BaseDialog.Title className={styles.dialogTitle}>
-                {title}
-              </BaseDialog.Title>
+              <BaseDialog.Title className={styles.dialogTitle}>{title}</BaseDialog.Title>
               <BaseDialog.Close
                 render={
-                  <button
-                    aria-label="閉じる"
-                    className={styles.dialogCloseBtn}
-                    type="button"
-                  >
+                  <button aria-label="閉じる" className={styles.dialogCloseBtn} type="button">
                     <X aria-hidden="true" size={16} weight="bold" />
                   </button>
                 }
@@ -111,18 +107,13 @@ export function AlertDialog({
       <BaseAlertDialog.Trigger render={trigger} />
       <BaseAlertDialog.Portal>
         <BaseAlertDialog.Backdrop className={styles.backdrop} />
-        <BaseAlertDialog.Popup
-          className={styles.dialogPopup}
-          data-i484-accent="shu"
-        >
+        <BaseAlertDialog.Popup className={styles.dialogPopup} data-i484-accent="shu">
           <div className={styles.dialogBand}>
             <span aria-hidden="true" className={styles.dialogBandCell}>
               !
             </span>
             <div className={styles.dialogBandMain}>
-              <BaseAlertDialog.Title className={styles.dialogTitle}>
-                {title}
-              </BaseAlertDialog.Title>
+              <BaseAlertDialog.Title className={styles.dialogTitle}>{title}</BaseAlertDialog.Title>
             </div>
           </div>
           <div className={styles.dialogMain}>
@@ -131,16 +122,10 @@ export function AlertDialog({
             </BaseAlertDialog.Description>
           </div>
           <div className={styles.dialogFooter}>
-            <BaseAlertDialog.Close
-              render={<Button variant="ghost">{cancelLabel}</Button>}
-            />
+            <BaseAlertDialog.Close render={<Button variant="ghost">{cancelLabel}</Button>} />
             <BaseAlertDialog.Close
               render={
-                <Button
-                  data-i484-danger-solid="true"
-                  onClick={onConfirm}
-                  variant="danger"
-                >
+                <Button data-i484-danger-solid="true" onClick={onConfirm} variant="danger">
                   {confirmLabel}
                 </Button>
               }
@@ -228,18 +213,13 @@ export function Drawer({
           className={cn(styles.backdrop, styles.drawerBackdrop)}
           data-i484-accent={accent}
         />
-        <BaseDialog.Popup
-          className={styles.drawerPopup}
-          data-i484-accent={accent}
-        >
+        <BaseDialog.Popup className={styles.drawerPopup} data-i484-accent={accent}>
           <div className={styles.dialogBand}>
             <span aria-hidden="true" className={styles.dialogBandCell}>
               {bandCode}
             </span>
             <div className={styles.dialogBandMain}>
-              <BaseDialog.Title className={styles.dialogTitle}>
-                {title}
-              </BaseDialog.Title>
+              <BaseDialog.Title className={styles.dialogTitle}>{title}</BaseDialog.Title>
               <div className={styles.drawerBandControls}>
                 {onPrev || onNext ? (
                   <div className={styles.drawerDeckNav}>
@@ -270,11 +250,7 @@ export function Drawer({
                 ) : null}
                 <BaseDialog.Close
                   render={
-                    <button
-                      aria-label="閉じる"
-                      className={styles.dialogCloseBtn}
-                      type="button"
-                    >
+                    <button aria-label="閉じる" className={styles.dialogCloseBtn} type="button">
                       <X aria-hidden="true" size={16} weight="bold" />
                     </button>
                   }
@@ -315,16 +291,11 @@ export function Popover({ trigger, title, children }: PopoverProps) {
     <BasePopover.Root>
       <BasePopover.Trigger render={trigger} />
       <BasePopover.Portal>
-        <BasePopover.Positioner
-          className={styles.overlayPositioner}
-          sideOffset={8}
-        >
+        <BasePopover.Positioner className={styles.overlayPositioner} sideOffset={8}>
           <BasePopover.Popup className={styles.popoverPopup}>
             {title ? (
               <div className={styles.popoverBand}>
-                <BasePopover.Title className={styles.popoverTitle}>
-                  {title}
-                </BasePopover.Title>
+                <BasePopover.Title className={styles.popoverTitle}>{title}</BasePopover.Title>
               </div>
             ) : null}
             <div className={styles.popoverBody}>{children}</div>
@@ -356,21 +327,11 @@ export function Menu({ trigger, items }: MenuProps) {
     <BaseMenu.Root onOpenChange={(open) => !open && setHoveredIdx(null)}>
       <BaseMenu.Trigger render={trigger} />
       <BaseMenu.Portal>
-        <BaseMenu.Positioner
-          align="start"
-          className={styles.overlayPositioner}
-          sideOffset={6}
-        >
-          <BaseMenu.Popup
-            className={styles.menuPopup}
-            onMouseLeave={() => setHoveredIdx(null)}
-          >
+        <BaseMenu.Positioner align="start" className={styles.overlayPositioner} sideOffset={6}>
+          <BaseMenu.Popup className={styles.menuPopup} onMouseLeave={() => setHoveredIdx(null)}>
             {items.map((item, idx) => (
               <BaseMenu.Item
-                className={cn(
-                  styles.menuItem,
-                  item.danger && styles.menuDanger
-                )}
+                className={cn(styles.menuItem, item.danger && styles.menuDanger)}
                 key={item.label}
                 onClick={item.onSelect}
                 onMouseEnter={() => setHoveredIdx(idx)}
@@ -410,15 +371,10 @@ export function Tooltip({ content, shortcut, children }: TooltipProps) {
       <BaseTooltip.Root>
         <BaseTooltip.Trigger render={children} />
         <BaseTooltip.Portal>
-          <BaseTooltip.Positioner
-            className={styles.tooltipPositioner}
-            sideOffset={8}
-          >
+          <BaseTooltip.Positioner className={styles.tooltipPositioner} sideOffset={8}>
             <BaseTooltip.Popup className={styles.tooltipPopup}>
               <span>{content}</span>
-              {shortcut ? (
-                <span className={styles.tooltipShortcut}>{shortcut}</span>
-              ) : null}
+              {shortcut ? <span className={styles.tooltipShortcut}>{shortcut}</span> : null}
             </BaseTooltip.Popup>
           </BaseTooltip.Positioner>
         </BaseTooltip.Portal>
