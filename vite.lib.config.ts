@@ -7,6 +7,20 @@ import dts from "vite-plugin-dts";
 export default defineConfig({
   plugins: [
     react(),
+    {
+      name: "i484-use-client",
+      generateBundle(_options, bundle) {
+        for (const [fileName, output] of Object.entries(bundle)) {
+          if (
+            fileName === "index.js" &&
+            output.type === "chunk" &&
+            !output.code.startsWith('"use client"')
+          ) {
+            output.code = `"use client";\n${output.code}`;
+          }
+        }
+      },
+    },
     dts({
       include: ["src"],
       rollupTypes: true,

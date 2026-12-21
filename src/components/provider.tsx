@@ -15,6 +15,8 @@ import { flushSync } from "react-dom";
 import type { I484AccentId, I484ThemeId, I484TintStrength } from "../tokens/palette.ts";
 import { getRelativeLuminance, isI484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+import type { I484Direction, I484Messages } from "./i18n.tsx";
+import { I484I18nContext, useI484I18nValue } from "./i18n.tsx";
 
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -82,6 +84,12 @@ export interface I484ProviderProps {
   theme?: I484ThemeId;
   /** Controlled OKLCH tint density: minimal | standard | deep | rich | full */
   tint?: I484TintStrength;
+  /** BCP 47 locale used for Intl formatting and built-in messages (default: "ja") */
+  locale?: string;
+  /** Text direction: "ltr" | "rtl" | "auto" (auto resolves from locale) */
+  dir?: I484Direction;
+  /** Partial message overrides merged over the locale's built-in messages */
+  messages?: I484Messages;
 }
 
 type CustomRoleMetrics = {
@@ -181,7 +189,11 @@ export function I484Provider({
   className,
   style,
   children,
+  locale = "ja",
+  dir,
+  messages,
 }: I484ProviderProps) {
+  const i18n = useI484I18nValue(locale, dir, messages);
   const [internalTheme, setInternalTheme] = useState<I484ThemeId>(defaultTheme);
   const [internalAccent, setInternalAccent] = useState<I484AccentValue>(defaultAccent);
   const [internalTint, setInternalTint] = useState<I484TintStrength>(defaultTint);
@@ -255,6 +267,8 @@ export function I484Provider({
       return;
     }
     const root = document.documentElement;
+    root.lang = locale;
+    root.dir = i18n.dir;
     root.dataset.i484Theme = theme;
     root.dataset.i484Tint = tint;
     if (printMode === "paper-safe") {
@@ -284,7 +298,18 @@ export function I484Provider({
       root.style.setProperty("--_i484-accent-ink-src", customAccent.ink);
       root.style.setProperty("--_i484-accent-hl", customAccent.highLightness ? "1" : "0");
     }
-  }, [syncDocument, theme, accent, tint, printMode, reducedMotion, isPreset, customAccent]);
+  }, [
+    syncDocument,
+    theme,
+    accent,
+    tint,
+    printMode,
+    reducedMotion,
+    isPreset,
+    customAccent,
+    locale,
+    i18n.dir,
+  ]);
 
   const contextValue = useMemo<I484ThemeContextValue>(
     () => ({
@@ -313,24 +338,30 @@ export function I484Provider({
 
   return (
     <I484ThemeContext.Provider value={contextValue}>
-      <LazyMotion features={domMax}>
-        <MotionConfig reducedMotion={reducedMotion ? "always" : "user"}>
-          <div
-            className={cn("i484-root", className)}
-            data-i484-accent={!syncDocument && isPreset ? accent : undefined}
-            data-i484-high-lightness={
-              !syncDocument && customAccent?.highLightness ? "true" : undefined
-            }
-            data-i484-print={!syncDocument && printMode === "paper-safe" ? "paper-safe" : undefined}
-            data-i484-reduced-motion={!syncDocument && reducedMotion ? "true" : undefined}
-            data-i484-theme={syncDocument ? undefined : theme}
-            data-i484-tint={syncDocument ? undefined : tint}
-            style={syncDocument ? undefined : customStyle}
-          >
-            {children}
-          </div>
-        </MotionConfig>
-      </LazyMotion>
+      <I484I18nContext.Provider value={i18n}>
+        <LazyMotion features={domMax}>
+          <MotionConfig reducedMotion={reducedMotion ? "always" : "user"}>
+            <div
+              className={cn("i484-root", className)}
+              data-i484-accent={!syncDocument && isPreset ? accent : undefined}
+              data-i484-high-lightness={
+                !syncDocument && customAccent?.highLightness ? "true" : undefined
+              }
+              data-i484-print={
+                !syncDocument && printMode === "paper-safe" ? "paper-safe" : undefined
+              }
+              data-i484-reduced-motion={!syncDocument && reducedMotion ? "true" : undefined}
+              data-i484-theme={syncDocument ? undefined : theme}
+              data-i484-tint={syncDocument ? undefined : tint}
+              dir={i18n.dir}
+              lang={locale}
+              style={syncDocument ? undefined : customStyle}
+            >
+              {children}
+            </div>
+          </MotionConfig>
+        </LazyMotion>
+      </I484I18nContext.Provider>
     </I484ThemeContext.Provider>
   );
 }

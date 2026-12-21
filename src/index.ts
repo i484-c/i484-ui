@@ -314,3 +314,16 @@ export {
   type UseDeckNavigationResult,
   useDeckNavigation,
 } from "./utils/use-deck-navigation.ts";
+export {
+  createI484I18n,
+  type I484Direction,
+  I484_EN_MESSAGES,
+  I484_JA_MESSAGES,
+  type I484MessageKey,
+  type I484Messages,
+  type I484ResolvedDirection,
+  useI484Direction,
+  useI484I18n,
+  useI484Locale,
+  useI484T,
+} from "./components/i18n.tsx";
