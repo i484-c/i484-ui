@@ -12,6 +12,8 @@ import { RollingValue, SpecGrid } from "./spec-grid.tsx";
 import { Stamp } from "./stamp.tsx";
 import {
   Badge,
+  Breadcrumb,
+  type BreadcrumbProps,
   Card,
   CardBody,
   CardSpecFooter,
@@ -20,7 +22,7 @@ import {
   Separator,
   Skeleton,
 } from "./surface.tsx";
-import { Alert, Avatar, CopyButton, Kbd } from "./utilities.tsx";
+import { Alert, Avatar, CopyButton, Kbd, Pagination, type PaginationProps } from "./utilities.tsx";
 
 describe("Button, IconButton and PororonLoader", () => {
   it("renders all button variants with native button semantics and honors disabled", async () => {
@@ -163,6 +165,38 @@ describe("Surface primitives", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("削除できません");
     expect(screen.getByRole("status")).toHaveTextContent("保存しました");
     expect(screen.getByText("⌘K").tagName).toBe("KBD");
+    await expectNoAxeViolations(container);
+  });
+});
+
+describe("Navigation landmark labels", () => {
+  it("supports custom Breadcrumb ariaLabel/className and Pagination ariaLabel while keeping defaults", async () => {
+    const breadcrumbProps: BreadcrumbProps = {
+      ariaLabel: "現在地",
+      className: "custom-crumb",
+      items: [{ href: "/", label: "ホーム" }, { label: "現在" }],
+    };
+    const onPageChange = vi.fn();
+    const paginationProps: PaginationProps = {
+      ariaLabel: "検索結果のページ",
+      onPageChange,
+      page: 1,
+      totalPages: 3,
+    };
+    const { container } = render(
+      <>
+        <Breadcrumb {...breadcrumbProps} />
+        <Pagination {...paginationProps} />
+        <Breadcrumb items={[{ label: "デフォルト" }]} />
+        <Pagination onPageChange={onPageChange} page={1} totalPages={2} />
+      </>,
+    );
+    const customCrumb = screen.getByRole("navigation", { name: "現在地" });
+    expect(customCrumb).toHaveClass("custom-crumb");
+    expect(customCrumb).toHaveClass("breadcrumb");
+    expect(screen.getByRole("navigation", { name: "検索結果のページ" })).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "パンくずリスト" })).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "ページネーション" })).toBeInTheDocument();
     await expectNoAxeViolations(container);
   });
 });

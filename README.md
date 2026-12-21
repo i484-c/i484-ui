@@ -9,7 +9,7 @@
 
 **[▶ コンポーネントカタログ（GitHub Pages）](https://i484-c.github.io/i484-ui/)**　｜　**[はじめかた](https://i484-c.github.io/i484-ui/#/docs/introduction)**　｜　**[テーマと色](https://i484-c.github.io/i484-ui/#/foundations/colors)**　｜　**[フォーム](https://i484-c.github.io/i484-ui/#/components/field)**
 
-![i484-ui コンポーネントカタログ（ライト × 藍）](./docs/assets/01-components-light.png)
+![i484-ui コンポーネントカタログ（ライト × 藍）](./docs/assets/01-components-light.webp)
 
 </div>
 
@@ -30,13 +30,13 @@
 
 高輝度の顔料（`kihada` / `suna` など）には自動で墨文字と明度クランプが適用され、`rich` / `full` でも白飛びしません。WCAG 検証は `pnpm check:contrast` で常時実行できます。
 
-![i484-ui ダーク × 黄蘗 コントラスト保護](./docs/assets/03-dark-kihada.png)
+![i484-ui ダーク × 黄蘗 コントラスト保護](./docs/assets/03-dark-kihada.webp)
 
 ### 02. 5語彙の弾力モーション＆シグネチャー粒＋豊富なライブラリ部品
 
 ナタデココのような密度のある弾力を、短い時間・最大1回の跳ね・GPU 合成優先で引き締めた 5 語彙体系（むにっ / すーっ / ぷるん / きゅぽんっ / ポロロン ＋ キーボード `0ms` 即応）です。回転スピナーは使わず、3 粒カスケードの `PororonLoader` で待機を表します。シグネチャー粒 20 種に加え、DataGrid / DatePicker / Calendar / TimePicker / MultiSelect / TagInput / RangeSlider / ColorPicker / TreeView / TreeSelect / Cascader / CommandPalette / DataGrid / Transfer / Mentions / Tour / Carousel / ResizableSplit / Steps / Timeline / Descriptions / Statistic / Result など、実務で使う部品を揃えています（全一覧は [docs/components.md](./docs/components.md)）。
 
-![i484-ui 基盤：モーション仕様ページ](./docs/assets/02-motion-catalog.png)
+![i484-ui 基盤：モーション仕様ページ](./docs/assets/02-motion-catalog.webp)
 
 ### 03. 国際化・RTL・アクセシビリティ・セキュリティを標準装備
 
@@ -50,7 +50,7 @@
 
 `pnpm build` で W3C DTCG 形式の `dist/tokens.json` と、Tokens Studio（Figma）取り込み用の `dist/tokens.figma.json` を生成します（← `./tokens.json` / `./tokens.figma.json` で参照可能）。デザインとコードの色・余白・モーションを同じ単一ソースから同期できます。
 
-![i484-ui 色とシロップ（青磁）](./docs/assets/04-showcase-seiji.png)
+![i484-ui 色とシロップ（青磁）](./docs/assets/04-showcase-seiji.webp)
 
 ---
 
@@ -151,8 +151,11 @@ export function App() {
 # ローカルで新カタログを起動 (http://localhost:4320)
 pnpm dev
 
-# 品質ゲート（lint + typecheck + unit/a11y tests + contrast + token audit）
+# 品質ゲート（lint + typecheck + unit/a11y tests + catalog coverage + contrast + token audit）
 pnpm check
+
+# カタログカバレッジ検証（全エクスポート UI コンポーネントの掲載確認）
+pnpm check:catalog
 
 # テストのみ / ブラウザ E2E / リアルブラウザ QA
 pnpm test
@@ -162,7 +165,7 @@ pnpm qa:ui --url http://localhost:4320
 # ライブラリ・トークン JSON・フォントのビルド
 pnpm build
 
-# プレイグラウンドの静的ビルド（GitHub Pages 用）
+# カタログの静的ビルド（GitHub Pages 用）
 pnpm build:playground
 ```
 

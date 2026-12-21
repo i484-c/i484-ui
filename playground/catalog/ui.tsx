@@ -1,6 +1,6 @@
-import { Check, Copy } from "@phosphor-icons/react";
+import { Check, Copy, Warning } from "@phosphor-icons/react";
 import type { CSSProperties, ReactNode } from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 function cx(...parts: Array<string | false | null | undefined>): string {
   return parts.filter(Boolean).join(" ");
@@ -44,15 +44,51 @@ function highlightCode(code: string): ReactNode[] {
   return nodes;
 }
 
+function slugifyHeading(title: string): string {
+  const slug = title
+    .trim()
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
+    .replace(/^-+|-+$/gu, "");
+  return slug || "section";
+}
+
+/** Deterministic anchor id shared by `DocSection` and `PageView`'s TOC collector. */
+export function docSectionId(id: string | undefined, title: string): string {
+  return id ?? `doc-${slugifyHeading(title)}`;
+}
+
+function prefersNarrowCodeView(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(max-width: 720px)").matches
+  );
+}
+
 export interface CodeBlockProps {
   code: string;
   filename?: string;
   className?: string;
   compact?: boolean;
+  /** Allow collapsing the code body (default: true unless `compact`). */
+  collapsible?: boolean;
 }
 
-export function CodeBlock({ code, filename, className, compact = false }: CodeBlockProps) {
-  const [copied, setCopied] = useState(false);
+export function CodeBlock({
+  code,
+  filename,
+  className,
+  compact = false,
+  collapsible,
+}: CodeBlockProps) {
+  const preId = useId();
+  const fileLabel = filename ?? "example.tsx";
+  const isCollapsible = collapsible ?? !compact;
+  const [codeOpen, setCodeOpen] = useState<boolean>(() =>
+    isCollapsible ? !prefersNarrowCodeView() : true,
+  );
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
   const timerRef = useRef<number | null>(null);
   const trimmed = code.replace(/^\n+|\n+$/gu, "");
 
@@ -66,47 +102,82 @@ export function CodeBlock({ code, filename, className, compact = false }: CodeBl
   );
 
   async function copy() {
+    let succeeded = false;
     try {
       await navigator.clipboard.writeText(trimmed);
+      succeeded = true;
     } catch {
-      // Clipboard can be unavailable in sandboxed frames; keep UI feedback silent.
+      // Clipboard can be unavailable or denied (permissions, insecure context, sandboxed frames).
+      succeeded = false;
     }
-    setCopied(true);
+    setCopyState(succeeded ? "copied" : "error");
     if (timerRef.current !== null) {
       window.clearTimeout(timerRef.current);
     }
     timerRef.current = window.setTimeout(() => {
       timerRef.current = null;
-      setCopied(false);
-    }, 1400);
+      setCopyState("idle");
+    }, 1600);
   }
+
+  const showCode = isCollapsible ? codeOpen : true;
+  const copyLabel =
+    copyState === "copied" ? "コピー済み" : copyState === "error" ? "コピー失敗" : "コピー";
+  const copyStatus =
+    copyState === "copied"
+      ? `${fileLabel} をコピーしました`
+      : copyState === "error"
+        ? `${fileLabel} のコピーに失敗しました`
+        : "";
 
   return (
     <div className={cx("docs-codeBlock", compact && "docs-codeBlockCompact", className)}>
       <div className="docs-codeBar">
-        <span className="docs-codeFile">{filename ?? "example.tsx"}</span>
-        <button
-          aria-label={copied ? "コピーしました" : "コードをコピー"}
-          className="docs-iconBtn docs-copyCodeBtn"
-          data-copied={copied ? "true" : undefined}
-          onClick={() => void copy()}
-          type="button"
-        >
-          {copied ? (
-            <Check aria-hidden="true" size={13} weight="bold" />
-          ) : (
-            <Copy aria-hidden="true" size={13} weight="bold" />
-          )}
-          <span>{copied ? "コピー済み" : "コピー"}</span>
-        </button>
+        <span className="docs-codeFile">{fileLabel}</span>
+        <div className="docs-codeActions">
+          {isCollapsible ? (
+            <button
+              aria-controls={preId}
+              aria-expanded={codeOpen}
+              className="docs-codeBtn docs-codeToggle"
+              onClick={() => setCodeOpen((previous) => !previous)}
+              type="button"
+            >
+              <span>{codeOpen ? "コードを隠す" : "コードを表示"}</span>
+              <span className="docs-visuallyHidden">{fileLabel}</span>
+            </button>
+          ) : null}
+          <button
+            className="docs-codeBtn docs-copyCodeBtn"
+            data-copied={copyState === "copied" ? "true" : undefined}
+            data-error={copyState === "error" ? "true" : undefined}
+            onClick={() => void copy()}
+            type="button"
+          >
+            {copyState === "copied" ? (
+              <Check aria-hidden="true" size={13} weight="bold" />
+            ) : copyState === "error" ? (
+              <Warning aria-hidden="true" size={13} weight="bold" />
+            ) : (
+              <Copy aria-hidden="true" size={13} weight="bold" />
+            )}
+            <span>{copyLabel}</span>
+            <span className="docs-visuallyHidden">{fileLabel}</span>
+          </button>
+        </div>
       </div>
       <pre
         className="docs-codePre"
+        hidden={!showCode}
+        id={preId}
         // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- horizontally scrollable code blocks need keyboard access
         tabIndex={0}
       >
         <code>{highlightCode(trimmed)}</code>
       </pre>
+      <output aria-live="polite" className="docs-visuallyHidden">
+        {copyStatus}
+      </output>
     </div>
   );
 }
@@ -164,8 +235,9 @@ export function DocSection({
   description?: ReactNode;
   children: ReactNode;
 }) {
+  const sectionId = docSectionId(id, title);
   return (
-    <section className="docs-docSection" id={id}>
+    <section className="docs-docSection" id={sectionId}>
       <h2 className="docs-docH2">{title}</h2>
       {description ? <p className="docs-docLead">{description}</p> : null}
       <div className="docs-docBody">{children}</div>

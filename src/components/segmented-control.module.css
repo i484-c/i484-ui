@@ -145,7 +145,7 @@
   font-weight: var(--i484-weight-bold);
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  color: var(--i484-muted);
+  color: var(--i484-ink);
   background-color: var(--i484-well-hover);
   border-radius: var(--i484-radius-sm);
 }

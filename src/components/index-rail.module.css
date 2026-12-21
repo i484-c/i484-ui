@@ -78,13 +78,9 @@
   font-size: 10.5px;
   font-weight: var(--i484-weight-bold);
   font-variant-numeric: tabular-nums;
+  color: var(--i484-stock-ink);
   background-color: var(--i484-stock-bg);
   border-radius: var(--i484-radius-inner);
-}
-
-.itemActive .itemCode {
-  color: var(--i484-accent-ink);
-  background-color: color-mix(in oklch, var(--i484-accent) 78%, var(--i484-base-ink));
 }
 
 .itemLabel {

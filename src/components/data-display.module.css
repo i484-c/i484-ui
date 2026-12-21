@@ -194,7 +194,6 @@
 .statTrendLabel {
   font-family: var(--i484-font-sans);
   font-weight: var(--i484-weight-medium);
-  opacity: 0.84;
 }
 
 /* --- Timeline (Vertical / Horizontal Event List) --- */

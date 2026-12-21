@@ -1,23 +1,21 @@
 import type { CSSProperties, ReactNode } from "react";
 import { useState } from "react";
 
-import type {
-  ArtFrameFocus,
-  CardDeckItemBase,
-  I484AccentId,
-  I484ArtVariant,
-  StampTone,
-} from "../../../src/index.ts";
+import type { ArtFrameFocus } from "../../../src/components/art-frame.tsx";
+import { ArtFrame } from "../../../src/components/art-frame.tsx";
+import type { I484ArtVariant } from "../../../src/components/art.tsx";
+import { I484Art } from "../../../src/components/art.tsx";
+import { Button } from "../../../src/components/button.tsx";
+import type { CardDeckItemBase } from "../../../src/components/card-deck.tsx";
+import { CardDeck } from "../../../src/components/card-deck.tsx";
+import { CardDetailSheet } from "../../../src/components/card-detail-sheet.tsx";
+import type { StampTone } from "../../../src/components/stamp.tsx";
+import { Stamp } from "../../../src/components/stamp.tsx";
 import {
-  ArtFrame,
-  Avatar,
   Badge,
-  Button,
   Card,
   CardBand,
   CardBody,
-  CardDeck,
-  CardDetailSheet,
   CardFooter,
   CardHeader,
   CardMedia,
@@ -26,11 +24,11 @@ import {
   CardSplit,
   CardWell,
   EmptyState,
-  I484Art,
   Skeleton,
-  Stamp,
-  Watermark,
-} from "../../../src/index.ts";
+} from "../../../src/components/surface.tsx";
+import { Avatar } from "../../../src/components/utilities.tsx";
+import { Watermark } from "../../../src/components/watermark.tsx";
+import type { I484AccentId } from "../../../src/tokens/palette.ts";
 import type { CatalogPage } from "../types.ts";
 import { Callout, DemoBox, DemoCol, DemoGrid, DemoRow, InlineCode } from "../ui.tsx";
 

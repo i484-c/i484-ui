@@ -1,26 +1,18 @@
 import { useState } from "react";
 
-import {
-  Alert,
-  Button,
-  Carousel,
-  type CarouselSlide,
-  DataGrid,
-  type DataGridColumn,
-  type DataGridSort,
-  Descriptions,
-  Progress,
-  RollingValue,
-  ScaleProgress,
-  SectionHeader,
-  SpecGrid,
-  type SpecGridItem,
-  SpecList,
-  SpecRow,
-  Statistic,
-  Table,
-  Timeline,
-} from "../../../src/index.ts";
+import { Button } from "../../../src/components/button.tsx";
+import { Carousel } from "../../../src/components/carousel.tsx";
+import type { CarouselSlide } from "../../../src/components/carousel.tsx";
+import { Descriptions, Statistic, Timeline } from "../../../src/components/data-display.tsx";
+import { DataGrid } from "../../../src/components/data-grid.tsx";
+import type { DataGridColumn, DataGridSort } from "../../../src/components/data-grid.tsx";
+import { Progress } from "../../../src/components/navigation.tsx";
+import { ScaleProgress } from "../../../src/components/scale-progress.tsx";
+import { RollingValue, SpecGrid, SpecRow } from "../../../src/components/spec-grid.tsx";
+import type { SpecGridItem } from "../../../src/components/spec-grid.tsx";
+import { SectionHeader, SpecList } from "../../../src/components/structure.tsx";
+import { Table } from "../../../src/components/surface.tsx";
+import { Alert } from "../../../src/components/utilities.tsx";
 import type { CatalogPage } from "../types.ts";
 import { DemoCol, DemoGrid, DemoRow } from "../ui.tsx";
 
@@ -93,12 +85,8 @@ function DataGridDemo() {
         stickyHeader
       />
       <DemoRow>
-        <span style={{ fontSize: "0.75rem", color: "var(--i484-muted)" }}>
-          並び替え: {sortLabel}
-        </span>
-        <span style={{ fontSize: "0.75rem", color: "var(--i484-muted)" }}>
-          選択: {selectedIds.length} 件
-        </span>
+        <span style={{ fontSize: "0.75rem", color: "inherit" }}>並び替え: {sortLabel}</span>
+        <span style={{ fontSize: "0.75rem", color: "inherit" }}>選択: {selectedIds.length} 件</span>
       </DemoRow>
     </DemoCol>
   );
@@ -159,7 +147,7 @@ function DescriptionsDemo() {
           {
             key: "theme",
             label: "テーマ構成",
-            value: "3 ベーステーマ × 和顔料 24 色 × 色寄せ 5 段階",
+            value: "2 土台テーマ × 和顔料 24 色 × 色寄せ 5 段階",
             span: 2,
           },
         ]}
@@ -213,7 +201,7 @@ function TimelineDemo() {
           {
             id: "design",
             title: "Design tokens 確定",
-            description: "和顔料 24 色と 3 ベーステーマを確定。",
+            description: "和顔料 24 色と 2 土台テーマを確定。",
             tone: "success",
             timestamp: new Date("2026-02-10T10:30:00+09:00"),
           },
@@ -274,7 +262,7 @@ const CAROUSEL_SLIDES: readonly CarouselSlide[] = [
         }}
       >
         <strong>第一便 — 朝の収穫</strong>
-        <span style={{ fontSize: "0.75rem", color: "var(--i484-muted)" }}>
+        <span style={{ fontSize: "0.75rem", color: "inherit" }}>
           矢印キー・ボタン・ドットで移動
         </span>
       </div>
@@ -298,9 +286,7 @@ const CAROUSEL_SLIDES: readonly CarouselSlide[] = [
         }}
       >
         <strong>第二便 — 昼の粒立ち</strong>
-        <span style={{ fontSize: "0.75rem", color: "var(--i484-muted)" }}>
-          loop で末尾から先頭へ循環
-        </span>
+        <span style={{ fontSize: "0.75rem", color: "inherit" }}>loop で末尾から先頭へ循環</span>
       </div>
     ),
   },
@@ -322,7 +308,7 @@ const CAROUSEL_SLIDES: readonly CarouselSlide[] = [
         }}
       >
         <strong>第三便 — 夕暮れの余韻</strong>
-        <span style={{ fontSize: "0.75rem", color: "var(--i484-muted)" }}>
+        <span style={{ fontSize: "0.75rem", color: "inherit" }}>
           autoPlay は hover / focus で一時停止
         </span>
       </div>
@@ -384,7 +370,7 @@ function RollingValueDemo() {
   return (
     <DemoCol>
       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-        <span style={{ fontSize: "0.75rem", color: "var(--i484-muted)" }}>月額利用料</span>
+        <span style={{ fontSize: "0.75rem", color: "inherit" }}>月額利用料</span>
         <span style={{ fontSize: "1.75rem", fontWeight: "var(--i484-weight-bold)" }}>
           <RollingValue directional minWidth="6ch" prefix="¥" suffix="/月" value={value} />
         </span>
@@ -459,7 +445,7 @@ function SpecListDemo() {
         items={[
           { key: "pkg", label: "パッケージ", mono: true, value: "@ishibashi/i484-ui" },
           { key: "version", label: "バージョン", mono: true, value: "0.1.0" },
-          { key: "tokens", label: "トークン", value: "24 和顔料 × 3 ベーステーマ" },
+          { key: "tokens", label: "トークン", value: "24 和顔料 × 2 土台テーマ" },
           { key: "license", label: "ライセンス", value: "MIT（同梱フォントは SIL OFL 1.1）" },
         ]}
       />
@@ -549,6 +535,7 @@ export const dataDisplayPages: CatalogPage[] = [
       "pagination",
       "sticky",
       "テーブル",
+      "データグリッド",
       "並び替え",
       "ページ分割",
     ],
@@ -694,6 +681,22 @@ const columns: DataGridColumn<Row>[] = [
       },
       { name: "className", type: "string", description: "ルート要素に付与するクラス。" },
       {
+        name: "columns[].id",
+        type: "string",
+        description: "列を一意に識別する ID（必須）。ソート状態の columnId にも使われます。",
+      },
+      {
+        name: "columns[].header",
+        type: "ReactNode",
+        description: "ヘッダーセルに表示する内容（必須）。",
+      },
+      {
+        name: "columns[].sortable",
+        type: "boolean",
+        defaultValue: "false",
+        description: "ヘッダーをソートボタンにします。",
+      },
+      {
         name: "columns[].cell",
         type: "(row: T, rowIndex: number) => ReactNode",
         description: "セルの描画関数。accessor より優先されます。",
@@ -707,6 +710,22 @@ const columns: DataGridColumn<Row>[] = [
         name: "columns[].sortValue",
         type: "(row: T) => string | number | Date | null | undefined",
         description: "並び替えキー。null/undefined は末尾に置かれます。",
+      },
+      {
+        name: "columns[].align",
+        type: '"start" | "center" | "end"',
+        defaultValue: '"start"',
+        description: "セルとヘッダーの水平揃え。",
+      },
+      {
+        name: "columns[].width",
+        type: "number | string",
+        description: "列幅。数値は px、文字列はそのまま CSS 値として使われます。",
+      },
+      {
+        name: "columns[].className",
+        type: "string",
+        description: "ヘッダーセルと本体セルに付与するクラス。",
       },
     ],
     a11y: [
@@ -796,7 +815,7 @@ const columns: DataGridColumn<Row>[] = [
     {
       key: "theme",
       label: "テーマ構成",
-      value: "3 ベーステーマ × 和顔料 24 色 × 色寄せ 5 段階",
+      value: "2 土台テーマ × 和顔料 24 色 × 色寄せ 5 段階",
       span: 2,
     },
   ]}
@@ -817,7 +836,7 @@ const columns: DataGridColumn<Row>[] = [
       {
         name: "items",
         type: "readonly DescriptionItem[]",
-        description: "key・label・value（任意で mono / span）を持つ項目の配列。",
+        description: "key・label・value を必須とし、任意で mono / span を持つ項目の配列。",
       },
       {
         name: "columns",
@@ -839,6 +858,21 @@ const columns: DataGridColumn<Row>[] = [
       },
       { name: "ariaLabel", type: "string", description: "<dl> に付与するアクセシブルな名前。" },
       { name: "className", type: "string", description: "ルート要素に付与するクラス。" },
+      {
+        name: "items[].key",
+        type: "string",
+        description: "項目を一意に識別するキー（必須）。",
+      },
+      {
+        name: "items[].label",
+        type: "ReactNode",
+        description: "項目のラベル（必須）。",
+      },
+      {
+        name: "items[].value",
+        type: "ReactNode",
+        description: "項目の値（必須）。",
+      },
       {
         name: "items[].mono",
         type: "boolean",
@@ -948,7 +982,7 @@ const columns: DataGridColumn<Row>[] = [
     {
       id: "design",
       title: "Design tokens 確定",
-      description: "和顔料 24 色と 3 ベーステーマを確定。",
+      description: "和顔料 24 色と 2 土台テーマを確定。",
       tone: "success",
       timestamp: new Date("2026-02-10T10:30:00+09:00"),
     },
@@ -1053,7 +1087,8 @@ const columns: DataGridColumn<Row>[] = [
       {
         name: "slides",
         type: "readonly CarouselSlide[]",
-        description: "id・content を必須とするスライドの配列。空配列のときは何も描画しません。",
+        description:
+          "id・content を必須、label を任意とするスライドの配列。空配列のときは何も描画しません。",
       },
       {
         name: "initialIndex",
@@ -1097,10 +1132,20 @@ const columns: DataGridColumn<Row>[] = [
       },
       { name: "className", type: "string", description: "ルート要素に付与するクラス。" },
       {
+        name: "slides[].id",
+        type: "string",
+        description: "スライドを一意に識別する ID（必須）。",
+      },
+      {
+        name: "slides[].content",
+        type: "ReactNode",
+        description: "スライドに表示する内容（必須）。",
+      },
+      {
         name: "slides[].label",
         type: "string",
         description:
-          "スライドに付けるラベル。読み上げでは「ラベル 1 / 3」のように位置と組み合わされます。",
+          "任意のスライドラベル。読み上げでは「ラベル 1 / 3」のように位置と組み合わされ、下部キャプションにも使われます。",
       },
     ],
     a11y: [
@@ -1428,7 +1473,7 @@ const columns: DataGridColumn<Row>[] = [
   items={[
     { key: "pkg", label: "パッケージ", mono: true, value: "@ishibashi/i484-ui" },
     { key: "version", label: "バージョン", mono: true, value: "0.1.0" },
-    { key: "tokens", label: "トークン", value: "24 和顔料 × 3 ベーステーマ" },
+    { key: "tokens", label: "トークン", value: "24 和顔料 × 2 土台テーマ" },
     { key: "license", label: "ライセンス", value: "MIT（同梱フォントは SIL OFL 1.1）" },
   ]}
 />`,

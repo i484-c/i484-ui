@@ -9,17 +9,16 @@ import {
 } from "@phosphor-icons/react";
 import { useState, type CSSProperties } from "react";
 
+import { Button } from "../../../src/components/button.tsx";
+import { BatchActionTray, CompareCurtain } from "../../../src/components/signature-phase-b.tsx";
 import {
   AutoHeightGrain,
-  BatchActionTray,
-  Button,
   CollapseGrain,
-  CompareCurtain,
   FlipGrainCard,
   PeelRevealCard,
   SwipeDismissCard,
   ThumbBloomAction,
-} from "../../../src/index.ts";
+} from "../../../src/components/signature-surfaces.tsx";
 import type { CatalogPage } from "../types.ts";
 import { DemoBox, DemoCol, DemoRow } from "../ui.tsx";
 

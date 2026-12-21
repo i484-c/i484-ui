@@ -114,11 +114,11 @@ export function MultiSelect({
     <button
       aria-controls={open ? panelId : undefined}
       aria-expanded={open}
-      aria-label={resolvedAriaLabel}
       className={styles.multiTrigger}
       disabled={disabled}
       type="button"
     >
+      <span className={styles.srOnly}>{resolvedAriaLabel}</span>
       <span className={styles.multiTriggerBody}>
         {selectedItems.length === 0 ? (
           <span className={styles.placeholder}>{resolvedPlaceholder}</span>

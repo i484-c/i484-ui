@@ -1,28 +1,27 @@
 import { useState } from "react";
 
+import { Button } from "../../../src/components/button.tsx";
 import {
-  Button,
   Container,
   Grid,
   HStack,
-  Heading,
-  ResizableSplit,
-  ScrollArea,
-  Separator,
-  SplitHero,
   Stack,
-  Text,
   VisuallyHidden,
   VStack,
-  type ContainerSize,
-  type GridGap,
-  type SplitHeroBleedTone,
-  type SplitHeroRatio,
-  type StackAlign,
-  type StackDirection,
-  type StackGap,
-  type StackJustify,
-} from "../../../src/index.ts";
+} from "../../../src/components/layout.tsx";
+import type {
+  ContainerSize,
+  GridGap,
+  StackAlign,
+  StackDirection,
+  StackGap,
+  StackJustify,
+} from "../../../src/components/layout.tsx";
+import { ResizableSplit } from "../../../src/components/resizable.tsx";
+import { SplitHero } from "../../../src/components/split-hero.tsx";
+import type { SplitHeroBleedTone, SplitHeroRatio } from "../../../src/components/split-hero.tsx";
+import { ScrollArea, Separator } from "../../../src/components/surface.tsx";
+import { Heading, Text } from "../../../src/components/typography.tsx";
 import type { CatalogPage } from "../types.ts";
 import { DemoBox, DemoCol, DemoRow } from "../ui.tsx";
 

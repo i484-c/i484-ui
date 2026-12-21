@@ -93,11 +93,11 @@
 }
 
 .tone_ink {
-  color: var(--i484-bg);
+  color: var(--i484-grain);
   background-color: var(--i484-ink);
   border-color: var(--i484-ink);
 }
 
 .tone_ink .inner {
-  border-color: color-mix(in oklch, var(--i484-bg) 42%, transparent);
+  border-color: color-mix(in oklch, var(--i484-grain) 42%, transparent);
 }

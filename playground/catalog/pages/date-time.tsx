@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { useState } from "react";
 
-import { Calendar, DatePicker, TimePicker } from "../../../src/index.ts";
+import { Calendar, DatePicker, TimePicker } from "../../../src/components/date-time.tsx";
 import type { CatalogPage } from "../types.ts";
 import { DemoCol } from "../ui.tsx";
 

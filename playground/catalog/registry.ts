@@ -1,42 +1,18 @@
+/// <reference types="vite/client" />
 import { GROUP_MAP } from "./groups.ts";
-import { actionsPages } from "./pages/actions.tsx";
-import { cardsPages } from "./pages/cards.tsx";
-import { dataDisplayPages } from "./pages/data-display.tsx";
-import { dateTimePages } from "./pages/date-time.tsx";
-import { formsAdvancedPages } from "./pages/forms-advanced.tsx";
-import { formsBasicPages } from "./pages/forms-basic.tsx";
-import { foundationsPages } from "./pages/foundations.tsx";
-import { guidesPages } from "./pages/guides.tsx";
-import { layoutPages } from "./pages/layout.tsx";
-import { navigationPages } from "./pages/navigation.tsx";
-import { overlaysPages } from "./pages/overlays.tsx";
-import { signatureAPages } from "./pages/signature-a.tsx";
-import { signatureBPages } from "./pages/signature-b.tsx";
-import { themingPages } from "./pages/theming.tsx";
-import { treesPages } from "./pages/trees.tsx";
-import { typographyPages } from "./pages/typography.tsx";
+import { CATALOG_META } from "./pages-meta.ts";
+import type { CatalogPageMeta } from "./pages-meta.ts";
 import type { CatalogPage } from "./types.ts";
 
-export const ALL_PAGES: readonly CatalogPage[] = [
-  ...guidesPages,
-  ...foundationsPages,
-  ...layoutPages,
-  ...typographyPages,
-  ...actionsPages,
-  ...formsBasicPages,
-  ...formsAdvancedPages,
-  ...dateTimePages,
-  ...cardsPages,
-  ...dataDisplayPages,
-  ...navigationPages,
-  ...overlaysPages,
-  ...treesPages,
-  ...themingPages,
-  ...signatureAPages,
-  ...signatureBPages,
-];
+export type { CatalogPageMeta };
 
-export const PAGES_BY_GROUP: ReadonlyMap<string, readonly CatalogPage[]> = new Map(
+/**
+ * Lightweight page metadata is bundled eagerly for navigation/search.
+ * Demo implementations and docs bodies are lazily imported per page module.
+ */
+export const ALL_PAGES: readonly CatalogPageMeta[] = CATALOG_META;
+
+export const PAGES_BY_GROUP: ReadonlyMap<string, readonly CatalogPageMeta[]> = new Map(
   Array.from(
     ALL_PAGES.reduce((map, page) => {
       const list = map.get(page.group);
@@ -46,14 +22,15 @@ export const PAGES_BY_GROUP: ReadonlyMap<string, readonly CatalogPage[]> = new M
         map.set(page.group, [page]);
       }
       return map;
-    }, new Map<string, CatalogPage[]>()),
+    }, new Map<string, CatalogPageMeta[]>()),
   ),
 );
 
-const PAGE_BY_SLUG = new Map<string, CatalogPage>(ALL_PAGES.map((page) => [page.slug, page]));
+const PAGE_BY_SLUG = new Map<string, CatalogPageMeta>(ALL_PAGES.map((page) => [page.slug, page]));
+const PAGE_LOADERS = import.meta.glob("./pages/*.tsx");
 
-export function pagePath(page: CatalogPage): string {
-  const group = GROUP_MAP.get(page.group);
+export function pagePath(page: { slug: string; group: string }): string {
+  const group = GROUP_MAP.get(page.group as CatalogPageMeta["group"]);
   const section = group?.section ?? "components";
   return `#/${section}/${page.slug}`;
 }
@@ -61,7 +38,7 @@ export function pagePath(page: CatalogPage): string {
 export function findPage(
   section: string | undefined,
   slug: string | undefined,
-): CatalogPage | undefined {
+): CatalogPageMeta | undefined {
   if (!section || !slug) {
     return undefined;
   }
@@ -73,11 +50,29 @@ export function findPage(
   return group?.section === section ? page : undefined;
 }
 
-export function findPageBySlug(slug: string): CatalogPage | undefined {
+export function findPageBySlug(slug: string): CatalogPageMeta | undefined {
   return PAGE_BY_SLUG.get(slug);
 }
 
 export function resolvePagePathFromSlug(slug: string): string | undefined {
   const page = PAGE_BY_SLUG.get(slug);
   return page ? pagePath(page) : undefined;
+}
+
+/** Loads the actual page definition (examples, props, body) on demand. */
+export async function loadPage(slug: string): Promise<CatalogPage | undefined> {
+  const meta = PAGE_BY_SLUG.get(slug);
+  if (!meta) {
+    return undefined;
+  }
+  const loader = PAGE_LOADERS[`./pages/${meta.module}.tsx`];
+  if (!loader) {
+    return undefined;
+  }
+  const module = (await loader()) as Record<string, unknown>;
+  const pages = module[meta.exportName];
+  if (!Array.isArray(pages)) {
+    return undefined;
+  }
+  return (pages as CatalogPage[]).find((page) => page.slug === slug);
 }

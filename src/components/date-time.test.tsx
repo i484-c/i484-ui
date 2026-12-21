@@ -311,7 +311,8 @@ describe("DatePicker", () => {
         value={new Date(Number.NaN)}
       />,
     );
-    const trigger = screen.getByRole("button", { name: "締切日" });
+    const trigger = screen.getByRole("button", { name: /^締切日/ });
+    expect(trigger).toHaveAccessibleName("締切日 日付を選んでください");
     expect(trigger).toHaveTextContent("日付を選んでください");
 
     await user.click(trigger);

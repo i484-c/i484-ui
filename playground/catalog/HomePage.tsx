@@ -1,6 +1,10 @@
 import { ArrowRight } from "@phosphor-icons/react";
 
-import { Badge, Button, I484_PALETTE, Kbd, PororonLoader, StatusPill } from "../../src/index.ts";
+import { Button, PororonLoader } from "../../src/components/button.tsx";
+import { StatusPill } from "../../src/components/signature-controls.tsx";
+import { Badge } from "../../src/components/surface.tsx";
+import { Kbd } from "../../src/components/utilities.tsx";
+import { I484_PALETTE } from "../../src/tokens/palette.ts";
 import { CATALOG_GROUPS, GROUP_MAP } from "./groups.ts";
 import { ALL_PAGES, PAGES_BY_GROUP, pagePath } from "./registry.ts";
 import { CodeBlock } from "./ui.tsx";
@@ -76,7 +80,7 @@ export function HomePage() {
       <section className="docs-hero" aria-labelledby="home-hero-title">
         <div className="docs-heroCopy">
           <span className="docs-heroEyebrow">v0.1.0 · Personal UI library &amp; design tokens</span>
-          <h1 className="docs-heroTitle" id="home-hero-title">
+          <h1 className="docs-heroTitle" id="home-hero-title" tabIndex={-1}>
             粒立ちで分ける。
             <br />
             <em>
@@ -187,12 +191,11 @@ export function HomePage() {
               .slice(0, 4)
               .map((page) => page.title)
               .join(" · ");
-            const count = new Set(pages.flatMap((page) => page.components ?? [page.title])).size;
             return (
               <a className="docs-categoryCard" href={pagePath(first)} key={group.id}>
                 <div className="docs-categoryTop">
                   <h3 className="docs-categoryTitle">{group.label}</h3>
-                  <span className="docs-categoryCount">{count}</span>
+                  <span className="docs-categoryCount">{pages.length} ページ</span>
                 </div>
                 <p className="docs-categoryDesc">{group.description}</p>
                 <span className="docs-categoryNames">

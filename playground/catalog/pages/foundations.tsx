@@ -1,24 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 
+import { Button, PororonLoader, StatusButton } from "../../../src/components/button.tsx";
+import type { StatusButtonState } from "../../../src/components/button.tsx";
+import { CollapseGrain } from "../../../src/components/signature-surfaces.tsx";
+import { Badge, Card, CardBody } from "../../../src/components/surface.tsx";
+import { Code, Heading, Link, Text } from "../../../src/components/typography.tsx";
+import { Kbd } from "../../../src/components/utilities.tsx";
 import {
-  Badge,
-  Button,
-  Card,
-  CardBody,
-  CollapseGrain,
-  Code,
   getContrastRatio,
-  Heading,
   I484_PALETTE,
   I484_PIGMENT_GROUPS,
   I484_THEMES,
-  Kbd,
-  Link,
-  PororonLoader,
-  StatusButton,
-  Text,
-  type StatusButtonState,
-} from "../../../src/index.ts";
+} from "../../../src/tokens/palette.ts";
 import type { CatalogPage } from "../types.ts";
 import {
   Callout,
@@ -428,8 +421,10 @@ function TypographyBody() {
             "Recursive Patched", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace
           </InlineCode>{" "}
           です。<InlineCode>@ishibashi/i484-ui/fonts.css</InlineCode> が{" "}
-          <InlineCode>MOBO Patched</InlineCode>（16 の unicode-range チャンク）と{" "}
-          <InlineCode>Recursive Patched</InlineCode> を提供します。
+          <InlineCode>MOBO Patched</InlineCode>（16 unicode-range チャンク × 4 ウェイト = 64 の{" "}
+          <InlineCode>@font-face</InlineCode>）と <InlineCode>Recursive Patched</InlineCode>（2{" "}
+          <InlineCode>@font-face</InlineCode>
+          ）を提供します。
         </p>
         {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- focusable scroll container keeps wide spec tables keyboard-scrollable */}
         <div className="docs-tableScroll" tabIndex={0}>
@@ -1054,9 +1049,10 @@ function TokensBody() {
               </tr>
               <tr>
                 <td>
-                  <InlineCode>--i484-space-1</InlineCode> 〜 <InlineCode>--i484-space-8</InlineCode>
+                  <InlineCode>--i484-space-1</InlineCode> 〜 <InlineCode>--i484-space-6</InlineCode>{" "}
+                  / <InlineCode>--i484-space-8</InlineCode>
                 </td>
-                <td>4px 基準（4 / 8 / 12 / 16 / 20 / 24 / 32px）。</td>
+                <td>4px 基準（4 / 8 / 12 / 16 / 20 / 24 / 32px、space-7 はありません）。</td>
               </tr>
               <tr>
                 <td>
@@ -1352,7 +1348,7 @@ dist/tokens.figma.json  # Tokens Studio（Figma プラグイン）単一セッ�
   },
   "motion": {
     "easing": { "glide": { "$type": "cubicBezier", "$value": [0.2, 0.9, 0.3, 1] } },
-    "duration": { "base": { "$type": "duration", "$value": "220ms" } }
+    "duration": { "durBase": { "$type": "duration", "$value": "220ms" } }
   }
 }`}
         />
@@ -1380,6 +1376,8 @@ dist/tokens.figma.json  # Tokens Studio（Figma プラグイン）単一セッ�
   );
 }
 
+const PIGMENT_KEYWORDS = I484_PALETTE.flatMap((item) => [item.id, item.name, item.hex]);
+
 export const foundationsPages: CatalogPage[] = [
   {
     slug: "colors",
@@ -1388,7 +1386,17 @@ export const foundationsPages: CatalogPage[] = [
     group: "foundations",
     description:
       "24 和顔料のライブパレットと WCAG コントラスト、light / dark の 2 土台、minimal〜full の 5 濃度、セマンティック色、局所アクセント。",
-    keywords: ["color", "色", "palette", "pigment", "顔料", "contrast", "tint", "WCAG"],
+    keywords: [
+      "color",
+      "色",
+      "palette",
+      "pigment",
+      "顔料",
+      "contrast",
+      "tint",
+      "WCAG",
+      ...PIGMENT_KEYWORDS,
+    ],
     components: [
       "Badge",
       "Card",
@@ -1407,7 +1415,17 @@ export const foundationsPages: CatalogPage[] = [
     group: "foundations",
     description:
       "6 段階のタイプスケール、MOBO Patched と Recursive Patched、ウェイト、等幅の使いどころ、Heading / Text / Link / Code / Kbd のライブサンプル。",
-    keywords: ["typography", "書体", "font", "type scale", "Mono", "Heading", "Text"],
+    keywords: [
+      "typography",
+      "書体",
+      "タイポグラフィ",
+      "font",
+      "フォント",
+      "type scale",
+      "Mono",
+      "Heading",
+      "Text",
+    ],
     components: ["Code", "Heading", "Kbd", "Link", "Text"],
     body: () => <TypographyBody />,
   },
@@ -1418,7 +1436,15 @@ export const foundationsPages: CatalogPage[] = [
     group: "foundations",
     description:
       "むにっ / すーっ / ぷるん / きゅぽんっ / ポロロン の 5 語彙と 0ms キーボード即応、スプリングとデュレーション、低モーション・印刷ルール。",
-    keywords: ["motion", "モーション", "animation", "spring", "easing", "reduced-motion"],
+    keywords: [
+      "motion",
+      "モーション",
+      "アニメーション",
+      "animation",
+      "spring",
+      "easing",
+      "reduced-motion",
+    ],
     components: ["Button", "CollapseGrain", "PororonLoader", "StatusButton", "Text"],
     body: () => <MotionBody />,
   },
@@ -1429,7 +1455,15 @@ export const foundationsPages: CatalogPage[] = [
     group: "foundations",
     description:
       "5 層の CSS @layer、227 変数のカテゴリ別リファレンス、var(--i484-*) の使い方、DTCG tokens.json と Figma tokens.figma.json の構造。",
-    keywords: ["tokens", "トークン", "CSS variables", "DTCG", "Figma", "design tokens"],
+    keywords: [
+      "tokens",
+      "トークン",
+      "デザイントークン",
+      "CSS variables",
+      "DTCG",
+      "Figma",
+      "design tokens",
+    ],
     components: [],
     body: () => <TokensBody />,
   },

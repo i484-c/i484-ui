@@ -2,27 +2,28 @@ import { FileText, List, Moon, SlidersHorizontal } from "@phosphor-icons/react";
 import type { CSSProperties } from "react";
 import { useRef, useState } from "react";
 
-import imgA from "../../../docs/assets/01-components-light.png";
-import imgB from "../../../docs/assets/02-motion-catalog.png";
-import imgC from "../../../docs/assets/03-dark-kihada.png";
-import imgD from "../../../docs/assets/04-showcase-seiji.png";
-import type { ImagePreviewItem, CommandItem, TourStep } from "../../../src/index.ts";
+import imgA from "../../../docs/assets/01-components-light.webp";
+import imgB from "../../../docs/assets/02-motion-catalog.webp";
+import imgC from "../../../docs/assets/03-dark-kihada.webp";
+import imgD from "../../../docs/assets/04-showcase-seiji.webp";
+import { Button } from "../../../src/components/button.tsx";
+import type { ImagePreviewItem } from "../../../src/components/image-preview.tsx";
+import { ImagePreview } from "../../../src/components/image-preview.tsx";
 import {
   AlertDialog,
-  BottomSheet,
-  Button,
-  CommandPalette,
   Dialog,
   Drawer,
-  ImagePreview,
   Popover,
-  ThumbSnapSheet,
   ToastBanner,
-  ToastProvider,
   Tooltip,
-  Tour,
-  useToast,
-} from "../../../src/index.ts";
+} from "../../../src/components/overlays.tsx";
+import { ThumbSnapSheet } from "../../../src/components/signature-phase-b.tsx";
+import { BottomSheet } from "../../../src/components/signature-surfaces.tsx";
+import { ToastProvider, useToast } from "../../../src/components/structure.tsx";
+import type { TourStep } from "../../../src/components/tour.tsx";
+import { Tour } from "../../../src/components/tour.tsx";
+import type { CommandItem } from "../../../src/components/utilities.tsx";
+import { CommandPalette } from "../../../src/components/utilities.tsx";
 import type { CatalogPage } from "../types.ts";
 import { DemoCol, DemoGrid, DemoRow } from "../ui.tsx";
 
@@ -174,7 +175,7 @@ const DRAWER_CARDS = [
   {
     id: "guide-1",
     title: "粒立ちの基本",
-    body: "余白と 1px の輪郭線、2px の角丸が画面の密度を整えます。",
+    body: "余白と 1px の輪郭線、4〜8px の角丸が画面の密度を整えます。",
   },
   {
     id: "guide-2",
@@ -1908,11 +1909,16 @@ const steps: TourStep[] = [
         defaultValue: "true",
         description: "「スキップ」ボタンを表示するか。",
       },
-      { name: "ariaLabel", type: "string", description: "ダイアログカードのアクセシブル名。" },
+      {
+        name: "ariaLabel",
+        type: "string",
+        description:
+          "ダイアログカードのアクセシブル名。未指定時は見出しに aria-labelledby で関連付けます。",
+      },
       { name: "className", type: "string", description: "カード要素に追加するクラス名。" },
     ],
     a11y: [
-      'カードは role="dialog" aria-modal="false" で、タイトルに aria-labelledby、本文に aria-describedby が付きます。',
+      'カードは role="dialog" aria-modal="false" で、本文に aria-describedby が付きます。ariaLabel 未指定時は見出しに aria-labelledby、指定時は aria-label がアクセシブル名になります。',
       "開くとカードへフォーカスし、閉じると直前にフォーカスしていた要素へ戻します。",
       "ArrowLeft / ArrowRight でステップを移動し、Esc で閉じます（closeOnEscape=false で無効化）。入力要素や contenteditable では矢印キー処理を行いません。",
       "進捗は「1 / 3」形式のテキストで示され、前へ・次へ・完了・スキップ・閉じるはすべてボタンです。",
@@ -1941,8 +1947,8 @@ const steps: TourStep[] = [
         title: "制御されたギャラリー",
         description:
           "open / index を制御し、キャプションとサムネイル付きでカタログ画像を表示します。左右矢印キーでも移動できます。",
-        code: `import imgA from "../../../docs/assets/01-components-light.png";
-import imgB from "../../../docs/assets/02-motion-catalog.png";
+        code: `import imgA from "../../../docs/assets/01-components-light.webp";
+import imgB from "../../../docs/assets/02-motion-catalog.webp";
 
 const images: ImagePreviewItem[] = [
   { src: imgA, alt: "コンポーネント一覧のライト表示", caption: "01 — コンポーネント一覧" },
@@ -2002,7 +2008,8 @@ const [index, setIndex] = useState(0);
       {
         name: "onOpenChange",
         type: "(open: boolean) => void",
-        description: "開閉が変わるとき（トリガー、閉じる、Esc、背景、左右移動）に呼ばれます。",
+        description:
+          "ダイアログの開閉が変わるとき（トリガー、閉じる、Esc、背景）に呼ばれます。画像の移動では呼ばれません。",
       },
       {
         name: "index",
@@ -2018,7 +2025,8 @@ const [index, setIndex] = useState(0);
       {
         name: "onIndexChange",
         type: "(index: number) => void",
-        description: "前後移動・サムネイル選択でインデックスが変わったときに呼ばれます。",
+        description:
+          "前後移動・サムネイル選択で表示画像のインデックスが変わったときにのみ呼ばれます。",
       },
       {
         name: "showThumbnails",
@@ -2036,7 +2044,7 @@ const [index, setIndex] = useState(0);
     a11y: [
       "Base UI Dialog のポップアップに ariaLabel（既定「画像プレビュー」）が付き、フォーカスはダイアログ内に保持されます。",
       '閉じる・前の画像・次の画像の各ボタンに aria-label があり、画像の alt は必須です。装飾サムネイルは alt="" aria-hidden です。',
-      "左右矢印キーで前後に移動し、入力要素や contenteditable では処理しません。RTL では前後アイコンとキー方向が反転します。",
+      "左右矢印キーで前後に移動し（ArrowRight=次 / ArrowLeft=前）、入力要素や contenteditable では処理しません。RTL ではキー方向はそのままに前後アイコンのみ入れ替えます。",
       "上部に「{current} / {total}」のカウンター、サムネイルに aria-current と「画像 N を表示」の aria-label があります。",
     ],
     notes: [

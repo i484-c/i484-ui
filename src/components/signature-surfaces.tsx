@@ -97,16 +97,22 @@ export function FlipGrainCard({
   return (
     <div className={cn(styles.flipScene, className)}>
       <button
-        aria-label={resolvedAriaLabel}
         aria-pressed={isFlipped}
         className={cn(styles.flipCardBtn, isFlipped && styles.flipCardFlipped)}
         onClick={toggle}
         type="button"
       >
-        <span aria-hidden={isFlipped} className={styles.flipFace}>
+        <span className={styles.srOnly}>{resolvedAriaLabel}</span>
+        <span
+          aria-hidden={isFlipped}
+          className={cn(styles.flipFace, isFlipped && styles.flipFaceHidden)}
+        >
           {front}
         </span>
-        <span aria-hidden={!isFlipped} className={cn(styles.flipFace, styles.flipFaceBack)}>
+        <span
+          aria-hidden={!isFlipped}
+          className={cn(styles.flipFace, styles.flipFaceBack, !isFlipped && styles.flipFaceHidden)}
+        >
           {back}
         </span>
       </button>

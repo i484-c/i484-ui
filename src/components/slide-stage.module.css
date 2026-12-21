@@ -252,27 +252,45 @@
 .hudDots {
   display: inline-flex;
   flex-shrink: 0;
-  gap: 4px;
+  gap: 0;
   align-items: center;
-  padding: 0 4px;
+  padding: 0;
 }
 
 .hudDot {
-  width: 7px;
-  height: 7px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
   padding: 0;
   cursor: pointer;
-  background-color: var(--i484-stock-line);
+  background-color: transparent;
   border: 0;
+  border-radius: var(--i484-radius-inner);
+}
+
+.hudDot::before {
+  display: block;
+  width: 7px;
+  height: 7px;
+  content: "";
+  background-color: var(--i484-stock-line);
   border-radius: var(--i484-radius-inner);
   transition:
     background-color var(--i484-dur-fast) var(--i484-ease),
     transform var(--i484-dur-pop) var(--i484-ease-pop);
 }
 
-.hudDotActive {
+.hudDotActive::before {
   background-color: var(--i484-accent-ui);
   transform: scale(1.2);
+}
+
+.hudDot:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: -2px;
 }
 
 .hudArrows {
@@ -288,8 +306,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   padding: 0;
   color: var(--i484-stock-ink);
   cursor: pointer;
@@ -297,6 +315,11 @@
   border: 0;
   border-radius: var(--i484-radius-inner);
   transition: background-color var(--i484-dur-fast) var(--i484-ease);
+}
+
+.hudBtn:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: -2px;
 }
 
 .hudBtn:disabled {

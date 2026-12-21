@@ -22,9 +22,9 @@
 
 ## Fonts
 
-The bundled `fonts.css` uses WOFF2 `unicode-range` chunking (16 chunks for `MOBO Patched`,
-plus `Recursive Patched`). Browsers that do not support WOFF2 fall back to the system Japanese
-sans stack declared in `--i484-font-sans`.
+The bundled `fonts.css` uses WOFF2 `unicode-range` chunking (16 chunks × 4 weights = 64
+`@font-face` for `MOBO Patched`, plus 2 for `Recursive Patched`). Browsers that do not support
+WOFF2 fall back to the system Japanese sans stack declared in `--i484-font-sans`.
 
 ## Verifying changes
 

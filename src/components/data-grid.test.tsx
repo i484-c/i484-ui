@@ -90,6 +90,7 @@ describe("DataGrid rendering", () => {
 
     const nameHeader = screen.getByRole("columnheader", { name: /名前/ });
     expect(nameHeader).toHaveStyle({ width: "120px" });
+    expect(within(nameHeader).getByRole("button")).toHaveClass("sortButton");
     const firstRow = container.querySelector("tbody tr");
     expect(firstRow).toHaveClass("custom-row");
   });

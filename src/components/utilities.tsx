@@ -230,6 +230,8 @@ export function CopyButton({ value, label, copiedLabel, size = "sm", onCopied }:
 
 /* --- Pagination (Square tabular-nums buttons + Ellipsis + Glide Active Cell) --- */
 export interface PaginationProps {
+  /** Accessible name for the navigation landmark (defaults to the localized fallback). */
+  ariaLabel?: string;
   onPageChange: (page: number) => void;
   page: number;
   totalPages: number;
@@ -260,13 +262,16 @@ function buildPaginationTokens(page: number, totalPages: number): PaginationToke
   return [1, "ellipsis-left", safePage - 1, safePage, safePage + 1, "ellipsis-right", safeTotal];
 }
 
-export function Pagination({ page, totalPages, onPageChange }: PaginationProps) {
+export function Pagination({ page, totalPages, onPageChange, ariaLabel }: PaginationProps) {
   const t = useI484T();
   const navId = useId();
   const tokens = useMemo(() => buildPaginationTokens(page, totalPages), [page, totalPages]);
 
   return (
-    <nav aria-label={t("pagination", "ページネーション")} className={styles.pagination}>
+    <nav
+      aria-label={ariaLabel ?? t("pagination", "ページネーション")}
+      className={styles.pagination}
+    >
       <button
         aria-label={t("previousPage", "前のページ")}
         className={styles.pageBtn}

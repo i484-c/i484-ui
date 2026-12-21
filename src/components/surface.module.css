@@ -436,8 +436,14 @@
   border-color: var(--i484-stock-line-sub);
 }
 
+:global([data-i484-surface-fill="solid"]) .badge_neutral {
+  color: var(--i484-surface-ink);
+  background-color: transparent;
+  border-color: var(--i484-stock-line-sub);
+}
+
 .badge_soft {
-  color: var(--i484-accent-deep);
+  color: var(--i484-accent-ui);
   background-color: var(--i484-accent-soft);
   border-color: transparent;
 }

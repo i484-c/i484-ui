@@ -3,7 +3,7 @@
 ## Model
 
 - **2 base themes**: `light` / `dark` (`data-i484-theme`)
-- **24 Japanese matte pigments**: e.g. `ai`（藍・default）, `kihada`, `shu`, `fukamidori`, `suji`… (`data-i484-accent` / `accent` prop)
+- **24 Japanese matte pigments**: e.g. `ai`（藍・default）, `kihada`, `shu`, `fukamidori`, `fuji`… (`data-i484-accent` / `accent` prop)
 - **5 OKLCH syrup tint densities**: `minimal` / `standard` / `deep` / `rich` / `full` (`data-i484-tint`)
 
 All 24 pigments are verified to meet WCAG AA (≥ 4.55:1) against their paired ink with

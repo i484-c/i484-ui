@@ -162,6 +162,7 @@ describe("FileDropzone", () => {
     expect(onFiles).toHaveBeenLastCalledWith([file]);
 
     const dropArea = screen.getByRole("button", { name: /ファイルをドロップ/ });
+    expect(dropArea).toHaveClass("dropArea");
     fireEvent.drop(dropArea, { dataTransfer: { files: [file] } });
     expect(onFiles).toHaveBeenLastCalledWith([file]);
     // NOTE: axe reports "label" on the hidden <input type="file"> (see report); not asserted here.
@@ -192,6 +193,7 @@ describe("FileDropzone", () => {
     expect(screen.getByText("photo.png")).toBeInTheDocument();
     expect(screen.getByText("3 B")).toBeInTheDocument();
     expect(screen.getByText("4 B")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "report.pdf を削除" })).toHaveClass("dropFileRemove");
     await user.click(screen.getByRole("button", { name: "report.pdf を削除" }));
     expect(onRemoveFile).toHaveBeenCalledWith(0);
     // NOTE: axe reports "label" on the hidden <input type="file"> (see report); not asserted here.
@@ -253,6 +255,7 @@ describe("Checkbox, Switch and RadioGroup", () => {
     const onCheckedChange = vi.fn();
     const { container } = render(<Checkbox label="同意する" onCheckedChange={onCheckedChange} />);
     const checkbox = screen.getByRole("checkbox", { name: "同意する" });
+    expect(checkbox).toHaveClass("checkboxRoot");
     expect(checkbox).not.toBeChecked();
     checkbox.focus();
     await user.keyboard(" ");

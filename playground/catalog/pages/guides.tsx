@@ -1,28 +1,19 @@
 import { useState } from "react";
 
+import { Button } from "../../../src/components/button.tsx";
+import { Field, Input } from "../../../src/components/forms.tsx";
 import {
-  Badge,
-  Button,
-  Card,
-  CardBody,
-  CardWell,
-  Code,
-  Field,
-  Heading,
-  I484Provider,
-  Input,
-  Link,
-  Text,
-  ThemeControls,
   useI484Direction,
   useI484I18n,
   useI484Locale,
   useI484T,
-  type I484AccentId,
-  type I484Direction,
-  type I484ThemeId,
-  type I484TintStrength,
-} from "../../../src/index.ts";
+} from "../../../src/components/i18n.tsx";
+import type { I484Direction } from "../../../src/components/i18n.tsx";
+import { I484Provider } from "../../../src/components/provider.tsx";
+import { ThemeControls } from "../../../src/components/structure.tsx";
+import { Badge, Card, CardBody, CardWell } from "../../../src/components/surface.tsx";
+import { Code, Heading, Link, Text } from "../../../src/components/typography.tsx";
+import type { I484AccentId, I484ThemeId, I484TintStrength } from "../../../src/tokens/palette.ts";
 import type { CatalogPage } from "../types.ts";
 import {
   Callout,
@@ -41,7 +32,7 @@ const COMPONENT_INDEX = [
     label: "レイアウト",
     href: "#/components/container",
     description: "ページ骨格と余白を整える配置プリミティブ",
-    names: "Container / Stack / Grid / Card / ScrollArea",
+    names: "Container / Stack / Grid / SplitHero / ScrollArea",
   },
   {
     id: "typography",
@@ -76,7 +67,7 @@ const COMPONENT_INDEX = [
     label: "カード・メディア",
     href: "#/components/card",
     description: "粒立ちカード、デッキ、メディア、アート、バッジ",
-    names: "Card / CardDeck / SplitHero / Badge",
+    names: "Card / CardDeck / CardDetailSheet / Badge",
   },
   {
     id: "data-display",
@@ -484,9 +475,10 @@ export function App() {
         />
         <p>
           フォントは同梱です。<InlineCode>@ishibashi/i484-ui/fonts.css</InlineCode> が{" "}
-          <InlineCode>MOBO Patched</InlineCode>（16 の unicode-range チャンク）と{" "}
-          <InlineCode>Recursive Patched</InlineCode> をローカルから読み込み、外部 CDN
-          リクエストは発生しません。
+          <InlineCode>MOBO Patched</InlineCode>（16 unicode-range チャンク × 4 ウェイト = 64 の{" "}
+          <InlineCode>@font-face</InlineCode>）と <InlineCode>Recursive Patched</InlineCode>（2{" "}
+          <InlineCode>@font-face</InlineCode>
+          ）をローカルから読み込み、外部 CDN リクエストは発生しません。
         </p>
       </DocSection>
 
@@ -623,14 +615,22 @@ export function Providers({ children }: { children: React.ReactNode }) {
                   <InlineCode>pnpm dev</InlineCode>
                 </td>
                 <td>
-                  プレイグラウンドを <InlineCode>http://localhost:4320</InlineCode> で起動
+                  カタログを <InlineCode>http://localhost:4320</InlineCode> で起動
                 </td>
               </tr>
               <tr>
                 <td>
                   <InlineCode>pnpm check</InlineCode>
                 </td>
-                <td>lint + typecheck + unit/a11y tests + contrast + token audit</td>
+                <td>
+                  lint + typecheck + unit/a11y tests + catalog coverage + contrast + token audit
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <InlineCode>pnpm check:catalog</InlineCode>
+                </td>
+                <td>全エクスポート UI コンポーネントのカタログ掲載を検証</td>
               </tr>
               <tr>
                 <td>
@@ -654,7 +654,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
                 <td>
                   <InlineCode>pnpm build:playground</InlineCode>
                 </td>
-                <td>プレイグラウンドの静的ビルド（GitHub Pages 用）</td>
+                <td>カタログの静的ビルド（GitHub Pages 用）</td>
               </tr>
             </tbody>
           </table>

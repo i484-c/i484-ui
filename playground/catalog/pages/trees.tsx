@@ -2,8 +2,10 @@ import { FileText, Folder, FolderOpen } from "@phosphor-icons/react";
 import type { CSSProperties } from "react";
 import { useState } from "react";
 
-import { Cascader, TreeSelect, TreeView } from "../../../src/index.ts";
-import type { CascaderOption, TreeNode } from "../../../src/index.ts";
+import { Cascader } from "../../../src/components/cascader.tsx";
+import type { CascaderOption } from "../../../src/components/cascader.tsx";
+import { TreeSelect, TreeView } from "../../../src/components/tree.tsx";
+import type { TreeNode } from "../../../src/components/tree.tsx";
 import type { CatalogPage } from "../types.ts";
 import { DemoCol } from "../ui.tsx";
 

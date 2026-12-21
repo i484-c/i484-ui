@@ -47,37 +47,48 @@ export function Watermark({
   const rawItems: readonly string[] = typeof content === "string" ? [content] : content;
   const items = rawItems.filter((item) => item.length > 0);
   const cellCount = columns * rows;
+  const viewWidth = columns * densityGap;
+  const viewHeight = rows * densityGap;
   const overlayStyle: CSSProperties = {
     color: color ?? "var(--i484-ink)",
-    gap: `${safeGap}px`,
-    gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-    gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
     opacity: safeOpacity,
     zIndex,
     ["--i484-watermark-rotate" as string]: `${safeRotate}deg`,
-  };
-  const textStyle: CSSProperties = {
-    transform: `rotate(${safeRotate}deg)`,
   };
 
   return (
     <div className={cn(styles.wrapper, className)}>
       {children}
-      <div
+      <svg
         aria-hidden="true"
         className={styles.overlay}
         data-i484-watermark="true"
+        focusable="false"
+        preserveAspectRatio="xMidYMid slice"
         style={overlayStyle}
+        viewBox={`0 0 ${String(viewWidth)} ${String(viewHeight)}`}
       >
         {Array.from({ length: cellCount }, (_, index) => {
           const text = items.length > 0 ? (items[index % items.length] ?? "") : "";
+          const column = index % columns;
+          const row = Math.floor(index / columns);
+          const cx = (column + 0.5) * densityGap;
+          const cy = (row + 0.5) * densityGap;
           return (
-            <span className={styles.text} key={index} style={textStyle}>
+            <text
+              className={styles.text}
+              dominantBaseline="central"
+              key={index}
+              textAnchor="middle"
+              transform={`rotate(${String(safeRotate)} ${String(cx)} ${String(cy)})`}
+              x={cx}
+              y={cy}
+            >
               {text}
-            </span>
+            </text>
           );
         })}
-      </div>
+      </svg>
     </div>
   );
 }

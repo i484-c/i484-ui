@@ -288,6 +288,21 @@ describe("ThemeBar and ThemeControls", () => {
     await expectNoAxeViolations(container);
   });
 
+  it("ThemeBar supports an ariaLabel override", () => {
+    render(
+      <ThemeBar
+        accent="ai"
+        ariaLabel="カスタムテーマ操作"
+        onAccentChange={vi.fn()}
+        onThemeChange={vi.fn()}
+        onTintChange={vi.fn()}
+        theme="light"
+        tint="standard"
+      />,
+    );
+    expect(screen.getByRole("region", { name: "カスタムテーマ操作" })).toBeInTheDocument();
+  });
+
   it("ThemeControls switches theme, tint (5 options) and accent", async () => {
     const user = userEvent.setup();
     const onAccentChange = vi.fn();
@@ -331,6 +346,7 @@ describe("SwatchStrip", () => {
     const group = screen.getByRole("group", { name: "和顔料パレット" });
     const buttons = within(group).getAllByRole("button");
     expect(buttons).toHaveLength(3);
+    expect(buttons[0]).toHaveClass("swatch");
     const aiButton = within(group).getByRole("button", { name: `${ai.name} (${ai.hex})` });
     const shuButton = within(group).getByRole("button", { name: `${shu.name} (${shu.hex})` });
     const fujiButton = within(group).getByRole("button", { name: `${fuji.name} (${fuji.hex})` });
@@ -409,6 +425,8 @@ describe("CameraStage", () => {
     expect(next).toBeEnabled();
     expect(screen.getByText("01/03")).toBeInTheDocument();
     expect(screen.getAllByRole("tab")).toHaveLength(3);
+    expect(screen.getAllByRole("tab")[0]).toHaveClass("hudDot");
+    expect(prev).toHaveClass("hudBtn");
 
     await user.click(next);
     expect(onActiveIndexChange).toHaveBeenLastCalledWith(1);

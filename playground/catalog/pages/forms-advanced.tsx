@@ -3,15 +3,17 @@ import { useState } from "react";
 
 import {
   ColorPicker,
-  Mentions,
   MultiSelect,
-  NumberInput,
   RangeSlider,
-  Slider,
   TagInput,
-  Transfer,
-} from "../../../src/index.ts";
-import type { MentionOption, MultiSelectOption, TransferItem } from "../../../src/index.ts";
+} from "../../../src/components/advanced-forms.tsx";
+import type { MultiSelectOption } from "../../../src/components/advanced-forms.tsx";
+import { Slider } from "../../../src/components/forms.tsx";
+import { NumberInput } from "../../../src/components/inputs-extra.tsx";
+import { Mentions } from "../../../src/components/mentions.tsx";
+import type { MentionOption } from "../../../src/components/mentions.tsx";
+import { Transfer } from "../../../src/components/transfer.tsx";
+import type { TransferItem } from "../../../src/components/transfer.tsx";
 import type { CatalogPage } from "../types.ts";
 import { DemoCol } from "../ui.tsx";
 
@@ -933,7 +935,7 @@ const options = [
     description:
       "2 つのパネル間で項目をチェック選択して移す転送リスト。検索による絞り込み、件数表示、無効化された項目、非制御・制御の targetKeys とフォーム送信用の隠し入力に対応します。",
     components: ["Transfer"],
-    keywords: ["Transfer", "転送", "リスト", "移動", "検索"],
+    keywords: ["Transfer", "転送", "トランスファー", "リスト", "移動", "検索"],
     examples: [
       {
         id: "controlled",

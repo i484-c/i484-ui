@@ -143,7 +143,8 @@ describe("TreeSelect", () => {
         />
       </form>,
     );
-    const trigger = screen.getByRole("button", { name: "カテゴリ" });
+    const trigger = screen.getByRole("button", { name: /^カテゴリ/ });
+    expect(trigger).toHaveAccessibleName("カテゴリ 選択してください");
     expect(trigger).toHaveAttribute("aria-haspopup", "tree");
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(trigger).toHaveTextContent("選択してください");
@@ -161,6 +162,7 @@ describe("TreeSelect", () => {
     expect(screen.queryByRole("tree")).not.toBeInTheDocument();
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(trigger).toHaveTextContent("デザイン");
+    expect(trigger).toHaveAccessibleName("カテゴリ デザイン");
 
     const form = container.querySelector("form") as HTMLFormElement;
     const hidden = container.querySelector('input[name="category"]') as HTMLInputElement;
@@ -179,7 +181,7 @@ describe("TreeSelect", () => {
   it("opens with ArrowDown, closes with Escape, and supports defaultValue", async () => {
     const user = userEvent.setup();
     render(<TreeSelect ariaLabel="カテゴリ" defaultValue="archive" nodes={nodes} />);
-    const trigger = screen.getByRole("button", { name: "カテゴリ" });
+    const trigger = screen.getByRole("button", { name: /^カテゴリ/ });
     expect(trigger).toHaveTextContent("アーカイブ");
 
     trigger.focus();
@@ -196,7 +198,7 @@ describe("TreeSelect", () => {
   it("has no detectable axe violations while open", async () => {
     const user = userEvent.setup();
     const { baseElement } = render(<TreeSelect ariaLabel="カテゴリ" nodes={nodes} />);
-    const trigger = screen.getByRole("button", { name: "カテゴリ" });
+    const trigger = screen.getByRole("button", { name: /^カテゴリ/ });
     fireEvent.click(trigger);
     expect(screen.getByRole("tree", { name: "カテゴリ" })).toBeInTheDocument();
     await expectNoAxeViolations(baseElement);

@@ -273,6 +273,8 @@ export function Timeline({ items, orientation = "vertical", className, ariaLabel
         isHorizontal ? styles.timelineHorizontal : styles.timelineVertical,
         className,
       )}
+      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- horizontal timelines scroll and need keyboard focus
+      tabIndex={isHorizontal ? 0 : undefined}
     >
       {items.map((item) => {
         const tone = item.tone ?? "neutral";

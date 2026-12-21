@@ -24,7 +24,8 @@ React Mode consumers install them alongside the library. Pin `react`/`react-dom`
 version.
 
 Fonts are bundled: `@ishibashi/i484-ui/fonts.css` loads `MOBO Patched` (16 `unicode-range`
-chunks) and `Recursive Patched` locally, with no external CDN requests.
+chunks × 4 weights = 64 `@font-face`) and `Recursive Patched` (2 `@font-face`) locally, with no
+external CDN requests.
 
 ## React Mode
 

@@ -26,7 +26,8 @@ describe("MultiSelect", () => {
         placeholder="選択してください"
       />,
     );
-    const trigger = screen.getByRole("button", { name: "分野" });
+    const trigger = screen.getByRole("button", { name: /^分野/ });
+    expect(trigger).toHaveAccessibleName(/分野.*選択してください/);
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(trigger).toHaveTextContent("選択してください");
 
@@ -57,7 +58,7 @@ describe("MultiSelect", () => {
         <span>outside</span>
       </>,
     );
-    await user.click(screen.getByRole("button", { name: "分野" }));
+    await user.click(screen.getByRole("button", { name: /^分野/ }));
     expect(await screen.findByRole("checkbox", { name: "デザイン" })).toBeInTheDocument();
 
     await user.click(screen.getByText("outside"));
@@ -77,7 +78,7 @@ describe("MultiSelect", () => {
         options={multiOptions}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "分野" }));
+    await user.click(screen.getByRole("button", { name: /^分野/ }));
     await user.click(await screen.findByRole("checkbox", { name: "デザイン" }));
     expect(onValueChange).toHaveBeenCalledTimes(1);
     const eng = screen.getByRole("checkbox", { name: "エンジニアリング" });
@@ -101,7 +102,7 @@ describe("MultiSelect", () => {
         <span>outside</span>
       </form>,
     );
-    const trigger = screen.getByRole("button", { name: "分野" });
+    const trigger = screen.getByRole("button", { name: /^分野/ });
     expect(trigger).toHaveTextContent("1 件選択");
     await user.click(trigger);
     await user.click(await screen.findByRole("checkbox", { name: "プロダクト" }));
@@ -121,8 +122,11 @@ describe("MultiSelect", () => {
         <span>outside</span>
       </form>,
     );
-    expect(screen.getByRole("button", { name: "分野" })).toHaveTextContent("プロダクト");
-    expect(screen.getByRole("button", { name: "分野" })).toHaveTextContent("2 件選択");
+    expect(screen.getByRole("button", { name: /^分野/ })).toHaveTextContent("プロダクト");
+    expect(screen.getByRole("button", { name: /^分野/ })).toHaveTextContent("2 件選択");
+    expect(screen.getByRole("button", { name: /^分野/ })).toHaveAccessibleName(
+      /分野.*プロダクト.*2 件選択/,
+    );
 
     const form = container.querySelector("form");
     expect(form).not.toBeNull();
@@ -136,7 +140,7 @@ describe("MultiSelect", () => {
       <MultiSelect ariaLabel="分野" defaultValue={["design"]} options={multiOptions} />,
     );
     await expectNoAxeViolations(container);
-    await user.click(screen.getByRole("button", { name: "分野" }));
+    await user.click(screen.getByRole("button", { name: /^分野/ }));
     expect(await screen.findByRole("checkbox", { name: "デザイン" })).toBeInTheDocument();
     await expectNoAxeViolations(baseElement);
   });

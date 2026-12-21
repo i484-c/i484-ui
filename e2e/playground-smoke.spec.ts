@@ -1,4 +1,39 @@
+import path from "node:path";
+
 import { expect, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
+
+const AXE_PATH = path.resolve(process.cwd(), "node_modules/axe-core/axe.min.js");
+
+interface AxeViolation {
+  id: string;
+  impact?: string | null;
+  nodes: unknown[];
+}
+
+async function runAxe(page: Page): Promise<AxeViolation[]> {
+  const hasAxe = await page.evaluate(
+    () => typeof (window as unknown as { axe?: unknown }).axe !== "undefined",
+  );
+  if (!hasAxe) {
+    await page.addScriptTag({ path: AXE_PATH });
+  }
+  return page.evaluate(async () => {
+    const axe = (
+      window as unknown as {
+        axe: {
+          run: (doc: Document, options: object) => Promise<{ violations: AxeViolation[] }>;
+        };
+      }
+    ).axe;
+    const result = await axe.run(document, { resultTypes: ["violations"] });
+    return result.violations.map((violation) => ({
+      id: violation.id,
+      impact: violation.impact ?? null,
+      nodes: violation.nodes,
+    }));
+  });
+}
 
 const REPRESENTATIVE_ROUTES: ReadonlyArray<{ path: string; title: string }> = [
   { path: "docs/introduction", title: "はじめに" },
@@ -87,7 +122,7 @@ test.describe("i484-ui catalog", () => {
     await expect(popover).toBeVisible();
     await popover.getByRole("button", { name: "ダーク", exact: true }).click();
     await popover.getByRole("button", { name: /朱/u }).click();
-    await popover.getByRole("button", { name: "色紙", exact: true }).click();
+    await popover.getByRole("button", { name: "色画用紙", exact: true }).click();
     await popover.getByRole("button", { name: "RTL", exact: true }).click();
     await expect
       .poll(() =>
@@ -95,10 +130,23 @@ test.describe("i484-ui catalog", () => {
           theme: document.documentElement.dataset.i484Theme,
           accent: document.documentElement.dataset.i484Accent,
           tint: document.documentElement.dataset.i484Tint,
-          dir: document.documentElement.dir,
+          htmlDir: document.documentElement.dir,
+          previewDir: document.querySelector(".docs-preview")?.getAttribute("dir"),
+          scopeDir: document.querySelector(".docs-previewScope")?.getAttribute("dir"),
+          headerDir: document.querySelector(".docs-header")
+            ? getComputedStyle(document.querySelector(".docs-header") as Element).direction
+            : null,
         })),
       )
-      .toEqual({ theme: "dark", accent: "shu", tint: "rich", dir: "rtl" });
+      .toEqual({
+        theme: "dark",
+        accent: "shu",
+        tint: "rich",
+        htmlDir: "ltr",
+        previewDir: "rtl",
+        scopeDir: "rtl",
+        headerDir: "ltr",
+      });
     const metrics = await page.evaluate(() => ({
       sw: document.documentElement.scrollWidth,
       iw: window.innerWidth,
@@ -139,5 +187,143 @@ test.describe("i484-ui catalog", () => {
     expect(headerDisplay).toBe("none");
     expect(sidebarDisplay).toBe("none");
     await expect(page.locator(".docs-pageTitle")).toBeVisible();
+  });
+
+  test("skip link and plain fragments keep the current route without a 404", async ({ page }) => {
+    await page.goto("/#/components/button", { waitUntil: "networkidle" });
+    await expect(page.locator(".docs-pageTitle")).toHaveText("Button");
+    await page.keyboard.press("Tab");
+    await expect(page.locator(".docs-skipLink")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#main-content")).toBeFocused();
+    expect(page.url()).toMatch(/#\/components\/button$/u);
+    await page.evaluate(() => {
+      window.location.hash = "#main-content";
+    });
+    await page.waitForTimeout(150);
+    await expect(page.locator(".docs-pageTitle")).toHaveText("Button");
+    await expect(page.getByText("ページが見つかりません")).toHaveCount(0);
+  });
+
+  test("mobile drawer traps focus, reaches the last link, closes and restores focus", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/", { waitUntil: "networkidle" });
+    await expect(page.getByRole("button", { name: /検索/u }).first()).toBeVisible();
+    const openButton = page.getByRole("button", { name: "カタログナビゲーションを開く" });
+    await openButton.click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const panel = document.querySelector<HTMLElement>(".docs-mobilePanel");
+          const inner = panel?.querySelector<HTMLElement>(".docs-sidebarInner");
+          return panel && inner
+            ? {
+                height: Math.round(panel.getBoundingClientRect().height),
+                scrollable: inner.scrollHeight > inner.clientHeight,
+              }
+            : null;
+        }),
+      )
+      .toEqual({ height: 844, scrollable: true });
+    await page.keyboard.press("Shift+Tab");
+    expect(
+      await page.evaluate(() => Boolean(document.activeElement?.closest(".docs-mobilePanel"))),
+    ).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(openButton).toBeFocused();
+
+    await openButton.click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.evaluate(() => {
+      const inner = document.querySelector<HTMLElement>(".docs-mobilePanel .docs-sidebarInner");
+      if (inner) {
+        inner.scrollTop = inner.scrollHeight;
+      }
+    });
+    await page.getByRole("dialog").getByRole("link", { name: "トークン", exact: true }).click();
+    await expect(page.locator(".docs-pageTitle")).toHaveText("トークン");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    expect(page.url()).toMatch(/#\/foundations\/tokens$/u);
+  });
+
+  test("copy failures surface an error state and status text", async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: { writeText: () => Promise.reject(new Error("clipboard denied")) },
+      });
+    });
+    await page.goto("/#/components/button", { waitUntil: "networkidle" });
+    const copyButton = page.locator(".docs-copyCodeBtn").first();
+    await copyButton.click();
+    await expect(copyButton).toContainText("コピー失敗");
+    await expect(copyButton).toHaveAttribute("data-error", "true");
+    await expect(page.locator(".docs-codeBlock output").first()).toContainText(
+      "コピーに失敗しました",
+    );
+  });
+
+  test("mobile code blocks collapse, props scroll inside their wrapper and TOC works", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/#/components/button", { waitUntil: "networkidle" });
+    const toggle = page.locator(".docs-codeToggle").first();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator(".docs-codePre").first()).toBeHidden();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator(".docs-codePre").first()).toBeVisible();
+    const props = await page.locator(".docs-propsWrap").evaluate((element) => ({
+      clientWidth: element.clientWidth,
+      scrollWidth: element.scrollWidth,
+    }));
+    expect(props.scrollWidth).toBeGreaterThan(props.clientWidth);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+    ).toBeLessThanOrEqual(1);
+
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/#/docs/theming", { waitUntil: "networkidle" });
+    await expect(page.locator(".docs-tocBtn")).not.toHaveCount(0);
+    const tocButton = page.locator(".docs-tocBtn").nth(2);
+    const label = await tocButton.innerText();
+    await tocButton.click();
+    await expect(page.locator(".docs-tocBtn[aria-current='location']")).toContainText(label);
+  });
+
+  test("representative pages pass axe in light, full tint, dark and RTL preview states", async ({
+    page,
+  }) => {
+    await page.goto("/#/components/button", { waitUntil: "networkidle" });
+    await expect(page.locator(".docs-pageTitle")).toHaveText("Button");
+    expect(await runAxe(page), "button light axe").toEqual([]);
+
+    await page.getByRole("button", { name: "テーマ", exact: true }).click();
+    const popover = page.locator(".docs-settingsPopover");
+    await popover.getByRole("button", { name: "フル", exact: true }).click();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("html")).toHaveAttribute("data-i484-tint", "full");
+    await expect(page.locator(".docs-settingsPopover")).toHaveCount(0);
+    await page.waitForTimeout(500);
+    expect(await runAxe(page), "button light full axe").toEqual([]);
+
+    await page.getByRole("button", { name: "テーマ", exact: true }).click();
+    await popover.getByRole("button", { name: "ダーク", exact: true }).click();
+    await popover.getByRole("button", { name: /黄蘗/u }).click();
+    await popover.getByRole("button", { name: "RTL", exact: true }).click();
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".docs-settingsPopover")).toHaveCount(0);
+    await page.waitForTimeout(500);
+    expect(await runAxe(page), "button dark full kihada rtl axe").toEqual([]);
+
+    await page.goto("/#/docs/theming", { waitUntil: "networkidle" });
+    await expect(page.locator(".docs-pageTitle")).toHaveText("テーマ");
+    expect(await runAxe(page), "theming dark full kihada rtl axe").toEqual([]);
   });
 });

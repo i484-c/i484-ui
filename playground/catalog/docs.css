@@ -14,8 +14,12 @@
   --docs-border-sub: var(--i484-stock-line-sub);
   --docs-surface: var(--i484-grain);
   --docs-canvas: var(--i484-syrup);
-  --docs-code-bg: var(--i484-foot-bg);
+  --docs-code-bg: var(--i484-grain);
   --docs-focus: var(--i484-accent-ui);
+  /* Text placed directly on the syrup canvas (switches to syrup ink in rich/full tints) */
+  --docs-canvas-ink: var(--i484-syrup-ink, var(--i484-ink));
+  --docs-canvas-muted: var(--i484-syrup-muted, var(--i484-muted));
+  --docs-canvas-accent: var(--i484-syrup-ink, var(--i484-accent-ui));
 }
 
 *,
@@ -25,7 +29,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: calc(var(--docs-header-h) + 24px);
 }
 
@@ -36,7 +39,7 @@ body {
   font-weight: var(--i484-weight-body);
   font-size: var(--i484-text-md);
   line-height: 1.7;
-  color: var(--docs-ink);
+  color: var(--docs-canvas-ink);
   background-color: var(--docs-canvas);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -50,7 +53,7 @@ body {
 
 ::selection {
   background: var(--i484-accent-soft);
-  color: var(--docs-ink);
+  color: var(--docs-canvas-ink);
 }
 
 :focus-visible {
@@ -97,10 +100,14 @@ select {
 /* ---------- Header ---------- */
 
 .docs-header {
+  --docs-canvas-ink: var(--docs-ink);
+  --docs-canvas-muted: var(--docs-muted);
+  --docs-canvas-accent: var(--i484-accent-ui);
   position: sticky;
   top: 0;
   z-index: 50;
   height: var(--docs-header-h);
+  color: var(--docs-ink);
   background-color: color-mix(in oklch, var(--docs-surface) 92%, transparent);
   border-block-end: 1px solid var(--docs-border);
   backdrop-filter: blur(12px);
@@ -447,6 +454,9 @@ select {
 }
 
 .docs-mobilePanel {
+  --docs-canvas-ink: var(--docs-ink);
+  --docs-canvas-muted: var(--docs-muted);
+  --docs-canvas-accent: var(--i484-accent-ui);
   position: fixed;
   inset-block: 0;
   inset-inline-start: 0;
@@ -455,16 +465,26 @@ select {
   display: flex;
   flex-direction: column;
   width: min(320px, 88vw);
+  height: 100dvh;
   max-width: none;
-  max-height: none;
+  max-height: 100dvh;
   margin: 0;
   padding: 0;
+  overflow: hidden;
   color: var(--docs-ink);
   background: var(--docs-surface);
   border: 0;
   border-inline-end: 1px solid var(--docs-border);
   border-radius: 0;
   box-shadow: var(--i484-float-shadow);
+}
+
+.docs-mobilePanel:not([open]) {
+  display: none;
+}
+
+.docs-mobilePanel::backdrop {
+  background: rgba(16, 18, 22, 0.42);
 }
 
 .docs-mobileHead {
@@ -477,8 +497,10 @@ select {
 }
 
 .docs-mobilePanel .docs-sidebarInner {
-  overflow-y: auto;
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 /* ---------- Main / page frame ---------- */
@@ -834,9 +856,30 @@ select {
 
 .docs-propsTable {
   width: 100%;
+  min-width: 760px;
   border-collapse: collapse;
   font-size: 0.8125rem;
   text-align: start;
+}
+
+.docs-propsTable th:nth-child(1),
+.docs-propsTable td:nth-child(1) {
+  min-width: 120px;
+}
+
+.docs-propsTable th:nth-child(2),
+.docs-propsTable td:nth-child(2) {
+  min-width: 180px;
+}
+
+.docs-propsTable th:nth-child(3),
+.docs-propsTable td:nth-child(3) {
+  min-width: 96px;
+}
+
+.docs-propsTable th:nth-child(4),
+.docs-propsTable td:nth-child(4) {
+  min-width: 220px;
 }
 
 .docs-propsTable th {
@@ -869,22 +912,23 @@ select {
 }
 
 .docs-propType {
+  display: inline-block;
   font-family: var(--i484-font-mono);
   font-size: 0.7rem;
   line-height: 1.6;
   color: var(--i484-accent-ui);
-  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .docs-propDefault {
   font-family: var(--i484-font-mono);
   font-size: 0.7rem;
   color: var(--docs-muted);
-  word-break: break-word;
+  white-space: nowrap;
 }
 
 .docs-propDesc {
-  min-width: 180px;
+  min-width: 220px;
   color: var(--docs-muted);
 }
 
@@ -1571,17 +1615,68 @@ select {
   .docs-sidebar,
   .docs-toc,
   .docs-pager,
-  .docs-footer {
+  .docs-footer,
+  .docs-skipLink,
+  .docs-mobilePanel,
+  .docs-mobileBackdrop,
+  .docs-codeActions {
     display: none !important;
   }
 
-  .docs-layout {
-    display: block;
+  html,
+  body,
+  .docs-app {
+    color: black !important;
+    background: white !important;
   }
 
+  .docs-app {
+    background-image: none !important;
+  }
+
+  .docs-layout,
   .docs-main {
     display: block;
+    max-width: none;
     padding: 0;
+  }
+
+  .docs-content {
+    max-width: none;
+  }
+
+  .docs-breadcrumb,
+  .docs-pageTitle,
+  .docs-pageDesc,
+  .docs-heroTitle,
+  .docs-heroLead,
+  .docs-docH2,
+  .docs-docLead,
+  .docs-docBody,
+  .docs-docBody > p,
+  .docs-docBody > ul,
+  .docs-noteList li {
+    color: black !important;
+  }
+
+  .docs-example,
+  .docs-codeBlock,
+  .docs-propsWrap,
+  .docs-table,
+  .docs-callout,
+  .docs-stat,
+  .docs-categoryCard,
+  .docs-quickCard {
+    color: black !important;
+    background: white !important;
+    border-color: var(--docs-border) !important;
+    box-shadow: none !important;
+  }
+
+  .docs-preview {
+    color: black !important;
+    background: white !important;
+    background-image: none !important;
   }
 }
 
@@ -1770,12 +1865,8 @@ body .docs-settingsPopover {
 }
 
 @media (max-width: 520px) {
-  .docs-headerCenter {
-    display: none;
-  }
-
   .docs-headerInner {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
 
   .docs-headerActions {
@@ -1785,4 +1876,381 @@ body .docs-settingsPopover {
   .docs-heroTitle {
     font-size: clamp(1.9rem, 9vw, 2.6rem);
   }
+}
+
+/* ============================================================================
+ * Catalog review fixes: canvas ink, RTL-safe shell, responsive details
+ * ========================================================================== */
+
+.docs-visuallyHidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Elements with a surface background reset the canvas ink tokens locally. */
+.docs-header,
+.docs-mobilePanel,
+.docs-example,
+.docs-heroVisual,
+.docs-categoryCard,
+.docs-quickCard,
+.docs-stat,
+.docs-propsWrap,
+.docs-callout,
+.docs-relatedLink,
+.docs-pagerLink,
+.docs-ctaSecondary,
+.docs-table,
+.docs-codeBlock,
+.docs-tag,
+.docs-demoBox {
+  --docs-canvas-ink: var(--docs-ink);
+  --docs-canvas-muted: var(--docs-muted);
+  --docs-canvas-accent: var(--i484-accent-ui);
+  color: var(--docs-ink);
+}
+
+/* Elements that paint the syrup canvas again restore the canvas ink tokens. */
+.docs-preview,
+.docs-heroTile {
+  --docs-canvas-ink: var(--i484-syrup-ink, var(--i484-ink));
+  --docs-canvas-muted: var(--i484-syrup-muted, var(--i484-muted));
+  --docs-canvas-accent: var(--i484-syrup-ink, var(--i484-accent-ui));
+  color: var(--docs-canvas-ink);
+}
+
+.docs-preview {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--i484-stock-line) transparent;
+}
+
+.docs-preview > * {
+  min-width: 0;
+}
+
+.docs-preview code,
+.docs-preview pre {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.docs-heroBand {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+
+.docs-heroBand span {
+  white-space: nowrap;
+}
+
+.docs-breadcrumb {
+  color: var(--docs-canvas-muted);
+}
+
+.docs-breadcrumb a:hover {
+  color: var(--docs-canvas-ink);
+}
+
+.docs-pageTitle,
+.docs-homeH2 {
+  color: var(--docs-canvas-ink);
+}
+
+.docs-pageSubtitle,
+.docs-pageDesc,
+.docs-tocTitle,
+.docs-tocBtn,
+.docs-footer,
+.docs-sidebarTitle,
+.docs-navSectionTitle,
+.docs-docLead,
+.docs-docBody > p,
+.docs-docBody > ul,
+.docs-noteList li,
+.docs-heroEyebrow,
+.docs-heroLead,
+.docs-homeSectionDesc {
+  color: var(--docs-canvas-muted);
+}
+
+.docs-heroTitle {
+  color: var(--docs-canvas-ink);
+}
+
+.docs-heroTitle em,
+.docs-docBody a:not(.docs-relatedLink),
+.docs-noteList li::before,
+.docs-tocBtn[aria-current="location"] {
+  color: var(--docs-canvas-accent);
+}
+
+.docs-heroEyebrow::before,
+.docs-navLink[aria-current="page"]::before {
+  background: var(--docs-canvas-accent);
+}
+
+.docs-docBody {
+  color: var(--docs-canvas-ink);
+}
+
+.docs-docH2,
+.docs-sectionTitle {
+  color: var(--docs-canvas-ink);
+}
+
+.docs-tocBtn:hover,
+.docs-tocBtn[aria-current="location"],
+.docs-navLink:hover,
+.docs-navLink[aria-current="page"],
+.docs-navGroupToggle,
+.docs-footerLinks a:hover {
+  color: var(--docs-canvas-ink);
+}
+
+.docs-tocBtn[aria-current="location"] {
+  font-weight: var(--i484-weight-semibold);
+  background: var(--i484-well);
+  box-shadow: inset 2px 0 0 var(--docs-canvas-accent);
+}
+
+.docs-tocList {
+  border-inline-start-color: color-mix(in oklch, var(--docs-canvas-muted) 30%, transparent);
+}
+
+.docs-tocBtn:focus-visible {
+  outline-color: var(--docs-canvas-accent);
+}
+
+.docs-navLink {
+  color: var(--docs-canvas-muted);
+}
+
+.docs-navGroupToggle:hover {
+  background-color: var(--i484-well);
+}
+
+.docs-navCount {
+  color: color-mix(in oklch, var(--docs-canvas-muted) 82%, var(--docs-canvas-ink));
+}
+
+.docs-navEmpty {
+  color: var(--docs-canvas-muted);
+}
+
+.docs-sidebar {
+  border-inline-end-color: color-mix(in oklch, var(--docs-canvas-muted) 24%, transparent);
+}
+
+.docs-footer {
+  border-block-start-color: color-mix(in oklch, var(--docs-canvas-muted) 24%, transparent);
+}
+
+.docs-notFound .docs-pageTitle {
+  color: var(--docs-canvas-ink);
+}
+
+.docs-notFound .docs-pageDesc {
+  color: var(--docs-canvas-muted);
+}
+
+.docs-categoryCount {
+  white-space: nowrap;
+}
+
+.docs-heroTileLabel {
+  color: var(--docs-canvas-muted);
+}
+
+.docs-codeBlock {
+  overflow: clip;
+}
+
+.docs-codeActions {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.docs-codeBar .docs-codeBtn {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  height: 26px;
+  padding-inline: 7px;
+  font-family: var(--i484-font-mono);
+  font-size: 10px;
+  color: var(--docs-muted);
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--i484-radius-sm);
+}
+
+.docs-codeBar .docs-codeBtn:hover {
+  color: var(--docs-ink);
+  background: var(--i484-grain);
+  border-color: var(--docs-border-sub);
+}
+
+.docs-codeBar .docs-codeBtn[data-copied="true"] {
+  color: var(--i484-success-fg);
+}
+
+.docs-codeBar .docs-codeBtn[data-error="true"] {
+  color: var(--i484-danger-fg);
+}
+
+.docs-codePre[hidden] {
+  display: none;
+}
+
+.docs-codePre {
+  scrollbar-width: thin;
+  scrollbar-color: var(--docs-border) transparent;
+}
+
+.docs-codeBlockCompact .docs-codePre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.docs-propsWrap {
+  scrollbar-width: thin;
+  scrollbar-color: var(--docs-border) transparent;
+}
+
+.docs-tintFieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.docs-tintFieldset legend {
+  padding: 0;
+  margin-block-end: 8px;
+}
+
+.docs-tintChoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.docs-tintChoices button {
+  flex: 1 1 auto;
+}
+
+body .docs-settingsPopover {
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+/* Mobile search trigger shows a compact visible label instead of disappearing. */
+.docs-searchShort {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .docs-searchLabel {
+    display: none;
+  }
+
+  .docs-searchShort {
+    display: inline;
+  }
+
+  .docs-searchTrigger {
+    flex: 0 0 auto;
+    justify-content: center;
+    width: auto;
+    min-width: 60px;
+    padding-inline: 10px;
+  }
+
+  .docs-searchTrigger kbd {
+    display: none;
+  }
+
+  .docs-headerCenter {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 380px) {
+  .docs-brandText {
+    display: none;
+  }
+
+  .docs-settingsTrigger span {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .docs-mobilePanel .docs-navLink,
+  .docs-mobilePanel .docs-navGroupToggle {
+    min-height: 40px;
+  }
+
+  .docs-mobilePanel .docs-navLink {
+    padding-block: 8px;
+  }
+}
+
+@media print {
+  .docs-example .docs-codeBlock .docs-codeActions {
+    display: none !important;
+  }
+}
+
+/* Full tint paints the canvas with the accent pigment; keep demos and active nav on crisp surfaces. */
+[data-i484-tint="full"] .docs-preview,
+[data-i484-tint="full"] .docs-heroTile,
+[data-i484-tint="rich"] .docs-preview,
+[data-i484-tint="rich"] .docs-heroTile {
+  --docs-canvas-ink: var(--docs-ink);
+  --docs-canvas-muted: var(--docs-muted);
+  --docs-canvas-accent: var(--i484-accent-ui);
+  color: var(--docs-ink);
+  background-color: var(--docs-surface);
+}
+
+[data-i484-tint="full"] .docs-navLink[aria-current="page"],
+[data-i484-tint="full"] .docs-tocBtn[aria-current="location"] {
+  color: var(--i484-accent);
+  background: var(--i484-accent-ink);
+}
+
+[data-i484-tint="full"] .docs-navLink[aria-current="page"]::before {
+  background: var(--i484-accent);
+}
+
+[data-i484-tint="full"] .docs-navLink:hover,
+[data-i484-tint="full"] .docs-navGroupToggle:hover,
+[data-i484-tint="full"] .docs-tocBtn:hover {
+  color: var(--i484-accent);
+  background: var(--i484-accent-ink);
+}
+
+.docs-preview > .docs-previewScope {
+  display: contents;
+  color: inherit;
+  background: transparent;
+}
+
+.docs-loading {
+  display: block;
+  padding-block: 48px;
+  color: var(--docs-canvas-muted);
 }

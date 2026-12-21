@@ -144,6 +144,7 @@ describe("Timeline", () => {
     const list = screen.getByLabelText("履歴");
     expect(list.tagName).toBe("OL");
     expect(list).toHaveClass("timelineVertical");
+    expect(list).not.toHaveAttribute("tabindex");
     const times = container.querySelectorAll(".tlTime");
     expect(times).toHaveLength(4);
     expect(times[0]).toHaveTextContent(/2024/u);
@@ -168,6 +169,7 @@ describe("Timeline", () => {
     );
     const list = container.querySelector("ol");
     expect(list).toHaveClass("timelineHorizontal");
+    expect(list).toHaveAttribute("tabindex", "0");
     const tones = Array.from(container.querySelectorAll(".tlDot")).map((dot) =>
       dot.getAttribute("data-tone"),
     );

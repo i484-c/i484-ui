@@ -1,21 +1,14 @@
 import { useState } from "react";
 
-import {
-  AccentPicker,
-  CameraStage,
-  PigmentPicker,
-  SlideEmbed,
-  SwatchStrip,
-  ThemeBar,
-  ThemeControls,
-  isI484AccentId,
-  useI484Theme,
-  type CameraStop,
-  type I484AccentId,
-  type I484AccentValue,
-  type I484ThemeId,
-  type I484TintStrength,
-} from "../../../src/index.ts";
+import { useI484Theme } from "../../../src/components/provider.tsx";
+import type { I484AccentValue } from "../../../src/components/provider.tsx";
+import { CameraStage, SlideEmbed } from "../../../src/components/slide-stage.tsx";
+import type { CameraStop } from "../../../src/components/slide-stage.tsx";
+import { AccentPicker, ThemeControls } from "../../../src/components/structure.tsx";
+import { SwatchStrip } from "../../../src/components/swatch-strip.tsx";
+import { PigmentPicker, ThemeBar } from "../../../src/components/theme-controls.tsx";
+import { isI484AccentId } from "../../../src/tokens/palette.ts";
+import type { I484AccentId, I484ThemeId, I484TintStrength } from "../../../src/tokens/palette.ts";
 import type { CatalogPage } from "../types.ts";
 import { DemoCol } from "../ui.tsx";
 
@@ -30,6 +23,7 @@ function ThemeBarContextDemo() {
   return (
     <ThemeBar
       accent={ctx.accent}
+      ariaLabel="カタログ全体のテーマバー"
       onAccentChange={ctx.setAccent}
       onThemeChange={ctx.setTheme}
       onTintChange={ctx.setTint}
@@ -48,6 +42,7 @@ function ThemeBarLocalDemo() {
       <ThemeBar
         accent={accent}
         allowCustomAccent
+        ariaLabel="ローカル状態のテーマバー"
         onAccentChange={setAccent}
         onThemeChange={setTheme}
         onTintChange={setTint}
@@ -144,7 +139,7 @@ const CAMERA_STOPS: readonly CameraStop[] = [
 
 const CAMERA_PANELS = [
   { code: "01", title: "余白", body: "余白は情報の呼吸をつくる。" },
-  { code: "02", title: "粒立ち", body: "2px のマイクロ角丸と粒の陰影。" },
+  { code: "02", title: "粒立ち", body: "4〜8px の角丸と粒の陰影。" },
   { code: "03", title: "配色", body: "和顔料 24 色と 2 つの土台。" },
 ] as const;
 
@@ -223,6 +218,7 @@ export const themingPages: CatalogPage[] = [
   const ctx = useI484Theme();
   return (
     <ThemeBar
+      ariaLabel="カタログ全体のテーマバー"
       theme={ctx.theme}
       accent={ctx.accent}
       tint={ctx.tint}
@@ -245,6 +241,7 @@ export const themingPages: CatalogPage[] = [
   const [tint, setTint] = useState("standard");
   return (
     <ThemeBar
+      ariaLabel="ローカル状態のテーマバー"
       theme={theme}
       accent={accent}
       tint={tint}
@@ -271,6 +268,12 @@ export const themingPages: CatalogPage[] = [
         type: "I484AccentValue",
         defaultValue: 'ctx.accent ?? "ai"',
         description: "和顔料 ID またはカスタム #RRGGBB。省略時は Provider の値に従います。",
+      },
+      {
+        name: "ariaLabel",
+        type: "string",
+        defaultValue: "i484 テーマ・和顔料コントロール",
+        description: "バー全体のアクセシブル名。複数の ThemeBar を置く場合は固有の名前を渡します。",
       },
       {
         name: "tint",
@@ -698,9 +701,9 @@ export const themingPages: CatalogPage[] = [
         id: "valid",
         title: "有効な URL の埋め込み",
         description:
-          "src は https://sli.dev/ を指定し、title は iframe のアクセシブル名と上部バンドのラベルになります。initialSlide はハッシュがない場合に #番号 を付与します。",
+          "同一オリジンの embed-demo.html を src に指定し、title は iframe のアクセシブル名と上部バンドのラベルになります。initialSlide はハッシュがない場合に #番号 を付与します。",
         code: `<SlideEmbed
-  src="https://sli.dev/"
+  src="embed-demo.html"
   title="Slidev ドキュメント"
   index="SL"
   initialSlide={2}
@@ -712,7 +715,7 @@ export const themingPages: CatalogPage[] = [
             index="SL"
             initialSlide={2}
             ratio="16/9"
-            src="https://sli.dev/"
+            src="embed-demo.html"
             title="Slidev ドキュメント"
             totalSlides={24}
           />

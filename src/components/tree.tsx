@@ -395,6 +395,8 @@ export function TreeSelect({
   const selectedNode = currentValue ? findNodeById(nodes, currentValue) : null;
   const resolvedPlaceholder = placeholder ?? t("selectPlaceholder", "選択してください");
   const ancestorIds = currentValue ? findAncestorIds(nodes, currentValue) : [];
+  const labelId = `${triggerId}-label`;
+  const valueId = `${triggerId}-value`;
 
   useEffect(() => {
     if (!open) {
@@ -444,7 +446,7 @@ export function TreeSelect({
         <div className={styles.selectControl}>
           <BasePopover.Trigger
             aria-haspopup="tree"
-            aria-label={ariaLabel}
+            aria-labelledby={ariaLabel ? `${labelId} ${valueId}` : undefined}
             className={styles.selectTrigger}
             disabled={disabled}
             id={triggerId}
@@ -457,11 +459,17 @@ export function TreeSelect({
             ref={triggerRef}
             type="button"
           >
+            {ariaLabel ? (
+              <span className={styles.srOnly} id={labelId}>
+                {ariaLabel}
+              </span>
+            ) : null}
             <span
               className={cn(
                 styles.selectValue,
                 selectedNode ? styles.selectValueFilled : styles.selectPlaceholder,
               )}
+              id={valueId}
             >
               {selectedNode ? (
                 <>
@@ -493,7 +501,7 @@ export function TreeSelect({
         <BasePopover.Portal>
           <BasePopover.Positioner align="start" className={styles.positioner} sideOffset={6}>
             <BasePopover.Popup
-              aria-labelledby={triggerId}
+              aria-labelledby={ariaLabel ? labelId : triggerId}
               className={styles.popup}
               onKeyDown={(event) => {
                 if (event.key === "Escape") {

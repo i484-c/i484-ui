@@ -604,11 +604,11 @@ export function DatePicker({
 
   const trigger = (
     <button
-      aria-label={ariaLabel}
       className={cn(styles.datePickerTrigger, clearable && styles.datePickerTriggerClear)}
       disabled={disabled}
       type="button"
     >
+      {ariaLabel ? <span className={styles.srOnly}>{ariaLabel}</span> : null}
       <CalendarBlank aria-hidden="true" className={styles.datePickerIcon} size={16} weight="bold" />
       <span className={cn(styles.datePickerValue, !selected && styles.datePickerPlaceholder)}>
         {displayText}

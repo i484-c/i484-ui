@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>i484-ui SlideEmbed demo</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        display: grid;
+        min-height: 100vh;
+        margin: 0;
+        font-family: "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
+        color: #1c2430;
+        background: #f4f3ee;
+        place-items: center;
+      }
+      main {
+        width: min(90vw, 720px);
+        padding: 28px;
+        background: #ffffff;
+        border: 1px solid #d4d4d0;
+        border-radius: 8px;
+        box-shadow: 0 1px 2px rgba(22, 22, 22, 0.12);
+      }
+      p {
+        margin: 0 0 8px;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        color: #5c6675;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(22px, 5vw, 36px);
+        line-height: 1.25;
+      }
+      span {
+        display: inline-block;
+        padding: 4px 8px;
+        font-size: 12px;
+        background: #e8effa;
+        border: 1px solid #255091;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>DEMO DECK · LOCAL SAME-ORIGIN EMBED</p>
+      <h1>i484-ui SlideEmbed デモ</h1>
+      <span>埋め込み先の静的デッキ</span>
+    </main>
+  </body>
+</html>

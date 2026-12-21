@@ -96,7 +96,7 @@ describe("signature components in English", () => {
 
     expect(screen.getByRole("toolbar")).toHaveTextContent("selected");
     expect(screen.getByRole("button", { name: "Clear selection" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Flip card to front or back" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Flip card to front or back/ })).toBeInTheDocument();
     const bloom = screen.getByRole("button", { name: "Expand actions" });
     fireEvent.click(bloom);
     expect(screen.getByRole("button", { name: "Share" })).toBeInTheDocument();
@@ -134,6 +134,18 @@ describe("signature components in English", () => {
 });
 
 describe("signature component Japanese defaults", () => {
+  it("includes visible count and face content in accessible names", () => {
+    render(
+      <>
+        <KyuponReaction count={12} label="いいね" />
+        <FlipGrainCard back={<span>裏</span>} front={<span>表</span>} />
+      </>,
+    );
+    expect(screen.getByRole("button", { name: "いいね 12" })).toBeInTheDocument();
+    const flip = screen.getByRole("button", { name: /^カードを表裏反転/ });
+    expect(flip).toHaveAccessibleName(/カードを表裏反転.*表/);
+  });
+
   it("keeps the original Japanese defaults unchanged", () => {
     render(
       <>
@@ -172,7 +184,7 @@ describe("signature component Japanese defaults", () => {
     expect(screen.getByRole("button", { name: "キャンセル" })).toBeInTheDocument();
     expect(screen.getByText("件選択中")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "選択を解除" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "カードを表裏反転" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^カードを表裏反転/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "アクションを展開" })).toBeInTheDocument();
     expect(screen.getByText("めくる")).toBeInTheDocument();
   });
@@ -247,7 +259,7 @@ describe("signature component explicit prop overrides", () => {
     expect(screen.getByRole("group", { name: "Stars" })).toBeInTheDocument();
     expect(screen.getByRole("slider", { name: "Volume" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Favorite" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Turn card" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Turn card/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "More actions" })).toBeInTheDocument();
     expect(screen.getByText("Open")).toBeInTheDocument();
     expect(screen.getByRole("toolbar")).toHaveTextContent("picked");

@@ -1,4 +1,6 @@
 import { ArrowLeft, ArrowRight } from "@phosphor-icons/react";
+import type { ReactNode } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { GROUP_MAP } from "./groups.ts";
 import { findPageBySlug, pagePath } from "./registry.ts";
@@ -33,8 +35,12 @@ function buildToc(page: CatalogPage): TocItem[] {
   return items;
 }
 
+export function getPageToc(page: CatalogPage): TocItem[] {
+  return buildToc(page);
+}
+
 export function hasPageToc(page: CatalogPage): boolean {
-  return buildToc(page).length > 0;
+  return getPageToc(page).length > 0;
 }
 
 function scrollToSection(id: string) {
@@ -52,10 +58,14 @@ function ExampleBlock({
   pageSlug,
   example,
   index,
+  previewDir,
+  wrapPreview,
 }: {
   pageSlug: string;
   example: ExampleDef;
   index: number;
+  previewDir: "ltr" | "rtl";
+  wrapPreview: (content: ReactNode) => ReactNode;
 }) {
   const titleId = `${pageSlug}-example-${index + 1}-title`;
   return (
@@ -66,7 +76,9 @@ function ExampleBlock({
         </h2>
         {example.description ? <p className="docs-exampleDesc">{example.description}</p> : null}
       </div>
-      <div className="docs-preview">{example.render()}</div>
+      <div className="docs-preview" dir={previewDir}>
+        {wrapPreview(example.render())}
+      </div>
       <CodeBlock code={example.code} filename="example.tsx" />
     </section>
   );
@@ -168,10 +180,14 @@ export function PageView({
   page,
   prev,
   next,
+  previewDir,
+  wrapPreview,
 }: {
   page: CatalogPage;
   prev?: CatalogPage;
   next?: CatalogPage;
+  previewDir: "ltr" | "rtl";
+  wrapPreview: (content: ReactNode) => ReactNode;
 }) {
   const group = GROUP_MAP.get(page.group);
   const sectionLabel =
@@ -180,14 +196,63 @@ export function PageView({
       : group?.section === "docs"
         ? "ガイド"
         : "基盤";
-  const toc = buildToc(page);
+  const body = page.body?.();
+  const [bodyToc, setBodyToc] = useState<TocItem[]>([]);
+  const toc = page.body ? bodyToc : buildToc(page);
+  const tocKey = toc.map((item) => item.id).join("|");
+  const [activeTocId, setActiveTocId] = useState(() => toc[0]?.id ?? "");
+  const collectBodyToc = useCallback((node: HTMLDivElement | null) => {
+    if (!node) {
+      return;
+    }
+    const items: TocItem[] = [];
+    for (const section of node.querySelectorAll<HTMLElement>(".docs-docSection")) {
+      const label = section.querySelector(".docs-docH2")?.textContent?.trim();
+      if (section.id && label) {
+        items.push({ id: section.id, label });
+      }
+    }
+    setBodyToc((previous) =>
+      previous.length === items.length &&
+      previous.every((item, index) => {
+        const current = items[index];
+        return current !== undefined && item.id === current.id && item.label === current.label;
+      })
+        ? previous
+        : items,
+    );
+  }, []);
   const tags = Array.from(
     new Set(
       [...(page.components ?? []), ...(page.aliases ?? [])].filter((name) => name !== page.title),
     ),
   ).slice(0, 6);
   const related = relatedPages(page);
-  const body = page.body?.();
+
+  useEffect(() => {
+    const ids = tocKey ? tocKey.split("|") : [];
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((element): element is HTMLElement => element !== null);
+    if (elements.length === 0 || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .toSorted((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (visible?.target.id) {
+          setActiveTocId(visible.target.id);
+        }
+      },
+      { rootMargin: "-90px 0px -65% 0px", threshold: 0 },
+    );
+    for (const element of elements) {
+      observer.observe(element);
+    }
+    return () => observer.disconnect();
+  }, [tocKey]);
 
   return (
     <>
@@ -215,7 +280,9 @@ export function PageView({
 
           <header className="docs-pageHeader">
             <div className="docs-pageTitleRow">
-              <h1 className="docs-pageTitle">{page.title}</h1>
+              <h1 className="docs-pageTitle" tabIndex={-1}>
+                {page.title}
+              </h1>
               {page.subtitle ? <span className="docs-pageSubtitle">{page.subtitle}</span> : null}
             </div>
             <p className="docs-pageDesc">{page.description}</p>
@@ -231,7 +298,9 @@ export function PageView({
           </header>
 
           {body ? (
-            <div className="docs-prose">{body}</div>
+            <div className="docs-prose" ref={collectBodyToc}>
+              {body}
+            </div>
           ) : (
             <>
               {(page.examples ?? []).map((example, index) => (
@@ -240,6 +309,8 @@ export function PageView({
                   index={index}
                   key={`${page.slug}-${index}`}
                   pageSlug={page.slug}
+                  previewDir={previewDir}
+                  wrapPreview={wrapPreview}
                 />
               ))}
               <PropsTable page={page} />
@@ -299,6 +370,7 @@ export function PageView({
             {toc.map((item) => (
               <li key={item.id}>
                 <button
+                  aria-current={activeTocId === item.id ? "location" : undefined}
                   className="docs-tocBtn"
                   onClick={() => scrollToSection(item.id)}
                   type="button"

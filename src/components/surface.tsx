@@ -360,6 +360,13 @@ export interface BreadcrumbItem {
   onClick?: () => void;
 }
 
+export interface BreadcrumbProps {
+  /** Accessible name for the navigation landmark. */
+  ariaLabel?: string;
+  className?: string;
+  items: BreadcrumbItem[];
+}
+
 function renderBreadcrumbEntry(item: BreadcrumbItem, isLast: boolean) {
   if (isLast) {
     return (
@@ -386,10 +393,13 @@ function renderBreadcrumbEntry(item: BreadcrumbItem, isLast: boolean) {
   return <span className={styles.breadcrumbCurrent}>{item.label}</span>;
 }
 
-export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
+export function Breadcrumb({ items, ariaLabel, className }: BreadcrumbProps) {
   const t = useI484T();
   return (
-    <nav aria-label={t("breadcrumb", "パンくずリスト")} className={styles.breadcrumb}>
+    <nav
+      aria-label={ariaLabel ?? t("breadcrumb", "パンくずリスト")}
+      className={cn(styles.breadcrumb, className)}
+    >
       <ol className={styles.breadcrumbList}>
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;

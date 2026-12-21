@@ -215,6 +215,7 @@ export {
   type BadgeTone,
   Breadcrumb,
   type BreadcrumbItem,
+  type BreadcrumbProps,
   Card,
   CardBand,
   type CardBandProps,

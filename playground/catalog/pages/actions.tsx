@@ -1,19 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 
+import { BackTop } from "../../../src/components/back-top.tsx";
 import {
-  BackTop,
   Button,
-  CopyButton,
   IconButton,
   PororonLoader,
-  Result,
-  SegmentedControl,
   StatusButton,
-  ToggleGroup,
-  type SegmentedControlOption,
-  type StatusButtonState,
-  type ToggleGroupOption,
-} from "../../../src/index.ts";
+} from "../../../src/components/button.tsx";
+import type { StatusButtonState } from "../../../src/components/button.tsx";
+import { ToggleGroup } from "../../../src/components/forms.tsx";
+import type { ToggleGroupOption } from "../../../src/components/forms.tsx";
+import { Result } from "../../../src/components/result.tsx";
+import { SegmentedControl } from "../../../src/components/segmented-control.tsx";
+import type { SegmentedControlOption } from "../../../src/components/segmented-control.tsx";
+import { CopyButton } from "../../../src/components/utilities.tsx";
 import type { CatalogPage } from "../types.ts";
 import { DemoCol, DemoGrid, DemoRow } from "../ui.tsx";
 
@@ -226,7 +226,7 @@ function ToggleGroupFormDemo() {
 }
 
 function BackTopDemo() {
-  const [container, setContainer] = useState<HTMLDivElement | null>(null);
+  const [container, setContainer] = useState<HTMLElement | null>(null);
   const [clicks, setClicks] = useState(0);
   return (
     <DemoCol>
@@ -240,7 +240,8 @@ function BackTopDemo() {
           borderRadius: "var(--i484-radius-card)",
         }}
       >
-        <div
+        <section
+          aria-label="スクロール可能なデモ領域"
           ref={setContainer}
           style={{
             maxHeight: 180,
@@ -248,6 +249,8 @@ function BackTopDemo() {
             padding: 16,
             background: "var(--i484-grain)",
           }}
+          // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- focusable scroll container lets keyboard users scroll the demo with arrow keys
+          tabIndex={0}
         >
           {Array.from({ length: 10 }, (_, index) => (
             <p
@@ -261,7 +264,7 @@ function BackTopDemo() {
               行 {index + 1}: 80px 以上スクロールすると右下にボタンが現れます。
             </p>
           ))}
-        </div>
+        </section>
         <BackTop
           onClick={() => setClicks((count) => count + 1)}
           scrollContainer={container}
@@ -1100,12 +1103,17 @@ export const actionsPages: CatalogPage[] = [
         description:
           "デモでは threshold を 80px に下げ、ローカルのスクロールコンテナを scrollContainer に渡しています。80px 以上スクロールするとボタンが現れ、クリックで先頭へ戻ります。",
         code: `function ScrollBox() {
-  const [container, setContainer] = useState<HTMLDivElement | null>(null);
+  const [container, setContainer] = useState<HTMLElement | null>(null);
   return (
     <div style={{ position: "relative", transform: "translateZ(0)" }}>
-      <div ref={setContainer} style={{ maxHeight: 180, overflowY: "auto" }}>
+      <section
+        aria-label="スクロール可能なデモ領域"
+        ref={setContainer}
+        style={{ maxHeight: 180, overflowY: "auto" }}
+        tabIndex={0}
+      >
         {/* スクロールする内容 */}
-      </div>
+      </section>
       <BackTop scrollContainer={container} threshold={80}>
         先頭へ
       </BackTop>

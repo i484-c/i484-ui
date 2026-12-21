@@ -226,6 +226,8 @@ export function KyuponReaction({
 }: KyuponReactionProps) {
   const t = useI484T();
   const resolvedLabel = label ?? t("reactionLike", "いいね");
+  const resolvedAriaLabel =
+    count === undefined ? resolvedLabel : `${resolvedLabel} ${String(count)}`;
   const [uncontrolled, setUncontrolled] = useState(defaultActive);
   const [sparkEpoch, setSparkEpoch] = useState(0);
   const isActive = controlledActive ?? uncontrolled;
@@ -243,7 +245,7 @@ export function KyuponReaction({
 
   return (
     <button
-      aria-label={resolvedLabel}
+      aria-label={resolvedAriaLabel}
       aria-pressed={isActive}
       className={cn(styles.reactionBtn, isActive && styles.reactionBtnActive, className)}
       onClick={toggle}

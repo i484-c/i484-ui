@@ -1,20 +1,17 @@
 import { useRef, useState } from "react";
 
-import {
-  Button,
-  Code,
-  Heading,
-  Kbd,
-  Link,
-  Text,
-  type HeadingLevel,
-  type HeadingSize,
-  type HeadingTone,
-  type LinkTone,
-  type LinkUnderline,
-  type TextSize,
-  type TextTone,
-} from "../../../src/index.ts";
+import { Button } from "../../../src/components/button.tsx";
+import { Code, Heading, Link, Text } from "../../../src/components/typography.tsx";
+import type {
+  HeadingLevel,
+  HeadingSize,
+  HeadingTone,
+  LinkTone,
+  LinkUnderline,
+  TextSize,
+  TextTone,
+} from "../../../src/components/typography.tsx";
+import { Kbd } from "../../../src/components/utilities.tsx";
 import type { CatalogPage } from "../types.ts";
 import { DemoBox, DemoCol, DemoRow } from "../ui.tsx";
 
@@ -239,7 +236,7 @@ function LinkVariantsDemo() {
           詳しくは{" "}
           <Link
             external={external}
-            href={external ? "https://example.com/guide" : "#link"}
+            href={external ? "https://example.com/guide" : "#/docs/introduction"}
             tone={tone}
             underline={underline}
           >
@@ -337,7 +334,8 @@ function CodeTokensDemo() {
     <DemoBox>
       <Text as="div" size="sm" style={{ display: "grid", gap: 8 }}>
         <span>
-          テーマは <Code>data-theme="washi"</Code> と <Code>--i484-accent</Code> で切り替わります。
+          テーマは <Code>data-i484-theme="light"</Code> と <Code>data-i484-tint="standard"</Code>{" "}
+          で切り替わります。
         </span>
         <span>
           アクセントは <Code>data-i484-accent="ai"</Code> のように指定します。
@@ -729,7 +727,7 @@ export const typographyPages: CatalogPage[] = [
           詳しくは{" "}
           <Link
             external={external}
-            href={external ? "https://example.com/guide" : "#link"}
+            href={external ? "https://example.com/guide" : "#/docs/introduction"}
             tone={tone}
             underline={underline}
           >
@@ -885,7 +883,7 @@ export const typographyPages: CatalogPage[] = [
         code: `<DemoBox>
   <Text as="div" size="sm" style={{ display: "grid", gap: 8 }}>
     <span>
-      テーマは <Code>data-theme="washi"</Code> と <Code>--i484-accent</Code>{" "}
+      テーマは <Code>data-i484-theme="light"</Code> と <Code>data-i484-tint="standard"</Code>{" "}
       で切り替わります。
     </span>
     <span>

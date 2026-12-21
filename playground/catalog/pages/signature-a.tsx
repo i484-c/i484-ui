@@ -1,20 +1,19 @@
 import type { CSSProperties } from "react";
 import { useState } from "react";
 
+import { Button } from "../../../src/components/button.tsx";
 import {
-  Button,
   ConfirmSwapButton,
   DetentSlider,
-  ElasticOtpInput,
   HoldConfirmButton,
   KineticCounter,
   KyuponReaction,
   PororonRating,
-  PororonStack,
   StatusPill,
-  UndoToastGrain,
-  type StatusPillTone,
-} from "../../../src/index.ts";
+} from "../../../src/components/signature-controls.tsx";
+import type { StatusPillTone } from "../../../src/components/signature-controls.tsx";
+import { ElasticOtpInput, UndoToastGrain } from "../../../src/components/signature-phase-b.tsx";
+import { PororonStack } from "../../../src/components/signature-surfaces.tsx";
 import type { CatalogPage } from "../types.ts";
 import { DemoCol, DemoRow } from "../ui.tsx";
 

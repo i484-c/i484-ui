@@ -1,19 +1,18 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 
+import { Button } from "../../../src/components/button.tsx";
+import { IndexRail } from "../../../src/components/index-rail.tsx";
 import {
-  Accordion,
-  Breadcrumb,
-  Button,
   ContextMenu,
-  IndexRail,
-  Menu,
   Menubar,
   NavigationMenu,
-  Pagination,
   Steps,
-  Tabs,
-} from "../../../src/index.ts";
+} from "../../../src/components/nav-extras.tsx";
+import { Accordion, Tabs } from "../../../src/components/navigation.tsx";
+import { Menu } from "../../../src/components/overlays.tsx";
+import { Breadcrumb } from "../../../src/components/surface.tsx";
+import { Pagination } from "../../../src/components/utilities.tsx";
 import type { CatalogPage } from "../types.ts";
 import { DemoCol, DemoRow } from "../ui.tsx";
 
@@ -220,6 +219,7 @@ function BreadcrumbClickDemo() {
   return (
     <DemoCol>
       <Breadcrumb
+        ariaLabel="クリック可能なパンくずリスト"
         items={[
           { label: "ホーム", href: "#/" },
           { label: "カタログ", onClick: () => setPicked("カタログ") },
@@ -237,6 +237,7 @@ function BreadcrumbUnsafeDemo() {
   return (
     <DemoCol>
       <Breadcrumb
+        ariaLabel="安全でない href のパンくずリスト"
         items={[
           { label: "安全なリンク", href: "#/components/breadcrumb" },
           { label: "javascript: は破棄", href: "javascript:alert(1)" },
@@ -263,7 +264,12 @@ function PaginationBasicDemo() {
 
   return (
     <DemoCol>
-      <Pagination onPageChange={setPage} page={page} totalPages={12} />
+      <Pagination
+        ariaLabel="基本のページネーション"
+        onPageChange={setPage}
+        page={page}
+        totalPages={12}
+      />
       <DemoOutput>現在のページ: {page} / 12</DemoOutput>
     </DemoCol>
   );
@@ -280,7 +286,12 @@ function PaginationRangeDemo() {
 
   return (
     <DemoCol>
-      <Pagination onPageChange={setPage} page={page} totalPages={totalPages} />
+      <Pagination
+        ariaLabel="範囲切り替えのページネーション"
+        onPageChange={setPage}
+        page={page}
+        totalPages={totalPages}
+      />
       <DemoRow>
         {[5, 12, 24].map((total) => (
           <Button
@@ -392,6 +403,7 @@ function NavigationMenuControlledDemo() {
   return (
     <DemoCol>
       <NavigationMenu
+        ariaLabel="横並びナビゲーション"
         items={[
           { id: "overview", label: "概要" },
           { id: "tabs", label: "Tabs", href: "#/components/tabs" },
@@ -413,6 +425,7 @@ function NavigationMenuVerticalDemo() {
     <DemoCol>
       <div style={{ width: "min(100%, 240px)" }}>
         <NavigationMenu
+          ariaLabel="縦並びナビゲーション"
           items={[
             { id: "inbox", label: "受信箱" },
             { id: "starred", label: "スター付き" },
@@ -1001,6 +1014,7 @@ export function Example() {
 export function Example() {
   return (
     <Breadcrumb
+      ariaLabel="クリック可能なパンくずリスト"
       items={[
         { label: "ホーム", href: "#/" },
         { label: "カタログ", onClick: () => console.log("カタログ") },
@@ -1021,6 +1035,7 @@ export function Example() {
 export function Example() {
   return (
     <Breadcrumb
+      ariaLabel="安全でない href のパンくずリスト"
       items={[
         { label: "安全なリンク", href: "#/components/breadcrumb" },
         { label: "javascript: は破棄", href: "javascript:alert(1)" },
@@ -1061,9 +1076,19 @@ export function Example() {
         description:
           "href が安全でない、または未指定で末尾でない場合にボタンの onClick として使われます。",
       },
+      {
+        name: "ariaLabel",
+        type: "string",
+        description: "nav 要素の aria-label。省略時は i18n の「パンくずリスト」。",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "nav 要素に付与するクラス。",
+      },
     ],
     a11y: [
-      "ルートは nav 要素で、aria-label に i18n の「パンくずリスト」が設定されます。",
+      "ルートは nav 要素で、aria-label は ariaLabel があればそれを、なければ i18n の「パンくずリスト」を使います。",
       "項目は ol / li で構造化され、区切り文字の / は aria-hidden です。",
       '末尾の項目は aria-current="page" を持つ span として描画されます。',
       "href も onClick もない中間項目は span になり、操作対象ではありません。",
@@ -1072,7 +1097,6 @@ export function Example() {
       "安全でない href（javascript: / vbscript: / data: / file: / filesystem: / blob:、制御文字で難読化されたもの、未知のカスタムスキーム）は sanitizeHref で破棄されます。",
       "href が安全な場合は onClick よりリンクが優先されます。onClick が使われるのは href が破棄された、または href 未指定の場合だけです。",
       "末尾の項目は href や onClick を指定しても常に現在地の span になります。",
-      "コンポーネントは items 以外のプロップ（className / ariaLabel）を受け取りません。",
     ],
     related: ["navigation-menu", "pagination", "tabs"],
   },
@@ -1097,7 +1121,12 @@ export function Example() {
   const [page, setPage] = useState(1);
 
   return (
-    <Pagination onPageChange={setPage} page={page} totalPages={12} />
+    <Pagination
+      ariaLabel="基本のページネーション"
+      onPageChange={setPage}
+      page={page}
+      totalPages={12}
+    />
   );
 }`,
         render: () => <PaginationBasicDemo />,
@@ -1116,6 +1145,7 @@ export function Example() {
 
   return (
     <Pagination
+      ariaLabel="範囲切り替えのページネーション"
       onPageChange={setPage}
       page={page}
       totalPages={totalPages}
@@ -1141,9 +1171,14 @@ export function Example() {
         type: "(page: number) => void",
         description: "ページ番号ボタンまたは前後ボタンが押されたときに次のページ番号で呼ばれます。",
       },
+      {
+        name: "ariaLabel",
+        type: "string",
+        description: "nav 要素の aria-label。省略時は i18n の「ページネーション」。",
+      },
     ],
     a11y: [
-      "nav 要素に i18n の「ページネーション」が aria-label として設定されます。",
+      "ルートは nav 要素で、aria-label は ariaLabel があればそれを、なければ i18n の「ページネーション」を使います。",
       "前へ / 次へボタンにはそれぞれ「前のページ」「次のページ」の aria-label が付きます。",
       '現在のページボタンには aria-current="page" が付与されます。',
       "省略記号は aria-hidden の装飾で、読み上げ対象になりません。",
@@ -1151,7 +1186,6 @@ export function Example() {
     notes: [
       "page は 1..totalPages の範囲で渡してください。範囲外の値ではアクティブなページ番号が表示されず、前後ボタンの disabled 判定も境界値基準になります。",
       "totalPages が 7 以下の場合は省略記号なしで全ページ番号を表示します。8 以上では現在ページが先頭付近（1..4）・末尾付近（totalPages-3..totalPages）・中央で表示窓が切り替わります。",
-      "このコンポーネントは className や ariaLabel を受け取りません。",
     ],
     related: ["tabs", "index-rail", "steps"],
   },
@@ -1462,6 +1496,7 @@ export function Example() {
 
   return (
     <NavigationMenu
+      ariaLabel="横並びナビゲーション"
       items={[
         { id: "overview", label: "概要" },
         { id: "tabs", label: "Tabs", href: "#/components/tabs" },
@@ -1488,6 +1523,7 @@ export function Example() {
 
   return (
     <NavigationMenu
+      ariaLabel="縦並びナビゲーション"
       items={[
         { id: "inbox", label: "受信箱" },
         { id: "starred", label: "スター付き" },

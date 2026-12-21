@@ -179,6 +179,8 @@ export function PigmentPicker({
 export interface ThemeBarProps {
   accent?: I484AccentValue;
   allowCustomAccent?: boolean;
+  /** Accessible name for the control landmark (defaults to the localized fallback). */
+  ariaLabel?: string;
   className?: string;
   onAccentChange?: (accent: I484AccentValue) => void;
   onThemeChange?: (theme: I484ThemeId) => void;
@@ -195,6 +197,7 @@ export function ThemeBar({
   theme,
   accent,
   tint,
+  ariaLabel,
   onThemeChange,
   onAccentChange,
   onTintChange,
@@ -240,7 +243,7 @@ export function ThemeBar({
 
   return (
     <section
-      aria-label={t("themeBarAria", "i484 テーマ・和顔料コントロール")}
+      aria-label={ariaLabel ?? t("themeBarAria", "i484 テーマ・和顔料コントロール")}
       className={cn(styles.themeBar, "i484-print-hide", className)}
     >
       <div className={styles.barGroup}>

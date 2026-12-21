@@ -48,10 +48,10 @@
   },
   "scripts": {
     "prepare": "pnpm build",
-    "dev": "vite --port 4320",
+    "dev": "node scripts/generate-catalog-meta.mjs && vite --port 4320",
     "build": "pnpm run build:lib && pnpm run copy:tokens && pnpm run build:tokens",
     "build:lib": "vite build --config vite.lib.config.ts",
-    "build:playground": "vite build",
+    "build:playground": "node scripts/generate-catalog-meta.mjs && vite build",
     "build:tokens": "node scripts/build-tokens.mjs",
     "copy:tokens": "node scripts/copy-tokens.mjs",
     "typecheck": "tsc --noEmit",
@@ -68,7 +68,7 @@
     "version": "changeset version",
     "check:package": "node scripts/verify-package.mjs",
     "prepack": "pnpm build",
-    "check:catalog": "node scripts/check-catalog.mjs"
+    "check:catalog": "node scripts/generate-catalog-meta.mjs && node scripts/check-catalog.mjs"
   },
   "dependencies": {
     "dompurify": "^3.2.6"

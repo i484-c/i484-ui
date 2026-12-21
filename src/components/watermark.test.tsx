@@ -31,11 +31,11 @@ describe("Watermark", () => {
     expect(overlay.parentElement).not.toBeNull();
     expect(overlay.parentElement).not.toHaveAttribute("aria-hidden");
 
-    const spans = overlay.querySelectorAll("span");
-    expect(spans.length).toBeGreaterThanOrEqual(12);
-    expect(spans.length).toBeLessThanOrEqual(48);
-    for (const span of spans) {
-      expect(span.textContent).toBe("DRAFT");
+    const marks = overlay.querySelectorAll("text");
+    expect(marks.length).toBeGreaterThanOrEqual(12);
+    expect(marks.length).toBeLessThanOrEqual(48);
+    for (const mark of marks) {
+      expect(mark.textContent).toBe("DRAFT");
     }
 
     await expectNoAxeViolations(container);
@@ -43,7 +43,7 @@ describe("Watermark", () => {
 
   it("cycles array content deterministically", () => {
     const { container } = render(<Watermark content={["秘", "社外秘"]} />);
-    const texts = Array.from(getOverlay(container).querySelectorAll("span")).map(
+    const texts = Array.from(getOverlay(container).querySelectorAll("text")).map(
       (span) => span.textContent,
     );
     expect(texts.length).toBeGreaterThanOrEqual(4);
@@ -67,12 +67,13 @@ describe("Watermark", () => {
     );
 
     const overlay = getOverlay(container);
-    expect(overlay).toHaveStyle({ opacity: "0.2", gap: "48px", zIndex: "7" });
+    expect(overlay).toHaveStyle({ opacity: "0.2", zIndex: "7" });
     expect(overlay.style.color).toBe("rgb(12, 34, 56)");
     expect(overlay.style.getPropertyValue("--i484-watermark-rotate")).toBe("-15deg");
-    const first = overlay.querySelector("span");
+    expect(overlay.getAttribute("viewBox")).toBe("0 0 288 384");
+    const first = overlay.querySelector("text");
     expect(first).not.toBeNull();
-    expect((first as HTMLSpanElement).style.transform).toBe("rotate(-15deg)");
+    expect(first?.getAttribute("transform")).toBe("rotate(-15 24 24)");
   });
 
   it("uses token-based defaults and clamps out-of-range opacity", () => {
@@ -80,9 +81,9 @@ describe("Watermark", () => {
     const overlay = getOverlay(container);
     expect(overlay.style.color).toBe("var(--i484-ink)");
     expect(overlay.style.opacity).toBe("1");
-    expect(overlay.style.gap).toBe("96px");
+    expect(overlay.getAttribute("viewBox")).toBe("0 0 576 480");
     expect(overlay.style.getPropertyValue("--i484-watermark-rotate")).toBe("-24deg");
-    const first = overlay.querySelector("span");
-    expect((first as HTMLSpanElement).style.transform).toBe("rotate(-24deg)");
+    const first = overlay.querySelector("text");
+    expect(first?.getAttribute("transform")).toBe("rotate(-24 48 48)");
   });
 });

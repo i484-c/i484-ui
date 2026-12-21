@@ -1,10 +1,12 @@
 # Component Catalog — `@ishibashi/i484-ui`
 
 All React components are exported from the package root (`@ishibashi/i484-ui`).
-Every component accepts `className` (and usually relevant native props), supports
-`dir="rtl"` through logical CSS, and uses `useI484T()` / `useI484I18n()` for user-facing
-defaults (Japanese defaults, English dictionary). See [getting-started](./getting-started.md)
-for install and [theming](./theming.md) / [i18n & RTL](./i18n-rtl.md) for global setup.
+Most components accept `className` and relevant native props, though some (such as `Avatar`,
+`CopyButton`, `EmptyState`, `CommandPalette`, and `Pagination`) expose only their documented
+props. Components support `dir="rtl"` through logical CSS, and use `useI484T()` / `useI484I18n()`
+for user-facing defaults (Japanese defaults, English dictionary). See
+[getting-started](./getting-started.md) for install and [theming](./theming.md) /
+[i18n & RTL](./i18n-rtl.md) for global setup.
 
 ## 1. Provider, i18n, hooks & tokens
 
@@ -72,10 +74,10 @@ for install and [theming](./theming.md) / [i18n & RTL](./i18n-rtl.md) for global
 | `Slider`              | Single-value slider                                                                                                          | `value`, `defaultValue`, `onValueChange`, `min`, `max`, `step`, `name`, `ariaLabel`, `orientation`, `disabled`                             |
 | `RangeSlider`         | Two-thumb range slider                                                                                                       | `value`/`defaultValue` as `[min, max]`, `onValueChange`, `min`, `max`, `step`, `name`, `ariaLabel`, `formatValue`, `minStepsBetweenValues` |
 | `ToggleGroup`         | Multi/single toggle group with hidden form inputs                                                                            | `options`, `value`, `defaultValue`, `onValueChange`, `multiple`, `name`, `ariaLabel`, `disabled`                                           |
-| `FilterChip`          | Selectable/removable filter chip                                                                                             | `selected`, `onClick`, `onRemove`, `count`, `dot`, `accent`, `disabled`                                                                    |
+| `FilterChip`          | Selectable/removable filter chip                                                                                             | `selected`, `onClick`, `onRemove`, `removeLabel`, `count`, `dot`, `accent`, `disabled`                                                     |
 | `TagInput`            | Token/tag input with validation & paste splitting                                                                            | `value`/`defaultValue`, `onValueChange`, `placeholder`, `ariaLabel`, `maxTags`, `validate`, `name`                                         |
 | `ColorPicker`         | Swatch + hex input color picker                                                                                              | `value`, `defaultValue`, `onValueChange`, `presets`, `showHex`, `ariaLabel`, `name`                                                        |
-| `FileDropzone`        | Dashed upload zone with file list                                                                                            | `onFiles`, `files`, `accept`, `multiple`, `onRemoveFile`, `title`, `description`, `bandLabel`                                              |
+| `FileDropzone`        | Dashed upload zone with file list                                                                                            | `onFiles`, `files`, `accept`, `multiple`, `onRemoveFile`, `title`, `description`, `accent`, `bandCode`, `bandLabel`, `className`           |
 | `Mentions`            | Textarea with `@` suggestion picker                                                                                          | `value`/`defaultValue`, `onValueChange`, `options`, `onSelect`, `trigger`, `rows`, `maxSuggestions`, `name`, `ariaLabel`                   |
 | `Transfer`            | Dual-panel list shuttling                                                                                                    | `items`, `targetKeys`/`defaultTargetKeys`, `onChange(keys, direction)`, `titles`, `searchable`, `name`, `ariaLabel`                        |
 
@@ -115,8 +117,8 @@ for install and [theming](./theming.md) / [i18n & RTL](./i18n-rtl.md) for global
 | `Tabs`           | Base UI tabs with sliding active indicator & auto height | `items`, `value`, `defaultValue`, `onValueChange`, `animateHeight`, `ariaLabel`                                                              |
 | `Accordion`      | Base UI accordion                                        | `items` (`value`, `title`, `content`, `code`, `disabled`), `value`/`defaultValue`/`onValueChange`, `multiple`, `className`                   |
 | `IndexRail`      | Horizontal/vertical index rail nav                       | `items`, `value`, `onChange`, `orientation`, `ariaLabel`                                                                                     |
-| `Breadcrumb`     | Breadcrumb nav                                           | `items: { label, href?, onClick? }[]`                                                                                                        |
-| `Pagination`     | Page nav with sliding active cell                        | `page`, `totalPages`, `onPageChange`                                                                                                         |
+| `Breadcrumb`     | Breadcrumb nav                                           | `items: { label, href?, onClick? }[]`, `ariaLabel`, `className`                                                                              |
+| `Pagination`     | Page nav with sliding active cell                        | `page`, `totalPages`, `onPageChange`, `ariaLabel`                                                                                            |
 | `Steps`          | Step/stepper indicator                                   | `items` (`title`, `description`, `status`), `current`, `orientation`, `onStepClick`, `clickable`, `ariaLabel`                                |
 | `NavigationMenu` | Horizontal/vertical nav with active indicator            | `items`, `value`, `onValueChange`, `orientation`, `ariaLabel`                                                                                |
 | `Menubar`        | Accessible top-level menu bar                            | `menus: { id, label, items }[]`, `ariaLabel`; arrows/Enter/Escape/focus management                                                           |
@@ -126,16 +128,16 @@ for install and [theming](./theming.md) / [i18n & RTL](./i18n-rtl.md) for global
 
 ## 8. Overlays & dialogs
 
-| Export            | Purpose                                             | Key API                                                                                                                                                                              |
-| :---------------- | :-------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Dialog`          | Base UI modal with band header                      | `open`, `onOpenChange`, `title`, `description`, `footer`, `trigger`, `bandCode`, `className`                                                                                         |
-| `AlertDialog`     | Destructive confirmation dialog                     | `open`/`onOpenChange`, `title`, `description`, `confirmLabel`, `cancelLabel`, `onConfirm`, `trigger`, `className`                                                                    |
-| `Drawer`          | Edge drawer with optional deck prev/next arrow keys | `open`, `onOpenChange`, `title`, `children`, `footer`, `accent`, `bandCode`, `onPrev`, `onNext`, `deckKey`, `deckDirection`                                                          |
-| `CardDetailSheet` | Detail sheet pulled from a card                     | `open`, `onOpenChange`, `bandLabel`, `children`, `onPrev`, `onNext`, etc.                                                                                                            |
-| `BottomSheet`     | Mobile bottom sheet with swipe-to-dismiss           | `open`, `onOpenChange`, `title`, `trigger`, `closeAriaLabel`                                                                                                                         |
-| `Popover`         | Base UI popover                                     | `trigger`, `title`, `children`, `open`/`defaultOpen`/`onOpenChange`, `side`, `align`, `className`                                                                                    |
-| `Tooltip`         | Base UI tooltip                                     | `children`, `content`, `shortcut`, `delay`, `open`/`onOpenChange`, `side`, `className`                                                                                               |
-| `Tour`            | Step-by-step guided overlay anchored to selectors   | `steps`, `open`, `current`/`defaultCurrent`/`onCurrentChange`, `onClose`, `onFinish`, `closeOnEscape`, `showSkip`, `ariaLabel`; dialog focus, arrows/Escape, missing-target fallback |
+| Export            | Purpose                                             | Key API                                                                                                                                                                                                                 |
+| :---------------- | :-------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Dialog`          | Base UI modal with band header                      | `open`, `onOpenChange`, `title`, `description`, `footer`, `trigger`, `bandCode`, `className`                                                                                                                            |
+| `AlertDialog`     | Destructive confirmation dialog                     | `open`/`onOpenChange`, `title`, `description`, `confirmLabel`, `cancelLabel`, `onConfirm`, `trigger`, `className`                                                                                                       |
+| `Drawer`          | Edge drawer with optional deck prev/next arrow keys | `open`, `onOpenChange`, `title`, `children`, `footer`, `accent`, `bandCode`, `onPrev`, `onNext`, `deckKey`, `deckDirection`                                                                                             |
+| `CardDetailSheet` | Detail sheet pulled from a card                     | `open`, `onOpenChange`, `bandLabel`, `children`, `onPrev`, `onNext`, etc.                                                                                                                                               |
+| `BottomSheet`     | Mobile bottom sheet with swipe-to-dismiss           | `open`, `onOpenChange`, `title`, `trigger`, `closeAriaLabel`                                                                                                                                                            |
+| `Popover`         | Base UI popover                                     | `trigger`, `title`, `children`, `open`/`defaultOpen`/`onOpenChange`, `side`, `align`, `className`                                                                                                                       |
+| `Tooltip`         | Base UI tooltip                                     | `children`, `content`, `shortcut`, `delay`, `open`/`onOpenChange`, `side`, `className`                                                                                                                                  |
+| `Tour`            | Step-by-step guided overlay anchored to selectors   | `steps`, `open`, `current`/`defaultCurrent`/`onCurrentChange`, `onClose`, `onFinish`, `closeOnEscape`, `showSkip`, `ariaLabel` (else title via `aria-labelledby`); dialog focus, arrows/Escape, missing-target fallback |
 
 ## 9. Signature grains (20)
 
@@ -152,7 +154,7 @@ and expose keyboard/button alternatives for gesture-first behaviour.
 
 ## 10. Theme, tokens & presentation
 
-- `ThemeBar`, `ThemeControls`, `PigmentPicker`, `AccentPicker`, `SwatchStrip` — theme/pigment UI.
+- `ThemeBar` (`ariaLabel`), `ThemeControls`, `PigmentPicker`, `AccentPicker`, `SwatchStrip` — theme/pigment UI.
 - `SlideEmbed` (validated URL, safe iframe sandbox), `CameraStage` (2D pan/zoom stage with HUD),
   `ArtFrame`, `I484Art` (sanitized SVG art with built-in variants).
 - CSS subpaths: `styles.css`, `tokens.css`, `print.css`, `fonts.css`,

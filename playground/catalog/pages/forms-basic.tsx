@@ -2,17 +2,15 @@ import { useState } from "react";
 
 import {
   Checkbox,
-  Combobox,
   Field,
-  FileDropzone,
-  FilterChip,
   Input,
   RadioGroup,
-  SearchInput,
   Select,
   Switch,
   Textarea,
-} from "../../../src/index.ts";
+} from "../../../src/components/forms.tsx";
+import { FileDropzone, FilterChip, SearchInput } from "../../../src/components/inputs-extra.tsx";
+import { Combobox } from "../../../src/components/utilities.tsx";
 import type { CatalogPage } from "../types.ts";
 import { DemoCol, DemoRow } from "../ui.tsx";
 
@@ -187,7 +185,7 @@ const SELECT_FRUIT_OPTIONS = [
   {
     label: "蜜柑（高糖度）",
     value: "mikan",
-    style: { color: "var(--i484-accent-ink)" },
+    style: { fontWeight: 700 },
   },
   { label: "瀬戸内レモン", value: "lemon" },
   { label: "宇治抹茶", value: "matcha" },
@@ -750,6 +748,12 @@ function CheckboxStates() {
         type: "string",
         description: "フォーム送信時に name と対で送られる値。",
       },
+      {
+        name: "required",
+        type: "boolean",
+        defaultValue: "false",
+        description: "必須項目としてフォーム送信時に検証します。",
+      },
     ],
     a11y: [
       'label を渡すと role="checkbox" のアクセシブル名になり、Tab でフォーカスして Space で切り替えられます。ラベル部分のクリックでも切り替わります。',
@@ -1027,7 +1031,7 @@ const FRUIT_OPTIONS = [
   {
     label: "蜜柑（高糖度）",
     value: "mikan",
-    style: { color: "var(--i484-accent-ink)" },
+    style: { fontWeight: 700 },
   },
   { label: "瀬戸内レモン", value: "lemon" },
   { label: "宇治抹茶", value: "matcha" },
@@ -1126,6 +1130,12 @@ function SelectStates() {
         name: "name",
         type: "string",
         description: "ネイティブフォーム送信用のフィールド名。",
+      },
+      {
+        name: "required",
+        type: "boolean",
+        defaultValue: "false",
+        description: "必須項目としてフォーム送信時に検証します。",
       },
       {
         name: "ariaLabel",
@@ -1275,6 +1285,7 @@ function RoleCombobox() {
       {
         name: "disabled",
         type: "boolean",
+        defaultValue: "false",
         description: "入力欄と候補を開くトリガーを無効化します。",
       },
       {
@@ -1420,6 +1431,12 @@ function SearchSizes() {
         description: "入力欄のアクセシブル名。既定は「検索」。",
       },
       {
+        name: "clearLabel",
+        type: "string",
+        defaultValue: '"検索語をクリア"',
+        description: "値があるときに表示するクリアボタンの aria-label。",
+      },
+      {
         name: "disabled",
         type: "boolean",
         defaultValue: "false",
@@ -1540,6 +1557,12 @@ function FilterChipStates() {
         name: "onRemove",
         type: "() => void",
         description: "解除ボタン（×）を表示し、押されたときに呼ばれます。",
+      },
+      {
+        name: "removeLabel",
+        type: "string",
+        defaultValue: '"解除"',
+        description: "解除ボタンの aria-label。",
       },
       {
         name: "count",
@@ -1712,6 +1735,28 @@ function DropzoneStates() {
         type: "string",
         description:
           "ドロップ領域の補足文言。既定は「PNG / JPG / WebP / MP4 などのローカル素材に対応」。",
+      },
+      {
+        name: "accent",
+        type: "I484AccentId",
+        description: "data-i484-accent でアクセントトークンを局所的に上書きします。",
+      },
+      {
+        name: "bandCode",
+        type: "string",
+        defaultValue: '"+"',
+        description: "上部バンド左端のコード表示。",
+      },
+      {
+        name: "bandLabel",
+        type: "string",
+        defaultValue: '"ファイル登録"',
+        description: "上部バンドに表示するラベル。",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "ルート要素に付与するクラス。",
       },
     ],
     a11y: [
