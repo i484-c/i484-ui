@@ -402,61 +402,6 @@
   outline-offset: 2px;
 }
 
-/* ToggleGroup (P3 Flush Segmented Rail matching Tabs) */
-.toggleGroup {
-  position: relative;
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 3px;
-  padding: 4px;
-  background-color: var(--i484-well);
-  border: 0;
-  border-radius: var(--i484-radius-control);
-  box-shadow: var(--i484-track-shadow);
-}
-
-.toggleItem {
-  position: relative;
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  justify-content: center;
-  height: calc(var(--i484-ctrl-h-sm) - 6px);
-  padding: 0 12px;
-  font-family: inherit;
-  font-size: var(--i484-text-xs);
-  font-weight: var(--i484-weight-semibold);
-  color: var(--i484-muted);
-  cursor: pointer;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--i484-radius-sm);
-  transition:
-    background-color var(--i484-dur-fast) var(--i484-ease-glide),
-    border-color var(--i484-dur-fast) var(--i484-ease-glide),
-    color var(--i484-dur-fast) var(--i484-ease-glide);
-}
-
-.toggleItem:focus-visible {
-  z-index: 2;
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .toggleItem:hover:not([data-pressed]) {
-    color: var(--i484-ink);
-    background-color: var(--i484-well-hover);
-  }
-}
-
-.toggleItem[data-pressed] {
-  color: var(--i484-ink);
-  background-color: var(--i484-grain);
-  border-color: var(--i484-grain-outline);
-  box-shadow: var(--i484-control-shadow);
-}
-
 /* Select */
 .selectTrigger {
   display: inline-flex;

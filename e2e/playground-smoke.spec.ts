@@ -278,6 +278,52 @@ test.describe("i484-ui catalog", () => {
     }
   });
 
+  test("coarse pointer touch targets reach 44px across compact controls", async ({ page }) => {
+    await page.goto("/#/components/carousel", { waitUntil: "networkidle" });
+    await expect(page.locator(".docs-pageTitle")).toHaveText("Carousel");
+    const coarse = await page.evaluate(() => window.matchMedia("(pointer: coarse)").matches);
+    test.skip(!coarse, "coarse-pointer-only touch target check");
+    const size = async (locator: ReturnType<typeof page.locator>) =>
+      locator.evaluate((element) => {
+        const rect = element.getBoundingClientRect();
+        return { width: Math.round(rect.width), height: Math.round(rect.height) };
+      });
+
+    const dot = await size(page.locator('[class*="dot_"]').first());
+    expect(dot.width).toBeGreaterThanOrEqual(44);
+    expect(dot.height).toBeGreaterThanOrEqual(44);
+
+    await page.goto("/#/components/data-grid", { waitUntil: "networkidle" });
+    await expect(page.locator(".docs-pageTitle")).toHaveText("DataGrid");
+    const gridHit = await page
+      .locator('input[type="checkbox"]')
+      .first()
+      .evaluate((element) => {
+        const rect = element.closest("label")?.getBoundingClientRect();
+        return rect ? { width: Math.round(rect.width), height: Math.round(rect.height) } : null;
+      });
+    expect(gridHit?.width).toBeGreaterThanOrEqual(44);
+    expect(gridHit?.height).toBeGreaterThanOrEqual(44);
+
+    await page.goto("/#/components/file-dropzone", { waitUntil: "networkidle" });
+    await expect(page.locator(".docs-pageTitle")).toHaveText("FileDropzone");
+    const remove = await size(page.locator('[class*="dropFileRemove"]').first());
+    expect(remove.width).toBeGreaterThanOrEqual(44);
+    expect(remove.height).toBeGreaterThanOrEqual(44);
+
+    await page.goto("/#/components/color-picker", { waitUntil: "networkidle" });
+    await expect(page.locator(".docs-pageTitle")).toHaveText("ColorPicker");
+    const preset = await size(page.locator('[class*="presetButton"]').first());
+    expect(preset.width).toBeGreaterThanOrEqual(44);
+    expect(preset.height).toBeGreaterThanOrEqual(44);
+
+    await page.goto("/#/components/signature", { waitUntil: "networkidle" });
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(18);
+    const galleryButton = await size(page.locator(".docs-galleryStage button").first());
+    expect(galleryButton.width).toBeGreaterThanOrEqual(44);
+    expect(galleryButton.height).toBeGreaterThanOrEqual(44);
+  });
+
   test("print media hides shell chrome and keeps page content", async ({ page }) => {
     await page.goto("/#/components/button", { waitUntil: "networkidle" });
     await page.emulateMedia({ media: "print" });
@@ -418,6 +464,12 @@ test.describe("i484-ui catalog", () => {
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
     const savedScroll = await page.evaluate(() => window.scrollY);
+    await expect(
+      page
+        .locator(".docs-galleryCard")
+        .last()
+        .getByRole("button", { name: "長い内容に切り替える" }),
+    ).toBeVisible();
     await page.locator(".docs-galleryName").last().click();
     await expect(page.locator(".docs-pageTitle")).toHaveText("AutoHeightGrain");
     await page.goBack();

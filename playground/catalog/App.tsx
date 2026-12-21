@@ -1,11 +1,10 @@
 import { CaretRight, Check, GithubLogo, List, MagnifyingGlass, X } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { Popover } from "../../src/components/overlays.tsx";
 import { I484Provider } from "../../src/components/provider.tsx";
 import type { CommandItem } from "../../src/components/utilities.tsx";
-import { CommandPalette } from "../../src/components/utilities.tsx";
 import type { I484AccentId, I484ThemeId, I484TintStrength } from "../../src/tokens/palette.ts";
 import { I484_PALETTE, I484_THEMES, isI484AccentId } from "../../src/tokens/palette.ts";
 import { CATALOG_GROUPS, GROUP_MAP } from "./groups.ts";
@@ -13,6 +12,11 @@ import { HomePage } from "./HomePage.tsx";
 import { PageView } from "./PageView.tsx";
 import { ALL_PAGES, PAGES_BY_GROUP, findPage, loadPage, pagePath } from "./registry.ts";
 import type { CatalogPage } from "./types.ts";
+
+const loadCommandPalette = () => import("../../src/components/utilities.tsx");
+const CommandPalette = lazy(() =>
+  loadCommandPalette().then((module) => ({ default: module.CommandPalette })),
+);
 
 type PreviewDirection = "ltr" | "rtl";
 type AccentChoice = "mono" | I484AccentId | `#${string}`;
@@ -367,6 +371,8 @@ export function CatalogApp() {
   const [groupOpen, setGroupOpen] = useState<Record<string, boolean>>({});
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const searchTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const searchReturnFocusRef = useRef<HTMLElement | null>(null);
   const [recentPaths, setRecentPaths] = useState<string[]>(readInitialRecentPaths);
   const [loadState, setLoadState] = useState<{
     error?: string;
@@ -397,6 +403,52 @@ export function CatalogApp() {
   const resolvedAccent = accent === "mono" ? (theme === "dark" ? MONO_DARK : MONO_LIGHT) : accent;
   const themeDotColor =
     accent === "mono" ? resolvedAccent : (selectedPigment?.hex ?? resolvedAccent);
+
+  const openSearch = useCallback(() => {
+    const active = document.activeElement;
+    searchReturnFocusRef.current = active instanceof HTMLElement ? active : null;
+    void loadCommandPalette();
+    setSearchOpen(true);
+  }, []);
+
+  const closeSearch = useCallback(() => {
+    setSearchOpen(false);
+    requestAnimationFrame(() => {
+      const previous = searchReturnFocusRef.current;
+      const fallback = searchTriggerRef.current;
+      if (previous && previous.isConnected && previous !== document.body) {
+        previous.focus();
+      } else {
+        fallback?.focus();
+      }
+    });
+  }, []);
+
+  const handleSearchOpenChange = useCallback(
+    (open: boolean) => {
+      if (open) {
+        openSearch();
+      } else {
+        closeSearch();
+      }
+    },
+    [closeSearch, openSearch],
+  );
+
+  useEffect(() => {
+    const handleGlobalKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (searchOpen) {
+          closeSearch();
+        } else {
+          openSearch();
+        }
+      }
+    };
+    window.addEventListener("keydown", handleGlobalKey);
+    return () => window.removeEventListener("keydown", handleGlobalKey);
+  }, [closeSearch, openSearch, searchOpen]);
 
   const handleAccentChange = useCallback((value: string) => {
     if (value === MONO_LIGHT || value === MONO_DARK) {
@@ -761,7 +813,14 @@ export function CatalogApp() {
         </a>
 
         <div className="docs-headerCenter">
-          <button className="docs-searchTrigger" onClick={() => setSearchOpen(true)} type="button">
+          <button
+            className="docs-searchTrigger"
+            onClick={openSearch}
+            onFocus={() => void loadCommandPalette()}
+            onPointerEnter={() => void loadCommandPalette()}
+            ref={searchTriggerRef}
+            type="button"
+          >
             <MagnifyingGlass aria-hidden="true" size={15} weight="bold" />
             <span className="docs-searchLabel">コンポーネントを検索...</span>
             <span className="docs-searchShort">検索</span>
@@ -1020,14 +1079,18 @@ export function CatalogApp() {
           </main>
         </div>
 
-        <CommandPalette
-          enableShortcut
-          items={searchItems}
-          onOpenChange={setSearchOpen}
-          open={searchOpen}
-          placeholder="コンポーネントを検索..."
-          recentIds={recentPaths}
-        />
+        {searchOpen ? (
+          <Suspense fallback={null}>
+            <CommandPalette
+              enableShortcut={false}
+              items={searchItems}
+              onOpenChange={handleSearchOpenChange}
+              open={searchOpen}
+              placeholder="コンポーネントを検索..."
+              recentIds={recentPaths}
+            />
+          </Suspense>
+        ) : null}
       </div>
     </I484Provider>
   );

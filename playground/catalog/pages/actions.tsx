@@ -8,12 +8,12 @@ import {
   StatusButton,
 } from "../../../src/components/button.tsx";
 import type { StatusButtonState } from "../../../src/components/button.tsx";
-import { ToggleGroup } from "../../../src/components/forms.tsx";
-import type { ToggleGroupOption } from "../../../src/components/forms.tsx";
+import { CopyButton } from "../../../src/components/copy-button.tsx";
 import { Result } from "../../../src/components/result.tsx";
 import { SegmentedControl } from "../../../src/components/segmented-control.tsx";
 import type { SegmentedControlOption } from "../../../src/components/segmented-control.tsx";
-import { CopyButton } from "../../../src/components/utilities.tsx";
+import { ToggleGroup } from "../../../src/components/toggle-group.tsx";
+import type { ToggleGroupOption } from "../../../src/components/toggle-group.tsx";
 import type { CatalogPage } from "../types.ts";
 import { DemoCol, DemoGrid, DemoRow } from "../ui.tsx";
 

@@ -169,6 +169,7 @@
 
   @media (pointer: coarse) {
     :root {
+      --i484-ctrl-h-sm: 44px;
       --i484-ctrl-h-md: 44px;
     }
   }

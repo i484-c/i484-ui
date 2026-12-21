@@ -1970,6 +1970,12 @@ body [role="dialog"][aria-label="コマンドパレット"] {
   min-width: 0;
 }
 
+.docs-galleryPlaceholder {
+  display: block;
+  width: 100%;
+  min-height: 120px;
+}
+
 .docs-galleryStage > .docs-previewScope {
   display: contents;
   color: inherit;

@@ -634,6 +634,13 @@
   opacity: 0.48;
 }
 
+@media (pointer: coarse) {
+  .presetButton {
+    inline-size: 44px;
+    block-size: 44px;
+  }
+}
+
 /* --- Touch hygiene & reduced motion --- */
 @supports (user-select: none) {
   .multiTrigger,

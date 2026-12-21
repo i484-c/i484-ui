@@ -154,3 +154,10 @@
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
 }
+
+@media (pointer: coarse) {
+  .sizeSm .option,
+  .sizeMd .option {
+    height: 44px;
+  }
+}

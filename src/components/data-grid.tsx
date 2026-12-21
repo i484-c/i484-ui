@@ -116,15 +116,17 @@ function GridCheckbox({
   }, [indeterminate]);
 
   return (
-    <input
-      aria-label={ariaLabel}
-      checked={checked}
-      className={styles.checkbox}
-      disabled={disabled}
-      onChange={onChange}
-      ref={inputRef}
-      type="checkbox"
-    />
+    <label className={styles.checkHit}>
+      <input
+        aria-label={ariaLabel}
+        checked={checked}
+        className={styles.checkbox}
+        disabled={disabled}
+        onChange={onChange}
+        ref={inputRef}
+        type="checkbox"
+      />
+    </label>
   );
 }
 

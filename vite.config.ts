@@ -7,9 +7,10 @@ export default defineConfig({
   root: ".",
   build: {
     outDir: "dist-playground",
-    // The shared component library is ~0.8 MB raw / ~0.26 MB gzip; page modules
-    // are split into lazy chunks by the catalog router below.
-    chunkSizeWarningLimit: 900,
+    // Entry includes React, the shell primitives and generated catalog metadata
+    // (~680 KB raw / ~218 KB gzip). Page modules, CommandPalette and gallery demos
+    // are split into lazy chunks; keep this guard just above the current entry.
+    chunkSizeWarningLimit: 720,
   },
   server: {
     port: 4320,
