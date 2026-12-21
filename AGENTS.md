@@ -19,10 +19,12 @@ Publicly consumable UI component library and framework-agnostic design tokens (`
 - E2E / browser QA: `pnpm test:e2e` (Playwright) and `pnpm qa:ui --url http://localhost:4320`
 - Contrast verification: `pnpm check:contrast`
 - Design token audit: `pnpm audit:tokens`
-- Combined gate: `pnpm check` (lint + typecheck + test + contrast + token audit)
+- Catalog coverage: `pnpm check:catalog` (every PascalCase component export from `src/components/*.tsx` must be listed in a `components` array of a CLI `playground/catalog/pages/*.tsx` page, with unique slugs and typed group ids)
+- Combined gate: `pnpm check` (lint + typecheck + test + catalog coverage + contrast + token audit)
 - Library build: `pnpm build` (runs `vite.lib.config.ts`, `copy:tokens`, and `build:tokens` which emits `dist/tokens.json` and `dist/tokens.figma.json` in addition to CSS/fonts)
-- Playground build: `vite build` (outputs `dist-playground/` for GitHub Pages)
-- Playground dev server: `pnpm dev` (`http://localhost:4320`)
+- Catalog build: `pnpm build:playground` (`vite build` outputs `dist-playground/` for GitHub Pages)
+- Catalog dev server: `pnpm dev` (`http://localhost:4320`; hash routes such as `#/components/button`, `#/foundations/colors`, `#/docs/theming`)
+- Catalog structure: shell in `playground/catalog/{App,HomePage,PageView,registry,ui}.tsx` and `docs.css`; content pages are `CatalogPage` objects in `playground/catalog/pages/*.tsx` grouped by `groups.ts`. New/updated UI must add a page (or extend `components` on an existing page) and pass `pnpm check:catalog`. Use existing `docs-*` classes and `../ui.tsx` helpers; keep demo styles token-based. Old catalog files were removed in library v1.
 - CI: `.github/workflows/ci.yml` runs lint, typecheck, tests, contrast, token audit, build and prod dependency audit. CodeQL, Dependabot and npm provenance publish workflows live under `.github/`.
 
 ## Operational Boundaries & Pitfalls

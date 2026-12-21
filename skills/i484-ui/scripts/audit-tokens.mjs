@@ -18,12 +18,17 @@ import process from "node:process";
 const IGNORED_DIRS = new Set([
   "node_modules",
   "dist",
+  "dist-playground",
+  ".pnpm-store",
+  ".playwright-browsers",
   ".git",
   ".next",
   ".nuxt",
   ".astro",
   "build",
   "coverage",
+  "playwright-report",
+  "test-results",
 ]);
 
 const TARGET_EXTS = new Set([

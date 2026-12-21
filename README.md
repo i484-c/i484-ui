@@ -7,9 +7,9 @@
 澄んだ淡色シロップ、角の取れた純白の一粒、`1px` の輪郭線、密度のある弾力。<br>
 日常のツールからポートフォリオまで、静かな統一感と心地よい手触りをもたらす個人用 UI コンポーネント＆デザインシステムです。
 
-**[▶ ライブカタログ（GitHub Pages）](https://i484-c.github.io/i484-ui/)**　｜　**[モーション辞典](https://i484-c.github.io/i484-ui/?tab=motion-catalog)**　｜　**[3部作ショーケース](https://i484-c.github.io/i484-ui/?tab=showcase)**　｜　**[アプリデモ](https://i484-c.github.io/i484-ui/?tab=app-demo)**
+**[▶ コンポーネントカタログ（GitHub Pages）](https://i484-c.github.io/i484-ui/)**　｜　**[はじめかた](https://i484-c.github.io/i484-ui/#/docs/introduction)**　｜　**[テーマと色](https://i484-c.github.io/i484-ui/#/foundations/colors)**　｜　**[フォーム](https://i484-c.github.io/i484-ui/#/components/field)**
 
-![i484-ui ライト × 藍 コンポーネントカタログ](./docs/assets/01-components-light.png)
+![i484-ui コンポーネントカタログ（ライト × 藍）](./docs/assets/01-components-light.png)
 
 </div>
 
@@ -36,7 +36,7 @@
 
 ナタデココのような密度のある弾力を、短い時間・最大1回の跳ね・GPU 合成優先で引き締めた 5 語彙体系（むにっ / すーっ / ぷるん / きゅぽんっ / ポロロン ＋ キーボード `0ms` 即応）です。回転スピナーは使わず、3 粒カスケードの `PororonLoader` で待機を表します。シグネチャー粒 20 種に加え、DataGrid / DatePicker / Calendar / TimePicker / MultiSelect / TagInput / RangeSlider / ColorPicker / TreeView / TreeSelect / Cascader / CommandPalette / DataGrid / Transfer / Mentions / Tour / Carousel / ResizableSplit / Steps / Timeline / Descriptions / Statistic / Result など、実務で使う部品を揃えています（全一覧は [docs/components.md](./docs/components.md)）。
 
-![i484-ui モーション辞典](./docs/assets/02-motion-catalog.png)
+![i484-ui 基盤：モーション仕様ページ](./docs/assets/02-motion-catalog.png)
 
 ### 03. 国際化・RTL・アクセシビリティ・セキュリティを標準装備
 
@@ -50,7 +50,7 @@
 
 `pnpm build` で W3C DTCG 形式の `dist/tokens.json` と、Tokens Studio（Figma）取り込み用の `dist/tokens.figma.json` を生成します（← `./tokens.json` / `./tokens.figma.json` で参照可能）。デザインとコードの色・余白・モーションを同じ単一ソースから同期できます。
 
-![i484-ui 青磁 3部作ライブショーケース](./docs/assets/04-showcase-seiji.png)
+![i484-ui 色とシロップ（青磁）](./docs/assets/04-showcase-seiji.png)
 
 ---
 
@@ -148,7 +148,7 @@ export function App() {
 ## 開発コマンド
 
 ```bash
-# ローカルでカタログを起動 (http://localhost:4320)
+# ローカルで新カタログを起動 (http://localhost:4320)
 pnpm dev
 
 # 品質ゲート（lint + typecheck + unit/a11y tests + contrast + token audit）

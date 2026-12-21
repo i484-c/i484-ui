@@ -100,12 +100,13 @@ Region-scoped overrides work without JavaScript:
 ## Scripts (contributors)
 
 ```bash
-pnpm dev              # playground at http://localhost:4320
-pnpm check            # lint + typecheck + unit/a11y tests + contrast + token audit
+pnpm dev              # component catalog & docs at http://localhost:4320
+pnpm check            # lint + typecheck + tests + catalog coverage + contrast + token audit
 pnpm test             # Vitest unit/a11y tests
 pnpm test:e2e         # Playwright browser smoke tests
 pnpm build            # lib + CSS + tokens JSON + fonts
-pnpm build:playground # static playground build (GitHub Pages)
+pnpm build:playground # static catalog build for GitHub Pages (dist-playground/)
+pnpm check:catalog    # verify every exported UI component appears in the catalog
 ```
 
 Further guides: [theming](./theming.md), [i18n & RTL](./i18n-rtl.md),
