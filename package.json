@@ -64,7 +64,8 @@
     "qa:ui": "node skills/i484-ui/scripts/qa-ui.mjs",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm check:contrast && pnpm audit:tokens",
     "changeset": "changeset",
-    "version": "changeset version"
+    "version": "changeset version",
+    "check:package": "node scripts/verify-package.mjs"
   },
   "dependencies": {
     "dompurify": "^3.2.6"

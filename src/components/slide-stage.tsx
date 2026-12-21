@@ -206,6 +206,7 @@ export function CameraStage({
   children,
   ...props
 }: CameraStageProps) {
+  const t = useI484T();
   const stageRef = useRef<HTMLElement | null>(null);
   const [uncontrolledIndex, setUncontrolledIndex] = useState(() =>
     clampIndex(defaultIndex, stops.length),

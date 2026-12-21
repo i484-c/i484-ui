@@ -1,0 +1,168 @@
+.cascader {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--i484-space-2);
+  max-width: 100%;
+  min-inline-size: 0;
+  padding: 0;
+  margin: 0;
+  font-family: var(--i484-font-sans);
+  color: var(--i484-ink);
+  border: 0;
+}
+
+.cascaderDisabled {
+  opacity: 0.48;
+}
+
+.cascaderPath {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  min-height: var(--i484-ctrl-h-sm);
+  padding: var(--i484-space-1) var(--i484-space-3);
+  font-size: var(--i484-text-sm);
+  color: var(--i484-ink);
+  background-color: var(--i484-well);
+  border: 1px solid var(--i484-border);
+  border-radius: var(--i484-radius-control);
+}
+
+.cascaderPathItem {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  min-width: 0;
+}
+
+.cascaderPlaceholder {
+  color: var(--i484-muted);
+}
+
+.pathSep {
+  flex: 0 0 auto;
+  color: var(--i484-muted);
+}
+
+.cascaderPanel {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow: hidden;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.cascaderColumns {
+  display: flex;
+  align-items: stretch;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.column {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 152px;
+  max-height: 240px;
+  padding: var(--i484-space-1);
+  margin: 0;
+  overflow-y: auto;
+  list-style: none;
+  border-inline-end: 1px solid var(--i484-border);
+}
+
+.column:last-child {
+  border-inline-end: 0;
+}
+
+.option {
+  display: flex;
+  gap: var(--i484-space-2);
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: var(--i484-text-sm);
+  color: var(--i484-ink);
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--i484-radius-sm);
+  outline: none;
+  transition:
+    background-color var(--i484-dur-fast) var(--i484-ease-glide),
+    border-color var(--i484-dur-fast) var(--i484-ease-glide),
+    box-shadow var(--i484-dur-fast) var(--i484-ease-glide),
+    color var(--i484-dur-fast) var(--i484-ease-glide);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .option:hover:not(.optionSelected):not(.optionDisabled) {
+    background-color: var(--i484-well-hover);
+  }
+}
+
+.option:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: -2px;
+}
+
+.optionSelected {
+  color: var(--i484-ink);
+  background-color: var(--i484-grain-selected);
+  border-color: var(--i484-grain-outline);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.optionDisabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.optionLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.optionCaret {
+  flex: 0 0 auto;
+  color: var(--i484-muted);
+}
+
+:dir(rtl) .optionCaret,
+:dir(rtl) .pathSep {
+  transform: scaleX(-1);
+}
+
+.empty {
+  display: block;
+  padding: var(--i484-space-3);
+  margin: 0;
+  font-size: var(--i484-text-sm);
+  color: var(--i484-muted);
+}
+
+@supports (user-select: none) {
+  .option {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option {
+    transition: none;
+  }
+}

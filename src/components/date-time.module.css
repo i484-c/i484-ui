@@ -1,0 +1,494 @@
+/* -------------------------------------------------------------------------- */
+/* Calendar                                                                   */
+/* -------------------------------------------------------------------------- */
+
+.calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 340px;
+  padding: 12px;
+  font-family: var(--i484-font-sans);
+  color: var(--i484-ink);
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-grain-shadow);
+}
+
+.calendarHeader {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calendarTitle {
+  flex: 1;
+  font-size: var(--i484-text-md);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-ink);
+  text-align: center;
+}
+
+.calendarNavBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--i484-ctrl-h-md);
+  height: var(--i484-ctrl-h-md);
+  padding: 0;
+  color: var(--i484-muted);
+  cursor: pointer;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--i484-radius-control);
+  transition:
+    background-color var(--i484-dur-fast) var(--i484-ease-glide),
+    color var(--i484-dur-fast) var(--i484-ease-glide),
+    box-shadow var(--i484-dur-fast) var(--i484-ease-glide);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .calendarNavBtn:hover:not(:disabled) {
+    color: var(--i484-ink);
+    background-color: var(--i484-ghost-hover-bg);
+    box-shadow: var(--i484-ghost-hover-ring);
+  }
+}
+
+.calendarNavBtn:active:not(:disabled) {
+  box-shadow: var(--i484-press-recess-shadow);
+}
+
+.calendarNavBtn:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
+}
+
+.calendarNavBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.calendarGrid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+
+.calendarWeekday {
+  height: 28px;
+  padding: 0;
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-medium);
+  color: var(--i484-muted);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.calendarCell {
+  padding: 0;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.calendarDay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 34px;
+  height: var(--i484-ctrl-h-md);
+  padding: 0;
+  font-family: var(--i484-font-mono);
+  font-size: var(--i484-text-sm);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--i484-weight-body);
+  color: var(--i484-ink);
+  cursor: pointer;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--i484-radius-control);
+  transition:
+    background-color var(--i484-dur-fast) var(--i484-ease-glide),
+    border-color var(--i484-dur-fast) var(--i484-ease-glide),
+    color var(--i484-dur-fast) var(--i484-ease-glide),
+    box-shadow var(--i484-dur-fast) var(--i484-ease-glide);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .calendarDay:hover:not(:disabled) {
+    background-color: var(--i484-ghost-hover-bg);
+    box-shadow: var(--i484-ghost-hover-ring);
+  }
+}
+
+.calendarDay:active:not(:disabled) {
+  box-shadow: var(--i484-press-recess-shadow);
+}
+
+.calendarDay:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
+}
+
+.calendarDayOutside {
+  color: var(--i484-muted);
+}
+
+.calendarDayToday {
+  border-color: var(--i484-accent-ui);
+}
+
+.calendarDaySelected,
+.calendarDaySelected:hover:not(:disabled) {
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  border-color: var(--i484-grain-outline);
+  box-shadow: var(--i484-control-shadow);
+}
+
+.calendarDay:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+.calendarFooter {
+  display: flex;
+  justify-content: center;
+  padding-block-start: 2px;
+}
+
+.calendarToday {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--i484-ctrl-h-md);
+  padding-block: 0;
+  padding-inline: 16px;
+  font-family: var(--i484-font-sans);
+  font-size: var(--i484-text-xs);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-recess-ink);
+  cursor: pointer;
+  background-color: var(--i484-well);
+  border: 1px solid var(--i484-stock-line-sub);
+  border-radius: var(--i484-radius-control);
+  transition:
+    background-color var(--i484-dur-fast) var(--i484-ease-glide),
+    color var(--i484-dur-fast) var(--i484-ease-glide),
+    box-shadow var(--i484-dur-fast) var(--i484-ease-glide);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .calendarToday:hover:not(:disabled) {
+    color: var(--i484-ink);
+    background-color: var(--i484-well-hover);
+  }
+}
+
+.calendarToday:active:not(:disabled) {
+  box-shadow: var(--i484-press-recess-shadow);
+}
+
+.calendarToday:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
+}
+
+.calendarToday:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* -------------------------------------------------------------------------- */
+/* DatePicker                                                                 */
+/* -------------------------------------------------------------------------- */
+
+.datePicker {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+  max-width: 280px;
+}
+
+.datePickerTrigger {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  min-height: var(--i484-ctrl-h-md);
+  padding-block: 0;
+  padding-inline: 12px;
+  font-family: var(--i484-font-sans);
+  font-size: var(--i484-text-md);
+  color: var(--i484-ink);
+  text-align: start;
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+  transition:
+    background-color var(--i484-dur-fast) var(--i484-ease-glide),
+    border-color var(--i484-dur-fast) var(--i484-ease-glide),
+    box-shadow var(--i484-dur-fast) var(--i484-ease-glide);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+.datePickerTriggerClear {
+  padding-inline-end: 42px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .datePickerTrigger:hover:not(:disabled) {
+    border-color: var(--i484-stock-line-strong);
+  }
+}
+
+.datePickerTrigger[data-popup-open] {
+  background-color: var(--i484-surface);
+  border-color: var(--i484-accent-ui);
+}
+
+.datePickerTrigger:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
+}
+
+.datePickerTrigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.46;
+}
+
+.datePickerIcon {
+  flex: none;
+  color: var(--i484-muted);
+}
+
+.datePickerValue {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.datePickerPlaceholder {
+  color: var(--i484-muted);
+}
+
+.datePickerClear {
+  position: absolute;
+  inset-inline-end: 2px;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--i484-ctrl-h-md) - 4px);
+  height: calc(var(--i484-ctrl-h-md) - 4px);
+  padding: 0;
+  color: var(--i484-muted);
+  cursor: pointer;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--i484-radius-sm);
+  transform: translateY(-50%);
+  transition:
+    background-color var(--i484-dur-fast) var(--i484-ease-glide),
+    color var(--i484-dur-fast) var(--i484-ease-glide),
+    box-shadow var(--i484-dur-fast) var(--i484-ease-glide);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .datePickerClear:hover {
+    color: var(--i484-ink);
+    background-color: var(--i484-ghost-hover-bg);
+    box-shadow: var(--i484-ghost-hover-ring);
+  }
+}
+
+.datePickerClear:active {
+  box-shadow: var(--i484-press-recess-shadow);
+}
+
+.datePickerClear:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
+}
+
+.datePickerPositioner {
+  z-index: 60;
+}
+
+.datePickerPopup {
+  max-width: calc(100vw - 16px);
+  padding: 0;
+  background-color: var(--i484-float);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-float-shadow);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--i484-dur-fade) ease,
+    transform var(--i484-dur-fast) var(--i484-ease-glide);
+}
+
+.datePickerPopup[data-starting-style] {
+  opacity: 0;
+  transform: translate3d(0, -4px, 0) scale(0.97);
+}
+
+.datePickerPopup[data-ending-style] {
+  opacity: 0;
+  transform: translate3d(0, -3px, 0) scale(0.98);
+  transition:
+    opacity var(--i484-dur-fade) ease,
+    transform var(--i484-dur-exit) var(--i484-ease-glide);
+}
+
+.datePickerPopup .calendar {
+  max-width: none;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/* TimePicker                                                                 */
+/* -------------------------------------------------------------------------- */
+
+.timePicker {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-inline-size: 0;
+  padding: 0;
+  margin: 0;
+  font-family: var(--i484-font-sans);
+  color: var(--i484-ink);
+  border: 0;
+}
+
+.timeField {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.timeSelect {
+  min-width: 64px;
+  height: var(--i484-ctrl-h-md);
+  padding-block: 0;
+  padding-inline: 10px 30px;
+  font-family: var(--i484-font-mono);
+  font-size: var(--i484-text-md);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--i484-weight-body);
+  color: var(--i484-ink);
+  cursor: pointer;
+  appearance: none;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+  transition:
+    background-color var(--i484-dur-fast) var(--i484-ease-glide),
+    border-color var(--i484-dur-fast) var(--i484-ease-glide);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.timeSelect option {
+  color: var(--i484-ink);
+  background-color: var(--i484-float);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .timeSelect:hover:not(:disabled) {
+    border-color: var(--i484-stock-line-strong);
+  }
+}
+
+.timeSelect:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
+}
+
+.timeSelect:disabled {
+  cursor: not-allowed;
+  opacity: 0.46;
+}
+
+.timeCaret {
+  position: absolute;
+  inset-inline-end: 10px;
+  display: inline-flex;
+  color: var(--i484-muted);
+  pointer-events: none;
+}
+
+.timeSeparator {
+  font-family: var(--i484-font-mono);
+  font-size: var(--i484-text-md);
+  font-weight: var(--i484-weight-semibold);
+  color: var(--i484-muted);
+  user-select: none;
+}
+
+/* Touch hygiene for non-selectable controls */
+@supports (user-select: none) {
+  .calendarNavBtn,
+  .calendarDay,
+  .calendarToday,
+  .datePickerTrigger,
+  .datePickerClear {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .timeSelect {
+    min-width: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendarNavBtn,
+  .calendarDay,
+  .calendarToday,
+  .datePickerTrigger,
+  .datePickerClear,
+  .datePickerPopup,
+  .timeSelect {
+    transition: none;
+  }
+
+  .datePickerPopup[data-starting-style],
+  .datePickerPopup[data-ending-style] {
+    transform: none;
+  }
+}

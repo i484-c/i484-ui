@@ -1,0 +1,119 @@
+/* --- Container --- */
+.container {
+  box-sizing: border-box;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.padding {
+  padding-inline: var(--i484-gutter);
+}
+
+.containerSm {
+  max-width: 640px;
+}
+
+.containerMd {
+  max-width: 768px;
+}
+
+.containerLg {
+  max-width: 1024px;
+}
+
+.containerXl {
+  max-width: var(--i484-container-max);
+}
+
+.containerFull {
+  max-width: none;
+}
+
+/* --- Stack --- */
+.stack {
+  display: flex;
+  gap: var(--i484-stack-gap, var(--i484-space-4));
+  min-width: 0;
+}
+
+.directionRow {
+  flex-direction: row;
+}
+
+.directionColumn {
+  flex-direction: column;
+}
+
+.directionRowReverse {
+  flex-direction: row-reverse;
+}
+
+.directionColumnReverse {
+  flex-direction: column-reverse;
+}
+
+.alignStart {
+  align-items: flex-start;
+}
+
+.alignCenter {
+  align-items: center;
+}
+
+.alignEnd {
+  align-items: flex-end;
+}
+
+.alignStretch {
+  align-items: stretch;
+}
+
+.alignBaseline {
+  align-items: baseline;
+}
+
+.justifyStart {
+  justify-content: flex-start;
+}
+
+.justifyCenter {
+  justify-content: center;
+}
+
+.justifyEnd {
+  justify-content: flex-end;
+}
+
+.justifyBetween {
+  justify-content: space-between;
+}
+
+.justifyAround {
+  justify-content: space-around;
+}
+
+.wrap {
+  flex-wrap: wrap;
+}
+
+/* --- Grid --- */
+.grid {
+  display: grid;
+  grid-template-columns: var(--i484-grid-columns, minmax(0, 1fr));
+  gap: var(--i484-grid-gap, var(--i484-space-4));
+  min-width: 0;
+}
+
+/* --- VisuallyHidden utility --- */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

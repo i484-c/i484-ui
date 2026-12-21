@@ -1,0 +1,175 @@
+/* --- Carousel (Accessible Slide Carousel) --- */
+.carousel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--i484-ink);
+  background-color: var(--i484-grain);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-grain-shadow);
+}
+
+.carousel::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  content: "";
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: inherit;
+}
+
+.carousel:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
+}
+
+.viewport {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  min-width: 0;
+  transition: transform calc(var(--i484-dur-base) * var(--i484-dur-scale)) var(--i484-ease-glide);
+  will-change: transform;
+}
+
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding: var(--i484-card-pad);
+}
+
+.slide[aria-hidden="true"] {
+  pointer-events: none;
+}
+
+.footer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background-color: var(--i484-foot-bg);
+  border-block-start: 1px solid var(--i484-stock-line-sub);
+}
+
+.navBtn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--i484-ctrl-h-md);
+  height: var(--i484-ctrl-h-md);
+  padding: 0;
+  color: var(--i484-ink);
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-control);
+  box-shadow: var(--i484-control-shadow);
+  transition:
+    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale)) var(--i484-ease-purun),
+    background-color calc(var(--i484-dur-fast) * var(--i484-dur-scale)) var(--i484-ease-glide);
+}
+
+.navBtn:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
+}
+
+.navBtn:active:not(:disabled) {
+  box-shadow: var(--i484-press-recess-shadow);
+  transform: scale(var(--i484-press-scale));
+  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
+}
+
+.navBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.46;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .navBtn:hover:not(:disabled) {
+    background-color: var(--i484-grain-hover);
+  }
+}
+
+.dots {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  margin-inline: auto;
+}
+
+.dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--i484-radius-sm);
+}
+
+.dot:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: -2px;
+}
+
+.dotMark {
+  display: block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--i484-well);
+  border: 1px solid var(--i484-border);
+  border-radius: var(--i484-radius-sm);
+  transition:
+    background-color calc(var(--i484-dur-fast) * var(--i484-dur-scale)) var(--i484-ease-glide),
+    border-color calc(var(--i484-dur-fast) * var(--i484-dur-scale)) var(--i484-ease-glide);
+}
+
+.dotActive .dotMark,
+.dot[aria-current="true"] .dotMark {
+  background-color: var(--i484-accent);
+  border-color: var(--i484-grain-outline);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dot:hover .dotMark {
+    border-color: var(--i484-grain-outline);
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .navBtn,
+  .dotMark {
+    transition: none;
+  }
+
+  .navBtn:active:not(:disabled) {
+    transform: none;
+  }
+}

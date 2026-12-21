@@ -9,3 +9,4 @@ design-suji.md
 playwright-report/
 test-results/
 coverage/
+.playwright-browsers/

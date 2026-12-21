@@ -9,119 +9,60 @@
 
 **[▶ ライブカタログ（GitHub Pages）](https://i484-c.github.io/i484-ui/)**　｜　**[モーション辞典](https://i484-c.github.io/i484-ui/?tab=motion-catalog)**　｜　**[3部作ショーケース](https://i484-c.github.io/i484-ui/?tab=showcase)**　｜　**[アプリデモ](https://i484-c.github.io/i484-ui/?tab=app-demo)**
 
-</div>
-
-<br>
-
 ![i484-ui ライト × 藍 コンポーネントカタログ](./docs/assets/01-components-light.png)
 
----
-
-## この製品について
-
-**「線で区切るだけだと硬すぎる。けれど、境目が曖昧なのは気持ち悪い。」**
-
-`i484-ui` は、ナタデココのように**一粒一粒がくっきり独立していながら、触れると密度のある弾力で応えてくれる**インターフェースを目指して設計されました。
-
-- **4面階層**：濁りのないパステルシロップ（`--i484-syrup`）の上に、純白の粒（`--i484-grain`：`1px` 外枠＋接地影＋`20px` 粒間余白）、内側の枠なしウェル（`--i484-well`）、浮遊パネル（`--i484-float`）を配置します。
-- **動作ベースの「有粒／無面」文法**：前に進める・確定する操作は `1px` 枠＋接地影の**有粒**に、閉じる・戻る・後回しは静止時**無面**（ホバーで透過減光＋内周リング、押下時のみ動的凹み）に統一し、視線誘導を澄ませます。
-- **待機スロットと構造の溝**：未選択の `FilterChip` は破線 `1px` スロット（選択で実線有粒へ変身）、タブやセグメントの外側レールには静かな彫り込み（`--i484-track-shadow`）を与えます。
+</div>
 
 ---
 
-## 4つの特長
+## 概要
+
+`@ishibashi/i484-ui` は、**Grain & Dense Elasticity（ナタデココ／粒立ち）** の設計文法を実装した React コンポーネントライブラリと、フレームワーク非依存のデザイントークンです。外部からインストールして使える OSS パッケージとして整備しています（コードは MIT、同梱フォントは SIL OFL 1.1）。
+
+- **React Mode**：React 19 + TypeScript + CSS Modules（`@base-ui/react` / `motion` / `@phosphor-icons/react`）
+- **Token-Only Mode**：`@ishibashi/i484-ui/tokens.css` 単体で動作（React / JS 非依存、Astro / 素の HTML / Vue / Svelte / Slidev 等）
+
+## 主な特長
 
 ### 01. 2土台 × 24和顔料 × 5段階シロップ ＋ 局所多色・ベタ面表現
 
-ベースとなる **ライト / ダーク** の 2 土台に、WCAG AA（4.55:1 以上）で定量検証した **24 色のマットな和顔料** と **5 段階の OKLCH シロップ濃度**（ミニマル / 標準 / ディープ / 色画用紙 46% / フル 100%）を掛け合わせられます。複数色を使いたい場合は、カードやバッジ単位の局所 `accent` とベタ面（`surface="accent" surfaceFill="solid"`）でプロダクトごとに自在に配色できます。
+ベースとなる **ライト / ダーク** の 2 土台に、WCAG AA（4.55:1 以上）で定量検証した **24 色のマットな和顔料** と **5 段階の OKLCH シロップ濃度**（`minimal` / `standard` / `deep` / `rich` / `full`）を掛け合わせられます。複数色を使いたい場合は、カードやバッジ単位の局所 `accent` とベタ面（`surface="accent" surfaceFill="solid"`）で自在に構成します。
+
+高輝度の顔料（`kihada` / `suna` など）には自動で墨文字と明度クランプが適用され、`rich` / `full` でも白飛びしません。WCAG 検証は `pnpm check:contrast` で常時実行できます。
 
 ![i484-ui ダーク × 黄蘗 コントラスト保護](./docs/assets/03-dark-kihada.png)
 
-黄蘗（`kihada`）・砂（`suna`）・珊瑚（`sango`）など明度の高い 8 色はすべて自動で墨文字（`#161616`）と OKLCH 明度クランプが適用され、ダークテーマ時の濁りも自動補正されます。任意の `#RRGGBB` カスタムカラーや、セマンティック信号色（`--i484-danger-fg / success-fg / warning-fg`）の独立分離にも対応しています。
+### 02. 5語彙の弾力モーション＆シグネチャー粒＋豊富なライブラリ部品
 
-| 系統             | 顔料（ID / 和名）                                                                                                                                                           |
-| :--------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **器・無彩寄り** | `suna` 砂 (`#C7B698`) / `nibi` 鈍 (`#525860`) / `haicha` 灰茶 (`#6B6054`)                                                                                                   |
-| **赤・暖色**     | `shu` 朱 (`#C23B2B`) / `enji` 臙脂 (`#B0334B`) / `kaki` 柿 (`#B8542C`) / `koubai` 紅梅 (`#D13267`) / `toki` 鴇 (`#C44E63`) / `sango` 珊瑚 (`#C84C36`)                       |
-| **土・黄**       | `oudo` 黄土 (`#D6941E`) / `kihada` 黄蘗 (`#DFDF24`)                                                                                                                         |
-| **緑・草木**     | `wakakusa` 若草 (`#537D25`) / `moegi` 萌黄 (`#8CB33E`) / `wakatake` 若竹 (`#0E8568`) / `fukamidori` 深緑 (`#22734E`)                                                        |
-| **青・水辺**     | `seiji` 青磁 (`#1F7578`) / `nando` 納戸 (`#164B5E`) / `asagi` 浅葱 (`#2C749E`) / `byakugun` 白群 (`#327D9E`) / `tsuyukusa` 露草 (`#1E5FD9`) / `ai` 藍 (`#255091`・**既定**) |
-| **紫・夕暮れ**   | `fujizumi` 藤墨 (`#5F518A`) / `ebizome` 葡萄 (`#7A3E65`) / `fuji` 藤 (`#7D69B8`)                                                                                            |
-
----
-
-### 02. 5語彙の弾力モーション＆20種のシグネチャー粒＋15レシピ
-
-ナタデココのような密度のある弾力を、**短い時間・最大1回の跳ね・GPU合成優先**で引き締めた 5 語彙体系（＋キーボード `0ms` 即応）です。そのまま `import` できるモバイル優先の **シグネチャー粒 20 コンポーネント**と **15 種の実験レシピ**を [**モーション辞典**](https://i484-c.github.io/i484-ui/?tab=motion-catalog) で触って試せます。回転スピナーは使わず、3 粒カスケードの `PororonLoader` で待機状態を表します。
+ナタデココのような密度のある弾力を、短い時間・最大1回の跳ね・GPU 合成優先で引き締めた 5 語彙体系（むにっ / すーっ / ぷるん / きゅぽんっ / ポロロン ＋ キーボード `0ms` 即応）です。回転スピナーは使わず、3 粒カスケードの `PororonLoader` で待機を表します。シグネチャー粒 20 種に加え、DataGrid / DatePicker / Calendar / TimePicker / MultiSelect / TagInput / RangeSlider / ColorPicker / TreeView / TreeSelect / Cascader / CommandPalette / DataGrid / Transfer / Mentions / Tour / Carousel / ResizableSplit / Steps / Timeline / Descriptions / Statistic / Result など、実務で使う部品を揃えています（全一覧は [docs/components.md](./docs/components.md)）。
 
 ![i484-ui モーション辞典](./docs/assets/02-motion-catalog.png)
 
-| 語彙           | 体感                                 | 代表設定                           | 主な役割                                                        |
-| :------------- | :----------------------------------- | :--------------------------------- | :-------------------------------------------------------------- |
-| **むにっ**     | 指に吸い付く密度のある沈み込み       | `scale: 0.98` / `80ms`             | すべての押せる粒の始点（入力の受け止め）                        |
-| **すーっ**     | 摩擦ゼロで滑り、ピタッと収まる       | `bounce: 0` / 退場 `110ms`         | ドロワー・モーダル・タブ帯・骨格詰め・退場全般                  |
-| **ぷるん**     | 1回だけ返って止まる歯切れのよい弾力  | `bounce: 0.07–0.14`                | ボタン復帰・カード着地・目盛り吸着着地・トースト浮上            |
-| **きゅぽんっ** | 短い溜めから小気味よく抜ける2拍子    | `0.88× → 1.06×` / `bounce: 0.24`   | 日常トグル・チェック・保存完了・スワイプ閾値到達                |
-| **ポロロン**   | 能動操作で複数の粒が連なる・こぼれる | `30ms` 刻み（上限 6 粒 / `150ms`） | メニュー展開・ローディング（`PororonLoader`）・レーティング波及 |
+### 03. 国際化・RTL・アクセシビリティ・セキュリティを標準装備
 
----
+- **i18n / RTL**：`I484Provider` の `locale` / `dir` / `messages`、`useI484T()` / `useI484I18n()`、日本語・英語辞書、`Intl` 数値/日付フォーマット、CSS 論理プロパティ対応。
+- **A11y**：`@base-ui/react` の Dialog / Select / Combobox / Menu / Tooltip 等を土台に、フォーカス管理・Escape・矢印キー操作・`aria-*` を整備。`Field` は label / description / error / `aria-invalid` を自動配線します。
+- **Security**：`<I484Art>` の SVG は DOMPurify + 許可リスト + ID 名前空間化でサニタイズし、SSR 時は展開を遅延。<`SlideEmbed`> は `http(s)`・相対 URL のみ許可し、デフォルト sandbox から `allow-same-origin` を外しています。詳細は [SECURITY.md](./SECURITY.md)。
+- **モーション配慮**：`prefers-reduced-motion`、`prefers-contrast: more`、`@media print`、モバイルタッチ衛生（誤選択・コールアウト・タップ発光抑止）に対応。
+- **テスト**：Vitest + Testing Library + axe-core のユニット/A11y テスト、Playwright の実ブラウザ E2E、CodeQL / Dependabot / `pnpm audit` を CI に組み込み。
 
-### 03. 専用書体とアイコンまで、そのまま同梱
+### 04. デザイントークンの機械可読エクスポート
 
-外部 CDN に頼らず、オフラインでも同じ表情を再現できるようフォントとアイコンを一式揃えています。
-
-- **見出し・本文：`MOBO Patched`**（SIL OFL 1.1）
-  4ウェイト（`200 / 400 / 600 / 700`）を頻度クラスタリングされた 16 チャンクの `unicode-range` WOFF2 に分割同梱（全 10,164 文字保持）。ページで使われた文字だけを読み込みます（`ExtraLight` / `Regular` / `SemiBold` の `←` グリフも修正済み）。
-- **実データ等幅：`Recursive Patched`**（SIL OFL 1.1）
-  Recursive を柔らかな等幅（`MONO=1, CASL=0.4`）へ調整。数値・日付・ID・HEX コードが角丸の粒に自然に馴染みます。
-- **アイコン：`@phosphor-icons/react`（`weight="bold"`）**
-  太さと丸みのバランスが `MOBO Patched` と調和するボールドラインで統一しています。
-
----
-
-### 04. UI・SVGアート・スライドまで、一本の色で同期
-
-専用のブリッジ CSS（`bridges/svg-art.css` / `bridges/slides.css`）を読み込むだけで、UI のテーマや和顔料を切り替えるのと同時に、ページ内の SVG アートや 16:9 プレゼンスライドの色味まで一斉に同期します。
+`pnpm build` で W3C DTCG 形式の `dist/tokens.json` と、Tokens Studio（Figma）取り込み用の `dist/tokens.figma.json` を生成します（← `./tokens.json` / `./tokens.figma.json` で参照可能）。デザインとコードの色・余白・モーションを同じ単一ソースから同期できます。
 
 ![i484-ui 青磁 3部作ライブショーケース](./docs/assets/04-showcase-seiji.png)
 
 ---
 
-## 製品仕様（Spec Sheet）
-
-| 項目                           | 仕様                                                                                                                                                                                                                                                                            |
-| :----------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **パッケージ名**               | `@ishibashi/i484-ui`                                                                                                                                                                                                                                                            |
-| **提供形態（2層構成）**        | **React Mode**：React 19 + TypeScript + CSS Modules（`@base-ui/react` / `motion` (`LazyMotion` + `domMax`) / `@phosphor-icons/react`）<br>**Token-Only Mode**：`@ishibashi/i484-ui/tokens.css` 単体（フレームワーク非依存・JS ゼロ）                                            |
-| **4面階層**                    | `--i484-syrup`（土台） / `--i484-grain`（純白粒） / `--i484-well`（内側ウェル・溝） / `--i484-float`（浮遊パネル）                                                                                                                                                              |
-| **形状規格**                   | カード `8px` / コントロール `6px` / 小要素 `4px`（対応ブラウザでは `corner-shape: squircle` 漸進強化）・粒間余白 `20px`                                                                                                                                                         |
-| **モバイル＆アクセシビリティ** | `44px` タッチ領域・操作要素の誤選択／長押しメニュー／タップ発光をベース層で一括抑止（本文・表・コード・入力欄は選択可）・`prefers-reduced-motion: reduce` & `@media print` 完全対応                                                                                             |
-| **同梱エントリポイント**       | `.` / `./tokens` / `./motion` / `./styles.css` / `./tokens.css` / `./fonts.css` / `./print.css` / `./bridges/svg-art.css` / `./bridges/slides.css`                                                                                                                              |
-| **詳細リファレンス**           | [粒立ち＆色彩文法](./skills/i484-ui/references/grain-grammar.md) ・ [モーション仕様](./skills/i484-ui/references/motion-spec.md) ・ [全コンポーネント一覧](./skills/i484-ui/references/component-catalog.md) ・ [3部作ブリッジ](./skills/i484-ui/references/trilogy-bridges.md) |
-| **旧版アーカイブ**             | リデザイン前の P3 Product-Package 版は [`archive/p3-product-package`](https://github.com/i484-c/i484-ui/tree/archive/p3-product-package) ブランチおよびタグ `v0-p3-archive` に保全                                                                                              |
-
----
-
-## 同梱内容（収録コンポーネント）
-
-- **土台・粒レイアウト**：`I484Provider`, `Card`（`CardBand` / `CardMedia` / `CardBody` / `CardWell` / `CardSpecFooter`）, `CardDeck`, `SplitHero`, `SpecGrid`, `Separator`, `ScrollArea`
-- **アクション・状態**：`Button`（`primary` / `secondary` / `soft` / `ghost` / `danger`）, `IconButton`, `StatusButton`, `PororonLoader`, `CopyButton`, `ToggleGroup`, `SegmentedControl`
-- **フォーム・入力**：`Field`, `Input`, `Textarea`, `SearchInput`, `NumberInput`, `Select`, `Combobox`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `FilterChip`, `FileDropzone`
-- **ナビゲーション・浮遊粒オーバーレイ**：`Tabs`, `IndexRail`, `Accordion`, `Breadcrumb`, `Pagination`, `Dialog`, `AlertDialog`, `Drawer`, `CardDetailSheet`, `Popover`, `Menu`, `Tooltip`, `CommandPalette`
-- **シグネチャー粒（20種）**：`HoldConfirmButton`, `ConfirmSwapButton`, `CollapseGrain`, `BottomSheet`, `StatusPill`, `PororonStack`, `KyuponReaction`, `PororonRating`, `DetentSlider`, `FlipGrainCard`, `SwipeDismissCard`, `KineticCounter`, `ThumbBloomAction`, `PeelRevealCard`, `UndoToastGrain`, `CompareCurtain`, `ElasticOtpInput`, `BatchActionTray`, `ThumbSnapSheet`, `AutoHeightGrain`
-- **テーマ・プレゼン・フィードバック**：`ThemeBar`, `ThemeControls`, `PigmentPicker`, `AccentPicker`, `SwatchStrip`, `SlideEmbed`, `CameraStage`, `ArtFrame`, `I484Art`, `Alert`, `Badge`, `Stamp`, `Table`, `Progress`, `ScaleProgress`, `RollingValue`, `Skeleton`, `EmptyState`, `Avatar`, `Kbd`, `ToastProvider` / `ToastBanner`
-
----
-
-## ご使用方法
-
-### 1. React プロジェクトで使う
+## インストールと使い方
 
 ```bash
-pnpm add github:i484-c/i484-ui @base-ui/react @phosphor-icons/react motion
+pnpm add @ishibashi/i484-ui @base-ui/react @phosphor-icons/react motion react react-dom
 ```
 
-スタイルと推奨フォントを読み込み、ルートを `<I484Provider>` で包みます。
+Peer 依存はすべて optional として宣言しているため、Token-Only 利用時は CSS だけをインストールできます。
+
+### React Mode
 
 ```tsx
 import "@ishibashi/i484-ui/styles.css";
@@ -130,7 +71,7 @@ import { Button, Card, CardBody, CardWell, I484Provider } from "@ishibashi/i484-
 
 export function App() {
   return (
-    <I484Provider theme="light" accent="ai" tint="standard">
+    <I484Provider accent="ai" locale="ja" theme="light" tint="standard">
       <Card>
         <CardBody>
           <CardWell>枠線なしのウェルで、粒の中をやさしく整えます。</CardWell>
@@ -143,12 +84,12 @@ export function App() {
 }
 ```
 
-### 2. HTML / Astro / Vue などで CSS トークンだけ使う
+英語や RTL 言語を使う場合は `locale="en"` / `dir="rtl"` と `messages` を指定します。Next.js App Router でも使えるよう、React エントリには `"use client"` バナーを付与しています。
 
-React や JavaScript を一切使わず、`tokens.css` と `fonts.css` 単体でも動作します。
+### Token-Only Mode（HTML / Astro / Vue / Svelte / Slidev）
 
 ```html
-<html data-i484-theme="light" data-i484-accent="ai" data-i484-tint="standard">
+<html lang="ja" data-i484-theme="light" data-i484-accent="ai" data-i484-tint="standard">
   <head>
     <link rel="stylesheet" href="node_modules/@ishibashi/i484-ui/dist/tokens.css" />
     <link rel="stylesheet" href="node_modules/@ishibashi/i484-ui/dist/fonts/fonts.css" />
@@ -159,18 +100,74 @@ React や JavaScript を一切使わず、`tokens.css` と `fonts.css` 単体で
 </html>
 ```
 
+### ドキュメント
+
+| ガイド | 内容 |
+| :--- | :--- |
+| [Getting Started](./docs/getting-started.md) | インストール、2 モード、エントリポイント、はじめての利用 |
+| [Theming](./docs/theming.md) | 2 土台 × 24 顔料 × 5 濃度、トークン一覧、印刷、DTCG / Figma 出力 |
+| [i18n & RTL](./docs/i18n-rtl.md) | locale / dir / messages、Intl フォーマット、論理 CSS ルール |
+| [Accessibility](./docs/accessibility.md) | フォーム配線、オーバーレイ、キーボード、検証方法 |
+| [Security](./docs/security.md) | SVG サニタイズ、iframe sandbox、CSP、サプライチェーン |
+| [Browser Support](./docs/browser-support.md) | 対象ブラウザ、プログレッシブエンハンスメント、フォント |
+| [Component Catalog](./docs/components.md) | 全コンポーネントの分類・Props・キーボード仕様 |
+| [SECURITY.md](./SECURITY.md) / [CONTRIBUTING 方針](#コントリビューション方針) | 脆弱性報告、外部 PR 非受付のスタンス |
+
+開発者向けの設計文法は [skills/i484-ui/](./skills/i484-ui/SKILL.md) と [references/](./skills/i484-ui/references/) にあります。
+
 ---
 
-## 開発・カタログ起動
+## 同梱コンポーネント（概要）
+
+- **土台・レイアウト**：`I484Provider`, `Container`, `Stack` / `HStack` / `VStack`, `Grid`, `VisuallyHidden`, `Card` 一式, `CardDeck`, `SplitHero`, `ResizableSplit`, `ScrollArea`, `Separator`
+- **タイポグラフィ**：`Heading`, `Text`, `Link`, `Code`, `Kbd`
+- **アクション・状態**：`Button`, `IconButton`, `StatusButton`, `PororonLoader`, `CopyButton`, `ToggleGroup`, `SegmentedControl`, `BackTop`, `Result`
+- **フォーム・入力**：`Field`, `Input`, `Textarea`, `SearchInput`, `NumberInput`, `Select`, `Combobox`, `MultiSelect`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `RangeSlider`, `ColorPicker`, `FilterChip`, `FileDropzone`, `TagInput`, `Mentions`, `Transfer`
+- **日付・時刻**：`Calendar`, `DatePicker`, `TimePicker`
+- **データ表示**：`DataGrid`, `Table`, `Descriptions`, `Statistic`, `Timeline`, `TreeView`, `TreeSelect`, `Cascader`, `Badge`, `Avatar`, `Stamp`, `Alert`, `EmptyState`, `Skeleton`, `CardSkeleton`, `Progress`, `ScaleProgress`, `RollingValue`, `SpecGrid`, `SpecRow`, `SpecList`
+- **ナビゲーション**：`Tabs`, `IndexRail`, `Accordion`, `Breadcrumb`, `Pagination`, `ContextMenu`, `Menubar`, `NavigationMenu`, `Steps`, `Menu`, `CommandPalette`
+- **オーバーレイ・フィードバック**：`Dialog`, `AlertDialog`, `Drawer`, `CardDetailSheet`, `BottomSheet`, `ThumbSnapSheet`, `Popover`, `Tooltip`, `ToastProvider` / `useToast` / `ToastBanner`, `ImagePreview`, `Tour`
+- **シグネチャー粒（20種）**：`HoldConfirmButton`, `ConfirmSwapButton`, `CollapseGrain`, `BottomSheet`, `StatusPill`, `PororonStack`, `KyuponReaction`, `PororonRating`, `DetentSlider`, `FlipGrainCard`, `SwipeDismissCard`, `KineticCounter`, `ThumbBloomAction`, `PeelRevealCard`, `UndoToastGrain`, `CompareCurtain`, `ElasticOtpInput`, `BatchActionTray`, `ThumbSnapSheet`, `AutoHeightGrain`
+- **テーマ・プレゼン**：`ThemeBar`, `ThemeControls`, `PigmentPicker`, `AccentPicker`, `SwatchStrip`, `SlideEmbed`, `CameraStage`, `ArtFrame`, `I484Art`, `Watermark`, `Carousel`, `ToastProvider`
+
+---
+
+## パッケージ仕様
+
+| 項目 | 内容 |
+| :--- | :--- |
+| パッケージ名 | `@ishibashi/i484-ui` |
+| ライセンス | コード：MIT（[LICENSE](./LICENSE)） / 同梱フォント：SIL OFL 1.1 |
+| 提供形態 | React Mode / Token-Only Mode |
+| エントリポイント | `.` / `./tokens` / `./motion` / `./styles.css` / `./tokens.css` / `./print.css` / `./fonts.css` / `./tokens.json` / `./tokens.figma.json` / `./bridges/svg-art.css` / `./bridges/slides.css` / `./package.json` |
+| デザイントークン | 227 変数・2 土台 × 24 顔料 × 5 濃度・CSS レイヤー（`@layer`）・論理プロパティ対応 |
+| モーション | 5 語彙 + `0ms` キーボード即応 / `prefers-reduced-motion` / View Transitions / print 0ms |
+| テスト・CI | Vitest + Testing Library + axe-core、Playwright E2E、CodeQL、Dependabot、`pnpm audit`、npm provenance 公開ワークフロー |
+| 旧版アーカイブ | [`archive/p3-product-package`](https://github.com/i484-c/i484-ui/tree/archive/p3-product-package) ブランチ / タグ `v0-p3-archive` |
+
+## 開発コマンド
 
 ```bash
 # ローカルでカタログを起動 (http://localhost:4320)
 pnpm dev
 
-# ライブラリ＆トークン＆フォントのビルド
+# 品質ゲート（lint + typecheck + unit/a11y tests + contrast + token audit）
+pnpm check
+
+# テストのみ / ブラウザ E2E / リアルブラウザ QA
+pnpm test
+pnpm test:e2e
+pnpm qa:ui --url http://localhost:4320
+
+# ライブラリ・トークン JSON・フォントのビルド
 pnpm build
 
-# 静的チェック・型チェック
-pnpm lint
-pnpm typecheck
+# プレイグラウンドの静的ビルド（GitHub Pages 用）
+pnpm build:playground
 ```
+
+テストやセキュリティ要件、API 規約の詳細は [AGENTS.md](./AGENTS.md) を参照してください。
+
+## コントリビューション方針
+
+このリポジトリは作者が個人で開発・公開しているライブラリです。外部からの Pull Request は積極的には受け付けていません（MIT ライセンスの範囲で自由に利用・フォーク・コピーできます）。セキュリティ上の問題は公開 Issue ではなく GitHub の非公開脆弱性報告（Private Vulnerability Reporting）でご連絡ください。詳細は [SECURITY.md](./SECURITY.md) を参照してください。
