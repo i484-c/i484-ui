@@ -36,7 +36,7 @@
 
 ナタデココのような密度のある弾力を、短い時間・最大1回の跳ね・GPU 合成優先で引き締めた 5 語彙体系（むにっ / すーっ / ぷるん / きゅぽんっ / ポロロン ＋ キーボード `0ms` 即応）です。回転スピナーは使わず、3 粒カスケードの `PororonLoader` で待機を表します。シグネチャー粒 20 種に加え、DataGrid / DatePicker / Calendar / TimePicker / MultiSelect / TagInput / RangeSlider / ColorPicker / TreeView / TreeSelect / Cascader / CommandPalette / DataGrid / Transfer / Mentions / Tour / Carousel / ResizableSplit / Steps / Timeline / Descriptions / Statistic / Result など、実務で使う部品を揃えています（全一覧は [docs/components.md](./docs/components.md)）。
 
-![i484-ui シグネチャー粒：PororonStack](./docs/assets/02-motion-catalog.webp)
+![i484-ui シグネチャーギャラリー](./docs/assets/02-motion-catalog.webp)
 
 ### 03. 国際化・RTL・アクセシビリティ・セキュリティを標準装備
 

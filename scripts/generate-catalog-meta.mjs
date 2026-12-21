@@ -28,6 +28,7 @@ const MODULE_ORDER = [
   "overlays",
   "trees",
   "theming",
+  "signature-gallery",
   "signature-a",
   "signature-b",
 ];

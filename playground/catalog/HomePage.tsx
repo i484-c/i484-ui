@@ -10,9 +10,12 @@ const COMPONENT_GROUPS = CATALOG_GROUPS.filter((group) => group.section === "com
 const UTILITY_GROUPS = CATALOG_GROUPS.filter((group) => group.section !== "components");
 
 export function HomePage() {
-  const totalComponents = ALL_PAGES.filter(
-    (page) => GROUP_MAP.get(page.group)?.section === "components",
-  ).length;
+  const totalComponents = ALL_PAGES.filter((page) => {
+    const group = GROUP_MAP.get(page.group);
+    return (
+      group?.section === "components" && !(page.group === "signature" && page.slug === "signature")
+    );
+  }).length;
 
   return (
     <div className="docs-home">
@@ -40,7 +43,12 @@ export function HomePage() {
 
       <div className="docs-homeIndex">
         {COMPONENT_GROUPS.map((group) => {
-          const pages = PAGES_BY_GROUP.get(group.id) ?? [];
+          const allPages = PAGES_BY_GROUP.get(group.id) ?? [];
+          const galleryPage =
+            group.id === "signature"
+              ? allPages.find((page) => page.slug === "signature")
+              : undefined;
+          const pages = allPages.filter((page) => page.slug !== galleryPage?.slug);
           if (pages.length === 0) {
             return null;
           }
@@ -48,7 +56,14 @@ export function HomePage() {
           return (
             <section aria-labelledby={headingId} className="docs-homeGroup" key={group.id}>
               <h2 className="docs-homeGroupTitle" id={headingId}>
-                {group.label}
+                {galleryPage ? (
+                  <a className="docs-homeGroupLink" href={pagePath(galleryPage)}>
+                    {group.label}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                ) : (
+                  group.label
+                )}
                 <span aria-hidden="true" className="docs-homeGroupCount">
                   {pages.length}
                 </span>

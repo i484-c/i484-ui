@@ -50,6 +50,7 @@ const REPRESENTATIVE_ROUTES: ReadonlyArray<{ path: string; title: string }> = [
   { path: "components/tree-view", title: "TreeView" },
   { path: "components/theme-bar", title: "ThemeBar" },
   { path: "components/hold-confirm-button", title: "HoldConfirmButton" },
+  { path: "components/signature", title: "シグネチャー" },
 ];
 
 test.describe("i484-ui catalog", () => {
@@ -245,17 +246,30 @@ test.describe("i484-ui catalog", () => {
         inner.scrollTop = inner.scrollHeight;
       }
     });
-    await dialog.getByRole("button", { name: /シグネチャー粒/u }).click();
-    await page.evaluate(() => {
-      const inner = document.querySelector<HTMLElement>(".docs-mobilePanel .docs-sidebarInner");
-      if (inner) {
-        inner.scrollTop = inner.scrollHeight;
-      }
-    });
-    await dialog.getByRole("link", { name: "AutoHeightGrain", exact: true }).click();
-    await expect(page.locator(".docs-pageTitle")).toHaveText("AutoHeightGrain");
+    await dialog.getByRole("link", { name: /シグネチャー/u }).click();
+    await expect(page.locator(".docs-pageTitle")).toHaveText("シグネチャー");
     await expect(page.getByRole("dialog")).toHaveCount(0);
-    expect(page.url()).toMatch(/#\/components\/auto-height-grain$/u);
+    expect(page.url()).toMatch(/#\/components\/signature$/u);
+  });
+
+  test("signature category opens the gallery overview and links to detail pages", async ({
+    page,
+  }) => {
+    await page.goto("/#/components/signature", { waitUntil: "networkidle" });
+    await expect(page.locator(".docs-pageTitle")).toHaveText("シグネチャー");
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(18);
+    await expect(page.locator(".docs-sidebar .docs-navGroupLink")).toHaveAttribute(
+      "href",
+      "#/components/signature",
+    );
+    await page.locator(".docs-galleryName").first().click();
+    await expect(page.locator(".docs-pageTitle")).toHaveText("HoldConfirmButton");
+    await expect(page.locator(".docs-pageEyebrow a")).toHaveText("シグネチャー");
+    await page.locator(".docs-pageEyebrow a").click();
+    await expect(page.locator(".docs-pageTitle")).toHaveText("シグネチャー");
+    await expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+    ).toBeLessThanOrEqual(1);
   });
 
   test("copy failures surface an error state and status text", async ({ page }) => {
@@ -328,5 +342,10 @@ test.describe("i484-ui catalog", () => {
     await page.goto("/#/foundations/colors", { waitUntil: "networkidle" });
     await expect(page.locator(".docs-pageTitle")).toHaveText("テーマと色");
     expect(await runAxe(page), "theme page dark full kihada rtl axe").toEqual([]);
+
+    await page.goto("/#/components/signature", { waitUntil: "networkidle" });
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(18);
+    await page.waitForTimeout(500);
+    expect(await runAxe(page), "signature gallery dark full kihada rtl axe").toEqual([]);
   });
 });

@@ -1566,6 +1566,17 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     exportName: "themingPages",
   },
   {
+    slug: "signature",
+    title: "シグネチャー",
+    subtitle: "Signature Grains",
+    description: "粒の動きと操作感をまとめて試す。",
+    group: "signature",
+    keywords: ["signature", "シグネチャー", "motion", "モーション", "ギャラリー", "粒", "操作"],
+    hasToc: false,
+    module: "signature-gallery",
+    exportName: "signatureGalleryPages",
+  },
+  {
     slug: "hold-confirm-button",
     title: "HoldConfirmButton",
     subtitle: "長押し確定ボタン",

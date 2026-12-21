@@ -231,6 +231,33 @@ function SidebarNav({
           if (pages.length === 0) {
             return null;
           }
+          if (group.id === "signature") {
+            const galleryPage = pages.find((page) => page.slug === "signature");
+            if (!galleryPage) {
+              return null;
+            }
+            const componentCount = pages.filter((page) => page.slug !== "signature").length;
+            return (
+              <div className="docs-navGroup" key={group.id}>
+                <a
+                  aria-current={current?.slug === "signature" ? "page" : undefined}
+                  className="docs-navGroupLink"
+                  href={pagePath(galleryPage)}
+                  onClick={onNavigate}
+                >
+                  <span className="docs-navGroupTitle">{group.label}</span>
+                  <span className="docs-navGroupMeta">
+                    <span aria-hidden="true" className="docs-navCount">
+                      {componentCount}
+                    </span>
+                    <span aria-hidden="true" className="docs-navArrow">
+                      →
+                    </span>
+                  </span>
+                </a>
+              </div>
+            );
+          }
           const activeGroup = current ? GROUP_MAP.get(current.group)?.id === group.id : false;
           const expanded = groupOpen[group.id] ?? activeGroup;
           return (
@@ -512,7 +539,9 @@ export function CatalogApp() {
         itemPage.subtitle ?? "",
         ...(itemPage.keywords ?? []),
         ...(itemPage.aliases ?? []),
-        ...(isComponentPage ? (itemPage.components ?? []) : []),
+        ...(isComponentPage && !(itemPage.group === "signature" && itemPage.slug === "signature")
+          ? (itemPage.components ?? [])
+          : []),
         ...(EXTRA_SEARCH_TERMS[path] ?? []),
         group?.label ?? "",
       ];

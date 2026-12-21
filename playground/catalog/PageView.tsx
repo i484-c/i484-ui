@@ -1,10 +1,15 @@
 import { ArrowLeft, ArrowRight } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
+import { lazy, Suspense } from "react";
 
 import { GROUP_MAP } from "./groups.ts";
-import { pagePath } from "./registry.ts";
+import { PAGES_BY_GROUP, pagePath } from "./registry.ts";
 import type { CatalogPage, ExampleDef } from "./types.ts";
 import { CodeBlock } from "./ui.tsx";
+
+const SignatureGallery = lazy(() =>
+  import("./SignatureGallery.tsx").then((module) => ({ default: module.SignatureGallery })),
+);
 
 function shortDescription(text: string): string {
   const trimmed = text.trim();
@@ -132,6 +137,17 @@ export function PageView({
 }) {
   const group = GROUP_MAP.get(page.group);
   const body = page.body?.();
+  const isSignatureGallery = page.group === "signature" && page.slug === "signature";
+  const signatureGalleryMeta =
+    page.group === "signature"
+      ? (PAGES_BY_GROUP.get("signature") ?? []).find((entry) => entry.slug === "signature")
+      : undefined;
+  const eyebrow =
+    group && page.group === "signature" && !isSignatureGallery && signatureGalleryMeta ? (
+      <a href={pagePath(signatureGalleryMeta)}>{group.label}</a>
+    ) : group && group.label !== page.title ? (
+      group.label
+    ) : null;
   const hasFolds =
     (page.props?.length ?? 0) > 0 || (page.a11y?.length ?? 0) > 0 || (page.notes?.length ?? 0) > 0;
 
@@ -139,7 +155,7 @@ export function PageView({
     <div className="docs-content">
       <article className="docs-page">
         <header className="docs-pageHeader">
-          <p className="docs-pageEyebrow">{group?.label ?? "コンポーネント"}</p>
+          {eyebrow ? <p className="docs-pageEyebrow">{eyebrow}</p> : null}
           <div className="docs-pageTitleRow">
             <h1 className="docs-pageTitle" tabIndex={-1}>
               {page.title}
@@ -151,7 +167,17 @@ export function PageView({
           ) : null}
         </header>
 
-        {body ? (
+        {isSignatureGallery ? (
+          <Suspense
+            fallback={
+              <output aria-live="polite" className="docs-loading">
+                読み込み中…
+              </output>
+            }
+          >
+            <SignatureGallery previewDir={previewDir} wrapPreview={wrapPreview} />
+          </Suspense>
+        ) : body ? (
           <div className="docs-prose">{body}</div>
         ) : (
           <>
@@ -188,7 +214,7 @@ export function PageView({
           </>
         )}
 
-        {prev || next ? (
+        {!isSignatureGallery && (prev || next) ? (
           <nav aria-label="ページ送り" className="docs-pager">
             {prev ? (
               <a className="docs-pagerLink" data-direction="prev" href={pagePath(prev)}>

@@ -779,8 +779,8 @@ const GALLERY_IMAGES: readonly ImagePreviewItem[] = [
   },
   {
     src: imgB,
-    alt: "PororonStack のモノクロ表示",
-    caption: "02 — PororonStack",
+    alt: "シグネチャーギャラリー",
+    caption: "02 — シグネチャー",
   },
   {
     src: imgC,
@@ -1952,7 +1952,7 @@ import imgB from "../../../docs/assets/02-motion-catalog.webp";
 
 const images: ImagePreviewItem[] = [
   { src: imgA, alt: "Button コンポーネントのモノクロ表示", caption: "01 — Button" },
-  { src: imgB, alt: "PororonStack のモノクロ表示", caption: "02 — PororonStack" },
+  { src: imgB, alt: "シグネチャーギャラリー", caption: "02 — シグネチャー" },
 ];
 
 const [open, setOpen] = useState(false);

@@ -81,9 +81,9 @@ export const CATALOG_GROUPS: readonly CatalogGroupDef[] = [
   },
   {
     id: "signature",
-    label: "シグネチャー粒",
+    label: "シグネチャー",
     section: "components",
-    description: "5語彙モーションとモバイル操作を備えた固有コンポーネント",
+    description: "粒の動きと操作感をまとめて見渡すギャラリー",
   },
 ] as const;
 
