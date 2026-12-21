@@ -258,6 +258,26 @@ test.describe("i484-ui catalog", () => {
     await page.goto("/#/components/signature", { waitUntil: "networkidle" });
     await expect(page.locator(".docs-pageTitle")).toHaveText("シグネチャー");
     await expect(page.locator(".docs-galleryCard")).toHaveCount(18);
+    const skeleton = await page.locator(".docs-galleryCard").evaluateAll((cards) => ({
+      heights: [...new Set(cards.map((card) => Math.round(card.getBoundingClientRect().height)))],
+      heads: [
+        ...new Set(
+          cards.map((card) =>
+            Math.round(
+              card.querySelector(".docs-galleryHead")?.getBoundingClientRect().height ?? 0,
+            ),
+          ),
+        ),
+      ],
+      stages: [
+        ...new Set(
+          cards.map((card) => card.querySelector(".docs-galleryStage")?.clientHeight ?? 0),
+        ),
+      ],
+    }));
+    expect(skeleton.heights).toHaveLength(1);
+    expect(skeleton.heads).toHaveLength(1);
+    expect(skeleton.stages).toHaveLength(1);
     await expect(page.locator(".docs-sidebar .docs-navGroupLink")).toHaveAttribute(
       "href",
       "#/components/signature",
