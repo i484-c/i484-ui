@@ -182,6 +182,7 @@ export function StatusButton({
       disabled={disabled || status === "loading"}
       type={type}
       {...props}
+      aria-busy={status === "loading" ? true : props["aria-busy"]}
     >
       <span className={styles.statusSlot}>
         <span aria-hidden="true" className={styles.statusSizer}>

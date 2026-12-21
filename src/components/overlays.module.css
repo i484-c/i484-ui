@@ -71,7 +71,7 @@
 .drawerPopup {
   position: fixed;
   top: 12px;
-  right: 12px;
+  inset-inline-end: 12px;
   bottom: 12px;
   z-index: 60;
   display: flex;
@@ -110,10 +110,15 @@
   transition-duration: var(--i484-dur-exit);
 }
 
+:global([dir="rtl"]) .drawerPopup[data-starting-style],
+:global([dir="rtl"]) .drawerPopup[data-ending-style] {
+  transform: translateX(calc(-100% - 24px));
+}
+
 @media (max-width: 600px) {
   .drawerPopup {
     top: 8px;
-    right: 8px;
+    inset-inline-end: 8px;
     bottom: 8px;
     width: calc(100vw - 16px);
   }
@@ -124,7 +129,8 @@
   flex-shrink: 0;
   gap: 10px;
   align-items: center;
-  padding: 16px 16px 12px 20px;
+  padding-block: 16px 12px;
+  padding-inline: 20px 16px;
   color: var(--i484-ink);
   background-color: transparent;
 }
@@ -507,9 +513,9 @@
 
 .toastHost {
   position: fixed;
-  right: 16px;
+  inset-inline-end: 16px;
   bottom: max(24px, calc(16px + env(safe-area-inset-bottom, 0px)));
-  left: 16px;
+  inset-inline-start: 16px;
   z-index: 80;
   display: grid;
   place-items: center;
@@ -522,7 +528,8 @@
   gap: 10px;
   align-items: center;
   max-width: min(400px, 100%);
-  padding: 10px 14px 10px 10px;
+  padding-block: 10px;
+  padding-inline: 10px 14px;
   font-family: var(--i484-font-sans);
   font-size: var(--i484-text-sm);
   font-weight: var(--i484-weight-semibold);

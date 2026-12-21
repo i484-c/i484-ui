@@ -381,7 +381,7 @@
 
 .cardSkelCell {
   background-color: var(--i484-stock-line);
-  border-right-color: var(--i484-stock-line);
+  border-inline-end-color: var(--i484-stock-line);
 }
 
 /* --- Separator --- */
@@ -398,9 +398,9 @@
 .sepVertical {
   align-self: stretch;
   width: 0;
-  border-left-color: var(--i484-border);
-  border-left-style: solid;
-  border-left-width: var(--i484-border-width);
+  border-inline-start-color: var(--i484-border);
+  border-inline-start-style: solid;
+  border-inline-start-width: var(--i484-border-width);
 }
 
 /* --- Badge --- */
@@ -525,7 +525,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-right: 1px dashed var(--i484-stock-line);
+  border-inline-end: 1px dashed var(--i484-stock-line);
 }
 
 .emptyBandLabel {
@@ -661,7 +661,7 @@
 .table th,
 .table td {
   padding: 11px 14px;
-  text-align: left;
+  text-align: start;
   border-bottom-color: var(--i484-stock-line-sub);
   border-bottom-style: solid;
   border-bottom-width: var(--i484-border-width);
@@ -678,11 +678,11 @@
 }
 
 .table th + th {
-  border-left: 1px solid var(--i484-band-div);
+  border-inline-start: 1px solid var(--i484-band-div);
 }
 
 .table td + td {
-  border-left: 1px solid var(--i484-stock-line-sub);
+  border-inline-start: 1px solid var(--i484-stock-line-sub);
 }
 
 .table tbody tr {
@@ -718,7 +718,7 @@
   width: 10px;
   padding: 2px;
   background-color: var(--i484-foot-bg);
-  border-left: 1px solid var(--i484-stock-line-sub);
+  border-inline-start: 1px solid var(--i484-stock-line-sub);
 }
 
 .scrollThumb {

@@ -440,3 +440,21 @@ export {
   TimePicker,
   type TimePickerProps,
 } from "./components/date-time.tsx";
+export { Mentions, type MentionOption, type MentionsProps } from "./components/mentions.tsx";
+export { Transfer, type TransferItem, type TransferProps } from "./components/transfer.tsx";
+export { Tour, type TourPlacement, type TourProps, type TourStep } from "./components/tour.tsx";
+export {
+  ImagePreview,
+  type ImagePreviewItem,
+  type ImagePreviewProps,
+  type SanitizedImagePreviewItem,
+  sanitizeImageSrc,
+} from "./components/image-preview.tsx";
+export { Watermark, type WatermarkProps } from "./components/watermark.tsx";
+export { BackTop, type BackTopProps } from "./components/back-top.tsx";
+export {
+  Result,
+  type ResultProps,
+  type ResultSize,
+  type ResultStatus,
+} from "./components/result.tsx";

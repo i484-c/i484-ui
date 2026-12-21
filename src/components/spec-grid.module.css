@@ -51,7 +51,7 @@
 .gridCols2 .row,
 .gridCols3 .row,
 .gridCols4 .row {
-  border-right: 1px solid var(--i484-stock-line-sub);
+  border-inline-end: 1px solid var(--i484-stock-line-sub);
 }
 
 .rowLabel {
@@ -68,11 +68,11 @@
   font-weight: var(--i484-weight-bold);
   font-variant-numeric: tabular-nums;
   color: var(--i484-stock-ink);
-  text-align: right;
+  text-align: end;
 }
 
 .rowUnit {
-  margin-left: 3px;
+  margin-inline-start: 3px;
   font-size: var(--i484-text-xs);
   font-weight: var(--i484-weight-body);
   color: var(--i484-stock-muted);
@@ -204,7 +204,7 @@
   .gridCols2 .row,
   .gridCols3 .row,
   .gridCols4 .row {
-    border-right: 0;
+    border-inline-end: 0;
   }
 }
 

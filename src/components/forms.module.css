@@ -38,7 +38,7 @@
 
 .fieldValidMark {
   position: absolute;
-  right: 10px;
+  inset-inline-end: 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -125,7 +125,7 @@
 }
 
 .field[data-field-status="valid"] .input {
-  padding-right: 32px;
+  padding-inline-end: 32px;
   border-color: var(--i484-success-ui);
 }
 
@@ -285,6 +285,14 @@
 .switchRoot[data-checked]:active:not([data-disabled]) .switchThumb {
   transform: translate3d(20px, 0, 0) scale(0.88);
   transition: transform var(--i484-dur-press) ease-out;
+}
+
+:global([dir="rtl"]) .switchRoot[data-checked] .switchThumb {
+  transform: translate3d(-20px, 0, 0) scale(1);
+}
+
+:global([dir="rtl"]) .switchRoot[data-checked]:active:not([data-disabled]) .switchThumb {
+  transform: translate3d(-20px, 0, 0) scale(0.88);
 }
 
 /* RadioGroup */

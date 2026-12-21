@@ -458,13 +458,26 @@ export function Tooltip({
   onOpenChange,
   side,
 }: TooltipProps) {
+  const tooltipId = useId();
+  const [internalOpen, setInternalOpen] = useState(false);
+  const isOpen = open ?? internalOpen;
   return (
     <BaseTooltip.Provider delay={delay}>
-      <BaseTooltip.Root onOpenChange={onOpenChange} open={open}>
-        <BaseTooltip.Trigger render={children} />
+      <BaseTooltip.Root
+        onOpenChange={(next) => {
+          setInternalOpen(next);
+          onOpenChange?.(next);
+        }}
+        open={open}
+      >
+        <BaseTooltip.Trigger aria-describedby={isOpen ? tooltipId : undefined} render={children} />
         <BaseTooltip.Portal>
           <BaseTooltip.Positioner className={styles.tooltipPositioner} side={side} sideOffset={8}>
-            <BaseTooltip.Popup className={cn(styles.tooltipPopup, className)}>
+            <BaseTooltip.Popup
+              className={cn(styles.tooltipPopup, className)}
+              id={tooltipId}
+              role="tooltip"
+            >
               <span>{content}</span>
               {shortcut ? <span className={styles.tooltipShortcut}>{shortcut}</span> : null}
             </BaseTooltip.Popup>

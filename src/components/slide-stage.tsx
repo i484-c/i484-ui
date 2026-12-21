@@ -42,19 +42,30 @@ function isSafeEmbedSrc(src: string): boolean {
     return false;
   }
   // Reject control characters that could disguise a URL scheme.
-  for (const ch of value) {
-    const code = ch.charCodeAt(0);
+  for (const char of value) {
+    const code = char.charCodeAt(0);
     if (code <= 0x1f || code === 0x7f) {
       return false;
     }
   }
+  // Backslashes are normalized to slashes by browsers and can smuggle cross-origin hosts.
+  if (value.includes("\\")) {
+    return false;
+  }
+  // Protocol-relative URLs are ambiguous; require an explicit http(s):// URL or relative path.
+  if (value.startsWith("//")) {
+    return false;
+  }
   const schemeMatch = value.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):/u);
   if (schemeMatch) {
     const scheme = schemeMatch[1]?.toLowerCase();
-    return scheme === "http" || scheme === "https";
+    if (scheme !== "http" && scheme !== "https") {
+      return false;
+    }
+    const remainder = value.slice(schemeMatch[0].length);
+    return remainder.startsWith("//") && /^\/\/[^/?#\s]+/u.test(remainder);
   }
-  // Block protocol-relative URLs; require a same-origin relative path.
-  return !value.startsWith("//");
+  return true;
 }
 
 function buildSlideSrc(src: string, initialSlide?: number): string {

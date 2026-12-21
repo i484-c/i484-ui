@@ -556,20 +556,24 @@ export function Select({
   required,
 }: SelectProps) {
   const t = useI484T();
-  const activeOption = options.find((opt) => opt.value === (value ?? defaultValue));
+  const [internalValue, setInternalValue] = useState<string | undefined>(defaultValue);
+  const currentValue = value ?? internalValue;
+  const activeOption = options.find((opt) => opt.value === currentValue);
   const resolvedPlaceholder = placeholder ?? t("selectPlaceholder", "選択してください");
   return (
     <BaseSelect.Root
-      defaultValue={defaultValue}
       disabled={disabled}
       name={name}
       onValueChange={(next) => {
         if (typeof next === "string") {
+          if (value === undefined) {
+            setInternalValue(next);
+          }
           onValueChange?.(next);
         }
       }}
       required={required}
-      value={value}
+      value={currentValue}
     >
       <BaseSelect.Trigger aria-label={ariaLabel} className={cn(styles.selectTrigger, className)}>
         <BaseSelect.Value className={styles.selectValue} style={activeOption?.style}>

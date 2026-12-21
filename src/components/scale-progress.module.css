@@ -55,6 +55,10 @@
   transform-origin: left center;
 }
 
+:global([dir="rtl"]) .fill {
+  transform-origin: right center;
+}
+
 .ticks {
   position: absolute;
   inset: 0;
@@ -100,7 +104,7 @@
   color: var(--i484-stock-ink);
   white-space: nowrap;
   background-color: var(--i484-foot-bg);
-  border-left: 1px solid var(--i484-stock-line);
+  border-inline-start: 1px solid var(--i484-stock-line);
   transition:
     background-color var(--i484-dur-fast) var(--i484-ease),
     color var(--i484-dur-fast) var(--i484-ease);

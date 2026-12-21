@@ -4,6 +4,7 @@ import type { PointerEvent, ReactElement, ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { cn } from "../utils/cn.ts";
+import { useI484Direction, useI484T } from "./i18n.tsx";
 import { KineticCounter } from "./signature-controls.tsx";
 
 import styles from "./signature-phase-b.module.css";
@@ -26,13 +27,15 @@ export interface UndoToastGrainProps {
 export function UndoToastGrain({
   open,
   message,
-  undoLabel = "元に戻す",
+  undoLabel,
   durationMs = 4000,
   inline = false,
   onUndo,
   onDismiss,
   className,
 }: UndoToastGrainProps) {
+  const t = useI484T();
+  const resolvedUndoLabel = undoLabel ?? t("undo", "元に戻す");
   const gaugeRef = useRef<HTMLSpanElement | null>(null);
   const animRef = useRef<Animation | null>(null);
   const onDismissRef = useRef(onDismiss);
@@ -89,7 +92,7 @@ export function UndoToastGrain({
         type="button"
       >
         <ArrowCounterClockwise aria-hidden="true" size={14} weight="bold" />
-        {undoLabel}
+        {resolvedUndoLabel}
       </button>
       <span aria-hidden="true" className={styles.undoToastGauge} ref={gaugeRef} />
     </output>
@@ -118,10 +121,14 @@ export function CompareCurtain({
   afterLabel,
   split: controlledSplit,
   defaultSplit = 50,
-  ariaLabel = "2面比較スライダー",
+  ariaLabel,
   onSplitChange,
   className,
 }: CompareCurtainProps) {
+  const t = useI484T();
+  const dir = useI484Direction();
+  const isRtl = dir === "rtl";
+  const resolvedAriaLabel = ariaLabel ?? t("compareCurtainAria", "2面比較スライダー");
   const [uncontrolled, setUncontrolled] = useState(defaultSplit);
   const [dragging, setDragging] = useState(false);
   const wrapRef = useRef<HTMLDivElement | null>(null);
@@ -144,9 +151,10 @@ export function CompareCurtain({
       if (!rect || rect.width <= 0) {
         return;
       }
-      commit(((e.clientX - rect.left) / rect.width) * 100);
+      const physicalRatio = (e.clientX - rect.left) / rect.width;
+      commit((isRtl ? 1 - physicalRatio : physicalRatio) * 100);
     },
-    [commit],
+    [commit, isRtl],
   );
 
   return (
@@ -163,18 +171,17 @@ export function CompareCurtain({
       {afterLabel ? <span className={styles.curtainLabelRight}>{afterLabel}</span> : null}
       <div aria-hidden="true" className={styles.curtainLine} />
       <div
-        aria-label={ariaLabel}
+        aria-label={resolvedAriaLabel}
         aria-valuemax={96}
         aria-valuemin={4}
         aria-valuenow={current}
         className={cn(styles.curtainKnob, dragging && styles.curtainKnobDragging)}
         onKeyDown={(e) => {
-          if (e.key === "ArrowLeft") {
+          if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
             e.preventDefault();
-            commit(current - 5);
-          } else if (e.key === "ArrowRight") {
-            e.preventDefault();
-            commit(current + 5);
+            const horizontalSign = isRtl ? -1 : 1;
+            const delta = (e.key === "ArrowRight" ? 1 : -1) * horizontalSign * 5;
+            commit(current + delta);
           } else if (e.key === "Home") {
             e.preventDefault();
             commit(10);
@@ -232,11 +239,13 @@ export function ElasticOtpInput({
   value: controlledValue,
   length = 6,
   error = false,
-  ariaLabel = "認証コード",
+  ariaLabel,
   onValueChange,
   onComplete,
   className,
 }: ElasticOtpInputProps) {
+  const t = useI484T();
+  const resolvedAriaLabel = ariaLabel ?? t("otpAriaLabel", "認証コード");
   const [uncontrolled, setUncontrolled] = useState("");
   const [focused, setFocused] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -260,7 +269,7 @@ export function ElasticOtpInput({
   return (
     <label className={cn(styles.otpWrap, error && styles.otpWrapError, className)}>
       <input
-        aria-label={ariaLabel}
+        aria-label={resolvedAriaLabel}
         autoComplete="one-time-code"
         className={styles.otpHiddenInput}
         inputMode="numeric"
@@ -330,12 +339,14 @@ export interface BatchActionTrayProps {
 
 export function BatchActionTray({
   count,
-  countSuffix = "件選択中",
+  countSuffix,
   actions,
   inline = false,
   onClear,
   className,
 }: BatchActionTrayProps) {
+  const t = useI484T();
+  const resolvedCountSuffix = countSuffix ?? t("batchCountSuffix", "件選択中");
   const open = count > 0;
 
   return (
@@ -351,7 +362,7 @@ export function BatchActionTray({
       <div className={styles.batchTrayInner}>
         <div className={styles.batchTrayBar} role="toolbar">
           <span className={styles.batchTrayCount}>
-            <KineticCounter suffix={countSuffix} value={count} />
+            <KineticCounter suffix={resolvedCountSuffix} value={count} />
           </span>
           <div className={styles.batchTrayActions}>
             {actions.map((action, idx) => (
@@ -372,7 +383,7 @@ export function BatchActionTray({
             ))}
             {onClear ? (
               <button
-                aria-label="選択を解除"
+                aria-label={t("clearSelection", "選択を解除")}
                 className={styles.batchTrayActionBtn}
                 onClick={onClear}
                 style={{ ["--i484-i" as string]: Math.min(actions.length, 5) }}
@@ -412,6 +423,7 @@ export function ThumbSnapSheet({
   children,
   fullContent,
 }: ThumbSnapSheetProps) {
+  const t = useI484T();
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   const [detent, setDetent] = useState<SnapDetent>("half");
   const popupRef = useRef<HTMLDivElement | null>(null);
@@ -518,11 +530,17 @@ export function ThumbSnapSheet({
                 onClick={() => setDetent((prev) => (prev === "half" ? "full" : "half"))}
                 type="button"
               >
-                {detent === "half" ? "全画面" : "半開き"}
+                {detent === "half"
+                  ? t("snapSheetExpand", "全画面")
+                  : t("snapSheetCollapse", "半開き")}
               </button>
               <BaseDialog.Close
                 render={
-                  <button aria-label="閉じる" className={styles.snapBtn} type="button">
+                  <button
+                    aria-label={t("close", "閉じる")}
+                    className={styles.snapBtn}
+                    type="button"
+                  >
                     <X aria-hidden="true" size={16} weight="bold" />
                   </button>
                 }

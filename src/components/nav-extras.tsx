@@ -10,6 +10,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { cn } from "../utils/cn.ts";
+import { sanitizeHref } from "../utils/safe-url.ts";
 import { useI484T } from "./i18n.tsx";
 
 import styles from "./nav-extras.module.css";
@@ -557,7 +558,7 @@ export function NavigationMenu({
                   aria-current={active ? "page" : undefined}
                   aria-disabled={item.disabled || undefined}
                   className={itemClassName}
-                  href={item.href}
+                  href={sanitizeHref(item.href)}
                   onClick={(event) => {
                     if (item.disabled) {
                       event.preventDefault();

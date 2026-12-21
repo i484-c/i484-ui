@@ -10,6 +10,7 @@ import type {
 import { createElement } from "react";
 
 import { cn } from "../utils/cn.ts";
+import { sanitizeHref } from "../utils/safe-url.ts";
 
 import styles from "./typography.module.css";
 
@@ -173,30 +174,6 @@ export interface LinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>,
   underline?: LinkUnderline;
 }
 
-const UNSAFE_HREF_RE = /^(?:javascript|data|vbscript):/iu;
-
-function stripControlAndSpace(value: string): string {
-  let compact = "";
-  for (const char of value) {
-    const code = char.charCodeAt(0);
-    if (code > 0x20 && code !== 0x7f) {
-      compact += char;
-    }
-  }
-  return compact;
-}
-
-function sanitizeHref(href: string | undefined): string | undefined {
-  if (href === undefined) {
-    return undefined;
-  }
-  const compact = stripControlAndSpace(href);
-  if (UNSAFE_HREF_RE.test(compact)) {
-    return undefined;
-  }
-  return href;
-}
-
 const LINK_TONE_CLASS: Record<LinkTone, string | undefined> = {
   accent: styles.linkToneAccent,
   muted: styles.linkToneMuted,
@@ -221,13 +198,20 @@ export function Link({
   ...rest
 }: LinkProps) {
   const safeHref = sanitizeHref(href);
+  const opensBlank = external || target === "_blank";
+  const relTokens = new Set((rel ?? "").split(/\s+/u).filter(Boolean));
+  if (opensBlank) {
+    relTokens.add("noopener");
+    relTokens.add("noreferrer");
+  }
+  const resolvedRel = relTokens.size > 0 ? Array.from(relTokens).join(" ") : undefined;
   return (
     <a
       {...rest}
       className={cn(styles.link, LINK_TONE_CLASS[tone], LINK_UNDERLINE_CLASS[underline], className)}
       href={safeHref}
-      rel={external ? "noopener noreferrer" : rel}
-      target={external ? "_blank" : target}
+      rel={resolvedRel}
+      target={opensBlank ? "_blank" : target}
     >
       {children}
       {external ? (

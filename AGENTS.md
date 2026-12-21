@@ -4,6 +4,7 @@
 
 Publicly consumable UI component library and framework-agnostic design tokens (`@ishibashi/i484-ui`) implementing the `Grain & Dense Elasticity` (ナタデココ／粒立ち) design system. Code is MIT licensed; bundled fonts are SIL OFL 1.1. External pull requests are not actively accepted (see `SECURITY.md`), but the package is meant to be installed and used externally.
 
+- User-facing guides live in `docs/` (`getting-started.md`, `theming.md`, `i18n-rtl.md`, `accessibility.md`, `security.md`, `browser-support.md`, `components.md`).
 - Detailed design grammar, motion tokens, component catalog, and trilogy bridges live in `skills/i484-ui/references/`:
   - [grain-grammar.md](skills/i484-ui/references/grain-grammar.md)
   - [motion-spec.md](skills/i484-ui/references/motion-spec.md)

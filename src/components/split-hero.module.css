@@ -18,8 +18,8 @@
 }
 
 .fullBleed {
-  border-right-width: 0;
-  border-left-width: 0;
+  border-inline-end-width: 0;
+  border-inline-start-width: 0;
   border-radius: var(--i484-radius-card);
 }
 
@@ -67,7 +67,7 @@
 }
 
 .ruled .grid > * + * {
-  border-left: 1px solid var(--i484-stock-line);
+  border-inline-start: 1px solid var(--i484-stock-line);
 }
 
 .toneAccent {
@@ -110,7 +110,7 @@
 
   .ruled .grid > * + * {
     border-top: 1px solid var(--i484-stock-line);
-    border-left: 0;
+    border-inline-start: 0;
   }
 
   .mediaFirst {

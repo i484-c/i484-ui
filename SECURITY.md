@@ -27,20 +27,32 @@ issues.
 - **Untrusted SVG input**: `prepareI484ArtSvg()` and `<I484Art svg="...">` sanitize
   markup with DOMPurify (`USE_PROFILES: { svg, svgFilters }`), forbid scripts, styles,
   animations, forms, `foreignObject`, event handlers and inline `style`, reject
-  non-fragment `href`s, and namespace local IDs. `<I484Art>` defers inline expansion
+  non-fragment `href`s, reject backslash-escaped values, rewrite `url(...)` references
+  case-insensitively (only local `#fragment` targets survive), enforce unique namespaced
+  local IDs, and cap input size (2M characters). `<I484Art>` defers inline expansion
   until after mount so SSR never injects unsanitized markup.
-- **Embeds**: `<SlideEmbed>` accepts only `http(s):` and relative URLs (no
-  `javascript:`, `data:`, `vbscript:`, `file:` or protocol-relative URLs). Its default
-  iframe `sandbox` omits `allow-same-origin` and sets `referrerPolicy="no-referrer"`.
-  Overriding `sandbox` is an explicit trust decision.
+- **Embeds**: `<SlideEmbed>` accepts only explicit `http(s)://` URLs with a host or
+  same-origin relative paths (no `javascript:`, `data:`, `vbscript:`, `file:`,
+  protocol-relative URLs, backslash-ambiguous URLs or `http:relative` forms). Its
+  default iframe `sandbox` omits `allow-same-origin` and sets
+  `referrerPolicy="no-referrer"`. Overriding `sandbox` is an explicit trust decision;
+  never combine `allow-scripts` and `allow-same-origin` for untrusted content.
+- **Links**: `Link`, `Breadcrumb` and `NavigationMenu` filter hrefs through
+  `sanitizeHref()` (blocks `javascript:`, `vbscript:`, `data:`, `file:`, `filesystem:`,
+  `blob:` and unknown schemes with whitespace/control obfuscation) and add
+  `rel="noopener noreferrer"` whenever a link opens `_blank`.
 - **No dynamic code or HTML sinks**: the library uses no `eval`, `new Function`,
   `innerHTML`, or unsanitized `dangerouslySetInnerHTML`. All remaining HTML injection is
   limited to the sanitized SVG above.
 - **No telemetry / network calls** at runtime beyond the assets you explicitly embed.
-- **Supply chain**: dependencies are locked by `pnpm-lock.yaml`; Dependabot, CodeQL,
-  `pnpm audit --prod`, npm provenance (`--provenance`), and a least-privilege CI workflow
-  are configured. Publish workflows use OIDC Trusted Publishing when configured on npm;
-  `NPM_TOKEN` is only a fallback secret.
+- **Supply chain**: dependencies are locked by `pnpm-lock.yaml`; Dependabot (including
+  GitHub Actions), CodeQL (`build-mode: none`), `pnpm audit --prod --audit-level high`
+  (CI and publish), npm provenance (`--provenance`) and SHA-pinned GitHub Actions are
+  configured. Workflows use least-privilege job-level permissions; publishing runs in a
+  separate job with `id-token: write` and uses npm OIDC Trusted Publishing only (no
+  long-lived `NPM_TOKEN`). To release, configure this repository and workflow as a
+  Trusted Publisher for `@ishibashi/i484-ui` on npmjs.com and run the workflow from a
+  tag matching `package.json`'s version (`vX.Y.Z`).
 - **Consumer guidance**: serve apps with a CSP (`script-src 'self'`;
   `object-src 'none'`), keep React and Base UI patched, and only override `sandbox` or
   embed URLs you trust.

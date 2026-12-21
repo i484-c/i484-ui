@@ -1,0 +1,113 @@
+.highlight {
+  position: fixed;
+  z-index: 90;
+  box-sizing: border-box;
+  pointer-events: none;
+  border: 1px solid var(--i484-accent-ui);
+  border-radius: var(--i484-radius-sm);
+  transition:
+    top var(--i484-dur-fast) var(--i484-ease-glide),
+    left var(--i484-dur-fast) var(--i484-ease-glide),
+    width var(--i484-dur-fast) var(--i484-ease-glide),
+    height var(--i484-dur-fast) var(--i484-ease-glide);
+}
+
+.card {
+  position: fixed;
+  z-index: 91;
+  box-sizing: border-box;
+  width: min(320px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding-block: var(--i484-space-4);
+  padding-inline: var(--i484-space-4);
+  overflow-y: auto;
+  font-family: var(--i484-font-sans);
+  font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-body);
+  line-height: 1.6;
+  color: var(--i484-ink);
+  text-align: start;
+  background-color: var(--i484-float);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-float-shadow);
+  transition:
+    opacity var(--i484-dur-fade) var(--i484-ease-glide),
+    transform var(--i484-dur-pop) var(--i484-ease-pop);
+}
+
+.card:focus {
+  outline: none;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
+}
+
+@supports (corner-shape: squircle) {
+  .card {
+    corner-shape: squircle;
+  }
+}
+
+.header {
+  display: flex;
+  gap: var(--i484-space-2);
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-block-end: var(--i484-space-2);
+}
+
+.title {
+  min-width: 0;
+  margin: 0;
+  font-family: var(--i484-font-heading);
+  font-size: var(--i484-text-md);
+  font-weight: var(--i484-weight-bold);
+  line-height: 1.4;
+  color: var(--i484-ink);
+  overflow-wrap: anywhere;
+}
+
+.closeBtn {
+  flex-shrink: 0;
+}
+
+.content {
+  color: var(--i484-stock-muted);
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--i484-space-2);
+  align-items: center;
+  justify-content: space-between;
+  margin-block-start: var(--i484-space-4);
+}
+
+.counter {
+  font-family: var(--i484-font-mono);
+  font-size: var(--i484-text-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--i484-muted);
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--i484-space-1);
+  align-items: center;
+  justify-content: flex-end;
+  margin-inline-start: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlight,
+  .card {
+    transition: none;
+  }
+}

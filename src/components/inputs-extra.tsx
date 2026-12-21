@@ -321,6 +321,7 @@ export function FileDropzone({
       </div>
       <input
         accept={accept}
+        aria-label={t("fileInput", "ファイルを選択")}
         className={styles.dropHiddenInput}
         disabled={disabled}
         id={inputId}

@@ -59,8 +59,10 @@ function resolvePurifier(): PurifierLike | null {
 }
 
 const SAFE_PREFIX_RE = /[^a-zA-Z0-9_-]/gu;
-const LOCAL_URL_RE = /url\(\s*(['"]?)([^)'"]*)\1\s*\)/giu;
+const URL_CALL_RE = /url\(\s*(['"]?)([^)'"]*)\1\s*\)/giu;
+const HAS_URL_CALL_RE = /url\s*\(/iu;
 const DANGEROUS_SCHEME_RE = /^\s*(?:javascript|vbscript|data)\s*:/iu;
+const MAX_SVG_LENGTH = 2_000_000;
 
 function rewriteLocalRefs(
   svg: Element,
@@ -71,22 +73,22 @@ function rewriteLocalRefs(
     for (const attr of Array.from(el.attributes)) {
       const name = attr.name.toLowerCase();
       const value = attr.value;
+      if (name === "id") {
+        continue;
+      }
+      if (value.includes("\\")) {
+        // CSS escapes can disguise url(...) and schemes; reject backslashes outright.
+        el.removeAttribute(attr.name);
+        continue;
+      }
       if (DANGEROUS_SCHEME_RE.test(value)) {
         el.removeAttribute(attr.name);
         continue;
       }
-      if (name === "id") {
-        const mapped = idMap.get(value);
-        if (mapped) {
-          el.setAttribute("id", mapped);
-        } else {
-          el.removeAttribute("id");
-        }
-        continue;
-      }
       if (name === "href" || name === "xlink:href") {
-        if (value.startsWith("#")) {
-          const mapped = idMap.get(value.slice(1));
+        const trimmed = value.trim();
+        if (trimmed.startsWith("#")) {
+          const mapped = idMap.get(trimmed.slice(1));
           if (mapped) {
             attr.value = `#${mapped}`;
           } else {
@@ -106,16 +108,19 @@ function rewriteLocalRefs(
           .join(" ");
         continue;
       }
-      if (value.includes("url(")) {
-        attr.value = value.replace(LOCAL_URL_RE, (_match, quote: string, url: string) => {
-          if (url.startsWith("#")) {
-            const mapped = idMap.get(url.slice(1));
+      if (HAS_URL_CALL_RE.test(value)) {
+        const replaced = value.replace(URL_CALL_RE, (_match, quote: string, rawUrl: string) => {
+          const target = rawUrl.trim();
+          if (target.startsWith("#")) {
+            const mapped = idMap.get(target.slice(1));
             if (mapped) {
               return `url(${quote}#${mapped}${quote})`;
             }
           }
           return "none";
         });
+        const residual = replaced.replace(URL_CALL_RE, "");
+        attr.value = HAS_URL_CALL_RE.test(residual) ? "none" : replaced;
       }
     }
   }
@@ -131,6 +136,9 @@ function rewriteLocalRefs(
  */
 export function prepareI484ArtSvg(rawSvg: string, idPrefix: string): string {
   if (typeof rawSvg !== "string" || rawSvg.length === 0) {
+    return "";
+  }
+  if (rawSvg.length > MAX_SVG_LENGTH) {
     return "";
   }
   const purifier = resolvePurifier();
@@ -159,8 +167,10 @@ export function prepareI484ArtSvg(rawSvg: string, idPrefix: string): string {
   }
 
   const safePrefix = (idPrefix || "i484-art").replace(SAFE_PREFIX_RE, "") || "i484-art";
+  const usedIds = new Set<string>();
   const idMap = new Map<string, string>();
   const allElements: Element[] = [svg, ...Array.from(svg.querySelectorAll("*"))];
+  let collisionCounter = 0;
 
   for (const el of allElements) {
     const oldId = el.getAttribute("id");
@@ -168,14 +178,17 @@ export function prepareI484ArtSvg(rawSvg: string, idPrefix: string): string {
       continue;
     }
     const localPart = oldId.replace(SAFE_PREFIX_RE, "") || "id";
-    let nextId = `${safePrefix}-${localPart}`;
-    if (idMap.has(oldId)) {
-      continue;
+    const base = `${safePrefix}-${localPart}`;
+    let candidate = base;
+    while (usedIds.has(candidate)) {
+      collisionCounter += 1;
+      candidate = `${base}-${collisionCounter}`;
     }
-    if (Array.from(idMap.values()).includes(nextId)) {
-      nextId = `${nextId}-${idMap.size}`;
+    usedIds.add(candidate);
+    el.setAttribute("id", candidate);
+    if (!idMap.has(oldId)) {
+      idMap.set(oldId, candidate);
     }
-    idMap.set(oldId, nextId);
   }
 
   rewriteLocalRefs(svg, idMap, allElements);

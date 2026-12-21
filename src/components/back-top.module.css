@@ -1,0 +1,91 @@
+.backTop {
+  position: fixed;
+  inset-block-end: calc(var(--i484-space-4) + env(safe-area-inset-bottom, 0px));
+  inset-inline-end: calc(var(--i484-space-4) + env(safe-area-inset-right, 0px));
+  z-index: 40;
+  display: inline-flex;
+  gap: var(--i484-space-2);
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding-block: 0;
+  padding-inline: var(--i484-space-3);
+  font-family: var(--i484-font-sans);
+  font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-semibold);
+  line-height: 1;
+  color: var(--i484-ink);
+  cursor: pointer;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--i484-grain-outline);
+  border-radius: var(--i484-radius-card);
+  box-shadow: var(--i484-control-shadow);
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  animation: i484BackTopIn calc(var(--i484-dur-pop) * var(--i484-dur-scale)) var(--i484-ease-kyupon)
+    both;
+  transition:
+    opacity calc(var(--i484-dur-fast) * var(--i484-dur-scale)) var(--i484-ease-glide),
+    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale)) var(--i484-ease-purun);
+}
+
+@supports (corner-shape: squircle) {
+  .backTop {
+    corner-shape: squircle;
+  }
+}
+
+@supports (user-select: none) {
+  .backTop {
+    user-select: none;
+  }
+}
+
+@keyframes i484BackTopIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.backTop:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .backTop:hover {
+    background-color: var(--i484-grain-hover);
+  }
+}
+
+.backTop:active {
+  box-shadow: var(--i484-press-recess-shadow);
+  transform: scale(var(--i484-press-scale));
+  transition-timing-function: var(--i484-ease-glide);
+  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
+}
+
+.label {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backTop {
+    animation: none;
+    transition: none;
+  }
+}
+
+[data-i484-reduced-motion="true"] .backTop {
+  animation: none;
+  transition: none;
+}

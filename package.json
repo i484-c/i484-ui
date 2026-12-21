@@ -13,7 +13,8 @@
     "url": "https://github.com/i484-c/i484-ui.git"
   },
   "files": [
-    "dist"
+    "dist",
+    "SECURITY.md"
   ],
   "type": "module",
   "sideEffects": [
@@ -52,7 +53,7 @@
     "build:lib": "vite build --config vite.lib.config.ts",
     "build:playground": "vite build",
     "build:tokens": "node scripts/build-tokens.mjs",
-    "copy:tokens": "node -e \"const fs=require('node:fs'); fs.mkdirSync('dist/bridges',{recursive:true}); fs.copyFileSync('src/tokens/tokens.css','dist/tokens.css'); fs.copyFileSync('src/tokens/print.css','dist/print.css'); fs.copyFileSync('src/bridges/svg-art.css','dist/bridges/svg-art.css'); fs.copyFileSync('src/bridges/slides.css','dist/bridges/slides.css'); fs.cpSync('src/fonts','dist/fonts',{recursive:true});\"",
+    "copy:tokens": "node scripts/copy-tokens.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint && oxfmt --check",
     "lint:fix": "oxlint --fix && oxfmt",
@@ -65,7 +66,8 @@
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm check:contrast && pnpm audit:tokens",
     "changeset": "changeset",
     "version": "changeset version",
-    "check:package": "node scripts/verify-package.mjs"
+    "check:package": "node scripts/verify-package.mjs",
+    "prepack": "pnpm build"
   },
   "dependencies": {
     "dompurify": "^3.2.6"

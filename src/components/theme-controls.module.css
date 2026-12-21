@@ -186,7 +186,7 @@
 }
 
 .segmentBtn + .segmentBtn {
-  border-left: 1px solid var(--i484-stock-line-sub);
+  border-inline-start: 1px solid var(--i484-stock-line-sub);
 }
 
 .segmentBtn:focus-visible {

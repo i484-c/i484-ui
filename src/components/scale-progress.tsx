@@ -85,7 +85,7 @@ export function ScaleProgress({
             <span
               aria-hidden="true"
               className={styles.threshold}
-              style={{ left: `${thresholdPct}%` }}
+              style={{ insetInlineStart: `${thresholdPct}%` }}
             />
           )}
         </div>

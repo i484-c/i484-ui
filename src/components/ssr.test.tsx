@@ -23,9 +23,7 @@ describe("SSR safety", () => {
   });
 
   it("renders SlideEmbed with the safe sandbox during SSR", () => {
-    const html = renderToString(
-      <SlideEmbed src="https://example.com/deck" title="Deck intro" />,
-    );
+    const html = renderToString(<SlideEmbed src="https://example.com/deck" title="Deck intro" />);
     expect(html).toContain("<iframe");
     expect(html).toContain('sandbox="allow-scripts allow-presentation allow-popups allow-forms"');
     expect(html).not.toContain("allow-same-origin");

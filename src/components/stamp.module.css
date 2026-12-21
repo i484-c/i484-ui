@@ -33,7 +33,7 @@
   display: inline-flex;
   align-items: center;
   padding: 2px 5px;
-  border-right: 1px solid currentColor;
+  border-inline-end: 1px solid currentColor;
 }
 
 .label {

@@ -102,16 +102,16 @@ export function App() {
 
 ### ドキュメント
 
-| ガイド | 内容 |
-| :--- | :--- |
-| [Getting Started](./docs/getting-started.md) | インストール、2 モード、エントリポイント、はじめての利用 |
-| [Theming](./docs/theming.md) | 2 土台 × 24 顔料 × 5 濃度、トークン一覧、印刷、DTCG / Figma 出力 |
-| [i18n & RTL](./docs/i18n-rtl.md) | locale / dir / messages、Intl フォーマット、論理 CSS ルール |
-| [Accessibility](./docs/accessibility.md) | フォーム配線、オーバーレイ、キーボード、検証方法 |
-| [Security](./docs/security.md) | SVG サニタイズ、iframe sandbox、CSP、サプライチェーン |
-| [Browser Support](./docs/browser-support.md) | 対象ブラウザ、プログレッシブエンハンスメント、フォント |
-| [Component Catalog](./docs/components.md) | 全コンポーネントの分類・Props・キーボード仕様 |
-| [SECURITY.md](./SECURITY.md) / [CONTRIBUTING 方針](#コントリビューション方針) | 脆弱性報告、外部 PR 非受付のスタンス |
+| ガイド                                                                        | 内容                                                             |
+| :---------------------------------------------------------------------------- | :--------------------------------------------------------------- |
+| [Getting Started](./docs/getting-started.md)                                  | インストール、2 モード、エントリポイント、はじめての利用         |
+| [Theming](./docs/theming.md)                                                  | 2 土台 × 24 顔料 × 5 濃度、トークン一覧、印刷、DTCG / Figma 出力 |
+| [i18n & RTL](./docs/i18n-rtl.md)                                              | locale / dir / messages、Intl フォーマット、論理 CSS ルール      |
+| [Accessibility](./docs/accessibility.md)                                      | フォーム配線、オーバーレイ、キーボード、検証方法                 |
+| [Security](./docs/security.md)                                                | SVG サニタイズ、iframe sandbox、CSP、サプライチェーン            |
+| [Browser Support](./docs/browser-support.md)                                  | 対象ブラウザ、プログレッシブエンハンスメント、フォント           |
+| [Component Catalog](./docs/components.md)                                     | 全コンポーネントの分類・Props・キーボード仕様                    |
+| [SECURITY.md](./SECURITY.md) / [CONTRIBUTING 方針](#コントリビューション方針) | 脆弱性報告、外部 PR 非受付のスタンス                             |
 
 開発者向けの設計文法は [skills/i484-ui/](./skills/i484-ui/SKILL.md) と [references/](./skills/i484-ui/references/) にあります。
 
@@ -134,16 +134,16 @@ export function App() {
 
 ## パッケージ仕様
 
-| 項目 | 内容 |
-| :--- | :--- |
-| パッケージ名 | `@ishibashi/i484-ui` |
-| ライセンス | コード：MIT（[LICENSE](./LICENSE)） / 同梱フォント：SIL OFL 1.1 |
-| 提供形態 | React Mode / Token-Only Mode |
+| 項目             | 内容                                                                                                                                                                                                            |
+| :--------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| パッケージ名     | `@ishibashi/i484-ui`                                                                                                                                                                                            |
+| ライセンス       | コード：MIT（[LICENSE](./LICENSE)） / 同梱フォント：SIL OFL 1.1                                                                                                                                                 |
+| 提供形態         | React Mode / Token-Only Mode                                                                                                                                                                                    |
 | エントリポイント | `.` / `./tokens` / `./motion` / `./styles.css` / `./tokens.css` / `./print.css` / `./fonts.css` / `./tokens.json` / `./tokens.figma.json` / `./bridges/svg-art.css` / `./bridges/slides.css` / `./package.json` |
-| デザイントークン | 227 変数・2 土台 × 24 顔料 × 5 濃度・CSS レイヤー（`@layer`）・論理プロパティ対応 |
-| モーション | 5 語彙 + `0ms` キーボード即応 / `prefers-reduced-motion` / View Transitions / print 0ms |
-| テスト・CI | Vitest + Testing Library + axe-core、Playwright E2E、CodeQL、Dependabot、`pnpm audit`、npm provenance 公開ワークフロー |
-| 旧版アーカイブ | [`archive/p3-product-package`](https://github.com/i484-c/i484-ui/tree/archive/p3-product-package) ブランチ / タグ `v0-p3-archive` |
+| デザイントークン | 227 変数・2 土台 × 24 顔料 × 5 濃度・CSS レイヤー（`@layer`）・論理プロパティ対応                                                                                                                               |
+| モーション       | 5 語彙 + `0ms` キーボード即応 / `prefers-reduced-motion` / View Transitions / print 0ms                                                                                                                         |
+| テスト・CI       | Vitest + Testing Library + axe-core、Playwright E2E、CodeQL、Dependabot、`pnpm audit`、npm provenance 公開ワークフロー                                                                                          |
+| 旧版アーカイブ   | [`archive/p3-product-package`](https://github.com/i484-c/i484-ui/tree/archive/p3-product-package) ブランチ / タグ `v0-p3-archive`                                                                               |
 
 ## 開発コマンド
 

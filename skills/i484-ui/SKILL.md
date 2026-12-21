@@ -7,6 +7,9 @@ description: Build clean, modular React or framework-agnostic UIs using @ishibas
 
 `@ishibashi/i484-ui` を用いて、**「粒立ちで分ける。同じ構造に、色で違う顔を。」** を体現する **Grain & Dense Elasticity（ナタデココ／粒立ち）** 骨格の UI を設計・実装するためのスキルです。
 
+> 最新のドキュメントはリポジトリの `docs/` を参照:
+> [Getting Started](../../docs/getting-started.md) / [Theming](../../docs/theming.md) / [i18n & RTL](../../docs/i18n-rtl.md) / [Accessibility](../../docs/accessibility.md) / [Security](../../docs/security.md) / [Component Catalog](../../docs/components.md)
+
 ## 1. モード判定（React Mode vs Token-Only Mode）
 
 まず対象プロジェクトのスタックを確認し、以下の判定木で導入層を決めます。

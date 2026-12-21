@@ -3,6 +3,7 @@ import type { CSSProperties, HTMLAttributes, ReactNode, TableHTMLAttributes } fr
 
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+import { sanitizeHref } from "../utils/safe-url.ts";
 import { useI484T } from "./i18n.tsx";
 
 import styles from "./surface.module.css";
@@ -367,18 +368,22 @@ function renderBreadcrumbEntry(item: BreadcrumbItem, isLast: boolean) {
       </span>
     );
   }
-  if (item.href) {
+  const safeHref = sanitizeHref(item.href);
+  if (safeHref !== undefined) {
     return (
-      <a className={styles.breadcrumbLink} href={item.href}>
+      <a className={styles.breadcrumbLink} href={safeHref}>
         {item.label}
       </a>
     );
   }
-  return (
-    <button className={styles.breadcrumbBtn} onClick={item.onClick} type="button">
-      {item.label}
-    </button>
-  );
+  if (item.onClick) {
+    return (
+      <button className={styles.breadcrumbBtn} onClick={item.onClick} type="button">
+        {item.label}
+      </button>
+    );
+  }
+  return <span className={styles.breadcrumbCurrent}>{item.label}</span>;
 }
 
 export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {

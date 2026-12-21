@@ -1,0 +1,32 @@
+.wrapper {
+  position: relative;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.text {
+  display: block;
+  max-inline-size: 100%;
+  overflow: hidden;
+  font-family: var(--i484-font-sans);
+  font-size: var(--i484-text-lg);
+  font-weight: var(--i484-weight-semibold);
+  line-height: 1;
+  letter-spacing: var(--i484-tracking-wide);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  transform-origin: center;
+}

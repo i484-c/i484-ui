@@ -72,17 +72,17 @@
   display: inline-grid;
   grid-template-columns: 0fr;
   align-items: center;
-  margin-right: -6px;
+  margin-inline-end: -6px;
   opacity: 0;
   transition:
     grid-template-columns var(--i484-dur-fast) var(--i484-ease-glide),
-    margin-right var(--i484-dur-fast) var(--i484-ease-glide),
+    margin-inline-end var(--i484-dur-fast) var(--i484-ease-glide),
     opacity var(--i484-dur-fade) ease;
 }
 
 .chipCheckColOpen {
   grid-template-columns: 1fr;
-  margin-right: 0;
+  margin-inline-end: 0;
   opacity: 1;
 }
 
@@ -139,7 +139,7 @@
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-left: 1px solid var(--i484-stock-line-sub);
+  border-inline-start: 1px solid var(--i484-stock-line-sub);
   opacity: 0.8;
   transition:
     background-color var(--i484-dur-fast) ease,
@@ -153,7 +153,7 @@
 }
 
 .chipSelected .chipRemoveBtn {
-  border-left-color: var(--i484-band-div);
+  border-inline-start-color: var(--i484-band-div);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -214,7 +214,8 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  padding: 0 8px 0 12px;
+  padding-block: 0;
+  padding-inline: 12px 8px;
   color: var(--i484-stock-muted);
 }
 
@@ -222,7 +223,8 @@
   flex: 1;
   min-width: 0;
   height: 100%;
-  padding: 0 10px 0 0;
+  padding-block: 0;
+  padding-inline: 0 10px;
   font-family: inherit;
   font-size: inherit;
   font-weight: var(--i484-weight-body);
@@ -252,7 +254,7 @@
   cursor: pointer;
   background-color: var(--i484-foot-bg);
   border: 0;
-  border-left: 1px solid var(--i484-stock-line-sub);
+  border-inline-start: 1px solid var(--i484-stock-line-sub);
   transition:
     background-color var(--i484-dur-fast) ease,
     color var(--i484-dur-fast) ease;
@@ -274,7 +276,7 @@
   min-width: 22px;
   height: 22px;
   padding: 0 6px;
-  margin-right: 8px;
+  margin-inline-end: 8px;
   font-family: var(--i484-font-mono);
   font-size: 11px;
   font-weight: var(--i484-weight-medium);
@@ -347,13 +349,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-right: 1px dashed var(--i484-stock-line);
+  border-inline-end: 1px dashed var(--i484-stock-line);
 }
 
 .dropzoneDragging .dropBandCell {
   background-color: var(--i484-cell-bg);
-  border-right-color: var(--i484-band-div);
-  border-right-style: solid;
+  border-inline-end-color: var(--i484-band-div);
+  border-inline-end-style: solid;
 }
 
 .dropBandLabel {
@@ -372,7 +374,7 @@
   width: 100%;
   padding: 18px 20px;
   font-family: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   outline: none;
   background: transparent;
@@ -542,11 +544,11 @@
 }
 
 .numBtn:first-child {
-  border-right: 1px solid var(--i484-stock-line-sub);
+  border-inline-end: 1px solid var(--i484-stock-line-sub);
 }
 
 .numBtn:last-child {
-  border-left: 1px solid var(--i484-stock-line-sub);
+  border-inline-start: 1px solid var(--i484-stock-line-sub);
 }
 
 .numBtn:disabled {

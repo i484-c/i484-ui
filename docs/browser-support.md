@@ -8,17 +8,17 @@
 
 ## Progressive enhancement & fallbacks
 
-| Feature used                                   | Fallback / behaviour                                                                 |
-| :--------------------------------------------- | :----------------------------------------------------------------------------------- |
-| `oklch()` / `color-mix()`                      | Hex palette values in `tokens.css` provide the base; relative-colour expressions are wrapped in `@supports` |
-| `corner-shape: squircle`                       | Plain `border-radius` tokens remain valid                                            |
-| Container queries (`@container`)               | Layout also uses grid minmax / media fallbacks where practical                      |
-| CSS `subgrid` (CardDeck alignment)             | Content still lays out without subgrid; row alignment is progressive enhancement     |
-| View Transitions (`document.startViewTransition`) | Falls back immediately to state update without transition                        |
-| `:has()` / modern selectors                    | Used only as enhancement; core states also carry data/ARIA attributes                |
-| Pointer Events / `setPointerCapture`           | Drag surfaces are pointer-based; keyboard/button alternatives exist                  |
-| `prefers-reduced-motion` / `prefers-contrast`  | Honoured; animations collapse to 0ms and contrast increases                          |
-| Print                                          | `@media print` strips shadows/animations and supports `paper-safe` light fallback    |
+| Feature used                                      | Fallback / behaviour                                                                                        |
+| :------------------------------------------------ | :---------------------------------------------------------------------------------------------------------- |
+| `oklch()` / `color-mix()`                         | Hex palette values in `tokens.css` provide the base; relative-colour expressions are wrapped in `@supports` |
+| `corner-shape: squircle`                          | Plain `border-radius` tokens remain valid                                                                   |
+| Container queries (`@container`)                  | Layout also uses grid minmax / media fallbacks where practical                                              |
+| CSS `subgrid` (CardDeck alignment)                | Content still lays out without subgrid; row alignment is progressive enhancement                            |
+| View Transitions (`document.startViewTransition`) | Falls back immediately to state update without transition                                                   |
+| `:has()` / modern selectors                       | Used only as enhancement; core states also carry data/ARIA attributes                                       |
+| Pointer Events / `setPointerCapture`              | Drag surfaces are pointer-based; keyboard/button alternatives exist                                         |
+| `prefers-reduced-motion` / `prefers-contrast`     | Honoured; animations collapse to 0ms and contrast increases                                                 |
+| Print                                             | `@media print` strips shadows/animations and supports `paper-safe` light fallback                           |
 
 ## Fonts
 

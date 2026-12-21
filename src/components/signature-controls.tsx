@@ -3,6 +3,7 @@ import type { PointerEvent, ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { cn } from "../utils/cn.ts";
+import { useI484Direction, useI484T } from "./i18n.tsx";
 
 import styles from "./signature-grains.module.css";
 
@@ -70,14 +71,17 @@ export interface HoldConfirmButtonProps {
 
 export function HoldConfirmButton({
   idleLabel,
-  holdingLabel = "そのまま長押し...",
-  confirmedLabel = "確定しました",
+  holdingLabel,
+  confirmedLabel,
   holdMs = 700,
   tone = "accent",
   disabled = false,
   onConfirm,
   className,
 }: HoldConfirmButtonProps) {
+  const t = useI484T();
+  const resolvedHoldingLabel = holdingLabel ?? t("holdConfirmHolding", "そのまま長押し...");
+  const resolvedConfirmedLabel = confirmedLabel ?? t("holdConfirmConfirmed", "確定しました");
   const [phase, setPhase] = useState<"idle" | "holding" | "confirmed">("idle");
   const holdTimer = useRef<number | null>(null);
   const resetTimer = useRef<number | null>(null);
@@ -119,9 +123,9 @@ export function HoldConfirmButton({
 
   let activeLabel = idleLabel;
   if (phase === "holding") {
-    activeLabel = holdingLabel;
+    activeLabel = resolvedHoldingLabel;
   } else if (phase === "confirmed") {
-    activeLabel = confirmedLabel;
+    activeLabel = resolvedConfirmedLabel;
   }
 
   return (
@@ -171,12 +175,12 @@ export function HoldConfirmButton({
             {idleLabel}
           </span>
           <span aria-hidden="true" className={styles.stableSizer}>
-            {holdingLabel}
+            {resolvedHoldingLabel}
           </span>
           <span aria-hidden="true" className={styles.stableSizer}>
             <span className={styles.holdConfirmedRow}>
               <Check size={15} weight="bold" />
-              {confirmedLabel}
+              {resolvedConfirmedLabel}
             </span>
           </span>
           <span className={styles.stableActive}>
@@ -215,11 +219,13 @@ export function KyuponReaction({
   active: controlledActive,
   defaultActive = false,
   count,
-  label = "いいね",
+  label,
   icon,
   onActiveChange,
   className,
 }: KyuponReactionProps) {
+  const t = useI484T();
+  const resolvedLabel = label ?? t("reactionLike", "いいね");
   const [uncontrolled, setUncontrolled] = useState(defaultActive);
   const [sparkEpoch, setSparkEpoch] = useState(0);
   const isActive = controlledActive ?? uncontrolled;
@@ -237,7 +243,7 @@ export function KyuponReaction({
 
   return (
     <button
-      aria-label={label}
+      aria-label={resolvedLabel}
       aria-pressed={isActive}
       className={cn(styles.reactionBtn, isActive && styles.reactionBtnActive, className)}
       onClick={toggle}
@@ -324,10 +330,12 @@ export function PororonRating({
   value: controlledValue,
   defaultValue = 0,
   max = 5,
-  ariaLabel = "評価",
+  ariaLabel,
   onValueChange,
   className,
 }: PororonRatingProps) {
+  const t = useI484T();
+  const resolvedAriaLabel = ariaLabel ?? t("ratingLabel", "評価");
   const [uncontrolled, setUncontrolled] = useState(defaultValue);
   const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const current = controlledValue ?? uncontrolled;
@@ -349,7 +357,7 @@ export function PororonRating({
 
   return (
     <fieldset
-      aria-label={ariaLabel}
+      aria-label={resolvedAriaLabel}
       className={cn(styles.ratingGroup, className)}
       style={{ border: 0, margin: 0, padding: 0 }}
     >
@@ -411,10 +419,10 @@ function playThumbPurun(el: HTMLDivElement | null, strong: boolean) {
   const sy = strong ? 0.88 : 0.93;
   el.animate(
     [
-      { transform: "translate(-50%, -50%) scale(1, 1)" },
-      { transform: `translate(-50%, -50%) scale(${sx}, ${sy})`, offset: 0.32 },
-      { transform: "translate(-50%, -50%) scale(0.96, 1.05)", offset: 0.68 },
-      { transform: "translate(-50%, -50%) scale(1, 1)" },
+      { transform: "translateY(-50%) scale(1, 1)" },
+      { transform: `translateY(-50%) scale(${sx}, ${sy})`, offset: 0.32 },
+      { transform: "translateY(-50%) scale(0.96, 1.05)", offset: 0.68 },
+      { transform: "translateY(-50%) scale(1, 1)" },
     ],
     {
       duration: 260,
@@ -434,6 +442,10 @@ export function DetentSlider({
   onValueChange,
   className,
 }: DetentSliderProps) {
+  const t = useI484T();
+  const dir = useI484Direction();
+  const isRtl = dir === "rtl";
+  const resolvedAriaLabel = label ?? t("detentSliderLabel", "刻みスライダー");
   const [uncontrolled, setUncontrolled] = useState(defaultValue);
   const [dragging, setDragging] = useState(false);
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -467,7 +479,7 @@ export function DetentSlider({
   const applyVisualPct = useCallback((visualPct: number) => {
     setDragPct(visualPct);
     if (thumbRef.current) {
-      thumbRef.current.style.left = `${visualPct}%`;
+      thumbRef.current.style.insetInlineStart = `${visualPct}%`;
     }
     if (fillRef.current) {
       fillRef.current.style.transform = `scaleX(${visualPct / 100})`;
@@ -480,7 +492,8 @@ export function DetentSlider({
       if (!rect || rect.width <= 0) {
         return;
       }
-      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      const physicalRatio = (e.clientX - rect.left) / rect.width;
+      const ratio = Math.min(1, Math.max(0, isRtl ? 1 - physicalRatio : physicalRatio));
       const nextSnapped = Math.round((min + ratio * (max - min) - min) / step) * step + min;
       const snappedPct = max > min ? ((nextSnapped - min) / (max - min)) * 100 : 0;
       if (continuous) {
@@ -490,7 +503,7 @@ export function DetentSlider({
       }
       commitValue(min + ratio * (max - min), !continuous);
     },
-    [applyVisualPct, commitValue, max, min, step, tickCount],
+    [applyVisualPct, commitValue, isRtl, max, min, step, tickCount],
   );
 
   const endDrag = useCallback(() => {
@@ -512,7 +525,7 @@ export function DetentSlider({
         </div>
       ) : null}
       <div
-        aria-label={label ?? "刻みスライダー"}
+        aria-label={resolvedAriaLabel}
         aria-valuemax={max}
         aria-valuemin={min}
         aria-valuenow={current}
@@ -522,12 +535,20 @@ export function DetentSlider({
           dragging && styles.detentTrackDragging,
         )}
         onKeyDown={(e) => {
-          if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+          let delta = 0;
+          const horizontalSign = isRtl ? -1 : 1;
+          if (e.key === "ArrowRight") {
+            delta = step * horizontalSign;
+          } else if (e.key === "ArrowLeft") {
+            delta = -step * horizontalSign;
+          } else if (e.key === "ArrowUp") {
+            delta = step;
+          } else if (e.key === "ArrowDown") {
+            delta = -step;
+          }
+          if (delta !== 0) {
             e.preventDefault();
-            commitValue(current + step, true);
-          } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
-            e.preventDefault();
-            commitValue(current - step, true);
+            commitValue(current + delta, true);
           }
         }}
         onPointerCancel={endDrag}
@@ -565,7 +586,11 @@ export function DetentSlider({
               );
             })}
           </div>
-          <div className={styles.detentThumb} ref={thumbRef} style={{ left: `${shownPct}%` }}>
+          <div
+            className={styles.detentThumb}
+            ref={thumbRef}
+            style={{ insetInlineStart: `${shownPct}%` }}
+          >
             <span className={styles.detentFloatingVal}>
               {current}
               {unit}
@@ -591,12 +616,15 @@ export interface ConfirmSwapButtonProps {
 
 export function ConfirmSwapButton({
   idleLabel,
-  confirmLabel = "本当に実行",
-  cancelAriaLabel = "キャンセル",
+  confirmLabel,
+  cancelAriaLabel,
   autoResetMs = 4000,
   onConfirm,
   className,
 }: ConfirmSwapButtonProps) {
+  const t = useI484T();
+  const resolvedConfirmLabel = confirmLabel ?? t("confirmSwapConfirm", "本当に実行");
+  const resolvedCancelAriaLabel = cancelAriaLabel ?? t("cancel", "キャンセル");
   const [armed, setArmed] = useState(false);
   const timerRef = useRef<number | null>(null);
 
@@ -629,7 +657,7 @@ export function ConfirmSwapButton({
     onConfirm();
   }
 
-  const activeLabel = armed ? confirmLabel : idleLabel;
+  const activeLabel = armed ? resolvedConfirmLabel : idleLabel;
 
   return (
     <div className={cn(styles.confirmSwapWrap, className)}>
@@ -639,7 +667,7 @@ export function ConfirmSwapButton({
         type="button"
       >
         <span className={styles.stableLabel}>
-          {[idleLabel, confirmLabel].map((text) => (
+          {[idleLabel, resolvedConfirmLabel].map((text) => (
             <span aria-hidden="true" className={styles.stableSizer} key={text}>
               {text}
             </span>
@@ -650,7 +678,7 @@ export function ConfirmSwapButton({
       <div className={cn(styles.confirmCancelCol, armed && styles.confirmCancelColOpen)}>
         <div className={styles.confirmCancelInner}>
           <button
-            aria-label={cancelAriaLabel}
+            aria-label={resolvedCancelAriaLabel}
             className={styles.confirmCancelBtn}
             onClick={disarm}
             tabIndex={armed ? 0 : -1}

@@ -32,7 +32,7 @@
   font-size: var(--i484-text-xs);
   font-weight: var(--i484-weight-semibold);
   color: var(--i484-muted);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   background: transparent;
   border: 0;
@@ -121,11 +121,11 @@
   }
 
   .rail:not(.railVertical) .item + .item {
-    border-left: 0;
+    border-inline-start: 0;
   }
 
   .rail:not(.railVertical) .item:nth-child(even) {
-    border-left: 1px solid var(--i484-stock-line-sub);
+    border-inline-start: 1px solid var(--i484-stock-line-sub);
   }
 
   .rail:not(.railVertical) .item:nth-child(n + 3) {

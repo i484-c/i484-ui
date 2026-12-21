@@ -4,10 +4,10 @@
 package built around the **Grain & Dense Elasticity（粒立ち）** design system. It ships in
 two modes from the same package:
 
-| Mode            | What you import                                                    | Requirements                                  |
-| :-------------- | :----------------------------------------------------------------- | :-------------------------------------------- |
-| React Mode      | `@ishibashi/i484-ui` + `@ishibashi/i484-ui/styles.css`             | React 19+, TypeScript recommended             |
-| Token-Only Mode | `@ishibashi/i484-ui/tokens.css` (+ `print.css`, `fonts.css`, bridges) | None — plain CSS, zero JavaScript/React       |
+| Mode            | What you import                                                       | Requirements                            |
+| :-------------- | :-------------------------------------------------------------------- | :-------------------------------------- |
+| React Mode      | `@ishibashi/i484-ui` + `@ishibashi/i484-ui/styles.css`                | React 19+, TypeScript recommended       |
+| Token-Only Mode | `@ishibashi/i484-ui/tokens.css` (+ `print.css`, `fonts.css`, bridges) | None — plain CSS, zero JavaScript/React |
 
 Code is MIT licensed; bundled fonts are SIL OFL 1.1 (see `LICENSE` and `src/fonts/OFL-*.txt`).
 
@@ -83,19 +83,19 @@ Region-scoped overrides work without JavaScript:
 
 ## Entry points
 
-| Subpath                              | Contents                                                          |
-| :----------------------------------- | :---------------------------------------------------------------- |
-| `@ishibashi/i484-ui`                 | React components, hooks, tokens, motion constants, types         |
-| `@ishibashi/i484-ui/tokens`          | Palette, theme definitions, WCAG contrast helpers, accent guards  |
-| `@ishibashi/i484-ui/motion`          | Motion vocabulary springs, transitions, variants                  |
-| `@ishibashi/i484-ui/styles.css`      | All component styles + bundled `tokens.css`                       |
-| `@ishibashi/i484-ui/tokens.css`      | Framework-agnostic token layer                                    |
-| `@ishibashi/i484-ui/print.css`       | Print utilities                                                    |
-| `@ishibashi/i484-ui/fonts.css`       | Bundled font faces (`MOBO Patched` / `Recursive Patched`)         |
-| `@ishibashi/i484-ui/tokens.json`     | W3C DTCG token export                                             |
-| `@ishibashi/i484-ui/tokens.figma.json` | Tokens Studio (Figma plugin) single-set export                  |
-| `@ishibashi/i484-ui/bridges/svg-art.css` | `i484-svg-art` colour bridge                                  |
-| `@ishibashi/i484-ui/bridges/slides.css`  | `i484-slides` colour bridge                                   |
+| Subpath                                  | Contents                                                         |
+| :--------------------------------------- | :--------------------------------------------------------------- |
+| `@ishibashi/i484-ui`                     | React components, hooks, tokens, motion constants, types         |
+| `@ishibashi/i484-ui/tokens`              | Palette, theme definitions, WCAG contrast helpers, accent guards |
+| `@ishibashi/i484-ui/motion`              | Motion vocabulary springs, transitions, variants                 |
+| `@ishibashi/i484-ui/styles.css`          | All component styles + bundled `tokens.css`                      |
+| `@ishibashi/i484-ui/tokens.css`          | Framework-agnostic token layer                                   |
+| `@ishibashi/i484-ui/print.css`           | Print utilities                                                  |
+| `@ishibashi/i484-ui/fonts.css`           | Bundled font faces (`MOBO Patched` / `Recursive Patched`)        |
+| `@ishibashi/i484-ui/tokens.json`         | W3C DTCG token export                                            |
+| `@ishibashi/i484-ui/tokens.figma.json`   | Tokens Studio (Figma plugin) single-set export                   |
+| `@ishibashi/i484-ui/bridges/svg-art.css` | `i484-svg-art` colour bridge                                     |
+| `@ishibashi/i484-ui/bridges/slides.css`  | `i484-slides` colour bridge                                      |
 
 ## Scripts (contributors)
 

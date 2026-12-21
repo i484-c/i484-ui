@@ -1,5 +1,7 @@
 # Component Catalog — `@ishibashi/i484-ui` 全エクスポート一覧
 
+> **最新の正典**: 全コンポーネントの API とキーボード仕様は [`docs/components.md`](../../../docs/components.md) を参照してください。本ファイルは既存カタログの補助資料です。v1 追加分は末尾の「v1 追加コンポーネント」を参照。
+
 `src/index.ts` からエクスポートされる全コンポーネント・シグネチャー粒 20 種・フック・サブパスの一覧です。
 
 ---
@@ -94,3 +96,17 @@
 - `@ishibashi/i484-ui/print.css` — 印刷専用ユーティリティ層単体
 - `@ishibashi/i484-ui/bridges/svg-art.css` — `i484-svg-art` 240 通り完全同期ブリッジ（2 土台 × 24 和顔料 × 5 濃度）
 - `@ishibashi/i484-ui/bridges/slides.css` — `i484-slides` トークン一括ブリッジ
+
+---
+
+## 7. v1 追加コンポーネント（2025〜）
+
+| 分類                         | エクスポート                                                                                                                                                                  |
+| :--------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| レイアウト・タイポグラフィ   | `Container`, `Stack`, `HStack`, `VStack`, `Grid`, `VisuallyHidden`, `Heading`, `Text`, `Link`, `Code`, `ResizableSplit`                                                       |
+| ボタン・フィードバック       | `BackTop`, `Result`                                                                                                                                                           |
+| フォーム・入力               | `MultiSelect`, `TagInput`, `RangeSlider`, `ColorPicker`, `Mentions`, `Transfer`                                                                                               |
+| 日付・時刻                   | `Calendar`, `DatePicker`, `TimePicker`                                                                                                                                        |
+| データ表示                   | `DataGrid`, `Descriptions`, `Statistic`, `Timeline`, `TreeView`, `TreeSelect`, `Cascader`, `Carousel`, `Watermark`, `ImagePreview`                                            |
+| ナビゲーション・オーバーレイ | `ContextMenu`, `Menubar`, `NavigationMenu`, `Steps`, `Tour`                                                                                                                   |
+| i18n / ユーティリティ        | `I484Provider` の `locale` / `dir` / `messages`, `useI484T`, `useI484I18n`, `useI484Locale`, `useI484Direction`, `createI484I18n`, `sanitizeImageSrc`, `sanitizeHref`（内部） |

@@ -24,6 +24,9 @@ for (const file of ["LICENSE", "README.md", "SECURITY.md", "dist/index.js", "dis
     errors.push(`missing required file: ${file}`);
   }
 }
+if (!Array.isArray(pkg.files) || !pkg.files.includes("SECURITY.md")) {
+  errors.push('package.json "files" must include SECURITY.md so it ships in the tarball');
+}
 if (!pkg.exports || typeof pkg.exports !== "object") {
   errors.push("package.json has no exports map");
 } else {

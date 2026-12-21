@@ -39,13 +39,13 @@ provider locale and guard against invalid input/runtime errors.
 
 ## Hooks
 
-| Hook                      | Returns                                                                   |
-| :------------------------ | :------------------------------------------------------------------------ |
-| `useI484I18n()`           | `{ locale, dir, t, formatNumber, formatDate }` (safe outside provider)    |
-| `useI484T()`              | translator function only                                                  |
-| `useI484Locale()`         | locale string                                                             |
-| `useI484Direction()`      | resolved `"ltr" \| "rtl"`                                                 |
-| `createI484I18n(locale, dir?, messages?)` | imperative helper for non-React code                        |
+| Hook                                      | Returns                                                                |
+| :---------------------------------------- | :--------------------------------------------------------------------- |
+| `useI484I18n()`                           | `{ locale, dir, t, formatNumber, formatDate }` (safe outside provider) |
+| `useI484T()`                              | translator function only                                               |
+| `useI484Locale()`                         | locale string                                                          |
+| `useI484Direction()`                      | resolved `"ltr" \| "rtl"`                                              |
+| `createI484I18n(locale, dir?, messages?)` | imperative helper for non-React code                                   |
 
 ## Right-to-left support
 

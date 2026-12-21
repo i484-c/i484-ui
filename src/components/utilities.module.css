@@ -81,7 +81,8 @@
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  padding: 12px 14px 12px 0;
+  padding-block: 12px;
+  padding-inline: 0 14px;
 }
 
 /* --- Kbd --- */
@@ -305,7 +306,7 @@
 .pageBtn + .pageBtn,
 .pageBtn + .pageEllipsis,
 .pageEllipsis + .pageBtn {
-  border-left: 1px solid var(--i484-stock-line-sub);
+  border-inline-start: 1px solid var(--i484-stock-line-sub);
 }
 
 .pageBtn:focus-visible {
@@ -354,7 +355,8 @@
 .comboInput {
   width: 100%;
   height: var(--i484-ctrl-h-md);
-  padding: 0 38px 0 14px;
+  padding-block: 0;
+  padding-inline: 14px 38px;
   font-family: inherit;
   font-size: var(--i484-text-md);
   font-weight: var(--i484-weight-body);
@@ -378,7 +380,7 @@
 
 .comboTrigger {
   position: absolute;
-  right: 4px;
+  inset-inline-end: 4px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -573,7 +575,7 @@
   font-size: var(--i484-text-sm);
   font-weight: var(--i484-weight-body);
   color: var(--i484-ink);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   background: transparent;
   border: 0;

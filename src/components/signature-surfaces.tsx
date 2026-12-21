@@ -4,6 +4,7 @@ import type { PointerEvent, ReactElement, ReactNode } from "react";
 import { Children, isValidElement, useCallback, useEffect, useRef, useState } from "react";
 
 import { cn } from "../utils/cn.ts";
+import { useI484Direction, useI484T } from "./i18n.tsx";
 
 import styles from "./signature-grains.module.css";
 
@@ -76,10 +77,12 @@ export function FlipGrainCard({
   back,
   flipped: controlledFlipped,
   defaultFlipped = false,
-  ariaLabel = "カードを表裏反転",
+  ariaLabel,
   onFlippedChange,
   className,
 }: FlipGrainCardProps) {
+  const t = useI484T();
+  const resolvedAriaLabel = ariaLabel ?? t("flipCardAria", "カードを表裏反転");
   const [uncontrolled, setUncontrolled] = useState(defaultFlipped);
   const isFlipped = controlledFlipped ?? uncontrolled;
 
@@ -94,7 +97,7 @@ export function FlipGrainCard({
   return (
     <div className={cn(styles.flipScene, className)}>
       <button
-        aria-label={ariaLabel}
+        aria-label={resolvedAriaLabel}
         aria-pressed={isFlipped}
         className={cn(styles.flipCardBtn, isFlipped && styles.flipCardFlipped)}
         onClick={toggle}
@@ -155,11 +158,15 @@ interface SwipeDragState {
 
 export function SwipeDismissCard({
   children,
-  dismissLabel = "完了",
+  dismissLabel,
   thresholdPx = 76,
   onDismiss,
   className,
 }: SwipeDismissCardProps) {
+  const t = useI484T();
+  const dir = useI484Direction();
+  const directionFactor = dir === "rtl" ? -1 : 1;
+  const resolvedDismissLabel = dismissLabel ?? t("done", "完了");
   const [armed, setArmed] = useState(false);
   const slotRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -195,7 +202,7 @@ export function SwipeDismissCard({
       }
       const pillEl = pillRef.current;
       if (pillEl) {
-        const progress = Math.min(1, Math.max(0, -x / thresholdPx));
+        const progress = Math.min(1, Math.max(0, (-x * directionFactor) / thresholdPx));
         pillEl.style.opacity = String(progress);
         if (progress < 1) {
           pillEl.style.transform = `scale(${0.82 + 0.18 * progress})`;
@@ -204,48 +211,53 @@ export function SwipeDismissCard({
         }
       }
     },
-    [thresholdPx],
+    [directionFactor, thresholdPx],
   );
 
-  const settleBackPurun = useCallback((fromX: number) => {
-    const cardEl = cardRef.current;
-    const pillEl = pillRef.current;
-    if (pillEl) {
-      pillEl.style.opacity = "0";
-      pillEl.style.transform = "scale(0.82)";
-    }
-    if (!cardEl) {
-      return;
-    }
-    settleAnimRef.current?.cancel();
-    if (prefersReducedMotion() || Math.abs(fromX) < 1) {
-      cardEl.style.transform = "translate3d(0, 0, 0) scale(1)";
-      return;
-    }
-    const overshoot = fromX < 0 ? 4 : -3;
-    const anim = cardEl.animate(
-      [
-        { transform: `translate3d(${fromX}px, 0, 0) scale(0.985)` },
-        {
-          transform: `translate3d(${overshoot}px, 0, 0) scale(1.01)`,
-          offset: 0.56,
-        },
-        { transform: "translate3d(-1px, 0, 0) scale(0.996)", offset: 0.82 },
-        { transform: "translate3d(0, 0, 0) scale(1)" },
-      ],
-      {
-        duration: 260,
-        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-      },
-    );
-    settleAnimRef.current = anim;
-    anim.onfinish = () => {
-      cardEl.style.transform = "translate3d(0, 0, 0) scale(1)";
-      if (settleAnimRef.current === anim) {
-        settleAnimRef.current = null;
+  const settleBackPurun = useCallback(
+    (fromX: number) => {
+      const cardEl = cardRef.current;
+      const pillEl = pillRef.current;
+      if (pillEl) {
+        pillEl.style.opacity = "0";
+        pillEl.style.transform = "scale(0.82)";
       }
-    };
-  }, []);
+      if (!cardEl) {
+        return;
+      }
+      settleAnimRef.current?.cancel();
+      if (prefersReducedMotion() || Math.abs(fromX) < 1) {
+        cardEl.style.transform = "translate3d(0, 0, 0) scale(1)";
+        return;
+      }
+      const logicalFromX = fromX * directionFactor;
+      const overshoot = (logicalFromX < 0 ? 4 : -3) * directionFactor;
+      const restX = -1 * directionFactor;
+      const anim = cardEl.animate(
+        [
+          { transform: `translate3d(${fromX}px, 0, 0) scale(0.985)` },
+          {
+            transform: `translate3d(${overshoot}px, 0, 0) scale(1.01)`,
+            offset: 0.56,
+          },
+          { transform: `translate3d(${restX}px, 0, 0) scale(0.996)`, offset: 0.82 },
+          { transform: "translate3d(0, 0, 0) scale(1)" },
+        ],
+        {
+          duration: 260,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        },
+      );
+      settleAnimRef.current = anim;
+      anim.onfinish = () => {
+        cardEl.style.transform = "translate3d(0, 0, 0) scale(1)";
+        if (settleAnimRef.current === anim) {
+          settleAnimRef.current = null;
+        }
+      };
+    },
+    [directionFactor],
+  );
 
   const runDismiss = useCallback(
     async (via: "swipe" | "button") => {
@@ -265,7 +277,7 @@ export function SwipeDismissCard({
       }
 
       const startX = dragRef.current.offsetX;
-      const exitX = via === "swipe" ? startX - 44 : 0;
+      const exitX = via === "swipe" ? startX - 44 * directionFactor : 0;
 
       // Phase 1: きゅぽんっ -> すーっ (粒が静かに抜ける)
       cardEl.animate(
@@ -338,7 +350,7 @@ export function SwipeDismissCard({
         onDismiss();
       }
     },
-    [onDismiss],
+    [directionFactor, onDismiss],
   );
 
   function onPointerDown(e: PointerEvent<HTMLDivElement>) {
@@ -377,11 +389,12 @@ export function SwipeDismissCard({
       }
       d.engaged = true;
     }
-    const nextX = mapSwipeOffset(rawDx, thresholdPx);
+    const logicalDx = rawDx * directionFactor;
+    const nextX = mapSwipeOffset(logicalDx, thresholdPx) * directionFactor;
     d.offsetX = nextX;
     syncVisual(nextX, true);
 
-    const nextArmed = -rawDx >= thresholdPx;
+    const nextArmed = -logicalDx >= thresholdPx;
     if (nextArmed !== d.armed) {
       d.armed = nextArmed;
       setArmed(nextArmed);
@@ -413,7 +426,7 @@ export function SwipeDismissCard({
             ref={pillRef}
           >
             <Check size={12} weight="bold" />
-            <span>{dismissLabel}</span>
+            <span>{resolvedDismissLabel}</span>
           </span>
         </div>
         <div
@@ -426,7 +439,7 @@ export function SwipeDismissCard({
         >
           <div className={styles.swipeBody}>{children}</div>
           <button
-            aria-label={dismissLabel}
+            aria-label={resolvedDismissLabel}
             className={styles.swipeDismissBtn}
             onClick={(e) => {
               e.stopPropagation();
@@ -459,11 +472,9 @@ export interface ThumbBloomActionProps {
   items: readonly ThumbBloomItem[];
 }
 
-export function ThumbBloomAction({
-  items,
-  ariaLabel = "アクションを展開",
-  className,
-}: ThumbBloomActionProps) {
+export function ThumbBloomAction({ items, ariaLabel, className }: ThumbBloomActionProps) {
+  const t = useI484T();
+  const resolvedAriaLabel = ariaLabel ?? t("bloomActionAria", "アクションを展開");
   const [open, setOpen] = useState(false);
 
   const count = Math.max(1, items.length);
@@ -504,7 +515,7 @@ export function ThumbBloomAction({
 
       <button
         aria-expanded={open}
-        aria-label={ariaLabel}
+        aria-label={resolvedAriaLabel}
         className={cn(styles.bloomTrigger, open && styles.bloomTriggerOpen)}
         onClick={() => setOpen((v) => !v)}
         type="button"
@@ -533,12 +544,16 @@ export interface PeelRevealCardProps {
 export function PeelRevealCard({
   cover,
   reveal,
-  tabLabel = "めくる",
+  tabLabel,
   peeled: controlledPeeled,
   defaultPeeled = false,
   onPeeledChange,
   className,
 }: PeelRevealCardProps) {
+  const t = useI484T();
+  const dir = useI484Direction();
+  const isRtl = dir === "rtl";
+  const resolvedTabLabel = tabLabel ?? t("peelTabLabel", "めくる");
   const [uncontrolled, setUncontrolled] = useState(defaultPeeled);
   const isPeeled = controlledPeeled ?? uncontrolled;
   const startX = useRef<number | null>(null);
@@ -564,7 +579,7 @@ export function PeelRevealCard({
           if (startX.current === null) {
             return;
           }
-          const dx = e.clientX - startX.current;
+          const dx = (e.clientX - startX.current) * (isRtl ? -1 : 1);
           startX.current = null;
           if (dx < -36 && !isPeeled) {
             setNext(true);
@@ -575,7 +590,7 @@ export function PeelRevealCard({
         type="button"
       >
         <div>{cover}</div>
-        <span className={styles.peelCornerTab}>{tabLabel}</span>
+        <span className={styles.peelCornerTab}>{resolvedTabLabel}</span>
       </button>
     </div>
   );
@@ -618,9 +633,11 @@ export function BottomSheet({
   open: controlledOpen,
   onOpenChange,
   title,
-  closeAriaLabel = "閉じる",
+  closeAriaLabel,
   children,
 }: BottomSheetProps) {
+  const t = useI484T();
+  const resolvedCloseAriaLabel = closeAriaLabel ?? t("close", "閉じる");
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   const popupRef = useRef<HTMLDivElement | null>(null);
   const draggingRef = useRef<boolean>(false);
@@ -709,7 +726,11 @@ export function BottomSheet({
             <BaseDialog.Title className={styles.sheetTitle}>{title}</BaseDialog.Title>
             <BaseDialog.Close
               render={
-                <button aria-label={closeAriaLabel} className={styles.sheetCloseBtn} type="button">
+                <button
+                  aria-label={resolvedCloseAriaLabel}
+                  className={styles.sheetCloseBtn}
+                  type="button"
+                >
                   <X aria-hidden="true" size={16} weight="bold" />
                 </button>
               }

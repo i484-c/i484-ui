@@ -34,7 +34,7 @@ const [tint, setTint] = useState<I484TintStrength>("standard");
   tint={tint}
 >
   …
-</I484Provider>
+</I484Provider>;
 ```
 
 Custom `#RRGGBB` accents are supported; luminance decides the ink color automatically. Prefer

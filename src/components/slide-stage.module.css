@@ -134,7 +134,7 @@
   cursor: pointer;
   background-color: var(--i484-foot-act-bg);
   border: 0;
-  border-left: 1px solid var(--i484-stock-line-sub);
+  border-inline-start: 1px solid var(--i484-stock-line-sub);
   transition:
     background-color var(--i484-dur-fast) var(--i484-ease),
     color var(--i484-dur-fast) var(--i484-ease);
@@ -207,7 +207,7 @@
 
 .hud {
   position: absolute;
-  right: 12px;
+  inset-inline-end: 12px;
   bottom: 12px;
   z-index: 4;
   display: inline-flex;
@@ -215,7 +215,8 @@
   align-items: center;
   max-width: calc(100% - 24px);
   height: 30px;
-  padding: 0 4px 0 0;
+  padding-block: 0;
+  padding-inline: 0 4px;
   overflow: hidden;
   font-family: var(--i484-font-mono);
   font-size: 11px;
@@ -279,8 +280,8 @@
   flex-shrink: 0;
   gap: 2px;
   align-items: center;
-  padding-left: 4px;
-  border-left: 1px solid var(--i484-stock-line-sub);
+  padding-inline-start: 4px;
+  border-inline-start: 1px solid var(--i484-stock-line-sub);
 }
 
 .hudBtn {
