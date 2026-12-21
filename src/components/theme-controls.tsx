@@ -12,17 +12,18 @@ import {
   isI484AccentId,
 } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+import { useI484T } from "./i18n.tsx";
 import type { I484AccentValue } from "./provider.tsx";
 import { useOptionalI484Theme } from "./provider.tsx";
 
 import styles from "./theme-controls.module.css";
 
-const TINT_PRESETS: Array<{ id: I484TintStrength; label: string }> = [
-  { id: "minimal", label: "ミニマル" },
-  { id: "standard", label: "標準" },
-  { id: "deep", label: "ディープ" },
-  { id: "rich", label: "色画用紙" },
-  { id: "full", label: "フル" },
+const TINT_PRESETS: Array<{ id: I484TintStrength; key: string; fallback: string }> = [
+  { id: "minimal", key: "tintMinimal", fallback: "ミニマル" },
+  { id: "standard", key: "tintStandard", fallback: "スタンダード" },
+  { id: "deep", key: "tintDeep", fallback: "ディープ" },
+  { id: "rich", key: "tintRich", fallback: "色画用紙" },
+  { id: "full", key: "tintFull", fallback: "フル" },
 ];
 
 function runWithViewTransition(enabled: boolean, update: () => void) {
@@ -60,9 +61,10 @@ export function PigmentPicker({
   onChange,
   layout = "row",
   allowCustom = false,
-  ariaLabel = "和顔料アクセント選択",
+  ariaLabel,
   className,
 }: PigmentPickerProps) {
+  const t = useI484T();
   const ctx = useOptionalI484Theme();
   const ringId = useId();
   const activeAccent = value ?? ctx?.accent ?? "ai";
@@ -75,7 +77,7 @@ export function PigmentPicker({
 
   return (
     <fieldset
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? t("pigmentPickerAria", "和顔料アクセント選択")}
       className={cn(layout === "grid" ? styles.pigmentPickerGrid : styles.pigmentPicker, className)}
     >
       {I484_PALETTE.map((swatch) => {
@@ -133,10 +135,14 @@ export function PigmentPicker({
       {allowCustom ? (
         <label
           className={styles.customChip}
-          title={isCustomActive ? `カスタム ${activeAccent}` : "カスタム色を選択"}
+          title={
+            isCustomActive
+              ? t("customAccentValue", "カスタム {value}", { value: activeAccent })
+              : t("selectCustomColor", "カスタム色を選択")
+          }
         >
           <input
-            aria-label="カスタムアクセントカラー"
+            aria-label={t("customAccentInput", "カスタムアクセントカラー")}
             className={styles.customInput}
             onChange={(e) => {
               const hex = e.target.value as `#${string}`;
@@ -197,6 +203,7 @@ export function ThemeBar({
   useViewTransition = true,
   className,
 }: ThemeBarProps) {
+  const t = useI484T();
   const ctx = useOptionalI484Theme();
   const railId = useId();
 
@@ -233,12 +240,12 @@ export function ThemeBar({
 
   return (
     <section
-      aria-label="i484 テーマ・和顔料コントロール"
+      aria-label={t("themeBarAria", "i484 テーマ・和顔料コントロール")}
       className={cn(styles.themeBar, "i484-print-hide", className)}
     >
       <div className={styles.barGroup}>
-        <span className={styles.barLabel}>土台</span>
-        <fieldset aria-label="土台テーマ" className={styles.segmentRail}>
+        <span className={styles.barLabel}>{t("themeBase", "土台")}</span>
+        <fieldset aria-label={t("themeBaseAria", "土台テーマ")} className={styles.segmentRail}>
           {I484_THEMES.map((item) => {
             const active = currentTheme === item.id;
             return (
@@ -272,7 +279,7 @@ export function ThemeBar({
       <span aria-hidden="true" className={styles.barDivider} />
 
       <div className={styles.barGroup}>
-        <span className={styles.barLabel}>和顔料</span>
+        <span className={styles.barLabel}>{t("pigments", "和顔料")}</span>
         <PigmentPicker
           allowCustom={allowCustomAccent}
           onChange={applyAccent}
@@ -284,8 +291,8 @@ export function ThemeBar({
         <>
           <span aria-hidden="true" className={styles.barDivider} />
           <div className={styles.barGroup}>
-            <span className={styles.barLabel}>色寄せ</span>
-            <fieldset aria-label="色寄せ濃度" className={styles.segmentRail}>
+            <span className={styles.barLabel}>{t("tint", "色寄せ")}</span>
+            <fieldset aria-label={t("tintAria", "色寄せ濃度")} className={styles.segmentRail}>
               {TINT_PRESETS.map((preset) => {
                 const active = currentTint === preset.id;
                 return (
@@ -309,7 +316,7 @@ export function ThemeBar({
                         transition={I484_SPRING_GLIDE}
                       />
                     ) : null}
-                    <span className={styles.segmentLabel}>{preset.label}</span>
+                    <span className={styles.segmentLabel}>{t(preset.key, preset.fallback)}</span>
                   </button>
                 );
               })}

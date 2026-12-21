@@ -17,6 +17,7 @@ import {
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 import { Button } from "./button.tsx";
+import { useI484T } from "./i18n.tsx";
 import { RollingValue } from "./spec-grid.tsx";
 
 import styles from "./overlays.module.css";
@@ -50,6 +51,7 @@ export function Dialog({
   footer,
   className,
 }: DialogProps) {
+  const t = useI484T();
   return (
     <BaseDialog.Root onOpenChange={onOpenChange} open={open}>
       {trigger ? <BaseDialog.Trigger render={trigger} /> : null}
@@ -64,7 +66,11 @@ export function Dialog({
               <BaseDialog.Title className={styles.dialogTitle}>{title}</BaseDialog.Title>
               <BaseDialog.Close
                 render={
-                  <button aria-label="閉じる" className={styles.dialogCloseBtn} type="button">
+                  <button
+                    aria-label={t("close", "閉じる")}
+                    className={styles.dialogCloseBtn}
+                    type="button"
+                  >
                     <X aria-hidden="true" size={16} weight="bold" />
                   </button>
                 }
@@ -110,6 +116,9 @@ export function AlertDialog({
   open,
   onOpenChange,
 }: AlertDialogProps) {
+  const t = useI484T();
+  const resolvedConfirmLabel = confirmLabel ?? t("delete", "削除する");
+  const resolvedCancelLabel = cancelLabel ?? t("cancel", "キャンセル");
   return (
     <BaseAlertDialog.Root onOpenChange={onOpenChange} open={open}>
       {trigger ? <BaseAlertDialog.Trigger render={trigger} /> : null}
@@ -130,11 +139,13 @@ export function AlertDialog({
             </BaseAlertDialog.Description>
           </div>
           <div className={styles.dialogFooter}>
-            <BaseAlertDialog.Close render={<Button variant="ghost">{cancelLabel}</Button>} />
+            <BaseAlertDialog.Close
+              render={<Button variant="ghost">{resolvedCancelLabel}</Button>}
+            />
             <BaseAlertDialog.Close
               render={
                 <Button data-i484-danger-solid="true" onClick={onConfirm} variant="danger">
-                  {confirmLabel}
+                  {resolvedConfirmLabel}
                 </Button>
               }
             />
@@ -186,6 +197,7 @@ export function Drawer({
   footer,
   className,
 }: DrawerProps) {
+  const t = useI484T();
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   const isOpen = open ?? uncontrolledOpen;
 
@@ -239,7 +251,7 @@ export function Drawer({
                       </span>
                     ) : null}
                     <button
-                      aria-label="前のカード (←)"
+                      aria-label={`${t("previousCard", "前のカード")} (←)`}
                       className={styles.dialogCloseBtn}
                       disabled={!onPrev}
                       onClick={onPrev}
@@ -248,7 +260,7 @@ export function Drawer({
                       <CaretLeft aria-hidden="true" size={16} weight="bold" />
                     </button>
                     <button
-                      aria-label="次のカード (→)"
+                      aria-label={`${t("nextCard", "次のカード")} (→)`}
                       className={styles.dialogCloseBtn}
                       disabled={!onNext}
                       onClick={onNext}
@@ -260,7 +272,11 @@ export function Drawer({
                 ) : null}
                 <BaseDialog.Close
                   render={
-                    <button aria-label="閉じる" className={styles.dialogCloseBtn} type="button">
+                    <button
+                      aria-label={t("close", "閉じる")}
+                      className={styles.dialogCloseBtn}
+                      type="button"
+                    >
                       <X aria-hidden="true" size={16} weight="bold" />
                     </button>
                   }

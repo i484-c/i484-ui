@@ -14,6 +14,7 @@ import { createContext, useContext, useId, useState } from "react";
 
 import { I484_EASE_GLIDE, I484_SPRING_POP, I484_TRANSITION_FAST } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
+import { useI484T } from "./i18n.tsx";
 
 import styles from "./forms.module.css";
 
@@ -420,6 +421,7 @@ export function Slider({
   disabled,
   orientation = "horizontal",
 }: SliderProps) {
+  const t = useI484T();
   return (
     <BaseSlider.Root
       className={cn(styles.sliderRoot, className)}
@@ -441,7 +443,10 @@ export function Slider({
       <BaseSlider.Control className={styles.sliderControl}>
         <BaseSlider.Track className={styles.sliderTrack}>
           <BaseSlider.Indicator className={styles.sliderIndicator} />
-          <BaseSlider.Thumb aria-label={ariaLabel ?? "値"} className={styles.sliderThumb} />
+          <BaseSlider.Thumb
+            aria-label={ariaLabel ?? t("sliderValue", "値")}
+            className={styles.sliderThumb}
+          />
         </BaseSlider.Track>
       </BaseSlider.Control>
     </BaseSlider.Root>
@@ -542,7 +547,7 @@ export function Select({
   options,
   value,
   defaultValue,
-  placeholder = "選択してください",
+  placeholder,
   ariaLabel,
   onValueChange,
   className,
@@ -550,7 +555,9 @@ export function Select({
   name,
   required,
 }: SelectProps) {
+  const t = useI484T();
   const activeOption = options.find((opt) => opt.value === (value ?? defaultValue));
+  const resolvedPlaceholder = placeholder ?? t("selectPlaceholder", "選択してください");
   return (
     <BaseSelect.Root
       defaultValue={defaultValue}
@@ -566,7 +573,7 @@ export function Select({
     >
       <BaseSelect.Trigger aria-label={ariaLabel} className={cn(styles.selectTrigger, className)}>
         <BaseSelect.Value className={styles.selectValue} style={activeOption?.style}>
-          {activeOption?.label ?? placeholder}
+          {activeOption?.label ?? resolvedPlaceholder}
         </BaseSelect.Value>
         <BaseSelect.Icon className={styles.selectIcon}>
           <CaretDown aria-hidden="true" size={16} weight="bold" />

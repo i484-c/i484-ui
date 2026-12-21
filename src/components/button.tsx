@@ -10,6 +10,7 @@ import {
   I484_TRANSITION_FAST,
 } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
+import { useI484T } from "./i18n.tsx";
 
 import styles from "./button.module.css";
 
@@ -124,8 +125,8 @@ export interface StatusButtonProps extends Omit<
 export function StatusButton({
   status,
   idleLabel,
-  loadingLabel = "処理中...",
-  doneLabel = "完了",
+  loadingLabel,
+  doneLabel,
   variant = "primary",
   size = "md",
   className,
@@ -133,12 +134,15 @@ export function StatusButton({
   disabled,
   ...props
 }: StatusButtonProps) {
+  const t = useI484T();
+  const resolvedLoadingLabel = loadingLabel ?? t("loading", "処理中...");
+  const resolvedDoneLabel = doneLabel ?? t("done", "完了");
   let activeContent: ReactNode = idleLabel;
   if (status === "loading") {
     activeContent = (
       <span className={styles.statusInner}>
         <PororonLoader size="sm" />
-        {loadingLabel}
+        {resolvedLoadingLabel}
       </span>
     );
   } else if (status === "done") {
@@ -153,7 +157,7 @@ export function StatusButton({
         >
           <Check size={14} weight="bold" />
         </m.span>
-        {doneLabel}
+        {resolvedDoneLabel}
       </span>
     );
   }
@@ -186,13 +190,13 @@ export function StatusButton({
         <span aria-hidden="true" className={styles.statusSizer}>
           <span className={styles.statusInner}>
             <PororonLoader size="sm" />
-            {loadingLabel}
+            {resolvedLoadingLabel}
           </span>
         </span>
         <span aria-hidden="true" className={styles.statusSizer}>
           <span className={styles.statusInner}>
             <span className={styles.checkSpacer} />
-            {doneLabel}
+            {resolvedDoneLabel}
           </span>
         </span>
         <AnimatePresence initial={false} mode="popLayout">

@@ -13,6 +13,7 @@ import { useEffect, useId, useRef, useState } from "react";
 
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+import { useI484T } from "./i18n.tsx";
 
 import styles from "./inputs-extra.module.css";
 
@@ -39,9 +40,11 @@ export function FilterChip({
   dot = false,
   onClick,
   onRemove,
-  removeLabel = "解除",
+  removeLabel,
   selected = false,
 }: FilterChipProps) {
+  const t = useI484T();
+  const resolvedRemoveLabel = removeLabel ?? t("remove", "解除");
   const interactive = Boolean(onClick);
   return (
     <span
@@ -97,7 +100,7 @@ export function FilterChip({
       )}
       {onRemove ? (
         <button
-          aria-label={removeLabel}
+          aria-label={resolvedRemoveLabel}
           className={styles.chipRemoveBtn}
           disabled={disabled}
           onClick={onRemove}
@@ -135,15 +138,19 @@ function isEditableElement(target: EventTarget | null): boolean {
 export function SearchInput({
   value,
   onValueChange,
-  placeholder = "キーワードで検索...",
+  placeholder,
   shortcut,
   enableShortcut = false,
   size = "md",
-  ariaLabel = "検索",
-  clearLabel = "検索語をクリア",
+  ariaLabel,
+  clearLabel,
   disabled = false,
   className,
 }: SearchInputProps) {
+  const t = useI484T();
+  const resolvedPlaceholder = placeholder ?? t("searchPlaceholder", "キーワードで検索...");
+  const resolvedAriaLabel = ariaLabel ?? t("search", "検索");
+  const resolvedClearLabel = clearLabel ?? t("searchClear", "検索語をクリア");
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -169,7 +176,7 @@ export function SearchInput({
   if (hasValue) {
     rightSlot = (
       <button
-        aria-label={clearLabel}
+        aria-label={resolvedClearLabel}
         className={styles.searchClearBtn}
         disabled={disabled}
         onClick={() => {
@@ -202,11 +209,11 @@ export function SearchInput({
         <MagnifyingGlass size={15} weight="bold" />
       </span>
       <input
-        aria-label={ariaLabel}
+        aria-label={resolvedAriaLabel}
         className={styles.searchField}
         disabled={disabled}
         onChange={(event) => onValueChange(event.target.value)}
-        placeholder={placeholder}
+        placeholder={resolvedPlaceholder}
         ref={inputRef}
         type="search"
         value={value}
@@ -247,15 +254,20 @@ export function FileDropzone({
   accept,
   accent,
   multiple = true,
-  title = "ファイルをドロップ、またはクリックして選択",
-  description = "PNG / JPG / WebP / MP4 などのローカル素材に対応",
+  title,
+  description,
   bandCode = "+",
-  bandLabel = "ファイル登録",
+  bandLabel,
   files,
   onRemoveFile,
   disabled = false,
   className,
 }: FileDropzoneProps) {
+  const t = useI484T();
+  const resolvedTitle = title ?? t("dropzoneTitle", "ファイルをドロップ、またはクリックして選択");
+  const resolvedDescription =
+    description ?? t("dropzoneDescription", "PNG / JPG / WebP / MP4 などのローカル素材に対応");
+  const resolvedBandLabel = bandLabel ?? t("dropzoneBandLabel", "ファイル登録");
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [dragging, setDragging] = useState(false);
@@ -305,7 +317,7 @@ export function FileDropzone({
     >
       <div className={styles.dropBand}>
         <span className={styles.dropBandCell}>{bandCode}</span>
-        <span className={styles.dropBandLabel}>{bandLabel}</span>
+        <span className={styles.dropBandLabel}>{resolvedBandLabel}</span>
       </div>
       <input
         accept={accept}
@@ -331,8 +343,10 @@ export function FileDropzone({
           <CloudArrowUp size={20} weight="bold" />
         </span>
         <span className={styles.dropText}>
-          <span className={styles.dropTitle}>{title}</span>
-          {description ? <span className={styles.dropDesc}>{description}</span> : null}
+          <span className={styles.dropTitle}>{resolvedTitle}</span>
+          {resolvedDescription ? (
+            <span className={styles.dropDesc}>{resolvedDescription}</span>
+          ) : null}
         </span>
       </button>
       {files && files.length > 0 ? (
@@ -350,7 +364,7 @@ export function FileDropzone({
                 <span className={styles.dropFileSize}>{formatBytes(file.size)}</span>
                 {onRemoveFile ? (
                   <button
-                    aria-label={`${file.name} を削除`}
+                    aria-label={t("removeFile", "{name} を削除", { name: file.name })}
                     className={styles.dropFileRemove}
                     onClick={() => onRemoveFile(idx)}
                     type="button"
@@ -375,7 +389,10 @@ export interface NumberInputProps {
   disabled?: boolean;
   max?: number;
   min?: number;
+  /** Native form field name */
+  name?: string;
   onValueChange?: (value: number | null) => void;
+  required?: boolean;
   step?: number;
   unit?: string;
   value?: number | null;
@@ -387,12 +404,16 @@ export function NumberInput({
   onValueChange,
   min,
   max,
+  name,
+  required,
   step = 1,
   unit,
-  ariaLabel = "数値入力",
+  ariaLabel,
   disabled = false,
   className,
 }: NumberInputProps) {
+  const t = useI484T();
+  const resolvedAriaLabel = ariaLabel ?? t("numberInput", "数値入力");
   return (
     <BaseNumberField.Root
       className={cn(styles.numRoot, className)}
@@ -400,19 +421,21 @@ export function NumberInput({
       disabled={disabled}
       max={max}
       min={min}
+      name={name}
       onValueChange={(next) => onValueChange?.(next)}
+      required={required}
       step={step}
       value={value}
     >
       <BaseNumberField.Group className={styles.numGroup}>
-        <BaseNumberField.Decrement aria-label="減らす" className={styles.numBtn}>
+        <BaseNumberField.Decrement aria-label={t("decrement", "減らす")} className={styles.numBtn}>
           <Minus aria-hidden="true" size={14} weight="bold" />
         </BaseNumberField.Decrement>
         <div className={styles.numFieldWrap}>
-          <BaseNumberField.Input aria-label={ariaLabel} className={styles.numInput} />
+          <BaseNumberField.Input aria-label={resolvedAriaLabel} className={styles.numInput} />
           {unit ? <span className={styles.numUnit}>{unit}</span> : null}
         </div>
-        <BaseNumberField.Increment aria-label="増やす" className={styles.numBtn}>
+        <BaseNumberField.Increment aria-label={t("increment", "増やす")} className={styles.numBtn}>
           <Plus aria-hidden="true" size={14} weight="bold" />
         </BaseNumberField.Increment>
       </BaseNumberField.Group>

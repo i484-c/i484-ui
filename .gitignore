@@ -1,9 +1,11 @@
-node_modules/
-dist/
-dist-playground/
-.DS_Store
+node_modules
+dist
+dist-playground
 *.log
 DESIGN.md
 design-suji.md
 
 .pnpm-store/
+playwright-report/
+test-results/
+coverage/

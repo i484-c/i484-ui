@@ -3,6 +3,7 @@ import type { CSSProperties, HTMLAttributes, ReactNode, TableHTMLAttributes } fr
 
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+import { useI484T } from "./i18n.tsx";
 
 import styles from "./surface.module.css";
 
@@ -381,8 +382,9 @@ function renderBreadcrumbEntry(item: BreadcrumbItem, isLast: boolean) {
 }
 
 export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
+  const t = useI484T();
   return (
-    <nav aria-label="パンくずリスト" className={styles.breadcrumb}>
+    <nav aria-label={t("breadcrumb", "パンくずリスト")} className={styles.breadcrumb}>
       <ol className={styles.breadcrumbList}>
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;

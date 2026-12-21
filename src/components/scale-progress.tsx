@@ -8,6 +8,7 @@ import {
 } from "../tokens/motion.ts";
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+import { useI484T } from "./i18n.tsx";
 
 import styles from "./scale-progress.module.css";
 
@@ -38,6 +39,7 @@ export function ScaleProgress({
   accent,
   className,
 }: ScaleProgressProps) {
+  const t = useI484T();
   const clamped = Math.max(0, Math.min(max, value));
   const ratio = max > 0 ? clamped / max : 0;
   const pct = Math.round(ratio * 100);
@@ -59,7 +61,7 @@ export function ScaleProgress({
         </div>
       ) : null}
       <div
-        aria-label={label ?? "進捗"}
+        aria-label={label ?? t("progress", "進捗")}
         aria-valuemax={max}
         aria-valuemin={0}
         aria-valuenow={clamped}

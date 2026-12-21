@@ -24,6 +24,7 @@ import {
 import { cn } from "../utils/cn.ts";
 import type { ButtonSize } from "./button.tsx";
 import { Button } from "./button.tsx";
+import { useI484T } from "./i18n.tsx";
 import { RollingValue } from "./spec-grid.tsx";
 
 import styles from "./utilities.module.css";
@@ -123,13 +124,10 @@ export interface CopyButtonProps {
   value: string;
 }
 
-export function CopyButton({
-  value,
-  label = "コピー",
-  copiedLabel = "コピー済み",
-  size = "sm",
-  onCopied,
-}: CopyButtonProps) {
+export function CopyButton({ value, label, copiedLabel, size = "sm", onCopied }: CopyButtonProps) {
+  const t = useI484T();
+  const resolvedLabel = label ?? t("copy", "コピー");
+  const resolvedCopiedLabel = copiedLabel ?? t("copied", "コピー済み");
   const [phase, setPhase] = useState<"idle" | "copied" | "returning">("idle");
   const timerRef = useRef<number | null>(null);
   const returnTimerRef = useRef<number | null>(null);
@@ -171,7 +169,7 @@ export function CopyButton({
     }, 1500);
   }
 
-  const buttonText = copied ? copiedLabel : label;
+  const buttonText = copied ? resolvedCopiedLabel : resolvedLabel;
 
   return (
     <Button
@@ -187,11 +185,11 @@ export function CopyButton({
       <span className={styles.copySlot}>
         <span aria-hidden="true" className={styles.copySizer}>
           <Copy size={14} weight="bold" />
-          <span>{label}</span>
+          <span>{resolvedLabel}</span>
         </span>
         <span aria-hidden="true" className={styles.copySizer}>
           <Copy size={14} weight="bold" />
-          <span>{copiedLabel}</span>
+          <span>{resolvedCopiedLabel}</span>
         </span>
         <AnimatePresence initial={false} mode="popLayout">
           <m.span
@@ -263,13 +261,14 @@ function buildPaginationTokens(page: number, totalPages: number): PaginationToke
 }
 
 export function Pagination({ page, totalPages, onPageChange }: PaginationProps) {
+  const t = useI484T();
   const navId = useId();
   const tokens = useMemo(() => buildPaginationTokens(page, totalPages), [page, totalPages]);
 
   return (
-    <nav aria-label="ページネーション" className={styles.pagination}>
+    <nav aria-label={t("pagination", "ページネーション")} className={styles.pagination}>
       <button
-        aria-label="前のページ"
+        aria-label={t("previousPage", "前のページ")}
         className={styles.pageBtn}
         disabled={page <= 1}
         onClick={() => onPageChange(Math.max(1, page - 1))}
@@ -307,7 +306,7 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
         );
       })}
       <button
-        aria-label="次のページ"
+        aria-label={t("nextPage", "次のページ")}
         className={styles.pageBtn}
         disabled={page >= totalPages}
         onClick={() => onPageChange(Math.min(totalPages, page + 1))}
@@ -341,14 +340,17 @@ export interface ComboboxProps {
 export function Combobox({
   options,
   value,
-  placeholder = "検索して選択...",
-  emptyText = "該当する候補がありません",
+  placeholder,
+  emptyText,
   onValueChange,
   ariaLabel,
   className,
   disabled = false,
   name,
 }: ComboboxProps) {
+  const t = useI484T();
+  const resolvedPlaceholder = placeholder ?? t("comboboxPlaceholder", "検索して選択...");
+  const resolvedEmptyText = emptyText ?? t("comboboxEmpty", "該当する候補がありません");
   const selectedItem = options.find((opt) => opt.value === value) ?? null;
 
   return (
@@ -362,13 +364,13 @@ export function Combobox({
     >
       <div className={cn(styles.comboInputWrap, className)}>
         <BaseCombobox.Input
-          aria-label={ariaLabel ?? placeholder}
+          aria-label={ariaLabel ?? resolvedPlaceholder}
           className={styles.comboInput}
           disabled={disabled}
-          placeholder={placeholder}
+          placeholder={resolvedPlaceholder}
         />
         <BaseCombobox.Trigger
-          aria-label="候補を開く"
+          aria-label={t("openSuggestions", "候補を開く")}
           className={styles.comboTrigger}
           disabled={disabled}
         >
@@ -378,7 +380,9 @@ export function Combobox({
       <BaseCombobox.Portal>
         <BaseCombobox.Positioner className={styles.comboPositioner} sideOffset={6}>
           <BaseCombobox.Popup className={styles.comboPopup}>
-            <BaseCombobox.Empty className={styles.comboEmpty}>{emptyText}</BaseCombobox.Empty>
+            <BaseCombobox.Empty className={styles.comboEmpty}>
+              {resolvedEmptyText}
+            </BaseCombobox.Empty>
             <BaseCombobox.List className={styles.comboList}>
               {(item: ComboboxOption) => (
                 <BaseCombobox.Item className={styles.comboItem} key={item.value} value={item}>
@@ -481,6 +485,7 @@ function buildCommandGroups(
   items: CommandItem[],
   query: string,
   recentIds: readonly string[] | undefined,
+  recentHeading: string,
 ): { flatItems: CommandItem[]; groups: CommandGroupBucket[] } {
   const q = query.trim().toLowerCase();
   const matched = q
@@ -497,7 +502,7 @@ function buildCommandGroups(
     : collectRecentItems(matched, recentIds);
 
   if (recentList.length > 0) {
-    bucketMap.set("最近使用", recentList);
+    bucketMap.set(recentHeading, recentList);
   }
 
   for (const item of matched) {
@@ -537,11 +542,14 @@ export function CommandPalette({
   open,
   onOpenChange,
   items,
-  placeholder = "コマンドを検索...",
+  placeholder,
   enableShortcut = true,
   recentIds,
   showFooter = true,
 }: CommandPaletteProps) {
+  const t = useI484T();
+  const resolvedPlaceholder = placeholder ?? t("commandPlaceholder", "コマンドを検索...");
+  const recentHeading = t("recentCommands", "最近使用");
   const paletteId = useId();
   const [prevOpen, setPrevOpen] = useState(open);
   const [query, setQuery] = useState("");
@@ -578,8 +586,8 @@ export function CommandPalette({
   }, [open]);
 
   const { flatItems, groups } = useMemo(
-    () => buildCommandGroups(items, query, recentIds),
-    [items, query, recentIds],
+    () => buildCommandGroups(items, query, recentIds, recentHeading),
+    [items, query, recentIds, recentHeading],
   );
 
   const safeIndex = flatItems.length > 0 ? Math.min(activeIndex, flatItems.length - 1) : 0;
@@ -616,7 +624,10 @@ export function CommandPalette({
     <BaseDialog.Root onOpenChange={onOpenChange} open={open}>
       <BaseDialog.Portal>
         <BaseDialog.Backdrop className={styles.cmdBackdrop} />
-        <BaseDialog.Popup aria-label="コマンドパレット" className={styles.cmdPopup}>
+        <BaseDialog.Popup
+          aria-label={t("commandPalette", "コマンドパレット")}
+          className={styles.cmdPopup}
+        >
           <div className={styles.cmdSearchRow}>
             <MagnifyingGlass
               aria-hidden="true"
@@ -631,14 +642,14 @@ export function CommandPalette({
               aria-autocomplete="list"
               aria-controls={`i484-cmd-listbox-${paletteId}`}
               aria-expanded="true"
-              aria-label="コマンドを検索"
+              aria-label={t("commandSearchLabel", "コマンドを検索")}
               className={styles.cmdInput}
               onChange={(e) => {
                 setQuery(e.target.value);
                 setActiveIndex(0);
               }}
               onKeyDown={handleKeyDown}
-              placeholder={placeholder}
+              placeholder={resolvedPlaceholder}
               ref={inputRef}
               role="combobox"
               type="text"
@@ -647,12 +658,12 @@ export function CommandPalette({
             <Kbd>ESC</Kbd>
           </div>
           <CommandListbox
-            aria-label="コマンド候補"
+            aria-label={t("commandCandidates", "コマンド候補")}
             className={styles.cmdList}
             id={`i484-cmd-listbox-${paletteId}`}
           >
             {flatItems.length === 0 ? (
-              <p className={styles.cmdEmpty}>一致するコマンドがありません</p>
+              <p className={styles.cmdEmpty}>{t("noCommands", "一致するコマンドがありません")}</p>
             ) : (
               groups.map((bucket) => (
                 <div className={styles.cmdGroupSection} key={bucket.heading || "__ungrouped"}>
@@ -723,20 +734,20 @@ export function CommandPalette({
               <div className={styles.cmdFooterHints}>
                 <span className={styles.cmdHint}>
                   <Kbd>↑↓</Kbd>
-                  <span>移動</span>
+                  <span>{t("commandMove", "移動")}</span>
                 </span>
                 <span className={styles.cmdHint}>
                   <Kbd>↵</Kbd>
-                  <span>実行</span>
+                  <span>{t("commandRun", "実行")}</span>
                 </span>
                 <span className={styles.cmdHint}>
                   <Kbd>ESC</Kbd>
-                  <span>閉じる</span>
+                  <span>{t("commandClose", "閉じる")}</span>
                 </span>
               </div>
               <span className={styles.cmdFooterCount}>
                 <RollingValue value={flatItems.length} />
-                <span>件</span>
+                <span>{t("commandCountSuffix", "件")}</span>
               </span>
             </div>
           ) : null}

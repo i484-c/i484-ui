@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+import { useI484T } from "./i18n.tsx";
 
 import styles from "./card-detail-sheet.module.css";
 
@@ -47,6 +48,7 @@ export function CardDetailSheet({
   footer,
   children,
 }: CardDetailSheetProps) {
+  const t = useI484T();
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const wasOpenRef = useRef(false);
 
@@ -116,7 +118,7 @@ export function CardDetailSheet({
                 {onPrev || onNext ? (
                   <div className={styles.navGroup}>
                     <button
-                      aria-label="前のカード (←)"
+                      aria-label={`${t("previousCard", "前のカード")} (←)`}
                       className={styles.iconBtn}
                       disabled={!onPrev}
                       onClick={onPrev}
@@ -125,7 +127,7 @@ export function CardDetailSheet({
                       <CaretLeft aria-hidden="true" size={16} weight="bold" />
                     </button>
                     <button
-                      aria-label="次のカード (→)"
+                      aria-label={`${t("nextCard", "次のカード")} (→)`}
                       className={styles.iconBtn}
                       disabled={!onNext}
                       onClick={onNext}
@@ -137,7 +139,11 @@ export function CardDetailSheet({
                 ) : null}
                 <BaseDialog.Close
                   render={
-                    <button aria-label="閉じる (Esc)" className={styles.iconBtn} type="button">
+                    <button
+                      aria-label={`${t("close", "閉じる")} (Esc)`}
+                      className={styles.iconBtn}
+                      type="button"
+                    >
                       <X aria-hidden="true" size={16} weight="bold" />
                     </button>
                   }

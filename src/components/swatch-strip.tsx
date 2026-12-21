@@ -6,6 +6,7 @@ import { I484_SPRING_GLIDE } from "../tokens/motion.ts";
 import type { I484AccentDef, I484AccentId } from "../tokens/palette.ts";
 import { I484_PALETTE } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+import { useI484T } from "./i18n.tsx";
 
 import styles from "./swatch-strip.module.css";
 
@@ -25,9 +26,10 @@ export function SwatchStrip({
   accents,
   showActiveName = true,
   size = "md",
-  ariaLabel = "和顔料パレット",
+  ariaLabel,
   className,
 }: SwatchStripProps) {
+  const t = useI484T();
   const stripId = useId();
   const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -74,7 +76,10 @@ export function SwatchStrip({
 
   return (
     <div className={cn(styles.wrap, size === "sm" ? styles.sizeSm : styles.sizeMd, className)}>
-      <fieldset aria-label={ariaLabel} className={styles.strip}>
+      <fieldset
+        aria-label={ariaLabel ?? t("swatchStripAria", "和顔料パレット")}
+        className={styles.strip}
+      >
         {items.map((item, idx) => {
           const isActive = item.id === value;
           return (

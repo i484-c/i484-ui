@@ -15,6 +15,7 @@ import { I484_SPRING_PURUN, I484_TRANSITION_EXIT } from "../tokens/motion.ts";
 import type { I484AccentId, I484ThemeId, I484TintStrength } from "../tokens/palette.ts";
 import { I484_PALETTE, I484_THEMES } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+import { useI484T } from "./i18n.tsx";
 
 import styles from "./structure.module.css";
 
@@ -131,6 +132,7 @@ export interface ToastProviderProps {
 }
 
 export function ToastProvider({ children, duration = 3600, max = 4 }: ToastProviderProps) {
+  const t = useI484T();
   const [items, setItems] = useState<ToastRecord[]>([]);
   const timersRef = useRef<Map<string, number>>(new Map());
   const seqRef = useRef(0);
@@ -164,9 +166,9 @@ export function ToastProvider({ children, duration = 3600, max = 4 }: ToastProvi
         if (next.length > max) {
           const overflow = next.slice(0, next.length - max);
           for (const dropped of overflow) {
-            const t = timersRef.current.get(dropped.id);
-            if (t !== undefined) {
-              window.clearTimeout(t);
+            const timerHandle = timersRef.current.get(dropped.id);
+            if (timerHandle !== undefined) {
+              window.clearTimeout(timerHandle);
               timersRef.current.delete(dropped.id);
             }
           }
@@ -204,7 +206,11 @@ export function ToastProvider({ children, duration = 3600, max = 4 }: ToastProvi
   return (
     <ToastContext.Provider value={ctx}>
       {children}
-      <section aria-label="通知一覧" aria-live="polite" className={styles.toastViewport}>
+      <section
+        aria-label={t("notifications", "通知一覧")}
+        aria-live="polite"
+        className={styles.toastViewport}
+      >
         <AnimatePresence initial={false}>
           {items.map((item) => (
             <m.output
@@ -230,7 +236,7 @@ export function ToastProvider({ children, duration = 3600, max = 4 }: ToastProvi
               </span>
               <span className={styles.toastBody}>{item.message}</span>
               <button
-                aria-label="通知を閉じる"
+                aria-label={t("closeNotifications", "通知を閉じる")}
                 className={styles.toastCloseBtn}
                 onClick={() => dismiss(item.id)}
                 type="button"
@@ -269,9 +275,10 @@ export function AccentPicker({
   compact = false,
   className,
 }: AccentPickerProps) {
+  const t = useI484T();
   return (
     <fieldset
-      aria-label="和顔料24色"
+      aria-label={t("pigmentsAria", "和顔料24色")}
       className={cn(styles.accentGrid, compact && styles.accentGridCompact, className)}
     >
       {I484_PALETTE.map((item) => {
@@ -316,12 +323,12 @@ export interface ThemeControlsProps {
   tint?: I484TintStrength;
 }
 
-const TINT_OPTIONS: { id: I484TintStrength; label: string }[] = [
-  { id: "minimal", label: "ミニマル" },
-  { id: "standard", label: "スタンダード" },
-  { id: "deep", label: "ディープ" },
-  { id: "rich", label: "色画用紙" },
-  { id: "full", label: "フル" },
+const TINT_OPTIONS: { id: I484TintStrength; key: string; fallback: string }[] = [
+  { id: "minimal", key: "tintMinimal", fallback: "ミニマル" },
+  { id: "standard", key: "tintStandard", fallback: "スタンダード" },
+  { id: "deep", key: "tintDeep", fallback: "ディープ" },
+  { id: "rich", key: "tintRich", fallback: "色画用紙" },
+  { id: "full", key: "tintFull", fallback: "フル" },
 ];
 
 export function ThemeControls({
@@ -334,11 +341,12 @@ export function ThemeControls({
   showHex = false,
   className,
 }: ThemeControlsProps) {
+  const t = useI484T();
   return (
     <div className={cn(styles.themeControls, className)}>
       <div className={styles.themeBarRow}>
         <div className={styles.themeGroup}>
-          <span className={styles.themeGroupLabel}>土台</span>
+          <span className={styles.themeGroupLabel}>{t("themeBase", "土台")}</span>
           <div className={styles.railGroup}>
             {I484_THEMES.map((item) => {
               const active = item.id === theme;
@@ -359,7 +367,7 @@ export function ThemeControls({
 
         {tint && onTintChange ? (
           <div className={styles.themeGroup}>
-            <span className={styles.themeGroupLabel}>色寄せ</span>
+            <span className={styles.themeGroupLabel}>{t("tint", "色寄せ")}</span>
             <div className={styles.railGroup}>
               {TINT_OPTIONS.map((item) => {
                 const active = item.id === tint;
@@ -371,7 +379,7 @@ export function ThemeControls({
                     onClick={() => onTintChange(item.id)}
                     type="button"
                   >
-                    {item.label}
+                    {t(item.key, item.fallback)}
                   </button>
                 );
               })}

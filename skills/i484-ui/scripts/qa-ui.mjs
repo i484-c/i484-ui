@@ -56,10 +56,10 @@ async function main() {
 
   let playwright;
   try {
-    playwright = await import("playwright");
+    playwright = await import("@playwright/test");
   } catch {
     console.error(
-      "ERROR: `playwright` package is not installed. Run `pnpm add -D playwright` or `npx playwright install chromium`.",
+      "ERROR: `@playwright/test` package is not installed. Run `pnpm add -D @playwright/test` or `pnpm exec playwright install chromium`.",
     );
     process.exit(1);
   }

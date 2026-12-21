@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+import { useI484T } from "./i18n.tsx";
 
 import styles from "./slide-stage.module.css";
 
@@ -77,6 +78,7 @@ export function SlideEmbed({
   referrerPolicy = "no-referrer",
   ...props
 }: SlideEmbedProps) {
+  const t = useI484T();
   const stageRef = useRef<HTMLDivElement | null>(null);
   const safeSrc = isSafeEmbedSrc(src) ? src : null;
   const resolvedSrc = safeSrc ? buildSlideSrc(safeSrc, initialSlide) : null;
@@ -129,7 +131,7 @@ export function SlideEmbed({
         ) : (
           <div className={styles.embedFallback} role="alert">
             <span aria-hidden="true">!</span>
-            <span>埋め込み URL が安全でないため表示できません</span>
+            <span>{t("unsafeEmbed", "埋め込み URL が安全でないため表示できません")}</span>
           </div>
         )}
       </div>
@@ -261,7 +263,11 @@ export function CameraStage({
 
   return (
     <section
-      aria-label={currentStop ? `カメラステージ: ${currentStop.label}` : "カメラステージ"}
+      aria-label={
+        currentStop
+          ? t("cameraStageWith", "カメラステージ: {label}", { label: currentStop.label })
+          : t("cameraStage", "カメラステージ")
+      }
       aria-roledescription="camera stage"
       className={cn(styles.cameraStage, dotGrid && styles.dotGrid, className)}
       data-i484-accent={accent}

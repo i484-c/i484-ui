@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Personal UI component library and framework-agnostic design tokens (`@ishibashi/i484-ui`) implementing the `Grain & Dense Elasticity` (ナタデココ／粒立ち) design system.
+Publicly consumable UI component library and framework-agnostic design tokens (`@ishibashi/i484-ui`) implementing the `Grain & Dense Elasticity` (ナタデココ／粒立ち) design system. Code is MIT licensed; bundled fonts are SIL OFL 1.1. External pull requests are not actively accepted (see `SECURITY.md`), but the package is meant to be installed and used externally.
 
 - Detailed design grammar, motion tokens, component catalog, and trilogy bridges live in `skills/i484-ui/references/`:
   - [grain-grammar.md](skills/i484-ui/references/grain-grammar.md)
@@ -14,13 +14,24 @@ Personal UI component library and framework-agnostic design tokens (`@ishibashi/
 
 - Lint: `pnpm lint` (`oxlint && oxfmt --check`) / `pnpm lint:fix` (`oxlint --fix && oxfmt`)
 - Typecheck: `pnpm typecheck` (`tsc --noEmit`)
-- Library build: `pnpm build` (always runs `copy:tokens` after `vite.lib.config.ts` so `dist/tokens.css`, `dist/print.css`, `dist/bridges/`, and `dist/fonts/` are preserved)
+- Unit / a11y tests: `pnpm test` (Vitest + Testing Library + axe-core in jsdom; single file: `pnpm exec vitest run src/components/foo.test.tsx`)
+- E2E / browser QA: `pnpm test:e2e` (Playwright) and `pnpm qa:ui --url http://localhost:4320`
+- Contrast verification: `pnpm check:contrast`
+- Design token audit: `pnpm audit:tokens`
+- Combined gate: `pnpm check` (lint + typecheck + test + contrast + token audit)
+- Library build: `pnpm build` (runs `vite.lib.config.ts`, `copy:tokens`, and `build:tokens` which emits `dist/tokens.json` and `dist/tokens.figma.json` in addition to CSS/fonts)
 - Playground build: `vite build` (outputs `dist-playground/` for GitHub Pages)
 - Playground dev server: `pnpm dev` (`http://localhost:4320`)
+- CI: `.github/workflows/ci.yml` runs lint, typecheck, tests, contrast, token audit, build and prod dependency audit. CodeQL, Dependabot and npm provenance publish workflows live under `.github/`.
 
 ## Operational Boundaries & Pitfalls
 
 - Keep `src/tokens/tokens.css` 100% framework-agnostic (zero React/JS dependency).
+- **Security**: never add raw HTML sinks (`dangerouslySetInnerHTML`, `innerHTML`) without a documented, tested sanitizer. `<I484Art>` must route SVG through `src/utils/svg-sanitizer.ts` (DOMPurify allowlist + ID namespacing) and defer client-only expansion so SSR never injects unsanitized markup. `<SlideEmbed>` must keep its safe default `sandbox` (no `allow-same-origin`) and URL protocol validation; never relax these defaults without an explicit prop and a security test. Do not add `eval`, `new Function`, or dynamic script injection. Avoid raw hex colors in CSS (`pnpm audit:tokens`).
+- **Internationalization & RTL**: all user-facing default strings in components go through `useI484T()` / `useI484I18n()` from `src/components/i18n.tsx` (provide a Japanese fallback in `t(key, "日本語")`, allow prop overrides, and keep `I484_JA_MESSAGES` / `I484_EN_MESSAGES` in sync). Use CSS logical properties (`margin-inline`, `padding-inline`, `inset-inline-start`, `text-align: start`, etc.) for new styles so `dir="rtl"` works. Use `formatNumber` / `formatDate` from the i18n hook for locale-sensitive values.
+- **API conventions**: new components export their prop interfaces, accept `className` and relevant native HTML props, support controlled/uncontrolled state where natural, forward form `name` for native submission, and use `@base-ui/react` primitives where available. Keep existing v0.1 APIs backward compatible; prefer additive props/deprecation over removals.
+- **Tests**: every new component needs Vitest coverage (render, interaction/keyboard, controlled/uncontrolled, form name if relevant) and an axe check via `expectNoAxeViolations` from `src/test/axe.ts` for its main render. Security fixes need regression tests (see `src/utils/svg-sanitizer.test.ts`).
+- **Localization keys**: tests may rely on Japanese defaults; when adding messages, add both `ja` and `en` entries in `src/components/i18n.tsx`.
 - `I484Provider` uses `<LazyMotion features={domMax}>` **without** `strict` so host apps using `motion.*` do not throw while internal components use `m.*`.
 - Never use `transition: all`, `ease-in`, rotating spinners (use `PororonLoader`), or ad-hoc motion vocabulary outside the 5 vocabularies (`むにっ` / `すーっ` / `ぷるん` / `きゅぽんっ` / `ポロロン` + `0ms` keyboard). Always respect `prefers-reduced-motion: reduce`.
 - **Action surface grammar (有粒 / 無面)**:
@@ -31,4 +42,4 @@ Personal UI component library and framework-agnostic design tokens (`@ishibashi/
 - **Font rebuilds**: `scripts/build-fonts.py` requires `--optimize-chunks` for the 16-chunk `MOBO Patched` layout and emits `Recursive Patched` (`recursive-patched-latin*.woff2`).
 - `DESIGN.md` is gitignored; keep personal design reference notes there.
 - **Promotion rule**: Promote motion patterns into `src/components/` when frequently reused and non-trivial (touch-action, timers, keyboard, WAAPI collapse/drag); keep one-off experiments in `playground/`.
-- **Git workflow**: After verification passes, commit and push changes directly to `main` (staging only files from the current task) without asking for confirmation first.
+- **Git workflow**: During the library v1 effort, work on `feat/library-v1` and push that branch after verification passes (staging only files from the current task). Only merge/push `main` when the user asks.

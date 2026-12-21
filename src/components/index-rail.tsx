@@ -4,6 +4,7 @@ import { useId } from "react";
 import { I484_SPRING_GLIDE, I484_SPRING_POP } from "../tokens/motion.ts";
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+import { useI484T } from "./i18n.tsx";
 
 import styles from "./index-rail.module.css";
 
@@ -28,14 +29,15 @@ export function IndexRail({
   value,
   onChange,
   orientation = "horizontal",
-  ariaLabel = "セクション切替",
+  ariaLabel,
   className,
 }: IndexRailProps) {
+  const t = useI484T();
   const railId = useId();
 
   return (
     <nav
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? t("sectionSwitch", "セクション切替")}
       className={cn(styles.rail, orientation === "vertical" && styles.railVertical, className)}
     >
       {items.map((item, idx) => {
