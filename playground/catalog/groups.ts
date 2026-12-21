@@ -5,13 +5,13 @@ export const CATALOG_GROUPS: readonly CatalogGroupDef[] = [
     id: "docs",
     label: "ガイド",
     section: "docs",
-    description: "導入・テーマ・i18n/RTL・アクセシビリティ・セキュリティのガイド",
+    description: "インストールと使い方",
   },
   {
     id: "foundations",
-    label: "基盤",
+    label: "テーマ",
     section: "foundations",
-    description: "色・書体・モーション・トークンの設計基盤",
+    description: "カラーテーマと配色",
   },
   {
     id: "layout",

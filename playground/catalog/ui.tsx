@@ -58,14 +58,6 @@ export function docSectionId(id: string | undefined, title: string): string {
   return id ?? `doc-${slugifyHeading(title)}`;
 }
 
-function prefersNarrowCodeView(): boolean {
-  return (
-    typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(max-width: 720px)").matches
-  );
-}
-
 export interface CodeBlockProps {
   code: string;
   filename?: string;
@@ -85,9 +77,7 @@ export function CodeBlock({
   const preId = useId();
   const fileLabel = filename ?? "example.tsx";
   const isCollapsible = collapsible ?? !compact;
-  const [codeOpen, setCodeOpen] = useState<boolean>(() =>
-    isCollapsible ? !prefersNarrowCodeView() : true,
-  );
+  const [codeOpen, setCodeOpen] = useState<boolean>(() => !isCollapsible);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
   const timerRef = useRef<number | null>(null);
   const trimmed = code.replace(/^\n+|\n+$/gu, "");

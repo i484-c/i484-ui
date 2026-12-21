@@ -37,15 +37,7 @@ async function runAxe(page: Page): Promise<AxeViolation[]> {
 
 const REPRESENTATIVE_ROUTES: ReadonlyArray<{ path: string; title: string }> = [
   { path: "docs/introduction", title: "はじめに" },
-  { path: "docs/installation", title: "インストール" },
-  { path: "docs/theming", title: "テーマ" },
-  { path: "docs/i18n-rtl", title: "i18n と RTL" },
-  { path: "docs/accessibility", title: "アクセシビリティ" },
-  { path: "docs/security", title: "セキュリティ" },
-  { path: "foundations/colors", title: "色" },
-  { path: "foundations/typography", title: "書体" },
-  { path: "foundations/motion", title: "モーション" },
-  { path: "foundations/tokens", title: "トークン" },
+  { path: "foundations/colors", title: "テーマと色" },
   { path: "components/button", title: "Button" },
   { path: "components/card", title: "Card" },
   { path: "components/data-grid", title: "DataGrid" },
@@ -61,7 +53,7 @@ const REPRESENTATIVE_ROUTES: ReadonlyArray<{ path: string; title: string }> = [
 ];
 
 test.describe("i484-ui catalog", () => {
-  test("home renders hero, stats and category links without errors", async ({ page }) => {
+  test("home renders the monochrome component index without errors", async ({ page }) => {
     const errors: string[] = [];
     page.on("console", (msg) => {
       if (msg.type() === "error") errors.push(msg.text());
@@ -69,19 +61,27 @@ test.describe("i484-ui catalog", () => {
     page.on("pageerror", (error) => errors.push(error.message));
 
     await page.goto("/", { waitUntil: "networkidle" });
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("粒立ちで分ける。");
-    await expect(page.locator(".docs-categoryCard").first()).toBeVisible();
-    const metrics = await page.evaluate(() => ({
-      sw: document.documentElement.scrollWidth,
-      iw: window.innerWidth,
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("コンポーネント");
+    await expect(page.locator(".docs-homeGroup").first()).toBeVisible();
+    await expect(
+      page.locator(".docs-homeLink").filter({ hasText: "Button" }).first(),
+    ).toBeVisible();
+    const shell = await page.evaluate(() => ({
+      accent: document.documentElement.dataset.i484Accent ?? null,
+      font: getComputedStyle(document.body).fontFamily,
+      background: getComputedStyle(document.body).backgroundColor,
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
     }));
-    expect(metrics.sw).toBeLessThanOrEqual(metrics.iw + 1);
+    expect(shell.accent).toBeNull();
+    expect(shell.font).toContain("Source Han Sans JP");
+    expect(shell.background).toBe("rgb(255, 255, 255)");
+    expect(shell.overflow).toBeLessThanOrEqual(1);
     expect(errors).toEqual([]);
   });
 
   test("command palette search and Enter navigates to a component page", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("粒立ちで分ける。");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("コンポーネント");
     await page.keyboard.press("Control+k");
     const input = page.getByRole("combobox", { name: "コマンドを検索" });
     await expect(input).toBeVisible();
@@ -92,19 +92,19 @@ test.describe("i484-ui catalog", () => {
     await expect(page).toHaveURL(/#\/components\/data-grid$/u);
   });
 
-  test("sidebar filter navigates to a component and closes mobile drawer", async ({
-    page,
-  }, testInfo) => {
+  test("sidebar group expands and navigates, closing the mobile drawer", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
-    const mobile = testInfo.project.name.includes("mobile");
+    const mobile = await page
+      .getByRole("button", { name: "カタログナビゲーションを開く" })
+      .isVisible();
     if (mobile) {
       await page.getByRole("button", { name: "カタログナビゲーションを開く" }).click();
       await expect(page.getByRole("dialog")).toBeVisible();
     }
     const scope = mobile ? page.getByRole("dialog") : page.locator(".docs-sidebar");
-    await scope.getByRole("searchbox", { name: "カタログを絞り込む" }).fill("calendar");
-    await scope.getByRole("link", { name: "Calendar", exact: true }).click();
-    await expect(page.locator(".docs-pageTitle")).toHaveText("Calendar");
+    await scope.getByRole("button", { name: /アクション・状態/u }).click();
+    await scope.getByRole("link", { name: "Button", exact: true }).click();
+    await expect(page.locator(".docs-pageTitle")).toHaveText("Button");
     if (mobile) {
       await expect(page.getByRole("dialog")).toHaveCount(0);
     }
@@ -115,7 +115,9 @@ test.describe("i484-ui catalog", () => {
     expect(metrics.sw).toBeLessThanOrEqual(metrics.iw + 1);
   });
 
-  test("theme, pigment, tint and RTL controls update the document", async ({ page }) => {
+  test("theme, pigment, tint and RTL controls update document and preview state", async ({
+    page,
+  }) => {
     await page.goto("/#/components/button", { waitUntil: "networkidle" });
     await page.getByRole("button", { name: "テーマ", exact: true }).click();
     const popover = page.locator(".docs-settingsPopover");
@@ -156,7 +158,7 @@ test.describe("i484-ui catalog", () => {
     await expect(popover).toHaveCount(0);
   });
 
-  test("representative docs, foundations and component routes render cleanly", async ({ page }) => {
+  test("representative docs, theme and component routes render cleanly", async ({ page }) => {
     const pageErrors: string[] = [];
     page.on("pageerror", (error) => pageErrors.push(error.message));
     await page.goto("/", { waitUntil: "networkidle" });
@@ -184,8 +186,12 @@ test.describe("i484-ui catalog", () => {
     const sidebarDisplay = await page
       .locator(".docs-sidebar")
       .evaluate((el) => getComputedStyle(el).display);
+    const skipDisplay = await page
+      .locator(".docs-skipLink")
+      .evaluate((el) => getComputedStyle(el).display);
     expect(headerDisplay).toBe("none");
     expect(sidebarDisplay).toBe("none");
+    expect(skipDisplay).toBe("none");
     await expect(page.locator(".docs-pageTitle")).toBeVisible();
   });
 
@@ -219,16 +225,10 @@ test.describe("i484-ui catalog", () => {
       .poll(() =>
         page.evaluate(() => {
           const panel = document.querySelector<HTMLElement>(".docs-mobilePanel");
-          const inner = panel?.querySelector<HTMLElement>(".docs-sidebarInner");
-          return panel && inner
-            ? {
-                height: Math.round(panel.getBoundingClientRect().height),
-                scrollable: inner.scrollHeight > inner.clientHeight,
-              }
-            : null;
+          return panel ? Math.round(panel.getBoundingClientRect().height) : null;
         }),
       )
-      .toEqual({ height: 844, scrollable: true });
+      .toBe(844);
     await page.keyboard.press("Shift+Tab");
     expect(
       await page.evaluate(() => Boolean(document.activeElement?.closest(".docs-mobilePanel"))),
@@ -245,10 +245,17 @@ test.describe("i484-ui catalog", () => {
         inner.scrollTop = inner.scrollHeight;
       }
     });
-    await page.getByRole("dialog").getByRole("link", { name: "トークン", exact: true }).click();
-    await expect(page.locator(".docs-pageTitle")).toHaveText("トークン");
+    await dialog.getByRole("button", { name: /シグネチャー粒/u }).click();
+    await page.evaluate(() => {
+      const inner = document.querySelector<HTMLElement>(".docs-mobilePanel .docs-sidebarInner");
+      if (inner) {
+        inner.scrollTop = inner.scrollHeight;
+      }
+    });
+    await dialog.getByRole("link", { name: "AutoHeightGrain", exact: true }).click();
+    await expect(page.locator(".docs-pageTitle")).toHaveText("AutoHeightGrain");
     await expect(page.getByRole("dialog")).toHaveCount(0);
-    expect(page.url()).toMatch(/#\/foundations\/tokens$/u);
+    expect(page.url()).toMatch(/#\/components\/auto-height-grain$/u);
   });
 
   test("copy failures surface an error state and status text", async ({ page }) => {
@@ -268,7 +275,7 @@ test.describe("i484-ui catalog", () => {
     );
   });
 
-  test("mobile code blocks collapse, props scroll inside their wrapper and TOC works", async ({
+  test("code starts collapsed, props scroll inside their wrapper and API details unfold", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -279,6 +286,10 @@ test.describe("i484-ui catalog", () => {
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await expect(page.locator(".docs-codePre").first()).toBeVisible();
+
+    await expect(page.locator(".docs-propsWrap")).toBeHidden();
+    await page.locator(".docs-foldSummary").filter({ hasText: "Props / API" }).click();
+    await expect(page.locator(".docs-propsWrap")).toBeVisible();
     const props = await page.locator(".docs-propsWrap").evaluate((element) => ({
       clientWidth: element.clientWidth,
       scrollWidth: element.scrollWidth,
@@ -287,22 +298,14 @@ test.describe("i484-ui catalog", () => {
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
     ).toBeLessThanOrEqual(1);
-
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto("/#/docs/theming", { waitUntil: "networkidle" });
-    await expect(page.locator(".docs-tocBtn")).not.toHaveCount(0);
-    const tocButton = page.locator(".docs-tocBtn").nth(2);
-    const label = await tocButton.innerText();
-    await tocButton.click();
-    await expect(page.locator(".docs-tocBtn[aria-current='location']")).toContainText(label);
   });
 
-  test("representative pages pass axe in light, full tint, dark and RTL preview states", async ({
+  test("representative pages pass axe in monochrome, full tint, dark and RTL preview states", async ({
     page,
   }) => {
     await page.goto("/#/components/button", { waitUntil: "networkidle" });
     await expect(page.locator(".docs-pageTitle")).toHaveText("Button");
-    expect(await runAxe(page), "button light axe").toEqual([]);
+    expect(await runAxe(page), "button monochrome light axe").toEqual([]);
 
     await page.getByRole("button", { name: "テーマ", exact: true }).click();
     const popover = page.locator(".docs-settingsPopover");
@@ -311,7 +314,7 @@ test.describe("i484-ui catalog", () => {
     await expect(page.locator("html")).toHaveAttribute("data-i484-tint", "full");
     await expect(page.locator(".docs-settingsPopover")).toHaveCount(0);
     await page.waitForTimeout(500);
-    expect(await runAxe(page), "button light full axe").toEqual([]);
+    expect(await runAxe(page), "button light full mono axe").toEqual([]);
 
     await page.getByRole("button", { name: "テーマ", exact: true }).click();
     await popover.getByRole("button", { name: "ダーク", exact: true }).click();
@@ -322,8 +325,8 @@ test.describe("i484-ui catalog", () => {
     await page.waitForTimeout(500);
     expect(await runAxe(page), "button dark full kihada rtl axe").toEqual([]);
 
-    await page.goto("/#/docs/theming", { waitUntil: "networkidle" });
-    await expect(page.locator(".docs-pageTitle")).toHaveText("テーマ");
-    expect(await runAxe(page), "theming dark full kihada rtl axe").toEqual([]);
+    await page.goto("/#/foundations/colors", { waitUntil: "networkidle" });
+    await expect(page.locator(".docs-pageTitle")).toHaveText("テーマと色");
+    expect(await runAxe(page), "theme page dark full kihada rtl axe").toEqual([]);
   });
 });

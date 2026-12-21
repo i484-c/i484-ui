@@ -1,34 +1,24 @@
-import {
-  CaretRight,
-  GithubLogo,
-  List,
-  MagnifyingGlass,
-  Moon,
-  SlidersHorizontal,
-  Sun,
-  X,
-} from "@phosphor-icons/react";
+import { CaretRight, Check, GithubLogo, List, MagnifyingGlass, X } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import pkg from "../../package.json";
-import { Button, IconButton } from "../../src/components/button.tsx";
 import { Popover } from "../../src/components/overlays.tsx";
-import type { I484AccentValue } from "../../src/components/provider.tsx";
 import { I484Provider } from "../../src/components/provider.tsx";
-import { SegmentedControl } from "../../src/components/segmented-control.tsx";
-import { PigmentPicker } from "../../src/components/theme-controls.tsx";
 import type { CommandItem } from "../../src/components/utilities.tsx";
-import { CommandPalette, Kbd } from "../../src/components/utilities.tsx";
+import { CommandPalette } from "../../src/components/utilities.tsx";
 import type { I484AccentId, I484ThemeId, I484TintStrength } from "../../src/tokens/palette.ts";
 import { I484_PALETTE, I484_THEMES, isI484AccentId } from "../../src/tokens/palette.ts";
 import { CATALOG_GROUPS, GROUP_MAP } from "./groups.ts";
 import { HomePage } from "./HomePage.tsx";
 import { PageView } from "./PageView.tsx";
 import { ALL_PAGES, PAGES_BY_GROUP, findPage, loadPage, pagePath } from "./registry.ts";
-import type { CatalogGroupDef, CatalogPage } from "./types.ts";
+import type { CatalogPage } from "./types.ts";
 
 type PreviewDirection = "ltr" | "rtl";
+type AccentChoice = "mono" | I484AccentId | `#${string}`;
+
+const MONO_LIGHT = "#17181a";
+const MONO_DARK = "#e8e8e8";
 
 const TINT_OPTIONS: ReadonlyArray<{ label: string; value: I484TintStrength }> = [
   { label: "ミニマル", value: "minimal" },
@@ -45,11 +35,11 @@ const EXTRA_SEARCH_TERMS: Record<string, readonly string[]> = {
 };
 
 const STORAGE_KEYS = {
-  theme: "i484-catalog-theme",
-  accent: "i484-catalog-accent",
-  tint: "i484-catalog-tint",
-  direction: "i484-catalog-direction",
-  recent: "i484-catalog-recent",
+  theme: "i484-catalog-v2-theme",
+  accent: "i484-catalog-v2-accent",
+  tint: "i484-catalog-v2-tint",
+  direction: "i484-catalog-v2-direction",
+  recent: "i484-catalog-v2-recent",
 } as const;
 
 const TINTS: readonly I484TintStrength[] = ["minimal", "standard", "deep", "rich", "full"];
@@ -66,13 +56,21 @@ function readStorage(key: string): string | null {
 }
 
 function readInitialTheme(): I484ThemeId {
-  const stored = readStorage(STORAGE_KEYS.theme);
-  return stored === "dark" ? "dark" : "light";
+  return readStorage(STORAGE_KEYS.theme) === "dark" ? "dark" : "light";
 }
 
-function readInitialAccent(): I484AccentId {
+function readInitialAccent(): AccentChoice {
   const stored = readStorage(STORAGE_KEYS.accent);
-  return stored && isI484AccentId(stored) ? stored : "ai";
+  if (!stored || stored === "mono") {
+    return "mono";
+  }
+  if (isI484AccentId(stored)) {
+    return stored;
+  }
+  if (/^#[0-9a-f]{6}$/iu.test(stored)) {
+    return stored as `#${string}`;
+  }
+  return "mono";
 }
 
 function readInitialTint(): I484TintStrength {
@@ -108,7 +106,6 @@ function normalizeRouteHash(hash: string): string | null {
   if (hash === "" || hash === "#" || hash === "#/") {
     return "";
   }
-  // Only `#/...` hashes are catalog routes; plain fragment links stay in-page.
   return hash.startsWith("#/") ? hash : null;
 }
 
@@ -153,38 +150,24 @@ function useHashRoute() {
   };
 }
 
-function matchesQuery(value: string, query: string): boolean {
-  return value.toLowerCase().includes(query);
-}
-
-function pageMatches(page: CatalogPage, query: string): boolean {
-  if (!query) {
-    return true;
-  }
-  const haystack = [
-    page.title,
-    page.subtitle ?? "",
-    page.description,
-    page.slug,
-    ...(page.keywords ?? []),
-    ...(page.aliases ?? []),
-    ...(page.components ?? []),
-  ].join(" ");
-  return matchesQuery(haystack, query);
-}
-
-function groupMatches(group: CatalogGroupDef, query: string): boolean {
-  return !query || matchesQuery(`${group.label} ${group.description}`, query);
-}
-
 function sectionRank(section: string | undefined): number {
   if (section === "components") {
     return 0;
   }
-  if (section === "foundations") {
-    return 1;
+  return section === "foundations" ? 1 : 2;
+}
+
+function getShortcutLabel(): string {
+  if (typeof navigator === "undefined") {
+    return "⌘K";
   }
-  return 2;
+  return /Mac|iPhone|iPad|iPod/u.test(navigator.platform) ? "⌘K" : "Ctrl K";
+}
+
+function focusCatalogMenuButton(): void {
+  requestAnimationFrame(() => {
+    document.querySelector<HTMLElement>('[aria-label="カタログナビゲーションを開く"]')?.focus();
+  });
 }
 
 const DIALOG_FOCUSABLE_SELECTOR = [
@@ -205,60 +188,22 @@ function getDialogFocusableElements(dialog: HTMLDialogElement): HTMLElement[] {
   );
 }
 
-function focusCatalogMenuButton(): void {
-  requestAnimationFrame(() => {
-    document.querySelector<HTMLElement>('[aria-label="カタログナビゲーションを開く"]')?.focus();
-  });
-}
-
-function getShortcutLabel(): string {
-  if (typeof navigator === "undefined") {
-    return "⌘K";
-  }
-  return /Mac|iPhone|iPad|iPod/u.test(navigator.platform) ? "⌘K" : "Ctrl K";
-}
-
 function SidebarNav({
   current,
-  navQuery,
-  onQueryChange,
   onNavigate,
   groupOpen,
   onToggleGroup,
 }: {
   current?: CatalogPage;
-  navQuery: string;
-  onQueryChange: (value: string) => void;
   onNavigate?: () => void;
   groupOpen: Record<string, boolean>;
   onToggleGroup: (groupId: string) => void;
 }) {
-  const query = navQuery.trim().toLowerCase();
   const componentGroups = CATALOG_GROUPS.filter((group) => group.section === "components");
-  const docsGroup = GROUP_MAP.get("docs");
-  const foundationsGroup = GROUP_MAP.get("foundations");
-
-  const docsPages = (PAGES_BY_GROUP.get("docs") ?? []).filter(
-    (page) => pageMatches(page, query) || (docsGroup ? groupMatches(docsGroup, query) : false),
-  );
-  const foundationPages = (PAGES_BY_GROUP.get("foundations") ?? []).filter(
-    (page) =>
-      pageMatches(page, query) ||
-      (foundationsGroup ? groupMatches(foundationsGroup, query) : false),
-  );
-
-  const visibleGroups = componentGroups
-    .map((group) => {
-      const all = PAGES_BY_GROUP.get(group.id) ?? [];
-      const pages = groupMatches(group, query)
-        ? all
-        : all.filter((page) => pageMatches(page, query));
-      return { group, pages };
-    })
-    .filter((entry) => entry.pages.length > 0);
-
-  const noResults =
-    docsPages.length === 0 && foundationPages.length === 0 && visibleGroups.length === 0;
+  const utilityPages = [
+    ...(PAGES_BY_GROUP.get("docs") ?? []),
+    ...(PAGES_BY_GROUP.get("foundations") ?? []),
+  ];
 
   function renderLink(page: CatalogPage) {
     return (
@@ -277,74 +222,42 @@ function SidebarNav({
 
   return (
     <div className="docs-sidebarInner">
-      <div className="docs-sidebarHead">
-        <span className="docs-sidebarTitle">カタログ</span>
-        <span className="docs-navCount">{ALL_PAGES.length} ページ</span>
-      </div>
-      <div className="docs-filter">
-        <MagnifyingGlass aria-hidden="true" className="docs-filterIcon" size={14} weight="bold" />
-        <input
-          aria-label="カタログを絞り込む"
-          className="docs-filterInput"
-          onChange={(event) => onQueryChange(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Escape") {
-              onQueryChange("");
-            }
-          }}
-          placeholder="絞り込む..."
-          type="search"
-          value={navQuery}
-        />
-      </div>
-
       <nav aria-label="カタログナビゲーション" className="docs-nav">
-        {noResults ? <p className="docs-navEmpty">一致する項目がありません</p> : null}
+        <ul className="docs-navUtility">{utilityPages.map(renderLink)}</ul>
 
-        {docsPages.length > 0 ? (
-          <section className="docs-navSection">
-            <p className="docs-navSectionTitle">ガイド</p>
-            <ul className="docs-navList" style={{ paddingInlineStart: 0 }}>
-              {docsPages.map(renderLink)}
-            </ul>
-          </section>
-        ) : null}
-
-        {foundationPages.length > 0 ? (
-          <section className="docs-navSection">
-            <p className="docs-navSectionTitle">基盤</p>
-            <ul className="docs-navList" style={{ paddingInlineStart: 0 }}>
-              {foundationPages.map(renderLink)}
-            </ul>
-          </section>
-        ) : null}
-
-        {visibleGroups.length > 0 ? (
-          <section className="docs-navSection">
-            <p className="docs-navSectionTitle">コンポーネント</p>
-            {visibleGroups.map(({ group, pages }) => {
-              const activeGroup = current ? GROUP_MAP.get(current.group)?.id === group.id : false;
-              const expanded = query ? true : (groupOpen[group.id] ?? activeGroup);
-              return (
-                <div className="docs-navGroup" key={group.id}>
-                  <button
-                    aria-expanded={expanded}
-                    className="docs-navGroupToggle"
-                    onClick={() => onToggleGroup(group.id)}
-                    type="button"
-                  >
-                    <span className="docs-navGroupTitle">
-                      {group.label}
-                      <span className="docs-navCount">{pages.length}</span>
-                    </span>
-                    <CaretRight aria-hidden="true" size={12} weight="bold" />
-                  </button>
-                  {expanded ? <ul className="docs-navList">{pages.map(renderLink)}</ul> : null}
-                </div>
-              );
-            })}
-          </section>
-        ) : null}
+        <p className="docs-navSectionTitle">コンポーネント</p>
+        {componentGroups.map((group) => {
+          const pages = PAGES_BY_GROUP.get(group.id) ?? [];
+          if (pages.length === 0) {
+            return null;
+          }
+          const activeGroup = current ? GROUP_MAP.get(current.group)?.id === group.id : false;
+          const expanded = groupOpen[group.id] ?? activeGroup;
+          return (
+            <div className="docs-navGroup" key={group.id}>
+              <button
+                aria-expanded={expanded}
+                className="docs-navGroupToggle"
+                onClick={() => onToggleGroup(group.id)}
+                type="button"
+              >
+                <span className="docs-navGroupTitle">{group.label}</span>
+                <span className="docs-navGroupMeta">
+                  <span aria-hidden="true" className="docs-navCount">
+                    {pages.length}
+                  </span>
+                  <CaretRight
+                    aria-hidden="true"
+                    className="docs-navCaret"
+                    size={12}
+                    weight="bold"
+                  />
+                </span>
+              </button>
+              {expanded ? <ul className="docs-navList">{pages.map(renderLink)}</ul> : null}
+            </div>
+          );
+        })}
       </nav>
     </div>
   );
@@ -353,26 +266,18 @@ function SidebarNav({
 function NotFoundPage({ onSearch }: { onSearch: () => void }) {
   return (
     <div className="docs-notFound">
-      <p className="docs-heroEyebrow">404</p>
+      <p className="docs-pageEyebrow">404</p>
       <h1 className="docs-pageTitle" tabIndex={-1}>
         ページが見つかりません
       </h1>
-      <p className="docs-pageDesc" style={{ marginInline: "auto" }}>
-        指定されたページは存在しないか、URL が変更された可能性があります。
-      </p>
-      <div className="docs-ctaRow" style={{ justifyContent: "center", marginTop: 24 }}>
-        <a className="docs-ctaPrimary" href="#/">
-          ホームへ戻る
+      <p className="docs-pageDesc">指定されたページはありません。</p>
+      <div className="docs-ctaRow">
+        <a className="docs-textLink" href="#/">
+          ホーム
         </a>
-        <Button onClick={onSearch} size="md" variant="secondary">
-          カタログを検索
-        </Button>
-        <a className="docs-ctaSecondary" href="#/docs/introduction">
-          ガイドを読む
-        </a>
-        <a className="docs-ctaSecondary" href="#/components/button">
-          コンポーネントを見る
-        </a>
+        <button className="docs-textLink" onClick={onSearch} type="button">
+          検索
+        </button>
       </div>
     </div>
   );
@@ -381,26 +286,21 @@ function NotFoundPage({ onSearch }: { onSearch: () => void }) {
 function SiteFooter() {
   return (
     <footer className="docs-footer">
-      <span>© 2025 i484-c · Code MIT · Fonts SIL OFL 1.1</span>
-      <div className="docs-footerLinks">
-        <a href="#/docs/introduction">概要</a>
-        <a href="#/docs/installation">インストール</a>
-        <a href="#/docs/security">セキュリティ</a>
-        <a href="https://github.com/i484-c/i484-ui" rel="noopener noreferrer" target="_blank">
-          GitHub
-        </a>
-      </div>
+      <span>© 2025 i484-c</span>
+      <span className="docs-footerMeta">MIT · Component Catalog</span>
+      <a href="https://github.com/i484-c/i484-ui" rel="noopener noreferrer" target="_blank">
+        GitHub
+      </a>
     </footer>
   );
 }
 
 export function CatalogApp() {
   const [theme, setTheme] = useState<I484ThemeId>(readInitialTheme);
-  const [accent, setAccent] = useState<I484AccentId>(readInitialAccent);
+  const [accent, setAccent] = useState<AccentChoice>(readInitialAccent);
   const [tint, setTint] = useState<I484TintStrength>(readInitialTint);
   const [previewDir, setPreviewDir] = useState<PreviewDirection>(readInitialDirection);
   const route = useHashRoute();
-  const [navQuery, setNavQuery] = useState("");
   const [groupOpen, setGroupOpen] = useState<Record<string, boolean>>({});
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -417,18 +317,31 @@ export function CatalogApp() {
   const next =
     pageIndex >= 0 && pageIndex < ALL_PAGES.length - 1 ? ALL_PAGES[pageIndex + 1] : undefined;
   const shortcutLabel = getShortcutLabel();
-  const selectedPigment = I484_PALETTE.find((item) => item.id === accent);
+  const selectedPigment = isI484AccentId(accent)
+    ? I484_PALETTE.find((item) => item.id === accent)
+    : undefined;
+  const resolvedAccent = accent === "mono" ? (theme === "dark" ? MONO_DARK : MONO_LIGHT) : accent;
+  const themeDotColor =
+    accent === "mono" ? resolvedAccent : (selectedPigment?.hex ?? resolvedAccent);
 
-  const handleAccentChange = useCallback((value: I484AccentValue) => {
+  const handleAccentChange = useCallback((value: string) => {
+    if (value === MONO_LIGHT || value === MONO_DARK) {
+      setAccent("mono");
+      return;
+    }
     if (isI484AccentId(value)) {
       setAccent(value);
+      return;
+    }
+    if (/^#[0-9a-f]{6}$/iu.test(value)) {
+      setAccent(value as `#${string}`);
     }
   }, []);
 
   const wrapPreview = useCallback(
     (content: ReactNode) => (
       <I484Provider
-        accent={accent}
+        accent={resolvedAccent}
         className="docs-previewScope"
         dir={previewDir}
         onAccentChange={handleAccentChange}
@@ -442,7 +355,7 @@ export function CatalogApp() {
         {content}
       </I484Provider>
     ),
-    [accent, handleAccentChange, previewDir, theme, tint],
+    [handleAccentChange, previewDir, resolvedAccent, theme, tint],
   );
 
   useEffect(() => {
@@ -473,17 +386,17 @@ export function CatalogApp() {
       window.scrollTo(0, 0);
     }
     if (route.page) {
-      document.title = `${route.page.title} — i484-ui Catalog`;
+      document.title = `${route.page.title} — i484-ui`;
     } else if (route.invalid) {
       document.title = "ページが見つかりません — i484-ui";
     } else {
-      document.title = "i484-ui — Component Catalog & Design Tokens";
+      document.title = "i484-ui — Component Catalog";
     }
     if (route.page && !page) {
       return;
     }
     if (focusedRouteRef.current !== route.routeHash) {
-      const heading = document.querySelector<HTMLElement>(".docs-heroTitle, .docs-pageTitle");
+      const heading = document.querySelector<HTMLElement>(".docs-homeTitle, .docs-pageTitle");
       if (heading) {
         focusedRouteRef.current = route.routeHash;
         heading.focus({ preventScroll: true });
@@ -607,15 +520,11 @@ export function CatalogApp() {
         term,
         term.replace(/([a-z0-9])([A-Z])/gu, "$1 $2").replace(/[-_]/gu, " "),
       ]);
-      const description =
-        isComponentPage && itemPage.components && itemPage.components.length > 1
-          ? itemPage.components.join(", ")
-          : itemPage.description;
       return {
         id: path,
         group: group?.label ?? "カタログ",
         label: itemPage.title,
-        description,
+        description: itemPage.subtitle ?? group?.label ?? "",
         keywords: spacedTerms.join(" "),
         onSelect: () => {
           setRecentPaths((previous) =>
@@ -632,6 +541,22 @@ export function CatalogApp() {
     focusCatalogMenuButton();
   };
 
+  const sidebar = (
+    <SidebarNav
+      current={pageMeta}
+      groupOpen={groupOpen}
+      onNavigate={() => setMobileOpen(false)}
+      onToggleGroup={(groupId) =>
+        setGroupOpen((previous) => ({
+          ...previous,
+          [groupId]: !(
+            previous[groupId] ?? Boolean(pageMeta && GROUP_MAP.get(pageMeta.group)?.id === groupId)
+          ),
+        }))
+      }
+    />
+  );
+
   const header = (
     <header className="docs-header">
       <div className="docs-headerInner">
@@ -644,140 +569,160 @@ export function CatalogApp() {
           </span>
           <span className="docs-brandText">
             <span className="docs-brandName">i484-ui</span>
-            <span className="docs-brandMeta">Grain &amp; Dense Elasticity</span>
+            <span className="docs-brandMeta">catalog</span>
           </span>
         </a>
 
         <div className="docs-headerCenter">
           <button className="docs-searchTrigger" onClick={() => setSearchOpen(true)} type="button">
             <MagnifyingGlass aria-hidden="true" size={15} weight="bold" />
-            <span className="docs-searchLabel">コンポーネントやガイドを検索...</span>
+            <span className="docs-searchLabel">コンポーネントを検索...</span>
             <span className="docs-searchShort">検索</span>
-            <Kbd>{shortcutLabel}</Kbd>
+            <span className="docs-searchKbd">{shortcutLabel}</span>
           </button>
         </div>
 
         <div className="docs-headerActions">
-          <span className="docs-version">v{pkg.version}</span>
-          <a
-            className="docs-headerLink"
-            href="https://github.com/i484-c/i484-ui"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <GithubLogo aria-hidden="true" size={15} weight="bold" />
-            <span>GitHub</span>
-          </a>
-
           <Popover
             align="end"
             className="docs-settingsPopover"
             key={route.routeHash}
-            title="テーマと表示設定"
+            title="テーマ"
             trigger={
-              <Button className="docs-settingsTrigger" size="sm" variant="ghost">
-                <SlidersHorizontal aria-hidden="true" size={15} weight="bold" />
-                <span>テーマ</span>
-              </Button>
+              <button aria-label="テーマ" className="docs-iconBtn docs-themeTrigger" type="button">
+                <span
+                  aria-hidden="true"
+                  className="docs-themeDot"
+                  style={{ backgroundColor: themeDotColor }}
+                />
+                <span className="docs-themeLabel">テーマ</span>
+              </button>
             }
           >
             <div className="docs-settingsPanel">
               <div className="docs-settingsBlock">
-                <p className="docs-settingsLabel">土台テーマ</p>
-                <SegmentedControl
-                  ariaLabel="土台テーマ"
-                  fullWidth
-                  onValueChange={setTheme}
-                  options={I484_THEMES.map((item) => ({ label: item.name, value: item.id }))}
-                  value={theme}
-                />
-              </div>
-              <div className="docs-settingsBlock">
-                <p className="docs-settingsLabel">
-                  和顔料
-                  <span className="docs-settingsValue">
-                    {selectedPigment?.name ?? accent}
-                    <span className="docs-settingsHex">{selectedPigment?.hex ?? accent}</span>
-                  </span>
-                </p>
-                <PigmentPicker layout="grid" />
-              </div>
-              <div className="docs-settingsBlock">
-                <fieldset aria-label="色寄せ濃度" className="docs-tintFieldset">
-                  <legend className="docs-settingsLabel">色寄せ（シロップ濃度）</legend>
-                  <div className="docs-tintChoices">
-                    {TINT_OPTIONS.map((option) => (
-                      <Button
-                        aria-pressed={tint === option.value}
-                        key={option.value}
-                        onClick={() => setTint(option.value)}
-                        size="sm"
-                        variant={tint === option.value ? "primary" : "secondary"}
-                      >
-                        {option.label}
-                      </Button>
-                    ))}
-                  </div>
+                <p className="docs-settingsLabel">ベース</p>
+                <fieldset aria-label="ベーステーマ" className="docs-seg">
+                  {I484_THEMES.map((item) => (
+                    <button
+                      aria-pressed={theme === item.id}
+                      className="docs-segBtn"
+                      key={item.id}
+                      onClick={() => setTheme(item.id)}
+                      type="button"
+                    >
+                      {item.name}
+                    </button>
+                  ))}
                 </fieldset>
               </div>
+
               <div className="docs-settingsBlock">
-                <p className="docs-settingsLabel">コンポーネントの方向（RTL プレビュー）</p>
-                <SegmentedControl
-                  ariaLabel="コンポーネントプレビューのテキスト方向"
-                  onValueChange={(value) => setPreviewDir(value === "rtl" ? "rtl" : "ltr")}
-                  options={[
-                    { label: "LTR", value: "ltr" },
-                    { label: "RTL", value: "rtl" },
-                  ]}
-                  value={previewDir}
-                />
+                <div className="docs-settingsHead">
+                  <p className="docs-settingsLabel">カラー</p>
+                  <span className="docs-settingsValue">
+                    {accent === "mono"
+                      ? "モノクロ"
+                      : selectedPigment
+                        ? selectedPigment.name
+                        : accent}
+                  </span>
+                </div>
+                <fieldset aria-label="アクセントカラー" className="docs-swatchGrid">
+                  <button
+                    aria-label="モノクロ"
+                    aria-pressed={accent === "mono"}
+                    className="docs-swatch docs-swatchMono"
+                    onClick={() => setAccent("mono")}
+                    title="モノクロ"
+                    type="button"
+                  >
+                    {accent === "mono" ? (
+                      <Check aria-hidden="true" size={12} weight="bold" />
+                    ) : null}
+                  </button>
+                  {I484_PALETTE.map((swatch) => {
+                    const active = accent === swatch.id;
+                    return (
+                      <button
+                        aria-label={`${swatch.name}（${swatch.hex}）`}
+                        aria-pressed={active}
+                        className="docs-swatch"
+                        key={swatch.id}
+                        onClick={() => setAccent(swatch.id)}
+                        style={{ backgroundColor: swatch.hex, color: swatch.ink }}
+                        title={`${swatch.name} ${swatch.hex}`}
+                        type="button"
+                      >
+                        {active ? <Check aria-hidden="true" size={12} weight="bold" /> : null}
+                      </button>
+                    );
+                  })}
+                </fieldset>
+              </div>
+
+              <div className="docs-settingsBlock">
+                <p className="docs-settingsLabel">濃度</p>
+                <fieldset aria-label="シロップ濃度" className="docs-tintGrid">
+                  {TINT_OPTIONS.map((option) => (
+                    <button
+                      aria-pressed={tint === option.value}
+                      className="docs-chipBtn"
+                      key={option.value}
+                      onClick={() => setTint(option.value)}
+                      type="button"
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </fieldset>
+              </div>
+
+              <div className="docs-settingsBlock">
+                <p className="docs-settingsLabel">デモの方向</p>
+                <fieldset aria-label="デモの方向" className="docs-seg">
+                  <button
+                    aria-pressed={previewDir === "ltr"}
+                    className="docs-segBtn"
+                    onClick={() => setPreviewDir("ltr")}
+                    type="button"
+                  >
+                    LTR
+                  </button>
+                  <button
+                    aria-pressed={previewDir === "rtl"}
+                    className="docs-segBtn"
+                    onClick={() => setPreviewDir("rtl")}
+                    type="button"
+                  >
+                    RTL
+                  </button>
+                </fieldset>
               </div>
             </div>
           </Popover>
 
-          <IconButton
-            aria-label={theme === "dark" ? "ライトテーマに切り替える" : "ダークテーマに切り替える"}
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            size="sm"
-            variant="ghost"
+          <a
+            aria-label="GitHub"
+            className="docs-iconBtn"
+            href="https://github.com/i484-c/i484-ui"
+            rel="noopener noreferrer"
+            target="_blank"
           >
-            {theme === "dark" ? (
-              <Sun aria-hidden="true" size={16} weight="bold" />
-            ) : (
-              <Moon aria-hidden="true" size={16} weight="bold" />
-            )}
-          </IconButton>
+            <GithubLogo aria-hidden="true" size={17} weight="bold" />
+          </a>
 
-          <IconButton
+          <button
             aria-label="カタログナビゲーションを開く"
-            className="docs-menuBtn"
+            className="docs-iconBtn docs-menuBtn"
             onClick={() => setMobileOpen(true)}
-            size="sm"
-            variant="ghost"
+            type="button"
           >
-            <List aria-hidden="true" size={17} weight="bold" />
-          </IconButton>
+            <List aria-hidden="true" size={18} weight="bold" />
+          </button>
         </div>
       </div>
     </header>
-  );
-
-  const sidebar = (
-    <SidebarNav
-      current={pageMeta}
-      groupOpen={groupOpen}
-      navQuery={navQuery}
-      onNavigate={() => setMobileOpen(false)}
-      onQueryChange={setNavQuery}
-      onToggleGroup={(groupId) =>
-        setGroupOpen((previous) => ({
-          ...previous,
-          [groupId]: !(
-            previous[groupId] ?? Boolean(pageMeta && GROUP_MAP.get(pageMeta.group)?.id === groupId)
-          ),
-        }))
-      }
-    />
   );
 
   let mainContent: ReactNode;
@@ -796,16 +741,12 @@ export function CatalogApp() {
     mainContent = (
       <div className="docs-content">
         <output aria-live="polite" className="docs-loading">
-          ページを読み込み中…
+          読み込み中…
         </output>
       </div>
     );
   } else if (route.home) {
-    mainContent = (
-      <div className="docs-content docs-contentHome">
-        <HomePage />
-      </div>
-    );
+    mainContent = <HomePage />;
   } else {
     mainContent = (
       <div className="docs-content">
@@ -816,7 +757,7 @@ export function CatalogApp() {
 
   return (
     <I484Provider
-      accent={accent}
+      accent={resolvedAccent}
       onAccentChange={handleAccentChange}
       onThemeChange={setTheme}
       onTintChange={setTint}
@@ -858,29 +799,22 @@ export function CatalogApp() {
               ref={mobileDialogRef}
             >
               <div className="docs-mobileHead">
-                <span className="docs-sidebarTitle">カタログ</span>
-                <IconButton
+                <span className="docs-brandName">i484-ui</span>
+                <button
                   aria-label="閉じる"
                   autoFocus
-                  className="docs-mobileClose"
+                  className="docs-iconBtn"
                   onClick={dismissMobileNav}
-                  size="sm"
-                  variant="ghost"
+                  type="button"
                 >
-                  <X aria-hidden="true" size={16} weight="bold" />
-                </IconButton>
+                  <X aria-hidden="true" size={17} weight="bold" />
+                </button>
               </div>
               {sidebar}
             </dialog>
           ) : null}
 
-          <main
-            className="docs-main"
-            data-home={route.home ? "true" : undefined}
-            data-with-toc={pageMeta?.hasToc ? "true" : "false"}
-            id="main-content"
-            tabIndex={-1}
-          >
+          <main className="docs-main" id="main-content" tabIndex={-1}>
             {mainContent}
             <SiteFooter />
           </main>
@@ -891,7 +825,7 @@ export function CatalogApp() {
           items={searchItems}
           onOpenChange={setSearchOpen}
           open={searchOpen}
-          placeholder="コンポーネントやガイドを検索..."
+          placeholder="コンポーネントを検索..."
           recentIds={recentPaths}
         />
       </div>

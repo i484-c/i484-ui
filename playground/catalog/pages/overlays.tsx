@@ -774,23 +774,23 @@ function TourWelcomeDemo() {
 const GALLERY_IMAGES: readonly ImagePreviewItem[] = [
   {
     src: imgA,
-    alt: "コンポーネント一覧のライト表示",
-    caption: "01 — コンポーネント一覧（ライト）",
+    alt: "Button コンポーネントのモノクロ表示",
+    caption: "01 — Button（モノクロ）",
   },
   {
     src: imgB,
-    alt: "モーションのカタログ",
-    caption: "02 — モーションカタログ",
+    alt: "PororonStack のモノクロ表示",
+    caption: "02 — PororonStack",
   },
   {
     src: imgC,
-    alt: "きはだテーマのダーク表示",
-    caption: "03 — ダークきはだ",
+    alt: "ダークテーマ × 黄蘗の Card 表示",
+    caption: "03 — ダーク × 黄蘗",
   },
   {
     src: imgD,
-    alt: "青磁テーマのショーケース",
-    caption: "04 — ショーケース（青磁）",
+    alt: "青磁を選択したテーマと色のページ",
+    caption: "04 — テーマと色（青磁）",
   },
 ];
 
@@ -1951,8 +1951,8 @@ const steps: TourStep[] = [
 import imgB from "../../../docs/assets/02-motion-catalog.webp";
 
 const images: ImagePreviewItem[] = [
-  { src: imgA, alt: "コンポーネント一覧のライト表示", caption: "01 — コンポーネント一覧" },
-  { src: imgB, alt: "モーションのカタログ", caption: "02 — モーションカタログ" },
+  { src: imgA, alt: "Button コンポーネントのモノクロ表示", caption: "01 — Button" },
+  { src: imgB, alt: "PororonStack のモノクロ表示", caption: "02 — PororonStack" },
 ];
 
 const [open, setOpen] = useState(false);

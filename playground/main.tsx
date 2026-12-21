@@ -1,5 +1,4 @@
 import "../src/tokens/tokens.css";
-import "../src/fonts/fonts.css";
 import "../src/tokens/print.css";
 import "../src/bridges/svg-art.css";
 import "../src/bridges/slides.css";
