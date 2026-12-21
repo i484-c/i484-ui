@@ -68,7 +68,7 @@ description: Build clean, modular React or framework-agnostic UIs using @ishibas
 - [references/grain-grammar.md](references/grain-grammar.md) — 粒立ち 4 面階層、2 土台 × 24 和顔料 × 5 段階シロップ（`rich`/`full` 黒白自動文字色切替）、局所 `accent`・ベタ面 `surfaceFill="solid"`、3 層セマンティック衝突ガード、有粒／無面アクション文法、`MOBO Patched` + `Recursive Patched` 書体設計、モバイルタッチ衛生
 - [references/component-catalog.md](references/component-catalog.md) — 全エクスポートコンポーネント（基本部品＋シグネチャー粒 20 種）・フック・サブパス一覧
 - [references/motion-spec.md](references/motion-spec.md) — 5 語彙ブレンド（むにっ / すーっ / ぷるん / きゅぽんっ / ポロロン）、WAAPI ドラッグ／スワイプ／吸着パターン、`PororonLoader`、View Transitions、Pigment Soak、Reduced Motion / Print
-- [references/trilogy-bridges.md](references/trilogy-bridges.md) — `i484-ui` × `bridges/svg-art.css` × `bridges/slides.css` × `i484-svg-art` × `i484-slides` 72 通り同期ブリッジ仕様
+- [references/trilogy-bridges.md](references/trilogy-bridges.md) — `i484-ui` × `bridges/svg-art.css` × `bridges/slides.css` × `i484-svg-art` × `i484-slides` 240 通り同期ブリッジ仕様
 
 ### Scripts
 

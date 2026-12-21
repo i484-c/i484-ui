@@ -1,20 +1,29 @@
 {
   "name": "@ishibashi/i484-ui",
   "version": "0.1.0",
-  "private": true,
   "description": "粒立ちで分ける。澄んだ淡色シロップ、角の取れた一粒と1px輪郭線、密度のある弾力でつくる個人用UIコンポーネントライブラリ。",
+  "homepage": "https://i484-c.github.io/i484-ui/",
+  "bugs": {
+    "url": "https://github.com/i484-c/i484-ui/issues"
+  },
+  "license": "MIT",
+  "author": "i484-c",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/i484-c/i484-ui.git"
+  },
   "files": [
     "dist"
   ],
   "type": "module",
   "sideEffects": [
-    "**/*.css",
-    "src/index.ts"
+    "**/*.css"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
+    "./package.json": "./package.json",
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
@@ -29,6 +38,8 @@
     },
     "./styles.css": "./dist/i484-ui.css",
     "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./tokens.figma.json": "./dist/tokens.figma.json",
     "./fonts.css": "./dist/fonts/fonts.css",
     "./print.css": "./dist/print.css",
     "./bridges/svg-art.css": "./dist/bridges/svg-art.css",
@@ -37,23 +48,43 @@
   "scripts": {
     "prepare": "pnpm build",
     "dev": "vite --port 4320",
-    "build": "pnpm run build:lib && pnpm run copy:tokens",
+    "build": "pnpm run build:lib && pnpm run copy:tokens && pnpm run build:tokens",
     "build:lib": "vite build --config vite.lib.config.ts",
     "build:playground": "vite build",
+    "build:tokens": "node scripts/build-tokens.mjs",
     "copy:tokens": "node -e \"const fs=require('node:fs'); fs.mkdirSync('dist/bridges',{recursive:true}); fs.copyFileSync('src/tokens/tokens.css','dist/tokens.css'); fs.copyFileSync('src/tokens/print.css','dist/print.css'); fs.copyFileSync('src/bridges/svg-art.css','dist/bridges/svg-art.css'); fs.copyFileSync('src/bridges/slides.css','dist/bridges/slides.css'); fs.cpSync('src/fonts','dist/fonts',{recursive:true});\"",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint && oxfmt --check",
     "lint:fix": "oxlint --fix && oxfmt",
-    "check:contrast": "node scripts/check-contrast.mjs"
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "audit:tokens": "node skills/i484-ui/scripts/audit-tokens.mjs",
+    "qa:ui": "node skills/i484-ui/scripts/qa-ui.mjs",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm check:contrast && pnpm audit:tokens",
+    "changeset": "changeset",
+    "version": "changeset version"
+  },
+  "dependencies": {
+    "dompurify": "^3.2.6"
   },
   "devDependencies": {
     "@base-ui/react": "^1.9.0",
+    "@changesets/cli": "^2.29.4",
     "@fontsource-variable/recursive": "^5.3.1",
     "@phosphor-icons/react": "^2.1.10",
+    "@playwright/test": "^1.52.0",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
     "@types/node": "^22.0.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^4.4.1",
+    "axe-core": "^4.10.3",
+    "jsdom": "^26.0.0",
     "motion": "^12.12.0",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
@@ -61,7 +92,8 @@
     "react-dom": "^19.1.0",
     "typescript": "^5.8.3",
     "vite": "^6.3.5",
-    "vite-plugin-dts": "^4.5.4"
+    "vite-plugin-dts": "^4.5.4",
+    "vitest": "^3.2.4"
   },
   "peerDependencies": {
     "@base-ui/react": "^1.0.0",
@@ -69,5 +101,26 @@
     "motion": "^12.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
-  }
+  },
+  "peerDependenciesMeta": {
+    "@base-ui/react": {
+      "optional": true
+    },
+    "@phosphor-icons/react": {
+      "optional": true
+    },
+    "motion": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@11.9.0"
 }

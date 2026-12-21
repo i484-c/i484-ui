@@ -326,7 +326,12 @@ export interface ComboboxOption {
 }
 
 export interface ComboboxProps {
+  ariaLabel?: string;
+  className?: string;
+  disabled?: boolean;
   emptyText?: string;
+  /** Native form field name */
+  name?: string;
   onValueChange?: (value: string | null) => void;
   options: ComboboxOption[];
   placeholder?: string;
@@ -339,19 +344,34 @@ export function Combobox({
   placeholder = "検索して選択...",
   emptyText = "該当する候補がありません",
   onValueChange,
+  ariaLabel,
+  className,
+  disabled = false,
+  name,
 }: ComboboxProps) {
   const selectedItem = options.find((opt) => opt.value === value) ?? null;
 
   return (
     <BaseCombobox.Root
+      disabled={disabled}
       items={options}
       itemToStringLabel={(item) => item?.label ?? ""}
+      name={name}
       onValueChange={(next) => onValueChange?.(next ? next.value : null)}
       value={selectedItem}
     >
-      <div className={styles.comboInputWrap}>
-        <BaseCombobox.Input className={styles.comboInput} placeholder={placeholder} />
-        <BaseCombobox.Trigger aria-label="候補を開く" className={styles.comboTrigger}>
+      <div className={cn(styles.comboInputWrap, className)}>
+        <BaseCombobox.Input
+          aria-label={ariaLabel ?? placeholder}
+          className={styles.comboInput}
+          disabled={disabled}
+          placeholder={placeholder}
+        />
+        <BaseCombobox.Trigger
+          aria-label="候補を開く"
+          className={styles.comboTrigger}
+          disabled={disabled}
+        >
           <CaretDown aria-hidden="true" size={16} weight="bold" />
         </BaseCombobox.Trigger>
       </div>
@@ -508,6 +528,11 @@ function buildCommandGroups(
   return { flatItems, groups };
 }
 
+function CommandListbox(props: HTMLAttributes<HTMLDivElement>) {
+  // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- grouped ARIA listbox for the custom command palette
+  return <div role="listbox" {...props} />;
+}
+
 export function CommandPalette({
   open,
   onOpenChange,
@@ -600,6 +625,13 @@ export function CommandPalette({
               weight="bold"
             />
             <input
+              aria-activedescendant={
+                flatItems.length > 0 ? `i484-cmd-option-${paletteId}-${safeIndex}` : undefined
+              }
+              aria-autocomplete="list"
+              aria-controls={`i484-cmd-listbox-${paletteId}`}
+              aria-expanded="true"
+              aria-label="コマンドを検索"
               className={styles.cmdInput}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -608,13 +640,17 @@ export function CommandPalette({
               onKeyDown={handleKeyDown}
               placeholder={placeholder}
               ref={inputRef}
+              role="combobox"
               type="text"
               value={query}
             />
             <Kbd>ESC</Kbd>
           </div>
-          {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- CommandPalette uses custom grouped ARIA listbox pattern */}
-          <div className={styles.cmdList} role="listbox">
+          <CommandListbox
+            aria-label="コマンド候補"
+            className={styles.cmdList}
+            id={`i484-cmd-listbox-${paletteId}`}
+          >
             {flatItems.length === 0 ? (
               <p className={styles.cmdEmpty}>一致するコマンドがありません</p>
             ) : (
@@ -629,17 +665,20 @@ export function CommandPalette({
                       <button
                         aria-selected={isActive}
                         className={cn(styles.cmdItem, isActive && styles.cmdItemActive)}
+                        id={`i484-cmd-option-${paletteId}-${flatIndex}`}
                         key={item.id}
                         onClick={() => {
                           item.onSelect();
                           onOpenChange(false);
                         }}
+                        onMouseDown={(event) => event.preventDefault()}
                         onMouseEnter={() => setActiveIndex(flatIndex)}
                         ref={(el) => {
                           itemRefs.current[flatIndex] = el;
                         }}
                         // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- CommandPalette option uses button for rich layout and keyboard selection
                         role="option"
+                        tabIndex={-1}
                         type="button"
                       >
                         {isActive ? (
@@ -678,7 +717,7 @@ export function CommandPalette({
                 </div>
               ))
             )}
-          </div>
+          </CommandListbox>
           {showFooter ? (
             <div className={styles.cmdFooter}>
               <div className={styles.cmdFooterHints}>

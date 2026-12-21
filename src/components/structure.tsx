@@ -253,7 +253,7 @@ export function useToast(): ToastContextValue {
   return ctx;
 }
 
-/* --- AccentPicker (12 Clarified Japanese Pigments Selector) --- */
+/* --- AccentPicker (24 Clarified Japanese Pigments Selector) --- */
 export interface AccentPickerProps {
   className?: string;
   compact?: boolean;
@@ -271,7 +271,7 @@ export function AccentPicker({
 }: AccentPickerProps) {
   return (
     <fieldset
-      aria-label="和顔料12色"
+      aria-label="和顔料24色"
       className={cn(styles.accentGrid, compact && styles.accentGridCompact, className)}
     >
       {I484_PALETTE.map((item) => {
@@ -320,6 +320,8 @@ const TINT_OPTIONS: { id: I484TintStrength; label: string }[] = [
   { id: "minimal", label: "ミニマル" },
   { id: "standard", label: "スタンダード" },
   { id: "deep", label: "ディープ" },
+  { id: "rich", label: "色画用紙" },
+  { id: "full", label: "フル" },
 ];
 
 export function ThemeControls({

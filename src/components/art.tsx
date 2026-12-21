@@ -1,9 +1,12 @@
 import { m } from "motion/react";
 import type { CSSProperties } from "react";
-import { useId, useMemo } from "react";
+import { useId, useMemo, useSyncExternalStore } from "react";
 
 import { I484_EASE_GLIDE, I484_SPRING_POP, I484_TRANSITION_BASE } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
+import { prepareI484ArtSvg } from "../utils/svg-sanitizer.ts";
+
+export { prepareI484ArtSvg } from "../utils/svg-sanitizer.ts";
 
 import styles from "./art.module.css";
 
@@ -31,53 +34,9 @@ export interface I484ArtProps {
   variant?: I484ArtVariant;
 }
 
-const FORBIDDEN_TAG_RE =
-  /<\s*(?<tag>script|foreignObject|iframe|object|embed)\b[^>]*>[\s\S]*?<\s*\/\s*\k<tag>\s*>|<\s*(?:script|foreignObject|iframe|object|embed)\b[^>]*\/\s*>/giu;
-const EVENT_HANDLER_RE = /\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/giu;
-const DANGEROUS_URI_RE =
-  /(?<attr>\s(?:xlink:)?href\s*=\s*["'])\s*(?:javascript:|vbscript:|data:text\/html)[^"']*(?<quote>['"])/giu;
-const ID_ATTR_RE = /\bid="(?<id>[^"]+)"/gu;
-
-function escapeRegex(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
-}
-
-/**
- * Sanitize inline SVG markup and namespace all internal IDs with a unique prefix
- * so multiple identical SVGs can safely coexist in Light DOM without ID collisions.
- */
-export function prepareI484ArtSvg(rawSvg: string, idPrefix: string): string {
-  let clean = rawSvg
-    .replace(FORBIDDEN_TAG_RE, "")
-    .replace(EVENT_HANDLER_RE, "")
-    .replace(DANGEROUS_URI_RE, "$<attr>#$<quote>");
-
-  const ids = new Set<string>();
-  for (const match of clean.matchAll(ID_ATTR_RE)) {
-    const id = match.groups?.id;
-    if (id) {
-      ids.add(id);
-    }
-  }
-
-  for (const id of ids) {
-    const namespaced = `${idPrefix}-${id}`;
-    const escaped = escapeRegex(id);
-    clean = clean
-      .replace(new RegExp(`\\bid="${escaped}"`, "gu"), `id="${namespaced}"`)
-      .replace(new RegExp(`url\\(#${escaped}\\)`, "gu"), `url(#${namespaced})`)
-      .replace(
-        new RegExp(`(?<href>(?:xlink:)?href=["'])#${escaped}(?<q>["'])`, "gu"),
-        `$<href>#${namespaced}$<q>`,
-      )
-      .replace(
-        new RegExp(`(?<lbl>aria-labelledby=["'][^"']*)\\b${escaped}\\b`, "gu"),
-        `$<lbl>${namespaced}`,
-      );
-  }
-
-  return clean;
-}
+const NOOP_SUBSCRIBE = () => () => {};
+const CLIENT_SNAPSHOT = () => true;
+const SERVER_SNAPSHOT = () => false;
 
 const POP_STYLE: CSSProperties = {
   transformBox: "fill-box",
@@ -317,11 +276,12 @@ export function I484Art({
   style,
 }: I484ArtProps) {
   const reactId = useId();
+  const mounted = useSyncExternalStore(NOOP_SUBSCRIBE, CLIENT_SNAPSHOT, SERVER_SNAPSHOT);
   const safePrefix = useMemo(() => `i484art-${reactId.replace(/[^a-zA-Z0-9_-]/gu, "")}`, [reactId]);
 
   const sanitizedSvg = useMemo(
-    () => (svg ? prepareI484ArtSvg(svg, safePrefix) : ""),
-    [svg, safePrefix],
+    () => (mounted && svg ? prepareI484ArtSvg(svg, safePrefix) : ""),
+    [mounted, svg, safePrefix],
   );
 
   const frameStyle: CSSProperties = {

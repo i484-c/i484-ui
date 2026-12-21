@@ -3,7 +3,7 @@
  * i484-ui Playwright Visual & Runtime QA Script (ESM)
  *
  * Verifies a running i484-ui app/playground across:
- *   - Base themes: light / paper / dark × kihada (high-lightness stress) + light × ai baseline
+ *   - Base themes: light / dark × kihada (high-lightness stress) + light × ai baseline + rich/full tints
  *   - Print media: @media print (emulated via Playwright, verifying print-hide & zero box-shadow)
  *   - Viewports: desktop (1440px) & mobile (390px) by default
  *   - Assertions: zero console errors, zero uncaught pageerrors, zero horizontal overflow
@@ -45,7 +45,8 @@ function parseArgs(argv) {
 const MATRIX = [
   { name: "light-ai", theme: "light", accent: "ai", tint: "standard", media: "screen" },
   { name: "light-kihada", theme: "light", accent: "kihada", tint: "standard", media: "screen" },
-  { name: "paper-kihada", theme: "paper", accent: "kihada", tint: "deep", media: "screen" },
+  { name: "light-kihada-rich", theme: "light", accent: "kihada", tint: "rich", media: "screen" },
+  { name: "light-kihada-full", theme: "light", accent: "kihada", tint: "full", media: "screen" },
   { name: "dark-kihada", theme: "dark", accent: "kihada", tint: "standard", media: "screen" },
   { name: "print-paper-safe", theme: "dark", accent: "kihada", tint: "standard", media: "print" },
 ];

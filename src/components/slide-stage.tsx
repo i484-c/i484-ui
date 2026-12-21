@@ -1,5 +1,5 @@
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
-import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
+import type { CSSProperties, HTMLAttributeReferrerPolicy, HTMLAttributes, ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { I484AccentId } from "../tokens/palette.ts";
@@ -21,12 +21,39 @@ export interface SlideEmbedProps extends HTMLAttributes<HTMLDivElement> {
   initialSlide?: number;
   /** Embed aspect ratio (default: "16/9") */
   ratio?: SlideEmbedRatio;
-  /** Slide deck URL */
+  /** Slide deck URL (http/https or relative path only; javascript:/data: are rejected) */
   src: string;
+  /** Iframe sandbox tokens. Defaults to a safe profile without allow-same-origin. */
+  sandbox?: string;
+  /** Referrer policy for the embedded iframe (default: "no-referrer") */
+  referrerPolicy?: HTMLAttributeReferrerPolicy;
   /** Accessible title & top band label */
   title: string;
   /** Optional total slide count shown in top band metadata */
   totalSlides?: number;
+}
+
+const DEFAULT_EMBED_SANDBOX = "allow-scripts allow-presentation allow-popups allow-forms";
+
+function isSafeEmbedSrc(src: string): boolean {
+  const value = src.trim();
+  if (!value) {
+    return false;
+  }
+  // Reject control characters that could disguise a URL scheme.
+  for (const ch of value) {
+    const code = ch.charCodeAt(0);
+    if (code <= 0x1f || code === 0x7f) {
+      return false;
+    }
+  }
+  const schemeMatch = value.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):/u);
+  if (schemeMatch) {
+    const scheme = schemeMatch[1]?.toLowerCase();
+    return scheme === "http" || scheme === "https";
+  }
+  // Block protocol-relative URLs; require a same-origin relative path.
+  return !value.startsWith("//");
 }
 
 function buildSlideSrc(src: string, initialSlide?: number): string {
@@ -46,12 +73,18 @@ export function SlideEmbed({
   allowFullscreen = true,
   accent,
   className,
+  sandbox = DEFAULT_EMBED_SANDBOX,
+  referrerPolicy = "no-referrer",
   ...props
 }: SlideEmbedProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
-  const resolvedSrc = buildSlideSrc(src, initialSlide);
+  const safeSrc = isSafeEmbedSrc(src) ? src : null;
+  const resolvedSrc = safeSrc ? buildSlideSrc(safeSrc, initialSlide) : null;
 
   const handleFullscreen = useCallback(() => {
+    if (!resolvedSrc) {
+      return;
+    }
     const stage = stageRef.current;
     if (stage && typeof stage.requestFullscreen === "function") {
       stage.requestFullscreen().catch(() => {
@@ -83,14 +116,22 @@ export function SlideEmbed({
         className={cn(styles.embedStage, ratio === "4/3" ? styles.ratio43 : styles.ratio169)}
         ref={stageRef}
       >
-        <iframe
-          allowFullScreen={allowFullscreen}
-          className={styles.embedIframe}
-          loading="lazy"
-          sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-forms"
-          src={resolvedSrc}
-          title={title}
-        />
+        {resolvedSrc ? (
+          <iframe
+            allowFullScreen={allowFullscreen}
+            className={styles.embedIframe}
+            loading="lazy"
+            referrerPolicy={referrerPolicy}
+            sandbox={sandbox}
+            src={resolvedSrc}
+            title={title}
+          />
+        ) : (
+          <div className={styles.embedFallback} role="alert">
+            <span aria-hidden="true">!</span>
+            <span>埋め込み URL が安全でないため表示できません</span>
+          </div>
+        )}
       </div>
 
       <div className={styles.embedFooter}>

@@ -314,3 +314,16 @@
     transition-duration: 0ms;
   }
 }
+
+.embedFallback {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 16px;
+  font-size: var(--i484-text-sm);
+  color: var(--i484-muted);
+  text-align: center;
+  background-color: var(--i484-well);
+}

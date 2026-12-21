@@ -1,6 +1,6 @@
 # Trilogy Bridges — `i484-ui` × `i484-svg-art` × `i484-slides` 完全対応表
 
-3 部作（Web UI / 幾何学 SVG アート / Slidev プレゼン）で **2 土台（`light` / `dark`）× 12 和顔料 × 3 濃度（72 通り）** を疎結合 CSS ブリッジで同期させる仕様です。
+3 部作（Web UI / 幾何学 SVG アート / Slidev プレゼン）で **2 土台（`light` / `dark`）× 24 和顔料 × 5 濃度（240 通り）** を疎結合 CSS ブリッジで同期させる仕様です。
 
 ---
 
@@ -21,16 +21,16 @@
 
 `tokens.css` は `:root, [data-i484-theme], [data-i484-accent], [data-i484-tint]` に以下を標準出力します。
 
-| `i484-svg-art` 変数  | `i484-ui` マッピング                                            | 補足                                                                                                |
-| :------------------- | :-------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------- |
-| `--art-bg`           | `var(--i484-syrup)`（`.i484-art-slot` 内は `var(--i484-well)`） | カード内のウェルに自然に溶け込む                                                                    |
-| `--art-light`        | `var(--i484-grain)`                                             | 純白／暗色粒ハイライト                                                                              |
-| `--art-seed`         | `var(--i484-accent)`                                            | Light の `kihada`・高明度色時は `color-mix(in oklch, var(--i484-accent) 78%, var(--i484-base-ink))` |
-| `--art-chroma-scale` | `minimal: 0.35` / `standard: 1` / `deep: 1.25`                  | 濃度プリセットに自動連動                                                                            |
+| `i484-svg-art` 変数  | `i484-ui` マッピング                                                        | 補足                                                                                                |
+| :------------------- | :-------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------- |
+| `--art-bg`           | `var(--i484-syrup)`（`.i484-art-slot` 内は `var(--i484-well)`）             | カード内のウェルに自然に溶け込む                                                                    |
+| `--art-light`        | `var(--i484-grain)`                                                         | 純白／暗色粒ハイライト                                                                              |
+| `--art-seed`         | `var(--i484-accent)`                                                        | Light の `kihada`・高明度色時は `color-mix(in oklch, var(--i484-accent) 78%, var(--i484-base-ink))` |
+| `--art-chroma-scale` | `minimal: 0.35` / `standard: 1` / `deep: 1.25` / `rich: 1.5` / `full: 1.75` | 濃度プリセットに自動連動                                                                            |
 
 ---
 
-## 3. `bridges/svg-art.css` — 72 通り完全同期ブリッジ（`.i484-art-slot`）
+## 3. `bridges/svg-art.css` — 240 通り完全同期ブリッジ（`.i484-art-slot`）
 
 `<I484Art>` や SVG 挿入スロットに `.i484-art-slot` を付与すると、OKLCH 相対色（`@supports (color: oklch(from red l c h))` ＋ `color-mix` フォールバック）で 5 面パレットと霞・粒子を自動導出します。
 
@@ -47,12 +47,12 @@
 | `--art-grain-opacity` | `0.04`（`@media print` 時は `0`）                                                              | リソグラフ粒子濃度     |
 | `--art-grain-blend`   | `multiply`（`dark` テーマのみ `soft-light`）                                                   | 粒子ブレンドモード     |
 
-### 6 セル `--art-haze-opacity` マトリクス（2 土台 × 3 濃度）
+### 10 セル `--art-haze-opacity` マトリクス（2 土台 × 5 濃度）
 
-| ベーステーマ | `minimal` | `standard` | `deep` | `--art-grain-blend` |
-| :----------- | :-------: | :--------: | :----: | :-----------------: |
-| `light`      |  `0.12`   |   `0.18`   | `0.24` |     `multiply`      |
-| `dark`       |  `0.06`   |   `0.10`   | `0.14` |    `soft-light`     |
+| ベーステーマ | `minimal` | `standard` | `deep` | `rich` | `full` | `--art-grain-blend` |
+| :----------- | :-------: | :--------: | :----: | :----: | :----: | :-----------------: |
+| `light`      |  `0.12`   |   `0.18`   | `0.24` | `0.30` | `0.36` |     `multiply`      |
+| `dark`       |  `0.06`   |   `0.10`   | `0.14` | `0.18` | `0.22` |    `soft-light`     |
 
 - `<I484Art>` は Shadow DOM を使わず **Light DOM** へ展開し、`prepareI484ArtSvg()` で危険タグ除去＋`useId()` による内部 `id` / `url(#...)` の自動名前空間化を行います。
 - 昼夜アートの切替は専用の `mood` プロパティではなく、`[data-i484-theme="dark"]` テーマへ自動連動します。

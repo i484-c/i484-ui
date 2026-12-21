@@ -20,6 +20,8 @@ export interface TabItem {
 }
 
 export interface TabsProps {
+  /** Accessible label for the tab list */
+  ariaLabel?: string;
   /** Smoothly animate panel height changes between tabs (default: true) */
   animateHeight?: boolean;
   className?: string;
@@ -36,6 +38,7 @@ export function Tabs({
   onValueChange,
   animateHeight = true,
   className,
+  ariaLabel,
 }: TabsProps) {
   const layoutGroupId = useId();
   const [internal, setInternal] = useState(defaultValue ?? items[0]?.value ?? "");
@@ -60,7 +63,7 @@ export function Tabs({
       onValueChange={(next) => handleChange(String(next))}
       value={active}
     >
-      <BaseTabs.List className={styles.tabsList}>
+      <BaseTabs.List aria-label={ariaLabel} className={styles.tabsList}>
         {items.map((item) => {
           const isActive = item.value === active;
           return (
@@ -116,21 +119,43 @@ export interface AccordionItemDef {
   /** Optional custom index code (defaults to 01, 02, ...) */
   code?: string;
   content: ReactNode;
+  disabled?: boolean;
   title: ReactNode;
   value: string;
 }
 
 export interface AccordionProps {
+  className?: string;
   defaultValue?: string[];
   items: AccordionItemDef[];
   multiple?: boolean;
+  onValueChange?: (value: string[]) => void;
+  value?: string[];
 }
 
-export function Accordion({ items, defaultValue, multiple = true }: AccordionProps) {
+export function Accordion({
+  items,
+  defaultValue,
+  multiple = true,
+  className,
+  value,
+  onValueChange,
+}: AccordionProps) {
   return (
-    <BaseAccordion.Root className={styles.accRoot} defaultValue={defaultValue} multiple={multiple}>
+    <BaseAccordion.Root
+      className={cn(styles.accRoot, className)}
+      defaultValue={defaultValue}
+      multiple={multiple}
+      onValueChange={(next) => onValueChange?.(next)}
+      value={value}
+    >
       {items.map((item, idx) => (
-        <BaseAccordion.Item className={styles.accItem} key={item.value} value={item.value}>
+        <BaseAccordion.Item
+          className={styles.accItem}
+          disabled={item.disabled}
+          key={item.value}
+          value={item.value}
+        >
           <BaseAccordion.Header className={styles.accHeader}>
             <BaseAccordion.Trigger className={styles.accTrigger}>
               <span aria-hidden="true" className={styles.accIndex}>
@@ -153,15 +178,30 @@ export function Accordion({ items, defaultValue, multiple = true }: AccordionPro
 
 /* --- Progress (Base UI) --- */
 export interface ProgressProps {
+  className?: string;
   label?: string;
   max?: number;
-  value: number;
+  value: number | null;
 }
 
-export function Progress({ value, max = 100, label }: ProgressProps) {
+export function Progress({ value, max = 100, label, className }: ProgressProps) {
+  if (value === null) {
+    return (
+      <BaseProgress.Root className={cn(styles.progressRoot, className)} max={max} value={null}>
+        {label ? (
+          <div className={styles.progressHeader}>
+            <BaseProgress.Label className={styles.progressLabel}>{label}</BaseProgress.Label>
+          </div>
+        ) : null}
+        <BaseProgress.Track className={styles.progressTrack}>
+          <BaseProgress.Indicator className={styles.progressIndicator} />
+        </BaseProgress.Track>
+      </BaseProgress.Root>
+    );
+  }
   const pct = Math.max(0, Math.min(100, Math.round((value / max) * 100)));
   return (
-    <BaseProgress.Root className={styles.progressRoot} max={max} value={value}>
+    <BaseProgress.Root className={cn(styles.progressRoot, className)} max={max} value={value}>
       {label ? (
         <div className={styles.progressHeader}>
           <BaseProgress.Label className={styles.progressLabel}>{label}</BaseProgress.Label>

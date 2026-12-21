@@ -26,6 +26,7 @@ export interface DialogProps {
   /** Optional 2-char left index cell code in the 44px top band (default: "DL") */
   bandCode?: string;
   children: ReactNode;
+  className?: string;
   /** Direction of deck navigation (-1 prev / 1 next) for directional slide */
   deckDirection?: -1 | 1;
   /** Unique key of current deck card to animate slide transitions */
@@ -47,13 +48,14 @@ export function Dialog({
   description,
   children,
   footer,
+  className,
 }: DialogProps) {
   return (
     <BaseDialog.Root onOpenChange={onOpenChange} open={open}>
       {trigger ? <BaseDialog.Trigger render={trigger} /> : null}
       <BaseDialog.Portal>
         <BaseDialog.Backdrop className={styles.backdrop} />
-        <BaseDialog.Popup className={styles.dialogPopup}>
+        <BaseDialog.Popup className={cn(styles.dialogPopup, className)}>
           <div className={styles.dialogBand}>
             <span aria-hidden="true" className={styles.dialogBandCell}>
               {bandCode}
@@ -87,11 +89,14 @@ export function Dialog({
 /* --- AlertDialog (Base UI + P3 Danger Band) --- */
 export interface AlertDialogProps {
   cancelLabel?: string;
+  className?: string;
   confirmLabel?: string;
   description: string;
   onConfirm: () => void;
+  onOpenChange?: (open: boolean) => void;
+  open?: boolean;
   title: string;
-  trigger: ReactElement;
+  trigger?: ReactElement;
 }
 
 export function AlertDialog({
@@ -101,13 +106,16 @@ export function AlertDialog({
   confirmLabel = "削除する",
   cancelLabel = "キャンセル",
   onConfirm,
+  className,
+  open,
+  onOpenChange,
 }: AlertDialogProps) {
   return (
-    <BaseAlertDialog.Root>
-      <BaseAlertDialog.Trigger render={trigger} />
+    <BaseAlertDialog.Root onOpenChange={onOpenChange} open={open}>
+      {trigger ? <BaseAlertDialog.Trigger render={trigger} /> : null}
       <BaseAlertDialog.Portal>
         <BaseAlertDialog.Backdrop className={styles.backdrop} />
-        <BaseAlertDialog.Popup className={styles.dialogPopup} data-i484-accent="shu">
+        <BaseAlertDialog.Popup className={cn(styles.dialogPopup, className)} data-i484-accent="shu">
           <div className={styles.dialogBand}>
             <span aria-hidden="true" className={styles.dialogBandCell}>
               !
@@ -144,6 +152,7 @@ export interface DrawerProps {
   /** Optional 2-char left index cell code in the 44px top band (default: "DR") */
   bandCode?: string;
   children: ReactNode;
+  className?: string;
   /** Direction of deck navigation (-1 prev / 1 next) for directional slide */
   deckDirection?: -1 | 1;
   /** Unique key of current deck card to animate slide transitions */
@@ -175,6 +184,7 @@ export function Drawer({
   title,
   children,
   footer,
+  className,
 }: DrawerProps) {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   const isOpen = open ?? uncontrolledOpen;
@@ -213,7 +223,7 @@ export function Drawer({
           className={cn(styles.backdrop, styles.drawerBackdrop)}
           data-i484-accent={accent}
         />
-        <BaseDialog.Popup className={styles.drawerPopup} data-i484-accent={accent}>
+        <BaseDialog.Popup className={cn(styles.drawerPopup, className)} data-i484-accent={accent}>
           <div className={styles.dialogBand}>
             <span aria-hidden="true" className={styles.dialogBandCell}>
               {bandCode}
@@ -281,18 +291,39 @@ export function Drawer({
 
 /* --- Popover (Base UI + P3 slim header band when titled) --- */
 export interface PopoverProps {
+  align?: "start" | "center" | "end";
   children: ReactNode;
+  className?: string;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  open?: boolean;
+  side?: "top" | "bottom" | "left" | "right";
   title?: string;
   trigger: ReactElement;
 }
 
-export function Popover({ trigger, title, children }: PopoverProps) {
+export function Popover({
+  trigger,
+  title,
+  children,
+  className,
+  open,
+  defaultOpen,
+  onOpenChange,
+  side,
+  align,
+}: PopoverProps) {
   return (
-    <BasePopover.Root>
+    <BasePopover.Root defaultOpen={defaultOpen} onOpenChange={onOpenChange} open={open}>
       <BasePopover.Trigger render={trigger} />
       <BasePopover.Portal>
-        <BasePopover.Positioner className={styles.overlayPositioner} sideOffset={8}>
-          <BasePopover.Popup className={styles.popoverPopup}>
+        <BasePopover.Positioner
+          align={align}
+          className={styles.overlayPositioner}
+          side={side}
+          sideOffset={8}
+        >
+          <BasePopover.Popup className={cn(styles.popoverPopup, className)}>
             {title ? (
               <div className={styles.popoverBand}>
                 <BasePopover.Title className={styles.popoverTitle}>{title}</BasePopover.Title>
@@ -309,29 +340,60 @@ export function Popover({ trigger, title, children }: PopoverProps) {
 /* --- Menu (Base UI + Signature 5: Floating Row Highlight via Motion layoutId) --- */
 export interface MenuItemDef {
   danger?: boolean;
+  disabled?: boolean;
   label: string;
   onSelect: () => void;
   shortcut?: string;
 }
 
 export interface MenuProps {
+  align?: "start" | "center" | "end";
+  className?: string;
   items: MenuItemDef[];
+  onOpenChange?: (open: boolean) => void;
+  open?: boolean;
+  side?: "top" | "bottom" | "left" | "right";
   trigger: ReactElement;
 }
 
-export function Menu({ trigger, items }: MenuProps) {
+export function Menu({
+  trigger,
+  items,
+  className,
+  open,
+  onOpenChange,
+  side,
+  align = "start",
+}: MenuProps) {
   const menuId = useId();
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   return (
-    <BaseMenu.Root onOpenChange={(open) => !open && setHoveredIdx(null)}>
+    <BaseMenu.Root
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) {
+          setHoveredIdx(null);
+        }
+        onOpenChange?.(nextOpen);
+      }}
+      open={open}
+    >
       <BaseMenu.Trigger render={trigger} />
       <BaseMenu.Portal>
-        <BaseMenu.Positioner align="start" className={styles.overlayPositioner} sideOffset={6}>
-          <BaseMenu.Popup className={styles.menuPopup} onMouseLeave={() => setHoveredIdx(null)}>
+        <BaseMenu.Positioner
+          align={align}
+          className={styles.overlayPositioner}
+          side={side}
+          sideOffset={6}
+        >
+          <BaseMenu.Popup
+            className={cn(styles.menuPopup, className)}
+            onMouseLeave={() => setHoveredIdx(null)}
+          >
             {items.map((item, idx) => (
               <BaseMenu.Item
                 className={cn(styles.menuItem, item.danger && styles.menuDanger)}
+                disabled={item.disabled}
                 key={item.label}
                 onClick={item.onSelect}
                 onMouseEnter={() => setHoveredIdx(idx)}
@@ -360,19 +422,33 @@ export function Menu({ trigger, items }: MenuProps) {
 
 /* --- Tooltip (Base UI + P3 Crisp 1px Box & Optional Mono Shortcut) --- */
 export interface TooltipProps {
+  className?: string;
   children: ReactElement;
   content: ReactNode;
+  delay?: number;
+  onOpenChange?: (open: boolean) => void;
+  open?: boolean;
+  side?: "top" | "bottom" | "left" | "right";
   shortcut?: string;
 }
 
-export function Tooltip({ content, shortcut, children }: TooltipProps) {
+export function Tooltip({
+  content,
+  shortcut,
+  children,
+  className,
+  delay = 240,
+  open,
+  onOpenChange,
+  side,
+}: TooltipProps) {
   return (
-    <BaseTooltip.Provider delay={240}>
-      <BaseTooltip.Root>
+    <BaseTooltip.Provider delay={delay}>
+      <BaseTooltip.Root onOpenChange={onOpenChange} open={open}>
         <BaseTooltip.Trigger render={children} />
         <BaseTooltip.Portal>
-          <BaseTooltip.Positioner className={styles.tooltipPositioner} sideOffset={8}>
-            <BaseTooltip.Popup className={styles.tooltipPopup}>
+          <BaseTooltip.Positioner className={styles.tooltipPositioner} side={side} sideOffset={8}>
+            <BaseTooltip.Popup className={cn(styles.tooltipPopup, className)}>
               <span>{content}</span>
               {shortcut ? <span className={styles.tooltipShortcut}>{shortcut}</span> : null}
             </BaseTooltip.Popup>

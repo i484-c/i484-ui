@@ -49,7 +49,7 @@ interface CardDeckLayoutProps {
 
 export interface CardDeckDataProps<T extends CardDeckItemBase>
   extends Omit<HTMLAttributes<HTMLDivElement>, "onSelect">, CardDeckLayoutProps {
-  /** Auto-assign 12 Japanese pigments cyclically by category */
+  /** Auto-assign 24 Japanese pigments cyclically by category */
   autoAccentByCategory?: boolean;
   children?: never;
   items: readonly T[];

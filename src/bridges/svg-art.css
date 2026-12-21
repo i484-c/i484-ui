@@ -1,5 +1,5 @@
 /* ============================================================================
- * i484-ui / bridges/svg-art.css (108-Combination i484-svg-art Bridge)
+ * i484-ui / bridges/svg-art.css (240-Combination i484-svg-art Bridge)
  * Usage: @import "@ishibashi/i484-ui/bridges/svg-art.css";
  * ============================================================================ */
 
@@ -49,7 +49,7 @@
   }
 }
 
-/* 2 Base Themes × 3 Tint Densities = 6-Cell Haze & Grain Matrix */
+/* 2 Base Themes × 5 Tint Densities = 10-Cell Haze & Grain Matrix */
 
 [data-i484-theme="light"][data-i484-tint="minimal"] .i484-art-slot {
   --art-haze-opacity: 0.12;
@@ -63,6 +63,14 @@
   --art-haze-opacity: 0.24;
 }
 
+[data-i484-theme="light"][data-i484-tint="rich"] .i484-art-slot {
+  --art-haze-opacity: 0.3;
+}
+
+[data-i484-theme="light"][data-i484-tint="full"] .i484-art-slot {
+  --art-haze-opacity: 0.36;
+}
+
 [data-i484-theme="dark"][data-i484-tint="minimal"] .i484-art-slot {
   --art-haze-opacity: 0.06;
 }
@@ -73,6 +81,14 @@
 
 [data-i484-theme="dark"][data-i484-tint="deep"] .i484-art-slot {
   --art-haze-opacity: 0.14;
+}
+
+[data-i484-theme="dark"][data-i484-tint="rich"] .i484-art-slot {
+  --art-haze-opacity: 0.18;
+}
+
+[data-i484-theme="dark"][data-i484-tint="full"] .i484-art-slot {
+  --art-haze-opacity: 0.22;
 }
 
 @media print {
