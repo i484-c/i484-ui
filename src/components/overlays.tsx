@@ -17,7 +17,7 @@ import {
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 import { Button } from "./button.tsx";
-import { useI484T } from "./i18n.tsx";
+import { useI484Direction, useI484T } from "./i18n.tsx";
 import { RollingValue } from "./spec-grid.tsx";
 
 import styles from "./overlays.module.css";
@@ -52,12 +52,13 @@ export function Dialog({
   className,
 }: DialogProps) {
   const t = useI484T();
+  const dir = useI484Direction();
   return (
     <BaseDialog.Root onOpenChange={onOpenChange} open={open}>
       {trigger ? <BaseDialog.Trigger render={trigger} /> : null}
       <BaseDialog.Portal>
-        <BaseDialog.Backdrop className={styles.backdrop} />
-        <BaseDialog.Popup className={cn(styles.dialogPopup, className)}>
+        <BaseDialog.Backdrop className={styles.backdrop} dir={dir} />
+        <BaseDialog.Popup className={cn(styles.dialogPopup, className)} dir={dir}>
           <div className={styles.dialogBand}>
             <span aria-hidden="true" className={styles.dialogBandCell}>
               {bandCode}
@@ -117,14 +118,19 @@ export function AlertDialog({
   onOpenChange,
 }: AlertDialogProps) {
   const t = useI484T();
+  const dir = useI484Direction();
   const resolvedConfirmLabel = confirmLabel ?? t("delete", "削除する");
   const resolvedCancelLabel = cancelLabel ?? t("cancel", "キャンセル");
   return (
     <BaseAlertDialog.Root onOpenChange={onOpenChange} open={open}>
       {trigger ? <BaseAlertDialog.Trigger render={trigger} /> : null}
       <BaseAlertDialog.Portal>
-        <BaseAlertDialog.Backdrop className={styles.backdrop} />
-        <BaseAlertDialog.Popup className={cn(styles.dialogPopup, className)} data-i484-accent="shu">
+        <BaseAlertDialog.Backdrop className={styles.backdrop} dir={dir} />
+        <BaseAlertDialog.Popup
+          className={cn(styles.dialogPopup, className)}
+          data-i484-accent="shu"
+          dir={dir}
+        >
           <div className={styles.dialogBand}>
             <span aria-hidden="true" className={styles.dialogBandCell}>
               !
@@ -198,6 +204,7 @@ export function Drawer({
   className,
 }: DrawerProps) {
   const t = useI484T();
+  const dir = useI484Direction();
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   const isOpen = open ?? uncontrolledOpen;
 
@@ -234,8 +241,13 @@ export function Drawer({
         <BaseDialog.Backdrop
           className={cn(styles.backdrop, styles.drawerBackdrop)}
           data-i484-accent={accent}
+          dir={dir}
         />
-        <BaseDialog.Popup className={cn(styles.drawerPopup, className)} data-i484-accent={accent}>
+        <BaseDialog.Popup
+          className={cn(styles.drawerPopup, className)}
+          data-i484-accent={accent}
+          dir={dir}
+        >
           <div className={styles.dialogBand}>
             <span aria-hidden="true" className={styles.dialogBandCell}>
               {bandCode}
@@ -329,6 +341,7 @@ export function Popover({
   side,
   align,
 }: PopoverProps) {
+  const dir = useI484Direction();
   return (
     <BasePopover.Root defaultOpen={defaultOpen} onOpenChange={onOpenChange} open={open}>
       <BasePopover.Trigger render={trigger} />
@@ -336,10 +349,11 @@ export function Popover({
         <BasePopover.Positioner
           align={align}
           className={styles.overlayPositioner}
+          dir={dir}
           side={side}
           sideOffset={8}
         >
-          <BasePopover.Popup className={cn(styles.popoverPopup, className)}>
+          <BasePopover.Popup className={cn(styles.popoverPopup, className)} dir={dir}>
             {title ? (
               <div className={styles.popoverBand}>
                 <BasePopover.Title className={styles.popoverTitle}>{title}</BasePopover.Title>
@@ -382,6 +396,7 @@ export function Menu({
   align = "start",
 }: MenuProps) {
   const menuId = useId();
+  const dir = useI484Direction();
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   return (
@@ -399,11 +414,13 @@ export function Menu({
         <BaseMenu.Positioner
           align={align}
           className={styles.overlayPositioner}
+          dir={dir}
           side={side}
           sideOffset={6}
         >
           <BaseMenu.Popup
             className={cn(styles.menuPopup, className)}
+            dir={dir}
             onMouseLeave={() => setHoveredIdx(null)}
           >
             {items.map((item, idx) => (
@@ -459,6 +476,7 @@ export function Tooltip({
   side,
 }: TooltipProps) {
   const tooltipId = useId();
+  const dir = useI484Direction();
   const [internalOpen, setInternalOpen] = useState(false);
   const isOpen = open ?? internalOpen;
   return (
@@ -472,9 +490,15 @@ export function Tooltip({
       >
         <BaseTooltip.Trigger aria-describedby={isOpen ? tooltipId : undefined} render={children} />
         <BaseTooltip.Portal>
-          <BaseTooltip.Positioner className={styles.tooltipPositioner} side={side} sideOffset={8}>
+          <BaseTooltip.Positioner
+            className={styles.tooltipPositioner}
+            dir={dir}
+            side={side}
+            sideOffset={8}
+          >
             <BaseTooltip.Popup
               className={cn(styles.tooltipPopup, className)}
+              dir={dir}
               id={tooltipId}
               role="tooltip"
             >

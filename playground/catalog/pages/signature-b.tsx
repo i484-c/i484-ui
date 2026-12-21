@@ -225,7 +225,7 @@ function SwipeDismissCardListDemo() {
   }
 
   return (
-    <DemoCol style={{ maxWidth: 360 }}>
+    <DemoCol style={{ maxWidth: 360, gap: 8 }}>
       {items.length === 0 ? (
         <DemoBox>
           <div style={COLUMN_GROUP_STYLE}>
@@ -247,19 +247,17 @@ function SwipeDismissCardListDemo() {
           ))}
         </div>
       )}
-      <DemoRow>
+      <DemoRow style={{ gap: 8 }}>
         <Button
           disabled={items.length === SWIPE_DEMO_ITEMS.length}
           onClick={reset}
           size="sm"
           variant="soft"
         >
-          初期状態に戻す
+          元に戻す
         </Button>
         <span style={HINT_STYLE}>
-          {lastDismissed
-            ? `解除: ${lastDismissed}`
-            : `${items.length} 件 / 左スワイプまたは × で解除`}
+          {lastDismissed ? `解除: ${lastDismissed}` : "スワイプまたは × で解除"}
         </span>
       </DemoRow>
     </DemoCol>
@@ -288,7 +286,7 @@ function SwipeDismissCardThresholdDemo() {
           <span style={{ display: "flex", flexDirection: "column", gap: 2 }}>
             <strong style={TITLE_STYLE}>しきい値を 130px に変更</strong>
             <span style={{ ...HINT_STYLE, fontSize: "0.6875rem", lineHeight: 1.4 }}>
-              既定より長く左へスワイプしてから離します
+              既定より長くスワイプしてから離します
             </span>
           </span>
         </SwipeDismissCard>
@@ -393,7 +391,7 @@ function PeelRevealCardDemo() {
         cover={
           <span style={COLUMN_GROUP_STYLE}>
             <strong style={TITLE_STYLE}>秘密のトークンを見る</strong>
-            <span style={HINT_STYLE}>タップ / 左スワイプ</span>
+            <span style={HINT_STYLE}>タップ / スワイプ</span>
           </span>
         }
         onPeeledChange={setPeeled}
@@ -406,7 +404,7 @@ function PeelRevealCardDemo() {
             <strong style={{ ...TITLE_STYLE, fontFamily: "var(--i484-font-mono)" }}>
               --i484-pororon-step: 30ms
             </strong>
-            <span style={HINT_STYLE}>右スワイプでカバーを戻せます</span>
+            <span style={HINT_STYLE}>スワイプでカバーを戻せます</span>
           </span>
         }
         tabLabel="めくる"
@@ -437,7 +435,7 @@ function PeelRevealCardDefaultDemo() {
         reveal={
           <span style={COLUMN_GROUP_STYLE}>
             <strong style={TITLE_STYLE}>defaultPeeled で初期から開示</strong>
-            <span style={HINT_STYLE}>カバーは左端に 42px だけ残ります</span>
+            <span style={HINT_STYLE}>カバーは端に 42px だけ残ります</span>
           </span>
         }
         tabLabel="開く"
@@ -1040,7 +1038,7 @@ export const signatureBPages: CatalogPage[] = [
         id: "list",
         title: "解除できるカード一覧",
         description:
-          "カードを左へスワイプして離すか、右端の × ボタンで解除。解除後は初期状態に戻すボタンで復元できます。",
+          "カードをスワイプして離すか、× ボタンで解除。解除後は元に戻すボタンで復元できます。",
         code: `const [items, setItems] = useState(SWIPE_DEMO_ITEMS);
 const [lastDismissed, setLastDismissed] = useState<string | null>(null);
 
@@ -1057,9 +1055,20 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
     <span>{item.meta}</span>
   </SwipeDismissCard>
 ))}
-<Button onClick={() => setItems(SWIPE_DEMO_ITEMS)} size="sm" variant="soft">
-  初期状態に戻す
-</Button>`,
+<Button
+  disabled={items.length === SWIPE_DEMO_ITEMS.length}
+  onClick={() => {
+    setItems(SWIPE_DEMO_ITEMS);
+    setLastDismissed(null);
+  }}
+  size="sm"
+  variant="soft"
+>
+  元に戻す
+</Button>
+<span aria-live="polite">
+  {lastDismissed ? \`解除: \${lastDismissed}\` : "スワイプまたは × で解除"}
+</span>`,
         render: () => <SwipeDismissCardListDemo />,
       },
       {
@@ -1073,7 +1082,7 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
   onDismiss={() => setDismissed(true)}
 >
   <strong>しきい値を 130px に変更</strong>
-  <span>既定より長く左へスワイプしてから離します</span>
+  <span>既定より長くスワイプしてから離します</span>
 </SwipeDismissCard>`,
         render: () => <SwipeDismissCardThresholdDemo />,
       },
@@ -1082,7 +1091,7 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
       {
         name: "children",
         type: "ReactNode",
-        description: "カード本文。右端の × ボタンを除いた領域に描画されます。",
+        description: "カード本文。× ボタンを除いた領域に描画されます。",
       },
       {
         name: "onDismiss",
@@ -1100,7 +1109,8 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
         name: "thresholdPx",
         type: "number",
         defaultValue: "76",
-        description: "確定に必要な左方向の移動量（px）。超えた分は 0.28 倍に減衰して伸びます。",
+        description:
+          "確定に必要なスワイプ方向の移動量（px。LTR は左、RTL は右）。超えた分は 0.28 倍に減衰して伸びます。",
       },
       {
         name: "className",
@@ -1109,7 +1119,7 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
       },
     ],
     a11y: [
-      "カード右端に 44×44px の × ボタンを内蔵し、aria-label に dismissLabel を設定。キーボードでも Tab → Enter / Space で解除できます。",
+      "カードの端に 44×44px の × ボタンを内蔵し、aria-label に dismissLabel を設定。キーボードでも Tab → Enter / Space で解除できます。",
       "ポインター操作は Pointer Events で左方向へ追従し、RTL では useI484Direction() により右方向へ反転します。",
       "縦方向の移動が先に 4px を超えた場合は横スワイプを開始せず、touch-action: pan-y で縦スクロールを優先します。",
       "ドラッグ中は React を再描画せず ref 経由で transform を直接更新。prefers-reduced-motion: reduce では復帰・縮小アニメーションを省略して即座に onDismiss を呼びます。",
@@ -1255,7 +1265,7 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
         id: "controlled",
         title: "タップ / スワイプでめくる",
         description:
-          "カバーをタップするか左へスワイプすると開きます。めくれた状態で右へスワイプするか、下のボタンでカバーに戻せます。",
+          "カバーをタップするかスワイプすると開きます。めくれた状態で逆向きにスワイプするか、下のボタンでカバーに戻せます。",
         code: `const [peeled, setPeeled] = useState(false);
 
 <PeelRevealCard
@@ -1265,13 +1275,13 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
   cover={
     <span>
       <strong>秘密のトークンを見る</strong>
-      <span>タップ / 左スワイプ</span>
+      <span>タップ / スワイプ</span>
     </span>
   }
   reveal={
     <span>
       <strong>--i484-pororon-step: 30ms</strong>
-      <span>右スワイプでカバーを戻せます</span>
+      <span>スワイプでカバーを戻せます</span>
     </span>
   }
 />
@@ -1293,7 +1303,7 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
   reveal={
     <span>
       <strong>defaultPeeled で初期から開示</strong>
-      <span>カバーは左端に 42px だけ残ります</span>
+      <span>カバーは端に 42px だけ残ります</span>
     </span>
   }
 />`,
@@ -1332,7 +1342,7 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
         name: "tabLabel",
         type: "string",
         defaultValue: '"めくる"',
-        description: "カバー右端のアクセント色タブに表示する文言。省略時は i18n の peelTabLabel。",
+        description: "カバーの端に表示するアクセント色タブの文言。省略時は i18n の peelTabLabel。",
       },
       {
         name: "className",
@@ -1347,7 +1357,7 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
       "reveal はカバーの下に常に DOM 上存在し、カバー状態でも読み上げ対象になります。内容を隠したい場合は呼び出し側で aria-hidden / inert を制御してください。",
     ],
     notes: [
-      "めくれたカバーは translate3d で左端に 42px 残り、アクセント色のタブが見えます。transform は GPU 合成されます。",
+      "めくれたカバーは translate3d で端に 42px 残り、アクセント色のタブが見えます。transform は GPU 合成されます。",
       "prefers-reduced-motion: reduce では .peelCover の transition-duration が 0.01ms になり即時切り替えになります。",
       "ポインタースワイプは onPointerDown / onPointerUp のみを見ており、pointer capture は使いません。カバー外で指を離すとキャンセル扱いになります。",
     ],
@@ -1379,7 +1389,7 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
         id: "controlled",
         title: "ライト / ダークの比較（制御）",
         description:
-          "中央のノブをドラッグするか、フォーカスして左右の矢印キーを押すと分割位置が変わります。split と onSplitChange で制御しています。",
+          "中央のノブをドラッグするか、フォーカスして矢印キーを押すと分割位置が変わります。split と onSplitChange で制御しています。",
         code: `const [split, setSplit] = useState(50);
 
 <CompareCurtain
@@ -1437,12 +1447,12 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
       {
         name: "beforeLabel",
         type: "string",
-        description: "左上に表示する比較前のラベル。指定時のみ描画。",
+        description: "インライン始端に表示する比較前のラベル。指定時のみ描画。",
       },
       {
         name: "afterLabel",
         type: "string",
-        description: "右上に表示する比較後のラベル。指定時のみ描画。",
+        description: "インライン終端に表示する比較後のラベル。指定時のみ描画。",
       },
       {
         name: "split",
@@ -1583,7 +1593,7 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
       {
         name: "onClear",
         type: "() => void",
-        description: "指定すると右端に選択解除の × ボタンを表示し、クリックで呼び出します。",
+        description: "指定すると端に選択解除の × ボタンを表示し、クリックで呼び出します。",
       },
       {
         name: "className",

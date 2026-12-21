@@ -468,7 +468,7 @@ function MenubarDemo() {
               },
               {
                 label: "削除",
-                shortcut: "⌫",
+                shortcut: "Del",
                 danger: true,
                 onSelect: () => setLast("削除"),
               },
@@ -508,7 +508,7 @@ function ContextMenuDemo() {
             disabled: true,
             onSelect: () => setLast("共有"),
           },
-          { label: "削除", shortcut: "⌫", danger: true, onSelect: () => setLast("削除") },
+          { label: "削除", shortcut: "Del", danger: true, onSelect: () => setLast("削除") },
         ]}
       >
         <div
@@ -1668,7 +1668,7 @@ export function Example() {
             },
             {
               label: "削除",
-              shortcut: "⌫",
+              shortcut: "Del",
               danger: true,
               onSelect: () => setLast("削除"),
             },
@@ -1798,7 +1798,7 @@ export function Example() {
         { label: "コピー", shortcut: "⌘C", onSelect: () => setLast("コピー") },
         { label: "名前を変更", onSelect: () => setLast("名前を変更") },
         { label: "共有", shortcut: "⌘U", disabled: true, onSelect: () => setLast("共有") },
-        { label: "削除", shortcut: "⌫", danger: true, onSelect: () => setLast("削除") },
+        { label: "削除", shortcut: "Del", danger: true, onSelect: () => setLast("削除") },
       ]}
     >
       <div>

@@ -14,7 +14,7 @@ import { createContext, useContext, useId, useState } from "react";
 
 import { I484_EASE_GLIDE, I484_SPRING_POP, I484_TRANSITION_FAST } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
-import { useI484T } from "./i18n.tsx";
+import { useI484Direction, useI484T } from "./i18n.tsx";
 
 import styles from "./forms.module.css";
 
@@ -556,6 +556,7 @@ export function Select({
   required,
 }: SelectProps) {
   const t = useI484T();
+  const dir = useI484Direction();
   const [internalValue, setInternalValue] = useState<string | undefined>(defaultValue);
   const currentValue = value ?? internalValue;
   const activeOption = options.find((opt) => opt.value === currentValue);
@@ -587,9 +588,10 @@ export function Select({
         <BaseSelect.Positioner
           alignItemWithTrigger={false}
           className={styles.selectPositioner}
+          dir={dir}
           sideOffset={6}
         >
-          <BaseSelect.Popup className={styles.selectPopup}>
+          <BaseSelect.Popup className={styles.selectPopup} dir={dir}>
             {options.map((opt, idx) => (
               <BaseSelect.Item
                 className={styles.selectItem}

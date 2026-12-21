@@ -29,8 +29,6 @@ const TINT_OPTIONS: ReadonlyArray<{ label: string; value: I484TintStrength }> = 
 ];
 
 const EXTRA_SEARCH_TERMS: Record<string, readonly string[]> = {
-  "#/components/data-grid": ["データグリッド", "data table", "datagrid"],
-  "#/components/transfer": ["トランスファー", "転送"],
   "#/foundations/colors": I484_PALETTE.flatMap((item) => [item.id, item.name, item.hex]),
 };
 
@@ -121,19 +119,48 @@ function parseRouteHash(routeHash: string): { section: string; slug: string } | 
   return { section, slug: rest.join("/") };
 }
 
+const LEGACY_ROUTE_ALIASES: Readonly<Record<string, string>> = {
+  "#/docs/installation": "#/docs/introduction",
+  "#/docs/theming": "#/foundations/colors",
+  "#/docs/i18n-rtl": "#/docs/introduction",
+  "#/docs/accessibility": "#/docs/introduction",
+  "#/docs/security": "#/docs/introduction",
+  "#/guides/installation": "#/docs/introduction",
+  "#/guides/theming": "#/foundations/colors",
+  "#/guides/i18n-rtl": "#/docs/introduction",
+  "#/guides/accessibility": "#/docs/introduction",
+  "#/guides/security": "#/docs/introduction",
+  "#/foundations/typography": "#/foundations/colors",
+  "#/foundations/motion": "#/foundations/colors",
+  "#/foundations/tokens": "#/foundations/colors",
+};
+
+function resolveRouteHash(hash: string): string | null {
+  const normalized = normalizeRouteHash(hash);
+  if (normalized === null) {
+    return null;
+  }
+  const alias = LEGACY_ROUTE_ALIASES[normalized];
+  if (alias && typeof window !== "undefined") {
+    window.history.replaceState(null, "", alias);
+    return alias;
+  }
+  return alias ?? normalized;
+}
+
 function useHashRoute() {
   const [routeHash, setRouteHash] = useState(() => {
     if (typeof window === "undefined") {
       return "";
     }
-    return normalizeRouteHash(window.location.hash) ?? "";
+    return resolveRouteHash(window.location.hash) ?? "";
   });
 
   useEffect(() => {
     const handleHashChange = () => {
-      const normalized = normalizeRouteHash(window.location.hash);
-      if (normalized !== null) {
-        setRouteHash(normalized);
+      const resolved = resolveRouteHash(window.location.hash);
+      if (resolved !== null) {
+        setRouteHash(resolved);
       }
     };
     window.addEventListener("hashchange", handleHashChange);
@@ -240,7 +267,13 @@ function SidebarNav({
             return (
               <div className="docs-navGroup" key={group.id}>
                 <a
-                  aria-current={current?.slug === "signature" ? "page" : undefined}
+                  aria-current={
+                    current?.group === "signature"
+                      ? current.slug === "signature"
+                        ? "page"
+                        : "true"
+                      : undefined
+                  }
                   className="docs-navGroupLink"
                   href={pagePath(galleryPage)}
                   onClick={onNavigate}
@@ -318,6 +351,9 @@ function SiteFooter() {
       <a href="https://github.com/i484-c/i484-ui" rel="noopener noreferrer" target="_blank">
         GitHub
       </a>
+      <a href="catalog-fonts/SourceHanSans-LICENSE.txt" rel="noopener noreferrer" target="_blank">
+        Font License
+      </a>
     </footer>
   );
 }
@@ -332,13 +368,24 @@ export function CatalogApp() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [recentPaths, setRecentPaths] = useState<string[]>(readInitialRecentPaths);
-  const [loadedPage, setLoadedPage] = useState<CatalogPage | undefined>(undefined);
+  const [loadState, setLoadState] = useState<{
+    error?: string;
+    page?: CatalogPage;
+    slug: string;
+  } | null>(null);
   const mobileDialogRef = useRef<HTMLDialogElement | null>(null);
   const focusedRouteRef = useRef(route.routeHash);
   const scrolledRouteRef = useRef<string | null>(null);
+  const scrollPositionsRef = useRef<Map<string, number>>(new Map());
+  const currentRouteRef = useRef(route.routeHash);
+  const historyNavRef = useRef(false);
+  const pendingScrollRef = useRef<{ hash: string; top: number } | null>(null);
+  const departureScrollRef = useRef<{ hash: string; y: number } | null>(null);
 
   const pageMeta = route.page;
-  const page = pageMeta && loadedPage?.slug === pageMeta.slug ? loadedPage : undefined;
+  const page = pageMeta && loadState?.slug === pageMeta.slug ? loadState.page : undefined;
+  const loadError =
+    pageMeta && loadState?.slug === pageMeta.slug ? (loadState.error ?? null) : null;
   const pageIndex = pageMeta ? ALL_PAGES.findIndex((entry) => entry.slug === pageMeta.slug) : -1;
   const prev = pageIndex > 0 ? ALL_PAGES[pageIndex - 1] : undefined;
   const next =
@@ -391,26 +438,128 @@ export function CatalogApp() {
       return;
     }
     let cancelled = false;
-    void loadPage(slug).then((loaded) => {
-      if (!cancelled && loaded) {
-        setLoadedPage(loaded);
-      }
-    });
+    void loadPage(slug)
+      .then((loaded) => {
+        if (cancelled) {
+          return;
+        }
+        setLoadState(loaded ? { page: loaded, slug } : { error: "ページが見つかりません。", slug });
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setLoadState({ error: "ページの読み込みに失敗しました。", slug });
+        }
+      });
     return () => {
       cancelled = true;
     };
   }, [route.page]);
 
-  // Scroll to top, move focus to the new page heading, and reveal the active sidebar link.
+  useEffect(() => {
+    const captureDeparture = () => {
+      const y = window.scrollY;
+      scrollPositionsRef.current.set(currentRouteRef.current, y);
+      departureScrollRef.current = { hash: currentRouteRef.current, y };
+    };
+    const handleScroll = () => {
+      scrollPositionsRef.current.set(currentRouteRef.current, window.scrollY);
+    };
+    const handlePopState = () => {
+      historyNavRef.current = true;
+      captureDeparture();
+    };
+    const handleClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('a[href^="#/"]') && !event.defaultPrevented) {
+        captureDeparture();
+      }
+    };
+    window.history.scrollRestoration = "manual";
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("popstate", handlePopState);
+    document.addEventListener("click", handleClick, true);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("popstate", handlePopState);
+      document.removeEventListener("click", handleClick, true);
+    };
+  }, []);
+
+  // Scroll to top (or restore on history navigation), move focus, and reveal the active sidebar link.
   useEffect(() => {
     document.documentElement.dataset.docsRoute = route.routeHash || "/";
     if (scrolledRouteRef.current !== route.routeHash) {
       scrolledRouteRef.current = route.routeHash;
+      const departure = departureScrollRef.current;
+      departureScrollRef.current = null;
+      const previousScroll =
+        departure?.hash === currentRouteRef.current ? departure.y : window.scrollY;
+      scrollPositionsRef.current.set(currentRouteRef.current, previousScroll);
+      currentRouteRef.current = route.routeHash;
       const activeLink = document.querySelector<HTMLElement>(
-        ".docs-sidebar .docs-navLink[aria-current='page']",
+        ".docs-sidebar .docs-navLink[aria-current='page'], .docs-sidebar .docs-navGroupLink[aria-current='page']",
       );
       activeLink?.scrollIntoView({ block: "nearest" });
-      window.scrollTo(0, 0);
+      const savedScroll = scrollPositionsRef.current.get(route.routeHash);
+      const restore =
+        savedScroll !== undefined &&
+        (historyNavRef.current || route.routeHash === "#/components/signature");
+      historyNavRef.current = false;
+      pendingScrollRef.current = {
+        hash: route.routeHash,
+        top: restore ? (savedScroll ?? 0) : 0,
+      };
+    }
+    const pendingScroll = pendingScrollRef.current;
+    if (pendingScroll && pendingScroll.hash === route.routeHash && (!route.page || page)) {
+      pendingScrollRef.current = null;
+      const { hash, top } = pendingScroll;
+      if (top <= 0) {
+        window.scrollTo(0, 0);
+      } else {
+        let observer: ResizeObserver | null = null;
+        let timer = 0;
+        let stopped = false;
+        const cleanup = () => {
+          observer?.disconnect();
+          window.clearTimeout(timer);
+          window.removeEventListener("wheel", stop);
+          window.removeEventListener("touchstart", stop);
+          window.removeEventListener("keydown", stop);
+        };
+        const stop = () => {
+          stopped = true;
+          cleanup();
+        };
+        const apply = () => {
+          if (stopped) {
+            return;
+          }
+          if (window.location.hash !== hash) {
+            stop();
+            return;
+          }
+          if (document.documentElement.scrollHeight >= top + window.innerHeight || timer === 0) {
+            window.scrollTo(0, top);
+          }
+          if (document.documentElement.scrollHeight >= top + window.innerHeight) {
+            cleanup();
+          }
+        };
+        window.addEventListener("wheel", stop, { passive: true, once: true });
+        window.addEventListener("touchstart", stop, { passive: true, once: true });
+        window.addEventListener("keydown", stop, { once: true });
+        if (typeof ResizeObserver !== "undefined") {
+          observer = new ResizeObserver(apply);
+          observer.observe(document.body);
+        }
+        timer = window.setTimeout(() => {
+          timer = 0;
+          apply();
+          cleanup();
+        }, 3000);
+        apply();
+      }
     }
     if (route.page) {
       document.title = `${route.page.title} — i484-ui`;
@@ -438,6 +587,10 @@ export function CatalogApp() {
       if (normalized === null) {
         return;
       }
+      departureScrollRef.current = {
+        hash: currentRouteRef.current,
+        y: window.scrollY,
+      };
       setMobileOpen(false);
       setSearchOpen(false);
       const parsed = parseRouteHash(normalized);
@@ -553,9 +706,14 @@ export function CatalogApp() {
         id: path,
         group: group?.label ?? "カタログ",
         label: itemPage.title,
-        description: itemPage.subtitle ?? group?.label ?? "",
+        description: itemPage.subtitle ?? "",
         keywords: spacedTerms.join(" "),
         onSelect: () => {
+          scrollPositionsRef.current.set(currentRouteRef.current, window.scrollY);
+          departureScrollRef.current = {
+            hash: currentRouteRef.current,
+            y: window.scrollY,
+          };
           setRecentPaths((previous) =>
             [path, ...previous.filter((entry) => entry !== path)].slice(0, 5),
           );
@@ -769,9 +927,22 @@ export function CatalogApp() {
   } else if (pageMeta) {
     mainContent = (
       <div className="docs-content">
-        <output aria-live="polite" className="docs-loading">
-          読み込み中…
-        </output>
+        {loadError ? (
+          <div className="docs-loadError" role="alert">
+            <p>{loadError}</p>
+            <button
+              className="docs-textLink"
+              onClick={() => window.location.reload()}
+              type="button"
+            >
+              再試行
+            </button>
+          </div>
+        ) : (
+          <output aria-live="polite" className="docs-loading">
+            読み込み中…
+          </output>
+        )}
       </div>
     );
   } else if (route.home) {

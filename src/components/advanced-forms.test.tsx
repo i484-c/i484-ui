@@ -1,3 +1,7 @@
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
@@ -482,5 +486,20 @@ describe("ColorPicker", () => {
       <ColorPicker ariaLabel="色" defaultValue="#112233" presets={["#ff0000", "#00ff00"]} />,
     );
     await expectNoAxeViolations(container);
+  });
+});
+
+describe("ColorPicker touch typography", () => {
+  it("uses at least 16px for the hex input on coarse pointers to avoid iOS zoom", () => {
+    const css = readFileSync(
+      join(dirname(fileURLToPath(import.meta.url)), "advanced-forms.module.css"),
+      "utf8",
+    );
+    const coarse = Array.from(css.matchAll(/@media \(pointer: coarse\)\s*\{([\s\S]*?)\n\}/gu))
+      .map((match) => match[1] ?? "")
+      .join("\n");
+    expect(coarse).toMatch(
+      /\.hexInput\s*\{[\s\S]*?font-size:\s*max\(1rem,\s*var\(--i484-text-md\)\)/u,
+    );
   });
 });

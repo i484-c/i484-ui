@@ -25,7 +25,7 @@ export function HomePage() {
           コンポーネント
         </h1>
         <p className="docs-homeLead">
-          触って、雰囲気と操作感を確かめる。全 {totalComponents} ページ。
+          触って、雰囲気と操作感を確かめる。コンポーネント {totalComponents} ページ。
         </p>
         <div className="docs-homeActions">
           {UTILITY_GROUPS.map((group) =>
@@ -69,13 +69,21 @@ export function HomePage() {
                 </span>
               </h2>
               <ul className="docs-homeList">
-                {pages.map((page) => (
-                  <li key={page.slug}>
-                    <a className="docs-homeLink" href={pagePath(page)}>
-                      {page.title}
+                {galleryPage ? (
+                  <li>
+                    <a className="docs-homeLink" href={pagePath(galleryPage)}>
+                      ギャラリーで見る
                     </a>
                   </li>
-                ))}
+                ) : (
+                  pages.map((page) => (
+                    <li key={page.slug}>
+                      <a className="docs-homeLink" href={pagePath(page)}>
+                        {page.title}
+                      </a>
+                    </li>
+                  ))
+                )}
               </ul>
             </section>
           );

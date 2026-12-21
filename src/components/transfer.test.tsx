@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -170,5 +170,47 @@ describe("Transfer", () => {
     await user.click(within(target).getByRole("checkbox", { name: /Apple/ }));
     await user.click(screen.getByRole("button", { name: "選択を左へ移動" }));
     expect(onChange).toHaveBeenLastCalledWith(["banana"], "left");
+  });
+});
+
+describe("Transfer responsive layout labels", () => {
+  it("switches to direction-independent labels and vertical icons when stacked", async () => {
+    const originalResizeObserver = globalThis.ResizeObserver;
+    let resizeCallback: ResizeObserverCallback | null = null;
+    class MockResizeObserver {
+      constructor(callback: ResizeObserverCallback) {
+        resizeCallback = callback;
+      }
+      disconnect(): void {}
+      observe(): void {}
+      unobserve(): void {}
+    }
+    globalThis.ResizeObserver = MockResizeObserver as unknown as typeof ResizeObserver;
+    try {
+      const { container } = render(
+        <Transfer defaultTargetKeys={["apple"]} items={items} onChange={vi.fn()} />,
+      );
+      const root = container.firstElementChild as HTMLElement;
+      expect(root).toHaveAttribute("data-layout", "horizontal");
+      expect(screen.getByRole("button", { name: "選択を右へ移動" })).toBeDisabled();
+      expect(screen.getByRole("button", { name: "選択を左へ移動" })).toBeDisabled();
+
+      act(() => {
+        resizeCallback?.(
+          [{ contentRect: { width: 390 } } as ResizeObserverEntry],
+          {} as ResizeObserver,
+        );
+      });
+
+      expect(root).toHaveAttribute("data-layout", "stacked");
+      const toTarget = screen.getByRole("button", { name: "選択項目を移動先へ" });
+      const toSource = screen.getByRole("button", { name: "選択項目を移動元へ" });
+      expect(toTarget).toHaveTextContent("移動");
+      expect(toSource).toHaveTextContent("移動");
+      expect(screen.queryByRole("button", { name: /右へ移動|左へ移動/u })).not.toBeInTheDocument();
+      await expectNoAxeViolations(container);
+    } finally {
+      globalThis.ResizeObserver = originalResizeObserver;
+    }
   });
 });

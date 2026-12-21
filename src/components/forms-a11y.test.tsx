@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -163,5 +163,132 @@ describe("CommandPalette ARIA", () => {
     );
     fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
     expect(onOpenChange.mock.calls[0]?.[0]).toBe(false);
+  });
+});
+
+function optionTexts(): string[] {
+  return screen.getAllByRole("option").map((option) => option.textContent ?? "");
+}
+
+describe("CommandPalette ranking, focus trap and empty state", () => {
+  const rankedItems = [
+    {
+      id: "dark",
+      label: "ダークモード切替",
+      description: "外観を切り替える",
+      keywords: "theme 配色",
+      group: "表示",
+      onSelect: vi.fn(),
+    },
+    {
+      id: "theme-color",
+      label: "テーマと色",
+      description: "アクセントを選ぶ",
+      keywords: "color",
+      group: "設定",
+      onSelect: vi.fn(),
+    },
+    {
+      id: "button",
+      label: "Button",
+      description: "ボタン部品",
+      keywords: "click",
+      group: "基本",
+      onSelect: vi.fn(),
+    },
+    {
+      id: "button-group",
+      label: "ButtonGroup",
+      description: "ボタンをまとめる",
+      keywords: "group",
+      group: "基本",
+      onSelect: vi.fn(),
+    },
+  ];
+
+  it.each([
+    ["テーマ", "テーマと色"],
+    ["色", "テーマと色"],
+    ["Button", "Button"],
+  ])("ranks the best match for query %s first", (query, expected) => {
+    render(
+      <CommandPalette enableShortcut={false} items={rankedItems} onOpenChange={vi.fn()} open />,
+    );
+    const input = screen.getByRole("combobox", { name: "コマンドを検索" });
+    fireEvent.change(input, { target: { value: query } });
+    const texts = optionTexts();
+    expect(texts[0]?.startsWith(expected)).toBe(true);
+    expect(input).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("keeps original order within the same score", () => {
+    render(
+      <CommandPalette
+        enableShortcut={false}
+        items={[
+          { id: "a", label: "Alpha", description: "shared keyword", onSelect: vi.fn() },
+          { id: "b", label: "Beta", description: "shared keyword", onSelect: vi.fn() },
+          { id: "c", label: "Gamma", description: "shared keyword", onSelect: vi.fn() },
+        ]}
+        onOpenChange={vi.fn()}
+        open
+      />,
+    );
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "shared" } });
+    expect(optionTexts().map((text) => text.split("shared")[0])).toEqual([
+      "Alpha",
+      "Beta",
+      "Gamma",
+    ]);
+  });
+
+  it("moves to the empty status outside the listbox when nothing matches and passes axe", async () => {
+    const { baseElement } = render(
+      <CommandPalette enableShortcut={false} items={rankedItems} onOpenChange={vi.fn()} open />,
+    );
+    const input = screen.getByRole("combobox", { name: "コマンドを検索" });
+    fireEvent.change(input, { target: { value: "存在しないコマンド" } });
+
+    expect(input).toHaveAttribute("aria-expanded", "false");
+    expect(input).not.toHaveAttribute("aria-controls");
+    expect(input).not.toHaveAttribute("aria-activedescendant");
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("一致するコマンドがありません");
+    await expectNoAxeViolations(baseElement);
+  });
+
+  it("exposes labelled groups with aria-hidden visible headings and passes axe", async () => {
+    const { baseElement } = render(
+      <CommandPalette enableShortcut={false} items={rankedItems} onOpenChange={vi.fn()} open />,
+    );
+    const group = screen.getByRole("group", { name: "設定" });
+    expect(within(group).getByRole("option", { name: /テーマと色/u })).toBeInTheDocument();
+    expect(screen.getByText("設定")).toHaveAttribute("aria-hidden", "true");
+    await expectNoAxeViolations(baseElement);
+  });
+
+  it("traps Tab and Shift+Tab inside the palette dialog", () => {
+    render(
+      <div>
+        <button type="button">背景ボタン</button>
+        <CommandPalette
+          enableShortcut={false}
+          items={[{ id: "one", label: "最初のコマンド", onSelect: vi.fn() }]}
+          onOpenChange={vi.fn()}
+          open
+        />
+      </div>,
+    );
+    const input = screen.getByRole("combobox", { name: "コマンドを検索" });
+    input.focus();
+    fireEvent.keyDown(input, { key: "Tab" });
+    expect(input).toHaveFocus();
+    fireEvent.keyDown(input, { key: "Tab", shiftKey: true });
+    expect(input).toHaveFocus();
+
+    const outside = screen.getByRole("button", { name: "背景ボタン", hidden: true });
+    outside.focus();
+    fireEvent.keyDown(outside, { key: "Tab" });
+    expect(input).toHaveFocus();
   });
 });

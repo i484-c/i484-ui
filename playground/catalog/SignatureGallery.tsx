@@ -2,7 +2,7 @@ import { ArrowCounterClockwise } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import { useState } from "react";
 
-import { signatureAPages } from "./pages/signature-a.tsx";
+import { PororonStackGalleryDemo, signatureAPages } from "./pages/signature-a.tsx";
 import { signatureBPages } from "./pages/signature-b.tsx";
 import { pagePath } from "./registry.ts";
 import type { CatalogPage, ExampleDef } from "./types.ts";
@@ -18,6 +18,10 @@ const GALLERY_ITEMS: readonly GalleryItem[] = [...signatureAPages, ...signatureB
     return example ? [{ example, page }] : [];
   },
 );
+
+const GALLERY_OVERRIDES: Readonly<Record<string, () => ReactNode>> = {
+  "pororon-stack": PororonStackGalleryDemo,
+};
 
 export function SignatureGallery({
   previewDir,
@@ -53,7 +57,7 @@ export function SignatureGallery({
               </a>
             </h2>
             <div className="docs-galleryStage" dir={previewDir}>
-              {wrapPreview(example.render())}
+              {wrapPreview((GALLERY_OVERRIDES[page.slug] ?? example.render)())}
             </div>
           </article>
         ))}

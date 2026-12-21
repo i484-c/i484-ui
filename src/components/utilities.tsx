@@ -24,7 +24,7 @@ import {
 import { cn } from "../utils/cn.ts";
 import type { ButtonSize } from "./button.tsx";
 import { Button } from "./button.tsx";
-import { useI484T } from "./i18n.tsx";
+import { useI484Direction, useI484T } from "./i18n.tsx";
 import { RollingValue } from "./spec-grid.tsx";
 
 import styles from "./utilities.module.css";
@@ -354,6 +354,7 @@ export function Combobox({
   name,
 }: ComboboxProps) {
   const t = useI484T();
+  const dir = useI484Direction();
   const resolvedPlaceholder = placeholder ?? t("comboboxPlaceholder", "検索して選択...");
   const resolvedEmptyText = emptyText ?? t("comboboxEmpty", "該当する候補がありません");
   const selectedItem = options.find((opt) => opt.value === value) ?? null;
@@ -383,8 +384,8 @@ export function Combobox({
         </BaseCombobox.Trigger>
       </div>
       <BaseCombobox.Portal>
-        <BaseCombobox.Positioner className={styles.comboPositioner} sideOffset={6}>
-          <BaseCombobox.Popup className={styles.comboPopup}>
+        <BaseCombobox.Positioner className={styles.comboPositioner} dir={dir} sideOffset={6}>
+          <BaseCombobox.Popup className={styles.comboPopup} dir={dir}>
             <BaseCombobox.Empty className={styles.comboEmpty}>
               {resolvedEmptyText}
             </BaseCombobox.Empty>
@@ -486,6 +487,27 @@ function collectRecentItems(
   return { recentList, recentSet };
 }
 
+function scoreCommandMatch(item: CommandItem, query: string): number {
+  const label = item.label.toLowerCase();
+  if (label === query) {
+    return 0;
+  }
+  if (label.startsWith(query)) {
+    return 1;
+  }
+  if (label.includes(query)) {
+    return 2;
+  }
+  if ((item.description ?? "").toLowerCase().includes(query)) {
+    return 3;
+  }
+  const secondary = `${item.keywords ?? ""} ${item.group ?? ""}`.toLowerCase();
+  if (secondary.includes(query)) {
+    return 4;
+  }
+  return -1;
+}
+
 function buildCommandGroups(
   items: CommandItem[],
   query: string,
@@ -494,11 +516,11 @@ function buildCommandGroups(
 ): { flatItems: CommandItem[]; groups: CommandGroupBucket[] } {
   const q = query.trim().toLowerCase();
   const matched = q
-    ? items.filter((item) => {
-        const hay =
-          `${item.label} ${item.description ?? ""} ${item.group ?? ""} ${item.keywords ?? ""}`.toLowerCase();
-        return hay.includes(q);
-      })
+    ? items
+        .map((item, index) => ({ index, item, score: scoreCommandMatch(item, q) }))
+        .filter((entry) => entry.score >= 0)
+        .toSorted((a, b) => a.score - b.score || a.index - b.index)
+        .map((entry) => entry.item)
     : items;
 
   const bucketMap = new Map<string, CommandItem[]>();
@@ -553,6 +575,7 @@ export function CommandPalette({
   showFooter = true,
 }: CommandPaletteProps) {
   const t = useI484T();
+  const dir = useI484Direction();
   const resolvedPlaceholder = placeholder ?? t("commandPlaceholder", "コマンドを検索...");
   const recentHeading = t("recentCommands", "最近使用");
   const paletteId = useId();
@@ -560,6 +583,7 @@ export function CommandPalette({
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const popupRef = useRef<HTMLDivElement | null>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   if (open !== prevOpen) {
@@ -590,12 +614,57 @@ export function CommandPalette({
     }
   }, [open]);
 
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    function handleTabKey(event: globalThis.KeyboardEvent) {
+      if (event.key !== "Tab") {
+        return;
+      }
+      const popup = popupRef.current;
+      if (!popup) {
+        return;
+      }
+      const focusables = Array.from(
+        popup.querySelectorAll<HTMLElement>(
+          "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]",
+        ),
+      ).filter(
+        (element) =>
+          element.tabIndex >= 0 && !element.closest("[hidden], [inert], [aria-hidden='true']"),
+      );
+      if (focusables.length === 0) {
+        event.preventDefault();
+        popup.focus();
+        return;
+      }
+      const first = focusables[0]!;
+      const last = focusables[focusables.length - 1]!;
+      const active = document.activeElement;
+      const outside = !popup.contains(active);
+      if (event.shiftKey) {
+        if (outside || active === first) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (outside || active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+    document.addEventListener("keydown", handleTabKey, true);
+    return () => document.removeEventListener("keydown", handleTabKey, true);
+  }, [open]);
+
   const { flatItems, groups } = useMemo(
     () => buildCommandGroups(items, query, recentIds, recentHeading),
     [items, query, recentIds, recentHeading],
   );
 
   const safeIndex = flatItems.length > 0 ? Math.min(activeIndex, flatItems.length - 1) : 0;
+  const hasItems = flatItems.length > 0;
+  const listboxId = `i484-cmd-listbox-${paletteId}`;
 
   useEffect(() => {
     if (!open) {
@@ -632,6 +701,9 @@ export function CommandPalette({
         <BaseDialog.Popup
           aria-label={t("commandPalette", "コマンドパレット")}
           className={styles.cmdPopup}
+          dir={dir}
+          ref={popupRef}
+          tabIndex={-1}
         >
           <div className={styles.cmdSearchRow}>
             <MagnifyingGlass
@@ -642,11 +714,11 @@ export function CommandPalette({
             />
             <input
               aria-activedescendant={
-                flatItems.length > 0 ? `i484-cmd-option-${paletteId}-${safeIndex}` : undefined
+                hasItems ? `i484-cmd-option-${paletteId}-${safeIndex}` : undefined
               }
               aria-autocomplete="list"
-              aria-controls={`i484-cmd-listbox-${paletteId}`}
-              aria-expanded="true"
+              aria-controls={hasItems ? listboxId : undefined}
+              aria-expanded={hasItems}
               aria-label={t("commandSearchLabel", "コマンドを検索")}
               className={styles.cmdInput}
               onChange={(e) => {
@@ -662,18 +734,22 @@ export function CommandPalette({
             />
             <Kbd>ESC</Kbd>
           </div>
-          <CommandListbox
-            aria-label={t("commandCandidates", "コマンド候補")}
-            className={styles.cmdList}
-            id={`i484-cmd-listbox-${paletteId}`}
-          >
-            {flatItems.length === 0 ? (
-              <p className={styles.cmdEmpty}>{t("noCommands", "一致するコマンドがありません")}</p>
-            ) : (
-              groups.map((bucket) => (
-                <div className={styles.cmdGroupSection} key={bucket.heading || "__ungrouped"}>
+          {hasItems ? (
+            <CommandListbox
+              aria-label={t("commandCandidates", "コマンド候補")}
+              className={styles.cmdList}
+              id={listboxId}
+            >
+              {groups.map((bucket) => (
+                <fieldset
+                  aria-label={bucket.heading || undefined}
+                  className={styles.cmdGroupSection}
+                  key={bucket.heading || "__ungrouped"}
+                >
                   {bucket.heading ? (
-                    <div className={styles.cmdGroupBand}>{bucket.heading}</div>
+                    <div aria-hidden="true" className={styles.cmdGroupBand}>
+                      {bucket.heading}
+                    </div>
                   ) : null}
                   {bucket.entries.map(({ item, flatIndex }) => {
                     const isActive = flatIndex === safeIndex;
@@ -730,10 +806,14 @@ export function CommandPalette({
                       </button>
                     );
                   })}
-                </div>
-              ))
-            )}
-          </CommandListbox>
+                </fieldset>
+              ))}
+            </CommandListbox>
+          ) : (
+            <output aria-live="polite" className={styles.cmdEmpty}>
+              {t("noCommands", "一致するコマンドがありません")}
+            </output>
+          )}
           {showFooter ? (
             <div className={styles.cmdFooter}>
               <div className={styles.cmdFooterHints}>
@@ -742,7 +822,7 @@ export function CommandPalette({
                   <span>{t("commandMove", "移動")}</span>
                 </span>
                 <span className={styles.cmdHint}>
-                  <Kbd>↵</Kbd>
+                  <Kbd>Enter</Kbd>
                   <span>{t("commandRun", "実行")}</span>
                 </span>
                 <span className={styles.cmdHint}>

@@ -35,7 +35,6 @@ const MODULE_ORDER = [
 
 const STRING_PROPS = ["slug", "title", "subtitle", "description", "group"];
 const ARRAY_PROPS = ["components", "aliases", "keywords"];
-const TOC_PROPS = ["body", "examples", "props", "a11y", "notes", "related"];
 
 function literalText(node) {
   if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
@@ -44,18 +43,17 @@ function literalText(node) {
   return undefined;
 }
 
-function literalArray(node) {
-  if (!ts.isArrayLiteralExpression(node)) {
-    return undefined;
+function unwrapExpression(node) {
+  let current = node;
+  while (
+    current &&
+    (ts.isParenthesizedExpression(current) ||
+      ts.isAsExpression(current) ||
+      ts.isSatisfiesExpression(current))
+  ) {
+    current = current.expression;
   }
-  const values = [];
-  for (const element of node.elements) {
-    const value = literalText(element);
-    if (value !== undefined) {
-      values.push(value);
-    }
-  }
-  return values;
+  return current;
 }
 
 function getPropertyName(property) {
@@ -69,46 +67,124 @@ function getPropertyName(property) {
 
 function collectPageObject(objectNode, context) {
   const data = {};
-  let hasToc = false;
   for (const property of objectNode.properties) {
     const name = getPropertyName(property);
-    if (!name) {
-      continue;
-    }
-    if (TOC_PROPS.includes(name)) {
-      hasToc = true;
-    }
-    if (!ts.isPropertyAssignment(property)) {
+    if (!name || !ts.isPropertyAssignment(property)) {
       continue;
     }
     if (STRING_PROPS.includes(name)) {
-      const value = literalText(property.initializer);
+      const value = context.resolveString(property.initializer);
       if (value !== undefined) {
         data[name] = value;
       }
     } else if (ARRAY_PROPS.includes(name)) {
-      const values = literalArray(property.initializer);
+      const values = context.resolveStringArray(property.initializer);
       if (values && values.length > 0) {
         data[name] = values;
       }
     }
   }
   if (!data.slug || !data.title || !data.group || !data.description) {
-    context.warnings.push(
-      `skipped an object without required metadata (${data.slug ?? data.title ?? "unknown"})`,
+    throw new Error(
+      `${context.file}: a page is missing required metadata (${data.slug ?? data.title ?? "unknown"})`,
     );
-    return undefined;
   }
   if (context.seen.has(data.slug)) {
     throw new Error(`duplicate slug "${data.slug}" while generating catalog metadata`);
   }
   context.seen.add(data.slug);
-  return { ...data, hasToc, module: context.module, exportName: context.exportName };
+  return { ...data, module: context.module, exportName: context.exportName };
+}
+
+function makeResolver(sourceFile, file) {
+  const constants = new Map();
+  for (const statement of sourceFile.statements) {
+    if (!ts.isVariableStatement(statement)) {
+      continue;
+    }
+    for (const declaration of statement.declarationList.declarations) {
+      if (ts.isIdentifier(declaration.name) && declaration.initializer) {
+        constants.set(declaration.name.text, declaration.initializer);
+      }
+    }
+  }
+
+  function resolveString(node, stack = new Set()) {
+    const current = unwrapExpression(node);
+    const literal = literalText(current);
+    if (literal !== undefined) {
+      return literal;
+    }
+    if (ts.isIdentifier(current)) {
+      if (stack.has(current.text)) {
+        return undefined;
+      }
+      const initializer = constants.get(current.text);
+      if (!initializer) {
+        return undefined;
+      }
+      const nextStack = new Set(stack);
+      nextStack.add(current.text);
+      return resolveString(initializer, nextStack);
+    }
+    return undefined;
+  }
+
+  function resolveStringArray(node, stack = new Set()) {
+    const current = unwrapExpression(node);
+    if (ts.isIdentifier(current)) {
+      if (stack.has(current.text)) {
+        throw new Error(`${file}: circular constant "${current.text}" in metadata`);
+      }
+      const initializer = constants.get(current.text);
+      if (!initializer) {
+        throw new Error(`${file}: unresolved constant "${current.text}" in metadata`);
+      }
+      const nextStack = new Set(stack);
+      nextStack.add(current.text);
+      return resolveStringArray(initializer, nextStack);
+    }
+    if (!ts.isArrayLiteralExpression(current)) {
+      throw new Error(
+        `${file}: metadata array must be a string literal array or constant (found ${current.getText(sourceFile).slice(0, 80)})`,
+      );
+    }
+    const values = [];
+    for (const element of current.elements) {
+      if (ts.isSpreadElement(element)) {
+        values.push(...resolveStringArray(element.expression, stack));
+      } else {
+        const value = literalText(unwrapExpression(element));
+        if (value === undefined) {
+          throw new Error(
+            `${file}: unsupported array element in metadata: ${element.getText(sourceFile).slice(0, 80)}`,
+          );
+        }
+        values.push(value);
+      }
+    }
+    return values;
+  }
+
+  return { resolveString, resolveStringArray };
+}
+
+const pageFiles = fs
+  .readdirSync(pagesDir)
+  .filter((name) => name.endsWith(".tsx"))
+  .map((name) => name.replace(/\.tsx$/u, ""))
+  .toSorted();
+const expectedOrder = [...MODULE_ORDER].toSorted();
+if (JSON.stringify(pageFiles) !== JSON.stringify(expectedOrder)) {
+  const missing = pageFiles.filter((name) => !MODULE_ORDER.includes(name));
+  const extra = MODULE_ORDER.filter((name) => !pageFiles.includes(name));
+  throw new Error(
+    `MODULE_ORDER is out of sync with playground/catalog/pages (unlisted: ${missing.join(", ") || "none"}; missing files: ${extra.join(", ") || "none"})`,
+  );
 }
 
 let generated = "";
 let pageCount = 0;
-const warnings = [];
 const seen = new Set();
 
 for (const moduleName of MODULE_ORDER) {
@@ -122,6 +198,7 @@ for (const moduleName of MODULE_ORDER) {
     true,
     ts.ScriptKind.TSX,
   );
+  const { resolveString, resolveStringArray } = makeResolver(sourceFile, file);
   const constObjects = new Map();
   let exportName;
 
@@ -153,27 +230,31 @@ for (const moduleName of MODULE_ORDER) {
         (declaration) => ts.isIdentifier(declaration.name) && declaration.name.text === exportName,
       ),
   );
-  const exportDecl = exportStatement.declarationList.declarations.find(
+  const exportDecl = exportStatement?.declarationList.declarations.find(
     (declaration) => ts.isIdentifier(declaration.name) && declaration.name.text === exportName,
   );
   const arrayNode = exportDecl?.initializer;
   if (!arrayNode || !ts.isArrayLiteralExpression(arrayNode)) {
     throw new Error(`${file}: ${exportName} is not an array literal`);
   }
-  const context = { module: moduleName, exportName, warnings, seen };
+  const context = {
+    file,
+    module: moduleName,
+    exportName,
+    seen,
+    resolveString,
+    resolveStringArray,
+  };
   for (const element of arrayNode.elements) {
-    const objectNode = ts.isObjectLiteralExpression(element)
-      ? element
-      : ts.isIdentifier(element)
-        ? constObjects.get(element.text)
+    const unwrapped = ts.isIdentifier(element)
+      ? constObjects.get(element.text)
+      : ts.isObjectLiteralExpression(element)
+        ? element
         : undefined;
-    if (!objectNode) {
+    if (!unwrapped) {
       throw new Error(`${file}: cannot resolve page entry ${element.getText(sourceFile)}`);
     }
-    const meta = collectPageObject(objectNode, context);
-    if (!meta) {
-      continue;
-    }
+    const meta = collectPageObject(unwrapped, context);
     generated += `  {\n`;
     for (const key of STRING_PROPS) {
       if (meta[key] !== undefined) {
@@ -185,7 +266,6 @@ for (const moduleName of MODULE_ORDER) {
         generated += `    ${key}: ${JSON.stringify(meta[key])},\n`;
       }
     }
-    generated += `    hasToc: ${meta.hasToc},\n`;
     generated += `    module: ${JSON.stringify(meta.module)},\n`;
     generated += `    exportName: ${JSON.stringify(meta.exportName)},\n`;
     generated += `  },\n`;
@@ -197,7 +277,6 @@ const output = `/* AUTO-GENERATED by scripts/generate-catalog-meta.mjs — do no
 import type { CatalogPage } from "./types.ts";
 
 export interface CatalogPageMeta extends CatalogPage {
-  hasToc: boolean;
   module: string;
   exportName: string;
 }
@@ -212,8 +291,5 @@ try {
   execFileSync(path.join(root, "node_modules/.bin/oxfmt"), [outFile], { cwd: root, stdio: "pipe" });
 } catch {
   // Formatting is best-effort here; lint/format checks still validate the committed file.
-}
-for (const warning of warnings) {
-  console.warn(`[i484 catalog meta] ${warning}`);
 }
 console.log(`[i484 catalog meta] generated ${pageCount} page metadata entries`);

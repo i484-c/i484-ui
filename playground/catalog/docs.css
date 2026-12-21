@@ -1,15 +1,15 @@
 /* ============================================================================
  * i484-ui Catalog — monochrome component showcase
  * Palette: white / ink / neutral grays. Component previews carry color themes.
- * Font: Source Han Sans JP (variable, OFL 1.1 — subset for this catalog).
+ * Font: i484 Catalog Sans JP (OFL 1.1; renamed subset derived from Source Han Sans JP).
  * ========================================================================== */
 
 @font-face {
-  font-family: "Source Han Sans JP";
+  font-family: "i484 Catalog Sans JP";
   font-style: normal;
   font-weight: 200 900;
   font-display: swap;
-  src: url("./fonts/SourceHanSansJP-VF.woff2") format("woff2");
+  src: url("./fonts/i484CatalogSansJP.woff2") format("woff2");
 }
 
 :root {
@@ -25,14 +25,16 @@
   --docs-preview-bg: rgb(250 250 250);
   --docs-code-bg: rgb(247 247 247);
   --docs-header-h: 56px;
-  --docs-sidebar-w: 240px;
+  --docs-sidebar-w: 248px;
   --docs-content-max: 1080px;
   --docs-radius: 6px;
   --docs-radius-sm: 4px;
   --docs-shadow-pop: 0 10px 30px rgb(0 0 0 / 10%);
   --docs-font:
-    "Source Han Sans JP", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif;
-  --docs-mono: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono", monospace;
+    "i484 Catalog Sans JP", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif;
+  --docs-mono:
+    ui-monospace, "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono", "i484 Catalog Sans JP",
+    monospace;
 
   /* Catalog-wide typography override; the package tokens themselves remain MOBO. */
   --i484-font-sans: var(--docs-font);
@@ -54,18 +56,18 @@
 }
 
 html[data-i484-theme="dark"] {
-  --docs-bg: rgb(15 15 15);
+  --docs-bg: rgb(13 13 13);
   --docs-fg: rgb(242 242 242);
   --docs-fg-soft: rgb(209 209 209);
   --docs-muted: rgb(164 164 164);
   --docs-faint: rgb(145 145 145);
-  --docs-line: rgb(43 43 43);
-  --docs-line-strong: rgb(82 82 82);
-  --docs-soft: rgb(24 24 24);
-  --docs-soft-hover: rgb(32 32 32);
-  --docs-preview-bg: rgb(21 21 21);
-  --docs-code-bg: rgb(22 22 22);
-  --docs-shadow-pop: 0 12px 36px rgb(0 0 0 / 45%);
+  --docs-line: rgb(50 50 50);
+  --docs-line-strong: rgb(92 92 92);
+  --docs-soft: rgb(27 27 27);
+  --docs-soft-hover: rgb(36 36 36);
+  --docs-preview-bg: rgb(22 22 22);
+  --docs-code-bg: rgb(24 24 24);
+  --docs-shadow-pop: 0 12px 36px rgb(0 0 0 / 55%);
   color-scheme: dark;
 }
 
@@ -181,6 +183,7 @@ summary {
   display: inline-flex;
   gap: 8px;
   align-items: center;
+  min-height: 34px;
   color: var(--docs-fg);
   text-decoration: none;
   border-radius: var(--docs-radius-sm);
@@ -767,9 +770,17 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 /* ---------- Main / page ---------- */
 
 .docs-main {
+  display: flex;
+  flex-direction: column;
   width: 100%;
   min-width: 0;
+  min-height: calc(100vh - var(--docs-header-h));
   padding: 40px clamp(20px, 4vw, 48px) 56px;
+}
+
+.docs-main > .docs-content,
+.docs-main > .docs-home {
+  flex: 1 0 auto;
 }
 
 .docs-content {
@@ -851,7 +862,10 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 }
 
 .docs-textLink {
-  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 0 2px;
   font-size: 12px;
   font-weight: 600;
   color: var(--docs-fg);
@@ -904,6 +918,9 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 }
 
 .docs-homeUtilityLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
   padding-bottom: 1px;
   font-size: 12px;
   font-weight: 600;
@@ -1120,7 +1137,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
   display: inline-flex;
   gap: 5px;
   align-items: center;
-  height: 26px;
+  height: 28px;
   padding: 0 7px;
   font-family: var(--docs-mono);
   font-size: 10px;
@@ -1531,8 +1548,10 @@ body .docs-settingsPopover [class*="popoverTitle"] {
   flex-wrap: wrap;
   gap: 8px 16px;
   align-items: center;
+  width: 100%;
+  max-width: var(--docs-content-max);
   padding-top: 18px;
-  margin-top: 56px;
+  margin: 56px auto 0;
   font-family: var(--docs-mono);
   font-size: 10px;
   color: var(--docs-faint);
@@ -1540,6 +1559,9 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 }
 
 .docs-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--docs-muted);
   text-decoration: none;
 }
@@ -1756,6 +1778,11 @@ body [role="dialog"][aria-label="コマンドパレット"] {
   .docs-themeSwatch {
     transition: none;
   }
+
+  .docs-swatch:hover,
+  .docs-themeSwatch:hover {
+    transform: none;
+  }
 }
 
 /* ---------- Sidebar signature link ---------- */
@@ -1780,7 +1807,8 @@ body [role="dialog"][aria-label="コマンドパレット"] {
   background: var(--docs-soft);
 }
 
-.docs-navGroupLink[aria-current="page"] {
+.docs-navGroupLink[aria-current="page"],
+.docs-navGroupLink[aria-current="true"] {
   background: var(--docs-soft);
   box-shadow: inset 2px 0 0 var(--docs-fg);
 }
@@ -1792,6 +1820,9 @@ body [role="dialog"][aria-label="コマンドパレット"] {
 }
 
 .docs-pageEyebrow a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: inherit;
   text-decoration: none;
 }
@@ -1830,10 +1861,16 @@ body [role="dialog"][aria-label="コマンドパレット"] {
 }
 
 .docs-galleryToolbar {
+  position: sticky;
+  top: var(--docs-header-h);
+  z-index: 5;
   display: flex;
   gap: 12px;
   align-items: center;
   justify-content: space-between;
+  padding-block: 10px;
+  margin-block: -10px 0;
+  background: var(--docs-bg);
 }
 
 .docs-galleryCount {
@@ -1853,7 +1890,7 @@ body [role="dialog"][aria-label="コマンドパレット"] {
 .docs-galleryGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  grid-auto-rows: 354px;
+  grid-auto-rows: 370px;
   gap: 20px;
   align-items: stretch;
 }
@@ -1923,12 +1960,10 @@ body [role="dialog"][aria-label="コマンドパレット"] {
   justify-content: safe center;
   min-width: 0;
   min-height: 0;
-  padding: 20px 18px;
-  overflow: auto;
+  padding: 12px 16px;
+  overflow: clip;
   color: var(--docs-fg);
   background: var(--docs-preview-bg);
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
 }
 
 .docs-galleryStage > * {
@@ -1950,12 +1985,12 @@ body [role="dialog"][aria-label="コマンドパレット"] {
 @media (max-width: 640px) {
   .docs-galleryGrid {
     grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: 354px;
+    grid-auto-rows: 370px;
     gap: 16px;
   }
 
   .docs-galleryStage {
-    padding: 16px 14px;
+    padding: 12px 14px;
   }
 }
 
@@ -1971,5 +2006,86 @@ body [role="dialog"][aria-label="コマンドパレット"] {
   .docs-galleryCard {
     break-inside: avoid;
     margin-bottom: 12px;
+  }
+}
+
+/* ---------- Additional review fixes ---------- */
+
+.docs-loadError {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  padding-block: 48px;
+  color: var(--docs-fg);
+}
+
+.docs-loadError p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--docs-muted);
+}
+
+.docs-propsFrame {
+  position: relative;
+}
+
+.docs-propsFrame::after {
+  position: absolute;
+  inset-block: 1px;
+  inset-inline-end: 1px;
+  width: 24px;
+  pointer-events: none;
+  content: "";
+  background: linear-gradient(to left, var(--docs-bg), transparent);
+  border-start-end-radius: var(--docs-radius);
+  border-end-end-radius: var(--docs-radius);
+  opacity: 0;
+}
+
+@media (max-width: 900px) {
+  .docs-propsFrame::after {
+    opacity: 1;
+  }
+}
+
+.docs-preview[dir="rtl"]
+  :where(p, span, strong, b, em, li, dd, dt, td, th, button, label, small, code),
+.docs-galleryStage[dir="rtl"]
+  :where(p, span, strong, b, em, li, dd, dt, td, th, button, label, small, code) {
+  unicode-bidi: plaintext;
+}
+
+@media (pointer: coarse) {
+  .docs-iconBtn,
+  .docs-themeTrigger {
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .docs-searchTrigger {
+    min-height: 36px;
+  }
+
+  .docs-textLink,
+  .docs-homeUtilityLink,
+  .docs-footer a,
+  .docs-pageEyebrow a {
+    min-height: 36px;
+  }
+
+  .docs-codeBtn {
+    min-height: 36px;
+  }
+
+  .docs-segBtn,
+  .docs-chipBtn {
+    min-height: 36px;
+  }
+
+  .docs-mobilePanel .docs-navLink,
+  .docs-mobilePanel .docs-navGroupToggle,
+  .docs-mobilePanel .docs-navGroupLink {
+    min-height: 40px;
   }
 }

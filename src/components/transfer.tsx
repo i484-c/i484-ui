@@ -1,6 +1,6 @@
-import { ArrowLeft, ArrowRight, MagnifyingGlass } from "@phosphor-icons/react";
-import type { Dispatch, ReactNode, SetStateAction } from "react";
-import { useId, useMemo, useState } from "react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, MagnifyingGlass } from "@phosphor-icons/react";
+import type { Dispatch, ReactNode, RefObject, SetStateAction } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 
 import { cn } from "../utils/cn.ts";
 import { Button } from "./button.tsx";
@@ -83,6 +83,37 @@ function filterTransferItems(
     return items;
   }
   return items.filter((item) => itemMatches(item, normalized));
+}
+
+const STACKED_LAYOUT_MAX_WIDTH = 560;
+
+function useStackedTransferLayout(): readonly [RefObject<HTMLDivElement | null>, boolean] {
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const [stacked, setStacked] = useState(false);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || typeof ResizeObserver === "undefined") {
+      return;
+    }
+    const update = (width: number) => {
+      if (width > 0) {
+        setStacked(width <= STACKED_LAYOUT_MAX_WIDTH);
+      }
+    };
+    const initialWidth = root.getBoundingClientRect().width;
+    if (initialWidth > 0) {
+      update(initialWidth);
+    }
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      update(entry?.contentRect.width ?? root.getBoundingClientRect().width);
+    });
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
+
+  return [rootRef, stacked] as const;
 }
 
 interface TransferPanelProps {
@@ -194,6 +225,7 @@ export function Transfer({
   showCount = true,
 }: TransferProps) {
   const { t, formatNumber } = useI484I18n();
+  const [rootRef, isStacked] = useStackedTransferLayout();
   const reactId = useId();
   const baseId = `i484-transfer-${reactId.replace(/[^a-zA-Z0-9_-]/gu, "")}`;
   const leftHeadingId = `${baseId}-source-title`;
@@ -260,8 +292,14 @@ export function Transfer({
   const leftTitle = titles?.[0] ?? t("transferSource", "移動元");
   const rightTitle = titles?.[1] ?? t("transferTarget", "移動先");
   const moveLabel = t("transferMove", "移動");
-  const toTargetLabel = t("moveToTarget", "選択を右へ移動");
-  const toSourceLabel = t("moveToSource", "選択を左へ移動");
+  const toTargetLabel = isStacked
+    ? t("moveToTargetStacked", "選択項目を移動先へ")
+    : t("moveToTarget", "選択を右へ移動");
+  const toSourceLabel = isStacked
+    ? t("moveToSourceStacked", "選択項目を移動元へ")
+    : t("moveToSource", "選択を左へ移動");
+  const MoveToTargetIcon = isStacked ? ArrowDown : ArrowRight;
+  const MoveToSourceIcon = isStacked ? ArrowUp : ArrowLeft;
   const resolvedSearchPlaceholder =
     searchPlaceholder ?? t("transferSearchPlaceholder", "項目を検索...");
   const sourceSearchLabel = t("transferSearchSource", "移動元を検索");
@@ -294,7 +332,11 @@ export function Transfer({
   }
 
   return (
-    <div className={cn(styles.root, className)}>
+    <div
+      className={cn(styles.root, className)}
+      data-layout={isStacked ? "stacked" : "horizontal"}
+      ref={rootRef}
+    >
       <fieldset aria-label={ariaLabel} className={styles.layout}>
         <TransferPanel
           count={visibleSource.length}
@@ -323,7 +365,7 @@ export function Transfer({
             onClick={() => applyMove("right", movableSourceKeys)}
             variant="secondary"
           >
-            <ArrowRight aria-hidden="true" size={16} weight="bold" />
+            <MoveToTargetIcon aria-hidden="true" size={16} weight="bold" />
             <span>{moveLabel}</span>
           </Button>
           <Button
@@ -333,7 +375,7 @@ export function Transfer({
             onClick={() => applyMove("left", movableTargetKeys)}
             variant="secondary"
           >
-            <ArrowLeft aria-hidden="true" size={16} weight="bold" />
+            <MoveToSourceIcon aria-hidden="true" size={16} weight="bold" />
             <span>{moveLabel}</span>
           </Button>
         </div>

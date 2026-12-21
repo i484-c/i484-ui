@@ -1,3 +1,4 @@
+import { DirectionProvider } from "@base-ui/react/direction-provider";
 import { domMax, LazyMotion, MotionConfig } from "motion/react";
 import type { CSSProperties, ReactNode } from "react";
 import {
@@ -339,28 +340,30 @@ export function I484Provider({
   return (
     <I484ThemeContext.Provider value={contextValue}>
       <I484I18nContext.Provider value={i18n}>
-        <LazyMotion features={domMax}>
-          <MotionConfig reducedMotion={reducedMotion ? "always" : "user"}>
-            <div
-              className={cn("i484-root", className)}
-              data-i484-accent={!syncDocument && isPreset ? accent : undefined}
-              data-i484-high-lightness={
-                !syncDocument && customAccent?.highLightness ? "true" : undefined
-              }
-              data-i484-print={
-                !syncDocument && printMode === "paper-safe" ? "paper-safe" : undefined
-              }
-              data-i484-reduced-motion={!syncDocument && reducedMotion ? "true" : undefined}
-              data-i484-theme={syncDocument ? undefined : theme}
-              data-i484-tint={syncDocument ? undefined : tint}
-              dir={i18n.dir}
-              lang={locale}
-              style={syncDocument ? undefined : customStyle}
-            >
-              {children}
-            </div>
-          </MotionConfig>
-        </LazyMotion>
+        <DirectionProvider direction={i18n.dir}>
+          <LazyMotion features={domMax}>
+            <MotionConfig reducedMotion={reducedMotion ? "always" : "user"}>
+              <div
+                className={cn("i484-root", className)}
+                data-i484-accent={!syncDocument && isPreset ? accent : undefined}
+                data-i484-high-lightness={
+                  !syncDocument && customAccent?.highLightness ? "true" : undefined
+                }
+                data-i484-print={
+                  !syncDocument && printMode === "paper-safe" ? "paper-safe" : undefined
+                }
+                data-i484-reduced-motion={!syncDocument && reducedMotion ? "true" : undefined}
+                data-i484-theme={syncDocument ? undefined : theme}
+                data-i484-tint={syncDocument ? undefined : tint}
+                dir={i18n.dir}
+                lang={locale}
+                style={syncDocument ? undefined : customStyle}
+              >
+                {children}
+              </div>
+            </MotionConfig>
+          </LazyMotion>
+        </DirectionProvider>
       </I484I18nContext.Provider>
     </I484ThemeContext.Provider>
   );

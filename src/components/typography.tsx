@@ -199,7 +199,16 @@ export function Link({
 }: LinkProps) {
   const safeHref = sanitizeHref(href);
   const opensBlank = external || target === "_blank";
-  const relTokens = new Set((rel ?? "").split(/\s+/u).filter(Boolean));
+  const relTokens = new Set<string>();
+  for (const token of (rel ?? "").split(/\s+/u)) {
+    if (!token) {
+      continue;
+    }
+    if (opensBlank && token.toLowerCase() === "opener") {
+      continue;
+    }
+    relTokens.add(token);
+  }
   if (opensBlank) {
     relTokens.add("noopener");
     relTokens.add("noreferrer");

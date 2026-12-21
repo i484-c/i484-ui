@@ -75,7 +75,7 @@ export const CATALOG_GROUPS: readonly CatalogGroupDef[] = [
   },
   {
     id: "theming",
-    label: "テーマ・プレゼンテーション",
+    label: "テーマ・演出",
     section: "components",
     description: "テーマ操作、色スウォッチ、スライド・カメラ埋め込み",
   },

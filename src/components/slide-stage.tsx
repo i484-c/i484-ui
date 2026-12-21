@@ -35,6 +35,8 @@ export interface SlideEmbedProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const DEFAULT_EMBED_SANDBOX = "allow-scripts allow-presentation allow-popups allow-forms";
+const EMBED_LOAD_TIMEOUT_MS = 8000;
+type EmbedLoadStatus = "loading" | "loaded" | "error";
 
 function isSafeEmbedSrc(src: string): boolean {
   const value = src.trim();
@@ -91,8 +93,44 @@ export function SlideEmbed({
 }: SlideEmbedProps) {
   const t = useI484T();
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const safeSrc = isSafeEmbedSrc(src) ? src : null;
   const resolvedSrc = safeSrc ? buildSlideSrc(safeSrc, initialSlide) : null;
+  const [reloadKey, setReloadKey] = useState(0);
+  const loadKey = `${resolvedSrc ?? ""}::${reloadKey}`;
+  const [loadState, setLoadState] = useState<{ key: string; status: EmbedLoadStatus }>(() => ({
+    key: loadKey,
+    status: "loading",
+  }));
+  const loadStatus: EmbedLoadStatus =
+    resolvedSrc && loadState.key === loadKey ? loadState.status : "loading";
+
+  useEffect(() => {
+    if (!resolvedSrc || loadStatus !== "loading") {
+      return;
+    }
+    const iframe = iframeRef.current;
+    const handleLoad = () => {
+      setLoadState({ key: loadKey, status: "loaded" });
+    };
+    const handleError = () => {
+      setLoadState({ key: loadKey, status: "error" });
+    };
+    iframe?.addEventListener("load", handleLoad);
+    iframe?.addEventListener("error", handleError);
+    const timer = window.setTimeout(() => {
+      setLoadState({ key: loadKey, status: "error" });
+    }, EMBED_LOAD_TIMEOUT_MS);
+    return () => {
+      iframe?.removeEventListener("load", handleLoad);
+      iframe?.removeEventListener("error", handleError);
+      window.clearTimeout(timer);
+    };
+  }, [loadKey, loadStatus, resolvedSrc]);
+
+  const handleRetry = useCallback(() => {
+    setReloadKey((key) => key + 1);
+  }, []);
 
   const handleFullscreen = useCallback(() => {
     if (!resolvedSrc) {
@@ -130,15 +168,28 @@ export function SlideEmbed({
         ref={stageRef}
       >
         {resolvedSrc ? (
-          <iframe
-            allowFullScreen={allowFullscreen}
-            className={styles.embedIframe}
-            loading="lazy"
-            referrerPolicy={referrerPolicy}
-            sandbox={sandbox}
-            src={resolvedSrc}
-            title={title}
-          />
+          loadStatus === "error" ? (
+            <div className={cn(styles.embedFallback, styles.embedFallbackError)} role="alert">
+              <span aria-hidden="true">!</span>
+              <span>{t("embedLoadError", "埋め込みコンテンツを読み込めませんでした")}</span>
+              <button className={styles.embedRetryBtn} onClick={handleRetry} type="button">
+                {t("embedRetry", "再試行")}
+              </button>
+            </div>
+          ) : (
+            <iframe
+              allowFullScreen={allowFullscreen}
+              className={styles.embedIframe}
+              key={reloadKey}
+              onError={() => setLoadState({ key: loadKey, status: "error" })}
+              onLoad={() => setLoadState({ key: loadKey, status: "loaded" })}
+              ref={iframeRef}
+              referrerPolicy={referrerPolicy}
+              sandbox={sandbox}
+              src={resolvedSrc}
+              title={title}
+            />
+          )
         ) : (
           <div className={styles.embedFallback} role="alert">
             <span aria-hidden="true">!</span>

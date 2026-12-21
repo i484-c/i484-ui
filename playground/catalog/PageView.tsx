@@ -196,7 +196,9 @@ export function PageView({
               <div className="docs-folds">
                 {(page.props?.length ?? 0) > 0 ? (
                   <Fold count={page.props?.length} title="Props / API">
-                    <PropsTable page={page} />
+                    <div className="docs-propsFrame">
+                      <PropsTable page={page} />
+                    </div>
                   </Fold>
                 ) : null}
                 {(page.a11y?.length ?? 0) > 0 ? (

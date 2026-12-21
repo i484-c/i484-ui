@@ -1,6 +1,7 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { expectNoAxeViolations } from "../test/axe.ts";
 import { SlideEmbed } from "./slide-stage.tsx";
 import { Breadcrumb } from "./surface.tsx";
 import { Link } from "./typography.tsx";
@@ -73,6 +74,58 @@ describe("SlideEmbed URL validation regressions", () => {
       "noopener,noreferrer",
     );
   });
+
+  it("shows a retryable fallback when loading fails and keeps the safe sandbox", async () => {
+    const { container } = render(
+      <SlideEmbed src="https://slides.example.com/deck" title="発表スライド" />,
+    );
+    const frame = container.querySelector("iframe");
+    expect(frame).not.toBeNull();
+    fireEvent.error(frame as HTMLIFrameElement);
+
+    expect(container.querySelector("iframe")).toBeNull();
+    expect(screen.getByRole("alert")).toHaveTextContent("埋め込みコンテンツを読み込めませんでした");
+    await expectNoAxeViolations(container);
+    fireEvent.click(screen.getByRole("button", { name: "再試行" }));
+
+    const retriedFrame = container.querySelector("iframe");
+    expect(retriedFrame).not.toBeNull();
+    expect(retriedFrame?.getAttribute("sandbox")).toBe(
+      "allow-scripts allow-presentation allow-popups allow-forms",
+    );
+    expect(retriedFrame?.getAttribute("sandbox")).not.toContain("allow-same-origin");
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("falls back after the load timeout", () => {
+    vi.useFakeTimers();
+    const { container } = render(
+      <SlideEmbed src="https://slides.example.com/deck" title="発表スライド" />,
+    );
+    expect(container.querySelector("iframe")).not.toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(8000);
+    });
+    expect(container.querySelector("iframe")).toBeNull();
+    expect(screen.getByRole("alert")).toHaveTextContent("埋め込みコンテンツを読み込めませんでした");
+  });
+
+  it("does not time out after the iframe reports a load", () => {
+    vi.useFakeTimers();
+    const { container } = render(
+      <SlideEmbed src="https://slides.example.com/deck" title="発表スライド" />,
+    );
+    const frame = container.querySelector("iframe") as HTMLIFrameElement;
+    fireEvent.load(frame);
+    act(() => {
+      vi.advanceTimersByTime(20000);
+    });
+    expect(container.querySelector("iframe")).not.toBeNull();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
 });
 
 describe("Link URL validation regressions", () => {
@@ -108,6 +161,20 @@ describe("Link URL validation regressions", () => {
     const rel = (link.getAttribute("rel") ?? "").split(/\s+/u);
     expect(rel).toContain("noopener");
     expect(rel).toContain("noreferrer");
+  });
+
+  it("removes a caller-supplied opener token while preserving other rel tokens", () => {
+    render(
+      <Link href="https://example.com" rel="opener nofollow OPENER" target="_blank">
+        Example
+      </Link>,
+    );
+    const link = screen.getByRole("link", { name: "Example" });
+    const rel = (link.getAttribute("rel") ?? "").split(/\s+/u);
+    expect(rel.map((token) => token.toLowerCase())).not.toContain("opener");
+    expect(rel).toContain("noopener");
+    expect(rel).toContain("noreferrer");
+    expect(rel).toContain("nofollow");
   });
 });
 

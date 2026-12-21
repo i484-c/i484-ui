@@ -218,6 +218,29 @@ describe("PeelRevealCard RTL interactions", () => {
     expect(cover.className).toContain("peelCoverPeeled");
   });
 
+  it("suppresses the trailing click after a mouse swipe so the state does not double-toggle", () => {
+    const { container } = render(
+      <PeelRevealCard cover={<span>Cover</span>} reveal={<span>Reveal</span>} />,
+    );
+    const cover = container.querySelector(".peelCover") as HTMLElement;
+
+    firePointer(cover, "pointerdown", { clientX: 250, pointerId: 1 });
+    firePointer(cover, "pointerup", { clientX: 150, pointerId: 1 });
+    fireEvent.click(cover);
+    expect(cover).toHaveAttribute("aria-expanded", "true");
+
+    firePointer(cover, "pointerdown", { clientX: 150, pointerId: 2 });
+    firePointer(cover, "pointerup", { clientX: 250, pointerId: 2 });
+    fireEvent.click(cover);
+    expect(cover).toHaveAttribute("aria-expanded", "false");
+
+    fireEvent.click(cover);
+    expect(cover).toHaveAttribute("aria-expanded", "true");
+    fireEvent.keyDown(cover, { key: "Enter" });
+    fireEvent.click(cover);
+    expect(cover).toHaveAttribute("aria-expanded", "false");
+  });
+
   it("preserves LTR swipe direction and unpeel gesture", () => {
     const { container, unmount } = render(
       <PeelRevealCard cover={<span>Cover</span>} reveal={<span>Reveal</span>} />,

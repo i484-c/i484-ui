@@ -139,15 +139,15 @@ for user-facing defaults (Japanese defaults, English dictionary). See
 | `Tooltip`         | Base UI tooltip                                     | `children`, `content`, `shortcut`, `delay`, `open`/`onOpenChange`, `side`, `className`                                                                                                                                  |
 | `Tour`            | Step-by-step guided overlay anchored to selectors   | `steps`, `open`, `current`/`defaultCurrent`/`onCurrentChange`, `onClose`, `onFinish`, `closeOnEscape`, `showSkip`, `ariaLabel` (else title via `aria-labelledby`); dialog focus, arrows/Escape, missing-target fallback |
 
-## 9. Signature grains (20)
+## 9. Signature grains (カタログ分類 18 / ライブラリ分類 20)
 
 `HoldConfirmButton` (press-and-hold confirm, keyboard Space/Enter hold), `ConfirmSwapButton`
-(two-stage confirm), `CollapseGrain` (grid 0fr↔1fr), `BottomSheet`, `StatusPill`, `PororonStack`,
+(two-stage confirm), `CollapseGrain` (grid 0fr↔1fr), `StatusPill`, `PororonStack`,
 `KyuponReaction`, `PororonRating`, `DetentSlider` (`role="slider"`, arrow keys),
 `FlipGrainCard`, `SwipeDismissCard` (pointer swipe + dismiss button), `KineticCounter`,
 `ThumbBloomAction`, `PeelRevealCard`, `UndoToastGrain`, `CompareCurtain`
 (`role="slider"`, arrow/Home/End), `ElasticOtpInput` (single input + visual slots, one-time-code),
-`BatchActionTray`, `ThumbSnapSheet`, `AutoHeightGrain`.
+`BatchActionTray`, `AutoHeightGrain`. `BottomSheet` と `ThumbSnapSheet` はオーバーレイ系に分類しています。
 
 All respect `prefers-reduced-motion`, touch hygiene (no accidental selection/callout/tap-flash)
 and expose keyboard/button alternatives for gesture-first behaviour.

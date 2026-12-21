@@ -11,7 +11,7 @@ import { createPortal } from "react-dom";
 
 import { cn } from "../utils/cn.ts";
 import { sanitizeHref } from "../utils/safe-url.ts";
-import { useI484T } from "./i18n.tsx";
+import { useI484Direction, useI484T } from "./i18n.tsx";
 
 import styles from "./nav-extras.module.css";
 
@@ -47,6 +47,7 @@ function PopupMenu({
   popupRef,
   style,
 }: PopupMenuProps) {
+  const dir = useI484Direction();
   useEffect(() => {
     const first = getEnabledMenuItems(popupRef.current)[0];
     first?.focus();
@@ -142,6 +143,7 @@ function PopupMenu({
       aria-label={ariaLabelledBy ? undefined : ariaLabel}
       aria-labelledby={ariaLabelledBy}
       className={styles.menuPopup}
+      dir={dir}
       id={id}
       onKeyDown={handleKeyDown}
       ref={popupRef}

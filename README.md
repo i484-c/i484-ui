@@ -32,9 +32,9 @@
 
 ![i484-ui ダーク × 黄蘗（Card コンポーネント）](./docs/assets/03-dark-kihada.webp)
 
-### 02. 5語彙の弾力モーション＆シグネチャー粒＋豊富なライブラリ部品
+### 02. 5語彙の弾力モーション＆シグネチャー＋豊富なライブラリ部品
 
-ナタデココのような密度のある弾力を、短い時間・最大1回の跳ね・GPU 合成優先で引き締めた 5 語彙体系（むにっ / すーっ / ぷるん / きゅぽんっ / ポロロン ＋ キーボード `0ms` 即応）です。回転スピナーは使わず、3 粒カスケードの `PororonLoader` で待機を表します。シグネチャー粒 20 種に加え、DataGrid / DatePicker / Calendar / TimePicker / MultiSelect / TagInput / RangeSlider / ColorPicker / TreeView / TreeSelect / Cascader / CommandPalette / DataGrid / Transfer / Mentions / Tour / Carousel / ResizableSplit / Steps / Timeline / Descriptions / Statistic / Result など、実務で使う部品を揃えています（全一覧は [docs/components.md](./docs/components.md)）。
+ナタデココのような密度のある弾力を、短い時間・最大1回の跳ね・GPU 合成優先で引き締めた 5 語彙体系（むにっ / すーっ / ぷるん / きゅぽんっ / ポロロン ＋ キーボード `0ms` 即応）です。回転スピナーは使わず、3 粒カスケードの `PororonLoader` で待機を表します。シグネチャー 18 種（`#/components/signature` のギャラリーで一覧表示。`BottomSheet` と `ThumbSnapSheet` はオーバーレイ系に分類）に加え、DataGrid / DatePicker / Calendar / TimePicker / MultiSelect / TagInput / RangeSlider / ColorPicker / TreeView / TreeSelect / Cascader / CommandPalette / Transfer / Mentions / Tour / Carousel / ResizableSplit / Steps / Timeline / Descriptions / Statistic / Result など、実務で使う部品を揃えています（全一覧は [docs/components.md](./docs/components.md)）。
 
 ![i484-ui シグネチャーギャラリー](./docs/assets/02-motion-catalog.webp)
 
@@ -53,6 +53,8 @@
 ![i484-ui テーマと色（青磁を選択）](./docs/assets/04-showcase-seiji.webp)
 
 ---
+
+- **カタログのフォント**：カタログは Source Han Sans JP を改変・改名した **`i484 Catalog Sans JP`**（SIL OFL 1.1、`playground/catalog/fonts/SourceHanSans-LICENSE.txt`）をサブセット同梱しています。パッケージ既定トークンのフォントは従来の `MOBO Patched` / `Recursive Patched` のままです。
 
 ## インストールと使い方
 
@@ -127,7 +129,7 @@ export function App() {
 - **データ表示**：`DataGrid`, `Table`, `Descriptions`, `Statistic`, `Timeline`, `TreeView`, `TreeSelect`, `Cascader`, `Badge`, `Avatar`, `Stamp`, `Alert`, `EmptyState`, `Skeleton`, `CardSkeleton`, `Progress`, `ScaleProgress`, `RollingValue`, `SpecGrid`, `SpecRow`, `SpecList`
 - **ナビゲーション**：`Tabs`, `IndexRail`, `Accordion`, `Breadcrumb`, `Pagination`, `ContextMenu`, `Menubar`, `NavigationMenu`, `Steps`, `Menu`, `CommandPalette`
 - **オーバーレイ・フィードバック**：`Dialog`, `AlertDialog`, `Drawer`, `CardDetailSheet`, `BottomSheet`, `ThumbSnapSheet`, `Popover`, `Tooltip`, `ToastProvider` / `useToast` / `ToastBanner`, `ImagePreview`, `Tour`
-- **シグネチャー粒（20種）**：`HoldConfirmButton`, `ConfirmSwapButton`, `CollapseGrain`, `BottomSheet`, `StatusPill`, `PororonStack`, `KyuponReaction`, `PororonRating`, `DetentSlider`, `FlipGrainCard`, `SwipeDismissCard`, `KineticCounter`, `ThumbBloomAction`, `PeelRevealCard`, `UndoToastGrain`, `CompareCurtain`, `ElasticOtpInput`, `BatchActionTray`, `ThumbSnapSheet`, `AutoHeightGrain`
+- **シグネチャー（カタログ 18 種）**：`HoldConfirmButton`, `ConfirmSwapButton`, `CollapseGrain`, `StatusPill`, `PororonStack`, `KyuponReaction`, `PororonRating`, `DetentSlider`, `FlipGrainCard`, `SwipeDismissCard`, `KineticCounter`, `ThumbBloomAction`, `PeelRevealCard`, `UndoToastGrain`, `CompareCurtain`, `ElasticOtpInput`, `BatchActionTray`, `AutoHeightGrain`（`BottomSheet` / `ThumbSnapSheet` はオーバーレイ系として掲載）
 - **テーマ・プレゼン**：`ThemeBar`, `ThemeControls`, `PigmentPicker`, `AccentPicker`, `SwatchStrip`, `SlideEmbed`, `CameraStage`, `ArtFrame`, `I484Art`, `Watermark`, `Carousel`, `ToastProvider`
 
 ---

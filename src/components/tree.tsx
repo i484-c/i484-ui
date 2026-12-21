@@ -4,7 +4,7 @@ import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from "react";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { cn } from "../utils/cn.ts";
-import { useI484T } from "./i18n.tsx";
+import { useI484Direction, useI484T } from "./i18n.tsx";
 
 import styles from "./tree.module.css";
 
@@ -385,6 +385,7 @@ export function TreeSelect({
   clearable = true,
 }: TreeSelectProps) {
   const t = useI484T();
+  const dir = useI484Direction();
   const [internalValue, setInternalValue] = useState<string | null>(defaultValue ?? null);
   const [open, setOpen] = useState(false);
   const triggerId = useId();
@@ -499,10 +500,16 @@ export function TreeSelect({
           {name ? <input name={name} type="hidden" value={currentValue ?? ""} /> : null}
         </div>
         <BasePopover.Portal>
-          <BasePopover.Positioner align="start" className={styles.positioner} sideOffset={6}>
+          <BasePopover.Positioner
+            align="start"
+            className={styles.positioner}
+            dir={dir}
+            sideOffset={6}
+          >
             <BasePopover.Popup
               aria-labelledby={ariaLabel ? labelId : triggerId}
               className={styles.popup}
+              dir={dir}
               onKeyDown={(event) => {
                 if (event.key === "Escape") {
                   event.preventDefault();

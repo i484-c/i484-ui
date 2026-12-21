@@ -1,5 +1,5 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
-import { CaretLeft, CaretRight, X } from "@phosphor-icons/react";
+import { CaretLeft, CaretRight, ImageBroken, X } from "@phosphor-icons/react";
 import type { ReactElement, ReactNode } from "react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
@@ -132,6 +132,17 @@ export function ImagePreview({
   const [uncontrolledIndex, setUncontrolledIndex] = useState(() =>
     clampIndex(initialIndex ?? 0, count),
   );
+  const [failedSources, setFailedSources] = useState<ReadonlySet<string>>(() => new Set());
+  const markSourceFailed = useCallback((source: string) => {
+    setFailedSources((previous) => {
+      if (previous.has(source)) {
+        return previous;
+      }
+      const next = new Set(previous);
+      next.add(source);
+      return next;
+    });
+  }, []);
   const requestedIndex = index ?? uncontrolledIndex;
   const safeIndex = clampIndex(requestedIndex, count);
   const activeImage = count > 0 ? validImages[safeIndex] : undefined;
@@ -210,8 +221,12 @@ export function ImagePreview({
     <BaseDialog.Root onOpenChange={handleOpenChange} open={isOpen}>
       {trigger ? <BaseDialog.Trigger render={trigger} /> : null}
       <BaseDialog.Portal>
-        <BaseDialog.Backdrop className={styles.backdrop} />
-        <BaseDialog.Popup aria-label={resolvedAriaLabel} className={cn(styles.popup, className)}>
+        <BaseDialog.Backdrop className={styles.backdrop} dir={dir} />
+        <BaseDialog.Popup
+          aria-label={resolvedAriaLabel}
+          className={cn(styles.popup, className)}
+          dir={dir}
+        >
           <div className={styles.header}>
             <span className={styles.counter}>{counterLabel}</span>
             <BaseDialog.Close
@@ -223,7 +238,25 @@ export function ImagePreview({
             />
           </div>
           <div className={styles.stage}>
-            <img alt={activeImage.alt} className={styles.image} src={activeImage.src} />
+            {failedSources.has(activeImage.src) ? (
+              <div
+                aria-label={activeImage.alt || undefined}
+                className={styles.imageFallback}
+                role={activeImage.alt ? "img" : undefined}
+              >
+                <ImageBroken aria-hidden="true" size={36} />
+                <span aria-hidden="true" className={styles.imageFallbackText}>
+                  {activeImage.alt}
+                </span>
+              </div>
+            ) : (
+              <img
+                alt={activeImage.alt}
+                className={styles.image}
+                onError={() => markSourceFailed(activeImage.src)}
+                src={activeImage.src}
+              />
+            )}
             {activeImage.caption !== undefined && activeImage.caption !== null ? (
               <div className={styles.caption}>{activeImage.caption}</div>
             ) : null}
@@ -261,7 +294,18 @@ export function ImagePreview({
                     onClick={() => commitIndex(imageIndex)}
                     type="button"
                   >
-                    <img alt="" aria-hidden="true" src={image.src} />
+                    {failedSources.has(image.src) ? (
+                      <span aria-hidden="true" className={styles.thumbFallback}>
+                        <ImageBroken size={18} />
+                      </span>
+                    ) : (
+                      <img
+                        alt=""
+                        aria-hidden="true"
+                        onError={() => markSourceFailed(image.src)}
+                        src={image.src}
+                      />
+                    )}
                   </button>
                 );
               })}

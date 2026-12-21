@@ -424,6 +424,7 @@ export function ThumbSnapSheet({
   fullContent,
 }: ThumbSnapSheetProps) {
   const t = useI484T();
+  const dir = useI484Direction();
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   const [detent, setDetent] = useState<SnapDetent>("half");
   const popupRef = useRef<HTMLDivElement | null>(null);
@@ -483,9 +484,10 @@ export function ThumbSnapSheet({
     <BaseDialog.Root onOpenChange={setOpen} open={isOpen}>
       {trigger ? <BaseDialog.Trigger render={trigger} /> : null}
       <BaseDialog.Portal>
-        <BaseDialog.Backdrop className={styles.snapBackdrop} />
+        <BaseDialog.Backdrop className={styles.snapBackdrop} dir={dir} />
         <BaseDialog.Popup
           className={cn(styles.snapPopup, detent === "full" && styles.snapPopupFull)}
+          dir={dir}
           ref={popupRef}
         >
           <div

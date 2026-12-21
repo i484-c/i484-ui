@@ -574,6 +574,12 @@
   opacity: 0.48;
 }
 
+@media (pointer: coarse) {
+  .hexInput {
+    font-size: max(1rem, var(--i484-text-md));
+  }
+}
+
 .presetList {
   display: flex;
   flex-wrap: wrap;

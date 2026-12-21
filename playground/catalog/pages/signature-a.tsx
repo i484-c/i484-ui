@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { useState } from "react";
 
 import { Button } from "../../../src/components/button.tsx";
@@ -260,6 +260,38 @@ function PororonStackItemsDemo() {
   );
 }
 
+export function PororonStackGalleryDemo(): ReactNode {
+  const [items, setItems] = useState(["粒 1", "粒 2", "粒 3"]);
+  const [triggerKey, setTriggerKey] = useState(0);
+
+  function addOrReset() {
+    setItems((prev) =>
+      prev.length >= 5 ? ["粒 1", "粒 2", "粒 3"] : [...prev, `粒 ${prev.length + 1}`],
+    );
+    setTriggerKey((value) => value + 1);
+  }
+
+  return (
+    <DemoCol style={{ width: "100%", maxWidth: 240, gap: 8 }}>
+      <PororonStack triggerKey={triggerKey}>
+        {items.map((item) => (
+          <span key={item} style={CHIP_STYLE}>
+            {item}
+          </span>
+        ))}
+      </PororonStack>
+      <DemoRow style={{ gap: 8 }}>
+        <Button onClick={addOrReset} size="sm" variant="secondary">
+          {items.length >= 5 ? "最初から" : "追加"}
+        </Button>
+        <Button onClick={() => setTriggerKey((value) => value + 1)} size="sm" variant="soft">
+          再生
+        </Button>
+      </DemoRow>
+    </DemoCol>
+  );
+}
+
 function PororonStackDroppingDemo() {
   const [dropping, setDropping] = useState(false);
   const [triggerKey, setTriggerKey] = useState(0);
@@ -433,7 +465,7 @@ function DetentSliderDemo() {
         value: {value}% / step: 25
       </span>
       <span style={HINT_STYLE}>
-        左右の矢印キーで ±25 ずつ移動（RTL では左右が反転）、上下キーでも調整できます。トラックを
+        矢印キーで ±25 ずつ移動（RTL では増減方向が反転）、上下キーでも調整できます。トラックを
         ドラッグすると磁石のように刻みへ吸着します。
       </span>
     </DemoCol>
@@ -531,11 +563,23 @@ function KineticCounterSignedDemo() {
 /* -------------------------------------------------------------------------- */
 
 function UndoToastGrainDemo() {
-  const [open, setOpen] = useState(true);
-  const [log, setLog] = useState("表示中: 6 秒後に自動で閉じます");
+  const [open, setOpen] = useState(false);
+  const [shown, setShown] = useState(false);
+  const [log, setLog] = useState("まだ表示していません");
+
+  function show() {
+    setOpen(true);
+    setShown(true);
+    setLog("表示中: 6 秒後に自動で閉じます");
+  }
 
   return (
     <DemoCol>
+      {open ? null : (
+        <Button onClick={show} size="sm" variant="secondary">
+          {shown ? "もう一度表示" : "トーストを表示"}
+        </Button>
+      )}
       <UndoToastGrain
         durationMs={6000}
         inline
@@ -550,18 +594,6 @@ function UndoToastGrainDemo() {
         }}
         open={open}
       />
-      {open ? null : (
-        <Button
-          onClick={() => {
-            setOpen(true);
-            setLog("再表示しました");
-          }}
-          size="sm"
-          variant="secondary"
-        >
-          もう一度表示
-        </Button>
-      )}
       <span aria-live="polite" style={READOUT_STYLE}>
         {log}
       </span>
@@ -1754,13 +1786,25 @@ function StatusPillToneDemo() {
         id: "inline",
         title: "インライン表示・元に戻す・再表示",
         description:
-          "inline でプレビュー内に表示します。元に戻すを押すと onUndo、時間切れで onDismiss が呼ばれます。閉じた後は再表示できます。",
+          "inline でプレビュー内に表示します。ボタンから表示し、元に戻すを押すと onUndo、時間切れで onDismiss が呼ばれます。閉じた後は再表示できます。",
         code: `function UndoToastGrainDemo() {
-  const [open, setOpen] = useState(true);
-  const [log, setLog] = useState("表示中: 6 秒後に自動で閉じます");
+  const [open, setOpen] = useState(false);
+  const [shown, setShown] = useState(false);
+  const [log, setLog] = useState("まだ表示していません");
+
+  function show() {
+    setOpen(true);
+    setShown(true);
+    setLog("表示中: 6 秒後に自動で閉じます");
+  }
 
   return (
     <DemoCol>
+      {open ? null : (
+        <Button size="sm" variant="secondary" onClick={show}>
+          {shown ? "もう一度表示" : "トーストを表示"}
+        </Button>
+      )}
       <UndoToastGrain
         inline
         open={open}
@@ -1775,18 +1819,6 @@ function StatusPillToneDemo() {
           setLog("元に戻すが押されました（onUndo）");
         }}
       />
-      {open ? null : (
-        <Button
-          size="sm"
-          variant="secondary"
-          onClick={() => {
-            setOpen(true);
-            setLog("再表示しました");
-          }}
-        >
-          もう一度表示
-        </Button>
-      )}
       <span aria-live="polite" style={{ fontSize: "0.75rem", color: "var(--i484-muted)" }}>
         {log}
       </span>

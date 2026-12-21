@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -224,6 +224,24 @@ describe("ImagePreview", () => {
     expect(remainingDialogs.length).toBeGreaterThan(0);
     expect(screen.getByRole("img", { name: "一枚目" })).toBeInTheDocument();
     expect(screen.getByText("1 / 1")).toBeInTheDocument();
+  });
+
+  it("shows a placeholder for failed main images and thumbnails", async () => {
+    render(<ImagePreview defaultOpen images={IMAGES} />);
+    const mainImage = screen.getByRole("img", { name: "一枚目" });
+    expect(mainImage.tagName).toBe("IMG");
+    fireEvent.error(mainImage);
+
+    const fallback = screen.getByRole("img", { name: "一枚目" });
+    expect(fallback.tagName).toBe("DIV");
+    expect(screen.getByText("一枚目")).toBeInTheDocument();
+    const firstThumbnail = screen.getByRole("button", { name: "画像 1 を表示" });
+    expect(firstThumbnail.querySelector("img")).toBeNull();
+    expect(firstThumbnail.querySelector("svg")).not.toBeNull();
+    expect(
+      screen.getByRole("button", { name: "画像 2 を表示" }).querySelector("img"),
+    ).not.toBeNull();
+    await expectNoAxeViolations(document.body);
   });
 
   it("has no axe violations when open", async () => {

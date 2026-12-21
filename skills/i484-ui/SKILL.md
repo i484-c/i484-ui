@@ -47,7 +47,7 @@ description: Build clean, modular React or framework-agnostic UIs using @ishibas
 ## 3. 5 ステップ制作手順
 
 1. **基盤・テーマ設計**：React Mode / Token-Only Mode を決め、2 土台（`light` / `dark`）・24 和顔料・5 段階シロップ濃度（`minimal` / `standard` / `deep` / `rich` / `full`）を確定する。複数色が必要な場面はカード／セクション／バッジ単位の局所 `accent` と `surface="accent" surfaceFill="solid"` で自在に構成する。詳細は [references/grain-grammar.md](references/grain-grammar.md)。
-2. **粒立ち骨格の組み立て**：`Card` + `CardWell`、`CardDeck`、`Button`（`primary` / `secondary` / `soft` / `ghost` / `danger`）、`StatusButton`、`PororonLoader`、`SegmentedControl`、浮遊粒パネル型の `Dialog` / `Drawer` / `CardDetailSheet`、および 20 種のシグネチャー粒から目的に合う規格品を選ぶ。詳細は [references/component-catalog.md](references/component-catalog.md)。
+2. **粒立ち骨格の組み立て**：`Card` + `CardWell`、`CardDeck`、`Button`（`primary` / `secondary` / `soft` / `ghost` / `danger`）、`StatusButton`、`PororonLoader`、`SegmentedControl`、浮遊粒パネル型の `Dialog` / `Drawer` / `CardDetailSheet`、およびシグネチャー粒（ライブラリ 20 種／カタログではオーバーレイ 2 種を除く 18 種をギャラリー表示）から目的に合う規格品を選ぶ。詳細は [references/component-catalog.md](references/component-catalog.md)。
 3. **色と視認性の検証**：フォーカスリング・エッジ強調には `--i484-accent` ではなく視認保証色 `--i484-accent-ui` を使う。`kihada`（黄蘗）や `oudo`（黄土）、`dark` テーマ、選択中カード（`--i484-grain-selected`）上でのホバー視認性（`--i484-ghost-hover-bg`）を確認する。
 4. **5 語彙モーションと 3 部作連携**：1 つの操作の中で「触れる（**むにっ**）→ 運ぶ（**すーっ**）→ 収まる（**ぷるん**）／決まる（**きゅぽんっ**）／連なる（**ポロロン**）」を組み合わせる。ドラッグ・スワイプ・骨格詰めは DOM ref + WAAPI で 60fps+ ゼロジャンクに保つ。詳細は [references/motion-spec.md](references/motion-spec.md) および [references/trilogy-bridges.md](references/trilogy-bridges.md)。
 5. **自動監査と実画面 QA**：[scripts/audit-tokens.mjs](scripts/audit-tokens.mjs) で禁止 CSS を検査し、[scripts/qa-ui.mjs](scripts/qa-ui.mjs) で `light` / `dark` × `kihada` × `@media print` × モバイル `390px` 幅の実画面検証を行う。
@@ -69,7 +69,7 @@ description: Build clean, modular React or framework-agnostic UIs using @ishibas
 ### References
 
 - [references/grain-grammar.md](references/grain-grammar.md) — 粒立ち 4 面階層、2 土台 × 24 和顔料 × 5 段階シロップ（`rich`/`full` 黒白自動文字色切替）、局所 `accent`・ベタ面 `surfaceFill="solid"`、3 層セマンティック衝突ガード、有粒／無面アクション文法、`MOBO Patched` + `Recursive Patched` 書体設計、モバイルタッチ衛生
-- [references/component-catalog.md](references/component-catalog.md) — 全エクスポートコンポーネント（基本部品＋シグネチャー粒 20 種）・フック・サブパス一覧
+- [references/component-catalog.md](references/component-catalog.md) — 全エクスポートコンポーネント（基本部品＋シグネチャー粒 20 種／カタログ 18 種）・フック・サブパス一覧
 - [references/motion-spec.md](references/motion-spec.md) — 5 語彙ブレンド（むにっ / すーっ / ぷるん / きゅぽんっ / ポロロン）、WAAPI ドラッグ／スワイプ／吸着パターン、`PororonLoader`、View Transitions、Pigment Soak、Reduced Motion / Print
 - [references/trilogy-bridges.md](references/trilogy-bridges.md) — `i484-ui` × `bridges/svg-art.css` × `bridges/slides.css` × `i484-svg-art` × `i484-slides` 240 通り同期ブリッジ仕様
 

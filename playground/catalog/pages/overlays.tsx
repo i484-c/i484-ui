@@ -387,9 +387,13 @@ function ToastTriggers() {
 
 function ToastStackDemo() {
   return (
-    <ToastProvider duration={3200} max={3}>
-      <ToastTriggers />
-    </ToastProvider>
+    <div
+      style={{ position: "relative", width: "100%", minHeight: 280, transform: "translateZ(0)" }}
+    >
+      <ToastProvider duration={3200} max={3}>
+        <ToastTriggers />
+      </ToastProvider>
+    </div>
   );
 }
 

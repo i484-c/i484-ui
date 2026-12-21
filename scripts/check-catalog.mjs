@@ -69,6 +69,24 @@ for (const file of fs.readdirSync(pagesDir).filter((name) => name.endsWith(".tsx
   }
 }
 
+const metaPath = path.join(root, "playground/catalog/pages-meta.ts");
+if (!fs.existsSync(metaPath)) {
+  errors.push("playground/catalog/pages-meta.ts is missing; run scripts/generate-catalog-meta.mjs");
+} else {
+  const metaSource = fs.readFileSync(metaPath, "utf8");
+  const metaSlugs = Array.from(metaSource.matchAll(/\bslug:\s*"([^"]+)"/gu), (m) => m[1]);
+  if (metaSlugs.length !== pageCount || new Set(metaSlugs).size !== pageCount) {
+    errors.push(
+      `pages-meta.ts has ${metaSlugs.length} entries but source pages declare ${pageCount}`,
+    );
+  }
+  for (const slug of slugs.keys()) {
+    if (!metaSlugs.includes(slug)) {
+      errors.push(`pages-meta.ts is missing slug "${slug}"; regenerate metadata`);
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error("[i484 catalog] FAILED:");
   for (const error of errors) {

@@ -353,9 +353,13 @@
 
 .datePickerPositioner {
   z-index: 60;
+  width: min(340px, calc(100vw - 16px));
+  max-width: calc(100vw - 16px);
 }
 
 .datePickerPopup {
+  box-sizing: border-box;
+  width: 100%;
   max-width: calc(100vw - 16px);
   padding: 0;
   background-color: var(--i484-float);
@@ -382,7 +386,9 @@
 }
 
 .datePickerPopup .calendar {
-  max-width: none;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
   background-color: transparent;
   border: 0;
   border-radius: 0;

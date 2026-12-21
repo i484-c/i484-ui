@@ -563,6 +563,7 @@ export function PeelRevealCard({
   const [uncontrolled, setUncontrolled] = useState(defaultPeeled);
   const isPeeled = controlledPeeled ?? uncontrolled;
   const startX = useRef<number | null>(null);
+  const suppressClickRef = useRef(false);
 
   function setNext(next: boolean) {
     if (controlledPeeled === undefined) {
@@ -577,9 +578,23 @@ export function PeelRevealCard({
       <button
         aria-expanded={isPeeled}
         className={cn(styles.peelCover, isPeeled && styles.peelCoverPeeled)}
-        onClick={() => setNext(!isPeeled)}
+        onClick={() => {
+          if (suppressClickRef.current) {
+            suppressClickRef.current = false;
+            return;
+          }
+          setNext(!isPeeled);
+        }}
+        onPointerCancel={() => {
+          startX.current = null;
+          suppressClickRef.current = false;
+        }}
+        onKeyDown={() => {
+          suppressClickRef.current = false;
+        }}
         onPointerDown={(e) => {
           startX.current = e.clientX;
+          suppressClickRef.current = false;
         }}
         onPointerUp={(e) => {
           if (startX.current === null) {
@@ -588,8 +603,10 @@ export function PeelRevealCard({
           const dx = (e.clientX - startX.current) * (isRtl ? -1 : 1);
           startX.current = null;
           if (dx < -36 && !isPeeled) {
+            suppressClickRef.current = true;
             setNext(true);
           } else if (dx > 36 && isPeeled) {
+            suppressClickRef.current = true;
             setNext(false);
           }
         }}
@@ -643,6 +660,7 @@ export function BottomSheet({
   children,
 }: BottomSheetProps) {
   const t = useI484T();
+  const dir = useI484Direction();
   const resolvedCloseAriaLabel = closeAriaLabel ?? t("close", "閉じる");
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   const popupRef = useRef<HTMLDivElement | null>(null);
@@ -698,8 +716,8 @@ export function BottomSheet({
     <BaseDialog.Root onOpenChange={setOpen} open={isOpen}>
       {trigger ? <BaseDialog.Trigger render={trigger} /> : null}
       <BaseDialog.Portal>
-        <BaseDialog.Backdrop className={styles.sheetBackdrop} />
-        <BaseDialog.Popup className={styles.sheetPopup} ref={popupRef}>
+        <BaseDialog.Backdrop className={styles.sheetBackdrop} dir={dir} />
+        <BaseDialog.Popup className={styles.sheetPopup} dir={dir} ref={popupRef}>
           <div
             className={styles.sheetHandleArea}
             onPointerCancel={resetPopupTransform}

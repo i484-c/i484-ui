@@ -74,7 +74,7 @@ test.describe("i484-ui catalog", () => {
       overflow: document.documentElement.scrollWidth - window.innerWidth,
     }));
     expect(shell.accent).toBeNull();
-    expect(shell.font).toContain("Source Han Sans JP");
+    expect(shell.font).toContain("i484 Catalog Sans JP");
     expect(shell.background).toBe("rgb(255, 255, 255)");
     expect(shell.overflow).toBeLessThanOrEqual(1);
     expect(errors).toEqual([]);
@@ -91,6 +91,106 @@ test.describe("i484-ui catalog", () => {
     await page.keyboard.press("Enter");
     await expect(page.locator(".docs-pageTitle")).toHaveText("DataGrid");
     await expect(page).toHaveURL(/#\/components\/data-grid$/u);
+  });
+
+  test("command palette traps focus, ranks title matches and passes axe when empty", async ({
+    page,
+  }) => {
+    await page.goto("/#/components/button", { waitUntil: "networkidle" });
+    await expect(page.locator(".docs-pageTitle")).toHaveText("Button");
+    await page.keyboard.press("Control+k");
+    const dialog = page.locator('[role="dialog"][aria-label="コマンドパレット"]');
+    await expect(dialog).toBeVisible();
+    const input = page.getByRole("combobox", { name: "コマンドを検索" });
+    await expect(input).toBeFocused();
+    for (let i = 0; i < 8; i += 1) {
+      await page.keyboard.press("Tab");
+      expect(
+        await page.evaluate(() =>
+          Boolean(
+            document.activeElement?.closest('[role="dialog"][aria-label="コマンドパレット"]'),
+          ),
+        ),
+      ).toBe(true);
+    }
+    await page.keyboard.press("Shift+Tab");
+    expect(
+      await page.evaluate(() =>
+        Boolean(document.activeElement?.closest('[role="dialog"][aria-label="コマンドパレット"]')),
+      ),
+    ).toBe(true);
+    await input.fill("テーマ");
+    await expect(page.getByRole("option").first()).toContainText("テーマと色");
+    await input.fill("色");
+    await expect(page.getByRole("option").first()).toContainText("テーマと色");
+    await input.fill("zzzzzzzz");
+    await expect(page.getByText("一致するコマンドがありません")).toBeVisible();
+    expect(await runAxe(page), "empty command palette axe").toEqual([]);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+  });
+
+  test("date picker popup stays compact and exposes selectable dates", async ({ page }) => {
+    await page.goto("/#/components/date-picker", { waitUntil: "networkidle" });
+    await page.waitForSelector(".docs-pageTitle");
+    await page.locator(".docs-preview button").first().click();
+    const popup = page.locator('[class*="datePickerPopup"]').first();
+    await expect(popup).toBeVisible();
+    const info = await popup.evaluate((element) => {
+      const rect = element.getBoundingClientRect();
+      return {
+        width: Math.round(rect.width),
+        left: Math.round(rect.left),
+        right: Math.round(rect.right),
+        viewport: window.innerWidth,
+        enabledButtons: element.querySelectorAll("button:not([disabled])").length,
+      };
+    });
+    expect(info.width).toBeLessThanOrEqual(360);
+    expect(info.width).toBeGreaterThanOrEqual(280);
+    expect(info.left).toBeGreaterThanOrEqual(0);
+    expect(info.right).toBeLessThanOrEqual(info.viewport);
+    expect(info.enabledButtons).toBeGreaterThan(20);
+  });
+
+  test("RTL preview applies direction to portaled overlays", async ({ page }) => {
+    await page.goto("/#/components/button", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "テーマ", exact: true }).click();
+    const popover = page.locator(".docs-settingsPopover");
+    await popover.getByRole("button", { name: /朱/u }).click();
+    await popover.getByRole("button", { name: "RTL", exact: true }).click();
+    await page.keyboard.press("Escape");
+    await page.goto("/#/components/dialog", { waitUntil: "networkidle" });
+    await page.waitForSelector(".docs-pageTitle");
+    await page.locator(".docs-preview button").first().click();
+    const dialog = page.locator('[role="dialog"]').first();
+    await expect(dialog).toBeVisible();
+    expect(await dialog.evaluate((el) => getComputedStyle(el).direction)).toBe("rtl");
+    await page.keyboard.press("Escape");
+    await page.goto("/#/components/date-picker", { waitUntil: "networkidle" });
+    await page.waitForSelector(".docs-pageTitle");
+    await page.locator(".docs-preview button").first().click();
+    const popup = page.locator('[class*="datePickerPopup"]').first();
+    await expect(popup).toBeVisible();
+    expect(await popup.evaluate((el) => getComputedStyle(el).direction)).toBe("rtl");
+  });
+
+  test("lazy page load failure shows an error and retry reloads the page", async ({ page }) => {
+    let failed = false;
+    await page.route("**/pages/actions.tsx*", async (route) => {
+      if (!failed) {
+        failed = true;
+        await route.abort();
+      } else {
+        await route.continue();
+      }
+    });
+    await page.goto("/#/components/button", { waitUntil: "domcontentloaded" });
+    await expect(page.getByText("ページの読み込みに失敗しました。")).toBeVisible({
+      timeout: 10000,
+    });
+    await page.getByRole("button", { name: "再試行" }).click();
+    await expect(page.locator(".docs-pageTitle")).toHaveText("Button");
   });
 
   test("sidebar group expands and navigates, closing the mobile drawer", async ({ page }) => {
@@ -210,6 +310,11 @@ test.describe("i484-ui catalog", () => {
     await page.waitForTimeout(150);
     await expect(page.locator(".docs-pageTitle")).toHaveText("Button");
     await expect(page.getByText("ページが見つかりません")).toHaveCount(0);
+    await page.evaluate(() => {
+      window.location.hash = "#/docs/theming";
+    });
+    await expect(page.locator(".docs-pageTitle")).toHaveText("テーマと色");
+    expect(page.url()).toMatch(/#\/foundations\/colors$/u);
   });
 
   test("mobile drawer traps focus, reaches the last link, closes and restores focus", async ({
@@ -278,6 +383,16 @@ test.describe("i484-ui catalog", () => {
     expect(skeleton.heights).toHaveLength(1);
     expect(skeleton.heads).toHaveLength(1);
     expect(skeleton.stages).toHaveLength(1);
+    expect(
+      await page
+        .locator(".docs-galleryStage")
+        .evaluateAll((stages) =>
+          stages.some(
+            (stage) =>
+              stage.scrollWidth > stage.clientWidth || stage.scrollHeight > stage.clientHeight,
+          ),
+        ),
+    ).toBe(false);
     await expect(page.locator(".docs-sidebar .docs-navGroupLink")).toHaveAttribute(
       "href",
       "#/components/signature",
@@ -290,6 +405,24 @@ test.describe("i484-ui catalog", () => {
     await expect(
       await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
     ).toBeLessThanOrEqual(1);
+
+    const stage = page.locator(".docs-galleryStage").first();
+    const stageBox = await stage.boundingBox();
+    expect(stageBox).not.toBeNull();
+    if (stageBox) {
+      await page.mouse.move(stageBox.x + stageBox.width / 2, stageBox.y + stageBox.height / 2);
+      await page.mouse.wheel(0, 400);
+    }
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
+    const savedScroll = await page.evaluate(() => window.scrollY);
+    await page.locator(".docs-galleryName").last().click();
+    await expect(page.locator(".docs-pageTitle")).toHaveText("AutoHeightGrain");
+    await page.goBack();
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(18);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(savedScroll - 80);
   });
 
   test("copy failures surface an error state and status text", async ({ page }) => {
@@ -367,5 +500,17 @@ test.describe("i484-ui catalog", () => {
     await expect(page.locator(".docs-galleryCard")).toHaveCount(18);
     await page.waitForTimeout(500);
     expect(await runAxe(page), "signature gallery dark full kihada rtl axe").toEqual([]);
+
+    const holdButton = page.locator(".docs-galleryCard").first().locator("button").first();
+    const holdBox = await holdButton.boundingBox();
+    expect(holdBox).not.toBeNull();
+    if (holdBox) {
+      await page.mouse.move(holdBox.x + holdBox.width / 2, holdBox.y + holdBox.height / 2);
+      await page.mouse.down();
+      await page.waitForTimeout(900);
+      await page.mouse.up();
+    }
+    await expect(holdButton).toHaveAttribute("aria-label", "削除を確定");
+    expect(await runAxe(page), "hold confirm confirmed axe").toEqual([]);
   });
 });

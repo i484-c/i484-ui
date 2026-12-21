@@ -131,7 +131,8 @@ export function HoldConfirmButton({
   return (
     <button
       aria-busy={phase === "holding"}
-      aria-label={idleLabel}
+      aria-label={activeLabel}
+      aria-live="polite"
       className={cn(
         styles.holdBtn,
         tone === "danger" && styles.holdBtnDanger,
@@ -179,13 +180,13 @@ export function HoldConfirmButton({
           </span>
           <span aria-hidden="true" className={styles.stableSizer}>
             <span className={styles.holdConfirmedRow}>
-              <Check size={15} weight="bold" />
+              <Check aria-hidden="true" size={15} weight="bold" />
               {resolvedConfirmedLabel}
             </span>
           </span>
           <span className={styles.stableActive}>
             <span className={styles.holdConfirmedRow}>
-              {phase === "confirmed" ? <Check size={15} weight="bold" /> : null}
+              {phase === "confirmed" ? <Check aria-hidden="true" size={15} weight="bold" /> : null}
               {activeLabel}
             </span>
           </span>

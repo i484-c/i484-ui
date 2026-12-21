@@ -5,7 +5,7 @@ import type { ChangeEvent, ClipboardEvent, CSSProperties, KeyboardEvent, ReactNo
 import { useId, useState } from "react";
 
 import { cn } from "../utils/cn.ts";
-import { useI484I18n, useI484T } from "./i18n.tsx";
+import { useI484Direction, useI484I18n, useI484T } from "./i18n.tsx";
 
 import styles from "./advanced-forms.module.css";
 
@@ -73,6 +73,7 @@ export function MultiSelect({
   showSelectedCount = false,
 }: MultiSelectProps) {
   const t = useI484T();
+  const dir = useI484Direction();
   const { formatNumber } = useI484I18n();
   const reactId = useId();
   const baseId = `i484-multi-${sanitizeId(reactId)}`;
@@ -153,10 +154,16 @@ export function MultiSelect({
       >
         <BasePopover.Trigger render={trigger} />
         <BasePopover.Portal>
-          <BasePopover.Positioner align="start" className={styles.panelPositioner} sideOffset={6}>
+          <BasePopover.Positioner
+            align="start"
+            className={styles.panelPositioner}
+            dir={dir}
+            sideOffset={6}
+          >
             <BasePopover.Popup
               aria-label={t("multiSelectOptionsAriaLabel", "選択肢")}
               className={styles.panel}
+              dir={dir}
               id={panelId}
             >
               <div className={styles.optionList}>

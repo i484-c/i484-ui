@@ -571,7 +571,7 @@ export function DatePicker({
   ariaLabel,
   clearable = true,
 }: DatePickerProps) {
-  const { formatDate } = useI484I18n();
+  const { dir, formatDate } = useI484I18n();
   const t = useI484T();
 
   const valueControlled = value !== undefined;
@@ -642,9 +642,10 @@ export function DatePicker({
         <BasePopover.Positioner
           align="start"
           className={styles.datePickerPositioner}
+          dir={dir}
           sideOffset={6}
         >
-          <BasePopover.Popup aria-label={popupLabel} className={styles.datePickerPopup}>
+          <BasePopover.Popup aria-label={popupLabel} className={styles.datePickerPopup} dir={dir}>
             <Calendar
               ariaLabel={ariaLabel}
               disabledDate={disabledDate}

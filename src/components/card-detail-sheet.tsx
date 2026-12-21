@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
-import { useI484T } from "./i18n.tsx";
+import { useI484Direction, useI484T } from "./i18n.tsx";
 
 import styles from "./card-detail-sheet.module.css";
 
@@ -49,6 +49,7 @@ export function CardDetailSheet({
   children,
 }: CardDetailSheetProps) {
   const t = useI484T();
+  const dir = useI484Direction();
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const wasOpenRef = useRef(false);
 
@@ -101,8 +102,13 @@ export function CardDetailSheet({
   return (
     <BaseDialog.Root onOpenChange={onOpenChange} open={open}>
       <BaseDialog.Portal>
-        <BaseDialog.Backdrop className={styles.backdrop} data-i484-accent={accent} />
-        <BaseDialog.Popup className={styles.sheet} data-i484-accent={accent} style={popupStyle}>
+        <BaseDialog.Backdrop className={styles.backdrop} data-i484-accent={accent} dir={dir} />
+        <BaseDialog.Popup
+          className={styles.sheet}
+          data-i484-accent={accent}
+          dir={dir}
+          style={popupStyle}
+        >
           <div className={cn(styles.band, bandIndex === undefined && styles.bandNoCell)}>
             {bandIndex === undefined ? null : (
               <span aria-hidden="true" className={styles.bandCell}>

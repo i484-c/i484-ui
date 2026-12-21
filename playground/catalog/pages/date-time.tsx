@@ -12,6 +12,8 @@ const READOUT_STYLE: CSSProperties = {
   color: "var(--i484-muted)",
 };
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 function formatJapaneseDate(date: Date | null): string {
   if (!date) {
     return "未選択";
@@ -25,15 +27,16 @@ function isWeekend(date: Date): boolean {
 }
 
 function CalendarDemo() {
-  const [value, setValue] = useState<Date | null>(new Date(2025, 5, 12));
-  const [month, setMonth] = useState<Date>(new Date(2025, 5, 1));
+  const year = CURRENT_YEAR;
+  const [value, setValue] = useState<Date | null>(new Date(year, 5, 12));
+  const [month, setMonth] = useState<Date>(new Date(year, 5, 1));
   return (
     <DemoCol style={{ width: "min(100%, 360px)" }}>
       <Calendar
         ariaLabel="配信日を選択"
         disabledDate={isWeekend}
-        maxDate={new Date(2025, 7, 31)}
-        minDate={new Date(2025, 5, 1)}
+        maxDate={new Date(year, 7, 31)}
+        minDate={new Date(year, 5, 1)}
         month={month}
         onMonthChange={setMonth}
         onValueChange={setValue}
@@ -46,12 +49,13 @@ function CalendarDemo() {
 }
 
 function CalendarSundayDemo() {
-  const [value, setValue] = useState<Date | null>(new Date(2025, 6, 1));
+  const year = CURRENT_YEAR;
+  const [value, setValue] = useState<Date | null>(new Date(year, 6, 1));
   return (
     <DemoCol style={{ width: "min(100%, 360px)" }}>
       <Calendar
         ariaLabel="日曜始まりのカレンダー"
-        defaultValue={new Date(2025, 6, 1)}
+        defaultValue={new Date(year, 6, 1)}
         onValueChange={setValue}
         weekStartsOn={0}
       />
@@ -61,14 +65,15 @@ function CalendarSundayDemo() {
 }
 
 function DatePickerDemo() {
+  const year = CURRENT_YEAR;
   const [value, setValue] = useState<Date | null>(null);
   return (
     <DemoCol style={{ width: "min(100%, 320px)" }}>
       <DatePicker
         ariaLabel="配送日を選択"
         clearable
-        maxDate={new Date(2025, 11, 31)}
-        minDate={new Date(2025, 0, 1)}
+        maxDate={new Date(year + 1, 11, 31)}
+        minDate={new Date(year, 0, 1)}
         name="deliveryDate"
         onValueChange={setValue}
         placeholder="配送日を選択"
@@ -80,13 +85,14 @@ function DatePickerDemo() {
 }
 
 function DatePickerPresetDemo() {
-  const [value, setValue] = useState<Date | null>(new Date(2025, 6, 1));
+  const year = CURRENT_YEAR;
+  const [value, setValue] = useState<Date | null>(new Date(year, 6, 1));
   return (
     <DemoCol style={{ width: "min(100%, 320px)" }}>
       <DatePicker
         ariaLabel="イベント日"
         clearable={false}
-        defaultValue={new Date(2025, 6, 1)}
+        defaultValue={new Date(year, 6, 1)}
         disabledDate={isWeekend}
         name="eventDate"
         onValueChange={setValue}
@@ -145,15 +151,16 @@ export const dateTimePages: CatalogPage[] = [
         id: "controlled",
         title: "制御された日付と月",
         description:
-          "6〜8 月の平日だけ選択可能。土日と範囲外は無効になり、選択日を読み取り値で確認できます。",
-        code: `const [value, setValue] = useState<Date | null>(new Date(2025, 5, 12));
-const [month, setMonth] = useState(new Date(2025, 5, 1));
+          "今年の 6〜8 月の平日だけ選択可能。土日と範囲外は無効になり、選択日を読み取り値で確認できます。",
+        code: `const year = new Date().getFullYear();
+const [value, setValue] = useState<Date | null>(new Date(year, 5, 12));
+const [month, setMonth] = useState(new Date(year, 5, 1));
 
 <Calendar
   ariaLabel="配信日を選択"
   disabledDate={(date) => date.getDay() === 0 || date.getDay() === 6}
-  maxDate={new Date(2025, 7, 31)}
-  minDate={new Date(2025, 5, 1)}
+  maxDate={new Date(year, 7, 31)}
+  minDate={new Date(year, 5, 1)}
   month={month}
   onMonthChange={setMonth}
   onValueChange={setValue}
@@ -166,9 +173,11 @@ const [month, setMonth] = useState(new Date(2025, 5, 1));
         id: "sunday-start",
         title: "日曜始まりと初期値",
         description: "weekStartsOn={0} で日曜日を先頭にし、非制御の defaultValue で開始します。",
-        code: `<Calendar
+        code: `const year = new Date().getFullYear();
+
+<Calendar
   ariaLabel="日曜始まりのカレンダー"
-  defaultValue={new Date(2025, 6, 1)}
+  defaultValue={new Date(year, 6, 1)}
   onValueChange={setValue}
   weekStartsOn={0}
 />`,
@@ -250,14 +259,16 @@ const [month, setMonth] = useState(new Date(2025, 5, 1));
       {
         id: "controlled",
         title: "制御された日付とクリア",
-        description: "2025 年内のみ選択可能。選択後はクリアボタンで未選択に戻せます。",
-        code: `const [value, setValue] = useState<Date | null>(null);
+        description:
+          "今年の 1 月 1 日から翌年 12 月 31 日まで選択可能。選択後はクリアボタンで未選択に戻せます。",
+        code: `const year = new Date().getFullYear();
+const [value, setValue] = useState<Date | null>(null);
 
 <DatePicker
   ariaLabel="配送日を選択"
   clearable
-  maxDate={new Date(2025, 11, 31)}
-  minDate={new Date(2025, 0, 1)}
+  maxDate={new Date(year + 1, 11, 31)}
+  minDate={new Date(year, 0, 1)}
   name="deliveryDate"
   onValueChange={setValue}
   placeholder="配送日を選択"
@@ -268,11 +279,14 @@ const [month, setMonth] = useState(new Date(2025, 5, 1));
       {
         id: "weekends-disabled",
         title: "初期値と土日の無効化",
-        description: "clearable={false} でクリアを隠し、週末は選べないようにします。",
-        code: `<DatePicker
+        description:
+          "clearable={false} でクリアを隠し、今年の 7 月 1 日を初期値にして週末は選べないようにします。",
+        code: `const year = new Date().getFullYear();
+
+<DatePicker
   ariaLabel="イベント日"
   clearable={false}
-  defaultValue={new Date(2025, 6, 1)}
+  defaultValue={new Date(year, 6, 1)}
   disabledDate={(date) => date.getDay() === 0 || date.getDay() === 6}
   name="eventDate"
   placeholder="イベント日を選択"
